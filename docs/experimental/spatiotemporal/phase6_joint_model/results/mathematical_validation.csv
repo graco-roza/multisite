@@ -1,0 +1,80 @@
+test,passed
+"every distinct pair of observed communities is enumerated once",TRUE
+"pair class matches site and time identity",TRUE
+"pair classes recomputed from keys agree",TRUE
+"pair class indicators sum to one",TRUE
+"closed-form counts equal enumeration at orders two to four",TRUE
+"actual lag and geographic distance",TRUE
+"unavailable site-times are absent observations, not empty communities",TRUE
+"every observed community is eligible",TRUE
+"pairwise incidence equals Sorensen",TRUE
+"pairwise turnover equals Simpson",TRUE
+"pairwise nestedness equals the Baselga component",TRUE
+"pairwise abundance equals relative Bray-Curtis",TRUE
+"definitions at order 2",TRUE
+"additive partitions at order 2",TRUE
+"permutation invariance at order 2",TRUE
+"class by distinct sites and times at order 2",TRUE
+"spread partition sums to native spread at order 2",TRUE
+"definitions at order 3",TRUE
+"additive partitions at order 3",TRUE
+"permutation invariance at order 3",TRUE
+"class by distinct sites and times at order 3",TRUE
+"spread partition sums to native spread at order 3",TRUE
+"definitions at order 4",TRUE
+"additive partitions at order 4",TRUE
+"permutation invariance at order 4",TRUE
+"class by distinct sites and times at order 4",TRUE
+"spread partition sums to native spread at order 4",TRUE
+"definitions at order 6",TRUE
+"additive partitions at order 6",TRUE
+"permutation invariance at order 6",TRUE
+"class by distinct sites and times at order 6",TRUE
+"spread partition sums to native spread at order 6",TRUE
+"order-two position is the sum of standardized conditions",TRUE
+"spatial design equals native MS-GDUM",TRUE
+"spatial responses equal the earlier native implementation",TRUE
+"incidence works without abundance",TRUE
+"undefined denominators are NA",TRUE
+"coordinates are optional and geography adds one nuisance term",TRUE
+"haversine distances are positive kilometres",TRUE
+"sampled inclusion is uniform within class",TRUE
+"sampled combinations have distinct members",TRUE
+"strata receive the requested budget",TRUE
+"lag restriction applies to distinct-time pairs",TRUE
+"bridging combinations join historical and future observations",TRUE
+"bridging counts are exact",TRUE
+"balanced weights give equal class totals",TRUE
+"natural weights give class totals proportional to space size",TRUE
+"type selection and seeds",TRUE
+"fitted quasi-likelihood satisfies the stationarity equations",TRUE
+"predictions lie in the unit interval",TRUE
+"joint design has full rank after standardization",TRUE
+"saturated endpoints are retained",TRUE
+"deviation slopes, and only they, carry the stronger penalty",TRUE
+"site-constant predictors have no temporal spread",TRUE
+"no held-out site enters spatial training",TRUE
+"no held-out date enters temporal training",TRUE
+"no held-out date enters forward training",TRUE
+"held-out combinations contain only held-out observations",TRUE
+"bridge tests reuse historical training only",TRUE
+"importance is additive for every class and task",TRUE
+"basis uses training observations only",TRUE
+"rows with missing environment are flagged, not imputed",TRUE
+"single-combination designs",TRUE
+"anchored additivity, incidence",TRUE
+"anchored initial state is the same-time spatial dissimilarity, incidence",TRUE
+"no attribution for unmatched sites, incidence",TRUE
+"anchoring a site on itself gives zero initial distance and full local turnover, incidence",TRUE
+"anchored additivity, abundance",TRUE
+"anchored initial state is the same-time spatial dissimilarity, abundance",TRUE
+"no attribution for unmatched sites, abundance",TRUE
+"anchoring a site on itself gives zero initial distance and full local turnover, abundance",TRUE
+"self-anchored attribution equals local attribution",TRUE
+"unmatched anchored pairs are exercised",TRUE
+"matched spatial change is additive",TRUE
+"process design keeps Phase V columns and adds T",TRUE
+"five environmental feature blocks",TRUE
+"coherent process predictions add to bounded change",TRUE
+"exchange keeps position and spread but not T",TRUE
+"exchange experiment is pure balanced redistribution",TRUE
