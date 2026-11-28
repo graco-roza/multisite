@@ -1,0 +1,13 @@
+"samp","C","tx","availability","median_width"
+"balanced",4000,"BM",1,0.55
+"balanced",4000,"ZP",1,0.8
+"balanced",6000,"BM",1,0.45
+"balanced",6000,"ZP",1,0.7
+"balanced",16000,"BM",1,0.25
+"balanced",16000,"ZP",1,0.6
+"random",4000,"BM",0.2,0.4
+"random",4000,"ZP",1,0.4
+"random",6000,"BM",0.333333333333333,0.25
+"random",6000,"ZP",1,0.45
+"random",16000,"BM",0.6,0.25
+"random",16000,"ZP",1,0.45

@@ -1,0 +1,5 @@
+"table","rows","same_shape","n_numeric_columns","max_abs_difference","worst_column"
+"eq_coefficients",152,TRUE,5,0,"order"
+"eq_design_agreement",18,TRUE,2,0,"order"
+"eq_fitted_curves",5430,TRUE,4,0,"order"
+"eq_validation_table",14,TRUE,18,0,"order"

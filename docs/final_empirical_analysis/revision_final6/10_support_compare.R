@@ -1,0 +1,17 @@
+# 10_support_compare.R: matched-contrast support (established rules, unchanged) for random vs environmentally balanced combination sampling at C = 4,000, 6,000 and 16,000 combinations
+# (all sites of each pool; 5 independent sampler seeds; seed 0 with random C = 6,000 reproduces the established Figure 6 support). Panels: macroinvertebrates k = 2, 5 and zooplankton k = 2, 4.
+# Usage (final/): ZG_LIB6=<lib> NCORES=3 Rscript revision_final6/10_support_compare.R
+source("revision_final6/00_final6_common.R"); NC <- as.integer(Sys.getenv("NCORES", "3")); NSEED <- 5L; OUT0 <- "revision_final6/tables"; assign("OUT", tempdir(), envir = globalenv())
+jobs <- expand.grid(pool = POOLSET, tx = names(ORD), samp = SAMP, C = CSET, seed = 0:NSEED, stringsAsFactors = FALSE); jobs <- jobs[!(jobs$samp == "random" & jobs$seed == 0 & jobs$C != 6000L), ]; jobs <- jobs[!(jobs$samp == "balanced" & jobs$seed == 0), ]
+one <- function(j) { jb <- jobs[j, ]; d <- get_d(jb$pool, jb$tx); rows <- list(); P <- list()
+  for (k in ORD[[jb$tx]]) { E <- data.frame(TP = log10(d$env$TP), TN = log10(d$env$TN), Chla = log10(d$env$Chla)); mi <- make_idx(jb$samp, E, k, jb$C, jb$seed)
+    p <- tryCatch(prepare_idx(jb$pool, jb$tx, k, d, mi$idx, write = FALSE), error = function(e) NULL); P[[as.character(k)]] <- p
+    tab <- if (is.null(p)) NULL else { iv <- names(p$valid); best <- best_interval(iv); ij <- if (!is.na(best)) parse_iv(best) else c(NA, NA); data.frame(n_valid_intervals = length(iv), widest_interval = best, widest_from = if (!is.na(best)) GRID[ij[1]] else NA_real_, widest_to = if (!is.na(best)) GRID[ij[2]] else NA_real_, n_ref_widest = if (!is.na(best)) length(p$valid[[best]]) else 0L, max_common_profiles = max(colSums(p$ok)), n_reference = nrow(p$ref), nn_threshold = p$threshold) }
+    if (is.null(tab)) tab <- data.frame(n_valid_intervals = NA_integer_, widest_interval = NA_character_, widest_from = NA_real_, widest_to = NA_real_, n_ref_widest = NA_integer_, max_common_profiles = NA_integer_, n_reference = NA_integer_, nn_threshold = NA_real_)
+    rows[[length(rows) + 1]] <- cbind(jb, order = k, n_combos = nrow(mi$idx), n_unique_combos = nrow(unique(t(apply(mi$idx, 1, sort)))), n_sites_used = length(unique(as.vector(mi$idx))), balanced_tries = mi$tries, tab) }
+  # matched interval common to both orders of the taxon (established rule)
+  lo <- P[[as.character(ORD[[jb$tx]][1])]]; hi <- P[[as.character(ORD[[jb$tx]][2])]]; kk <- if (!is.null(lo) && !is.null(hi)) intersect(names(lo$valid), names(hi$valid)) else character(); iv <- best_interval(kk); ij <- if (!is.na(iv)) parse_iv(iv) else c(NA, NA)
+  common <- cbind(jb, matched_interval = iv, matched_available = !is.na(iv), matched_from = if (!is.na(iv)) GRID[ij[1]] else NA_real_, matched_to = if (!is.na(iv)) GRID[ij[2]] else NA_real_, matched_width = if (!is.na(iv)) GRID[ij[2]] - GRID[ij[1]] else NA_real_, n_ref_low_order = if (!is.na(iv)) length(lo$valid[[iv]]) else 0L, n_ref_high_order = if (!is.na(iv)) length(hi$valid[[iv]]) else 0L, n_common_intervals = length(kk))
+  list(orders = bind_rows(rows), common = common) }
+t0 <- Sys.time(); R <- mclapply(seq_len(nrow(jobs)), one, mc.cores = NC, mc.preschedule = FALSE); cat("elapsed", format(Sys.time() - t0), "bad", sum(!vapply(R, is.list, TRUE)), "\n")
+write.csv(bind_rows(lapply(R, function(x) if (is.list(x)) x$orders)), file.path(OUT0, "support_compare_orders.csv"), row.names = FALSE); write.csv(bind_rows(lapply(R, function(x) if (is.list(x)) x$common)), file.path(OUT0, "support_compare_matched.csv"), row.names = FALSE)

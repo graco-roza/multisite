@@ -1,0 +1,35 @@
+prepared shared BM k2
+prepared shared BM k5
+prepared shared ZP k2
+prepared shared ZP k4
+prepared full BM k2
+prepared full BM k5
+prepared full ZP k2
+prepared full ZP k4
+    pool group order matched_interval matched_available
+1 shared    BM     2             2:10              TRUE
+2 shared    BM     5             2:10              TRUE
+3 shared    ZP     2             3:20              TRUE
+4 shared    ZP     4             3:20              TRUE
+5   full    BM     2             2:10              TRUE
+6   full    BM     5             2:10              TRUE
+7   full    ZP     2             3:20              TRUE
+8   full    ZP     4             3:20              TRUE
+  n_supported_reference_configurations
+1                                  245
+2                                   14
+3                                  170
+4                                   10
+5                                  246
+6                                   12
+7                                  191
+8                                   10
+done shared BM k2 28.2942 secs
+done shared BM k5 30.42453 secs
+done shared ZP k2 32.81462 secs
+done shared ZP k4 34.24701 secs
+done full BM k2 36.68004 secs
+done full BM k5 38.38511 secs
+done full ZP k2 40.96714 secs
+done full ZP k4 42.24978 secs
+finished 42.30561 secs 

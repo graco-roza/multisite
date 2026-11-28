@@ -1,0 +1,82 @@
+== calibrating truths
+meta equal k 5 it 1 0.011 0.943 0.046 
+meta equal k 2 it 1 0.079 0.847 0.074 
+meta equal k 5 it 2 0.53 0.219 0.252 
+meta equal k 2 it 2 0.387 0.264 0.349 
+meta equal k 5 it 3 0.309 0.442 0.248 
+meta equal k 2 it 3 0.312 0.383 0.305 
+meta equal k 5 it 4 0.328 0.316 0.355 
+meta equal k 2 it 4 0.341 0.307 0.352 
+meta equal k 5 it 5 0.336 0.335 0.33 
+cal contrast k 10 it 1 max deviation from targets 0.302 
+cal contrast k 10 it 1 T 0.148 0.121 0.131 0.228 0.17 0.202 | scales 0.8 0.8 0.8 0.4 0.4 0.4 
+meta equal k 2 it 5 0.328 0.352 0.32 
+meta equal k 5 it 6 0.336 0.317 0.347 
+cal equal k 5 it 1 max deviation from targets 0.099 
+cal equal k 5 it 1 T 0.194 0.172 0.199 0.156 0.121 0.158 | scales 0.8 0.8 0.8 0.4 0.4 0.4 
+cal contrast k 5 it 1 max deviation from targets 0.256 
+cal contrast k 5 it 1 T 0.194 0.172 0.199 0.156 0.121 0.158 | scales 0.8 0.8 0.8 0.4 0.4 0.4 
+meta equal k 2 it 6 0.337 0.322 0.341 
+meta equal k 5 it 7 0.333 0.348 0.319 
+cal equal k 2 it 1 max deviation from targets 0.158 
+cal equal k 2 it 1 T 0.244 0.224 0.258 0.098 0.083 0.094 | scales 0.8 0.8 0.8 0.4 0.4 0.4 
+meta equal k 5 it 8 0.335 0.334 0.331 
+meta equal k 2 it 7 0.331 0.339 0.33 
+meta equal k 5 it 9 0.33 0.33 0.34 
+meta equal k 2 it 8 0.332 0.332 0.336 
+meta equal k 5 it 10 0.336 0.328 0.337 
+meta equal k 2 it 9 0.336 0.332 0.332 
+meta equal k 2 it 10 0.331 0.333 0.336 
+cal contrast k 5 it 2 max deviation from targets 0.184 
+cal contrast k 5 it 2 T 0.33 0.111 0.061 0.101 0.343 0.054 | scales 1.33 0.28 0.46 0.2 0.62 0.27 
+cal contrast k 3 it 1 max deviation from targets 0.257 
+cal contrast k 3 it 1 T 0.193 0.2 0.223 0.121 0.119 0.144 | scales 0.8 0.8 0.8 0.4 0.4 0.4 
+cal contrast k 10 it 2 max deviation from targets 0.156 
+cal contrast k 10 it 2 T 0.338 0.091 0.049 0.163 0.298 0.059 | scales 1.56 0.35 0.6 0.16 0.5 0.23 
+cal equal k 5 it 2 max deviation from targets 0.103 
+cal equal k 5 it 2 T 0.147 0.183 0.177 0.122 0.203 0.173 | scales 0.54 0.58 0.53 0.31 0.36 0.3 
+cal contrast k 3 it 2 max deviation from targets 0.143 
+cal contrast k 3 it 2 T 0.413 0.093 0.06 0.087 0.291 0.055 | scales 1.33 0.26 0.43 0.23 0.63 0.28 
+cal contrast k 10 it 3 max deviation from targets 0.148 
+cal contrast k 10 it 3 T 0.396 0.052 0.07 0.198 0.208 0.075 | scales 1.85 0.18 0.8 0.1 0.45 0.27 
+cal equal k 2 it 2 max deviation from targets 0.096 
+cal equal k 2 it 2 T 0.163 0.18 0.184 0.146 0.166 0.164 | scales 0.47 0.49 0.45 0.41 0.45 0.41 
+cal contrast k 5 it 3 max deviation from targets 0.121 
+cal contrast k 5 it 3 T 0.406 0.072 0.09 0.113 0.229 0.091 | scales 1.6 0.13 0.54 0.13 0.51 0.34 
+cal equal k 5 it 3 max deviation from targets 0.087 
+cal equal k 5 it 3 T 0.187 0.151 0.162 0.185 0.157 0.162 | scales 0.43 0.4 0.38 0.27 0.23 0.22 
+cal contrast k 10 it 4 max deviation from targets 0.145 
+cal contrast k 10 it 4 T 0.39 0.05 0.068 0.195 0.227 0.07 | scales 2 0.13 0.87 0.1 0.51 0.28 
+cal equal k 5 it 4 max deviation from targets 0.073 
+cal equal k 5 it 4 T 0.165 0.169 0.17 0.161 0.171 0.169 | scales 0.29 0.31 0.28 0.19 0.18 0.16 
+cal contrast k 10 it 5 max deviation from targets 0.148 
+cal contrast k 10 it 5 T 0.395 0.046 0.07 0.198 0.22 0.071 | scales 2.18 0.1 0.95 0.1 0.54 0.31 
+cal equal k 5 it 5 max deviation from targets 0.071 
+cal equal k 5 it 5 T 0.17 0.166 0.167 0.17 0.166 0.167 | scales 0.22 0.23 0.2 0.14 0.13 0.12 
+cal contrast k 10 it 6 max deviation from targets 0.149 
+cal contrast k 10 it 6 T 0.396 0.045 0.07 0.199 0.219 0.07 | scales 2.35 0.1 1.03 0.1 0.58 0.33 
+cal equal k 5 it 6 max deviation from targets 0.1 
+cal equal k 5 it 6 T 0.151 0.16 0.173 0.151 0.17 0.2 | scales 0.16 0.17 0.15 0.1 0.1 0.1 
+cal contrast k 10 it 7 max deviation from targets 0.149 
+cal contrast k 10 it 7 T 0.396 0.044 0.07 0.199 0.22 0.07 | scales 2.54 0.1 1.12 0.1 0.63 0.36 
+cal equal k 5 it 7 max deviation from targets 0.134 
+cal equal k 5 it 7 T 0.129 0.134 0.148 0.169 0.19 0.234 | scales 0.12 0.13 0.11 0.1 0.1 0.1 
+cal contrast k 10 it 8 max deviation from targets 0.149 
+cal contrast k 10 it 8 T 0.396 0.044 0.07 0.199 0.22 0.07 | scales 2.74 0.1 1.21 0.1 0.68 0.39 
+cal equal k 5 it 8 max deviation from targets 0.145 
+cal equal k 5 it 8 T 0.117 0.119 0.144 0.181 0.199 0.245 | scales 0.11 0.11 0.1 0.1 0.1 0.1 
+cal contrast k 10 it 9 max deviation from targets 0.149 
+cal contrast k 10 it 9 T 0.397 0.044 0.07 0.199 0.22 0.07 | scales 2.96 0.1 1.31 0.1 0.73 0.42 
+cal equal k 5 it 9 max deviation from targets 0.146 
+cal equal k 5 it 9 T 0.112 0.113 0.145 0.185 0.203 0.246 | scales 0.1 0.1 0.1 0.1 0.1 0.1 
+cal: fit failure, keeping last good truth
+cal: fit failure, keeping last good truth
+cal: fit failure, keeping last good truth
+== reference importance
+reference attempt 1 had failed coalitions; resampling
+reference attempt 1 had failed coalitions; resampling
+reference attempt 1 had failed coalitions; resampling
+reference attempt 2 had failed coalitions; resampling
+reference attempt 1 had failed coalitions; resampling
+reference attempt 2 had failed coalitions; resampling
+== replicates

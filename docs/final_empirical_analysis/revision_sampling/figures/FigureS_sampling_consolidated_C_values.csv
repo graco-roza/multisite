@@ -1,0 +1,28 @@
+"exp","order","pattern","n","frac"
+"Known-parameter","2","Balanced only",5,0.0462962962962963
+"Known-parameter","2","Both",77,0.712962962962963
+"Known-parameter","2","Neither",12,0.111111111111111
+"Known-parameter","2","Random only",14,0.12962962962963
+"Known-parameter","3","Balanced only",37,0.342592592592593
+"Known-parameter","3","Both",62,0.574074074074074
+"Known-parameter","3","Neither",9,0.0833333333333333
+"Known-parameter","5","Balanced only",85,0.787037037037037
+"Known-parameter","5","Both",8,0.0740740740740741
+"Known-parameter","5","Neither",15,0.138888888888889
+"Known-parameter","10","Balanced only",44,0.407407407407407
+"Known-parameter","10","Neither",64,0.592592592592593
+"Known-parameter","20","Neither",108,1
+"Metacommunity","2","Balanced only",4,0.037037037037037
+"Metacommunity","2","Both",75,0.694444444444444
+"Metacommunity","2","Neither",15,0.138888888888889
+"Metacommunity","2","Random only",14,0.12962962962963
+"Metacommunity","3","Balanced only",34,0.314814814814815
+"Metacommunity","3","Both",64,0.592592592592593
+"Metacommunity","3","Neither",9,0.0833333333333333
+"Metacommunity","3","Random only",1,0.00925925925925926
+"Metacommunity","5","Balanced only",91,0.842592592592593
+"Metacommunity","5","Both",2,0.0185185185185185
+"Metacommunity","5","Neither",15,0.138888888888889
+"Metacommunity","10","Balanced only",47,0.435185185185185
+"Metacommunity","10","Neither",61,0.564814814814815
+"Metacommunity","20","Neither",108,1

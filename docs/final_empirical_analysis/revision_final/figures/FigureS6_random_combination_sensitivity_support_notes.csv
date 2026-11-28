@@ -1,0 +1,17 @@
+"panel","label"
+"Macroinvertebrates
+k = 2","622 supported configurations
+spread 0.45-0.70 (log10)
+supported in 30/30 splits"
+"Macroinvertebrates
+k = 5","12 supported configurations
+spread 0.45-0.70 (log10)
+supported in 1/30 splits"
+"Zooplankton
+k = 2","545 supported configurations
+spread 0.20-0.65 (log10)
+supported in 30/30 splits"
+"Zooplankton
+k = 4","14 supported configurations
+spread 0.20-0.65 (log10)
+supported in 12/30 splits"

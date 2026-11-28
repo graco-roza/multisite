@@ -1,0 +1,17 @@
+"pool","group","order","model","converged","share_identified","n_parameters_total","D2_in_sample_total"
+"shared","BM",2,"additive",TRUE,TRUE,22,0.118742609227981
+"shared","BM",2,"spread_only",TRUE,TRUE,13,0.101617223848254
+"shared","BM",5,"additive",TRUE,TRUE,22,0.119490757913661
+"shared","BM",5,"spread_only",TRUE,TRUE,13,0.0618204929159066
+"shared","ZP",2,"additive",TRUE,TRUE,22,0.0384244584557202
+"shared","ZP",2,"spread_only",TRUE,TRUE,13,0.0298591028092473
+"shared","ZP",4,"additive",TRUE,TRUE,22,0.0295098235137063
+"shared","ZP",4,"spread_only",TRUE,TRUE,13,0.0107461499091192
+"full","BM",2,"additive",TRUE,TRUE,22,0.126308206539699
+"full","BM",2,"spread_only",TRUE,TRUE,13,0.106198911627924
+"full","BM",5,"additive",TRUE,TRUE,22,0.118948907842706
+"full","BM",5,"spread_only",TRUE,TRUE,13,0.0606914233054655
+"full","ZP",2,"additive",TRUE,TRUE,22,0.02690988995659
+"full","ZP",2,"spread_only",TRUE,TRUE,13,0.0234664646310671
+"full","ZP",4,"additive",TRUE,TRUE,22,0.0299949253711017
+"full","ZP",4,"spread_only",TRUE,TRUE,13,0.012286706607296

@@ -1,0 +1,7 @@
+"samp","C","availability_BM","availability_ZP","all_panels_all_seeds","mean_width","width_BM","width_ZP","min_ref_high_order","n_seeds","rule_rank"
+"balanced",4000,1,1,TRUE,0.675,0.55,0.8,10,5,1
+"balanced",6000,1,1,TRUE,0.575,0.45,0.7,10,5,2
+"balanced",16000,1,1,TRUE,0.45,0.3,0.6,10,5,4
+"random",4000,0,1,FALSE,0.5,NA,0.5,0,5,NA
+"random",6000,0.666666666666667,1,FALSE,0.375,0.25,0.5,12,6,NA
+"random",16000,0.4,1,FALSE,0.3625,0.225,0.5,0,5,NA

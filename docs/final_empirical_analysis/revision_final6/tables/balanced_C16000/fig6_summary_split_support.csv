@@ -1,0 +1,9 @@
+"pool","group","order","n_splits","n_splits_supported","prop_supported"
+"full","BM",2,30,30,1
+"full","BM",5,30,12,0.4
+"full","ZP",2,30,30,1
+"full","ZP",4,30,10,0.333333333333333
+"shared","BM",2,30,30,1
+"shared","BM",5,30,9,0.3
+"shared","ZP",2,30,30,1
+"shared","ZP",4,30,1,0.0333333333333333

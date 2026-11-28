@@ -5,7 +5,7 @@
 # so no site occurs in both; seeds depend on split and order only. Environmental transformations, standardisation and I-spline bases are fitted on the training sites (ugdm_design on training sets;
 # the test design is built with ref = training design). Held-out D2 is evaluated against the training-set mean (heldout_D2). Within-order Shapley/Owen allocations (absolute D2 units) evaluated on test sets.
 # Usage (final/, ZG_LIB6 set): POOL=shared|full [ONLY_JOBS=1,2] Rscript revision_random/71_fit_random.R
-source("common.R"); source("lib_ugdm.R"); library(parallel)
+source("common.R"); source("lib_principal.R"); library(parallel)
 # Matched-penalty version: uses the principal package (ugdm_position_design / ugdm_fit_position). The spread-only comparator is fitted by ugdm_fit_position(spread_only = TRUE) with the SAME bases, link, constraints and penalties as the position models (the earlier comparator was an unpenalised NNLS fit).
 build <- function(e, il, dmat, model, ref = NULL) { m <- MODELS[MODELS$model == model, ]; d0 <- if (is.null(ref)) ugdm_design(e, il, dist_matrix = dmat) else ugdm_design(e, il, dist_matrix = dmat, ref = ref$base); list(base = d0, int = ugdm_position_design(d0, e, position = m$position)) }
 fit1 <- function(dsg, r, pen = PEN, spread_only = FALSE) { k <- r$keep; ugdm_fit_position(dsg$int, r$y[k], r$trials[k], spread_smooth = pen$spread_smooth, position_smooth = pen$position_smooth, ridge = pen$ridge, spread_only = spread_only) }

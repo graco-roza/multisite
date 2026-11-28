@@ -8,7 +8,7 @@
 # (ii) coefficient agreement under the reference's link and estimation criterion (temporary validation-specific fit: reference likelihood on the zetaGDUM-kernel design). zetaGDUM's native fits (logit link, own basis) are
 # also compared with the reference but are labelled UNMATCHED: different link/likelihood/basis, so no coefficient equivalence is claimed for them. The default package behaviour is not modified.
 # Usage (final/, ZG_LIB6 set): Rscript revision_random/90_equivalence.R
-source("common.R"); source("lib_ugdm.R"); suppressMessages({library(gdmmTMB); library(gdm); library(zetadiv)})
+source("common.R"); source("lib_principal.R"); suppressMessages({library(gdmmTMB); library(gdm); library(zetadiv)})
 # splines2 is deliberately NOT attached: it would mask gdmmTMB::isp (degree 3) inside the model formulas
 OUT <- "revision_random/tables"; POOL <- "shared"; M <- 3000L; SEED <- 4242L
 Ii <- zetadiv:::.Ii; kern <- function(B, z, idx) zetaGDUM:::mean_pair_isp_cpp(B, z, idx)

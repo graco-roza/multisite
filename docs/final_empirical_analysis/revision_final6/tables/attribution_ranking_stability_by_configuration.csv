@@ -1,0 +1,187 @@
+"tag","pool","group","order","model","response","n_splits","median_ranking","mean_pairwise_spearman","top_modal","top_modal_share"
+"balanced_C16000","full","BM",2,"additive","heterogeneity",30,"TN > geographic_distance",0.00626780626780629,"geographic_distance",0.366666666666667
+"balanced_C16000","full","BM",2,"additive","occupancy",30,"TN > geographic_distance",0.304273504273504,"TN",0.466666666666667
+"balanced_C16000","full","BM",2,"additive","total",30,"TN > geographic_distance",0.507692307692308,"TN",0.633333333333333
+"balanced_C16000","full","BM",2,"spread_only","heterogeneity",29,"TN > geographic_distance > Chla > TP",0.0748768472906404,"TN",0.448275862068966
+"balanced_C16000","full","BM",2,"spread_only","occupancy",29,"TN > geographic_distance > TP > Chla",0.451724137931035,"TN",0.551724137931034
+"balanced_C16000","full","BM",2,"spread_only","total",29,"TN > geographic_distance > TP > Chla",0.627093596059113,"TN",0.689655172413793
+"balanced_C16000","full","BM",5,"additive","heterogeneity",30,"TP > Chla > geographic_distance",0.735467980295566,"TN",0.666666666666667
+"balanced_C16000","full","BM",5,"additive","occupancy",30,"TP > Chla > geographic_distance",0.799014778325123,"TN",0.6
+"balanced_C16000","full","BM",5,"additive","total",30,"TP > Chla > geographic_distance",0.903448275862069,"TP",0.966666666666667
+"balanced_C16000","full","BM",5,"spread_only","heterogeneity",30,"TN > TP > geographic_distance > Chla",0.736551724137931,"TN",1
+"balanced_C16000","full","BM",5,"spread_only","occupancy",30,"TN > TP > geographic_distance > Chla",0.743908045977012,"TN",1
+"balanced_C16000","full","BM",5,"spread_only","total",30,"TP > TN > Chla > geographic_distance",0.83080459770115,"TP",0.533333333333333
+"balanced_C16000","full","ZP",2,"additive","heterogeneity",29,"Chla > geographic_distance > TP",0.61058201058201,"Chla",0.586206896551724
+"balanced_C16000","full","ZP",2,"additive","occupancy",29,"geographic_distance > Chla > TP",0.715873015873016,"geographic_distance",0.620689655172414
+"balanced_C16000","full","ZP",2,"additive","total",29,"geographic_distance > Chla > TP",0.591005291005291,"geographic_distance",0.793103448275862
+"balanced_C16000","full","ZP",2,"spread_only","heterogeneity",29,"geographic_distance > Chla > TN > TP",0.664039408866995,"geographic_distance",0.724137931034483
+"balanced_C16000","full","ZP",2,"spread_only","occupancy",29,"geographic_distance > Chla > TN > TP",0.683743842364532,"geographic_distance",0.896551724137931
+"balanced_C16000","full","ZP",2,"spread_only","total",29,"geographic_distance > Chla > TP > TN",0.537931034482759,"geographic_distance",0.931034482758621
+"balanced_C16000","full","ZP",4,"additive","heterogeneity",30,"Chla > geographic_distance > TP > TN",0.624367816091954,"Chla",0.866666666666667
+"balanced_C16000","full","ZP",4,"additive","occupancy",30,"Chla > geographic_distance > TP > TN",0.662068965517241,"Chla",0.9
+"balanced_C16000","full","ZP",4,"additive","total",30,"Chla > TP > geographic_distance > TN",0.782068965517241,"Chla",0.966666666666667
+"balanced_C16000","full","ZP",4,"spread_only","heterogeneity",30,"geographic_distance > Chla > TN > TP",0.743908045977012,"geographic_distance",0.866666666666667
+"balanced_C16000","full","ZP",4,"spread_only","occupancy",30,"geographic_distance > Chla > TN > TP",0.766896551724138,"geographic_distance",0.9
+"balanced_C16000","full","ZP",4,"spread_only","total",30,"geographic_distance > Chla > TN > TP",0.587586206896552,"geographic_distance",1
+"balanced_C16000","shared","BM",2,"additive","heterogeneity",30,"geographic_distance",-0.03,"TN",0.333333333333333
+"balanced_C16000","shared","BM",2,"additive","occupancy",30,"geographic_distance",0.204666666666667,"geographic_distance",0.4
+"balanced_C16000","shared","BM",2,"additive","total",30,"geographic_distance",0.543333333333333,"TN",0.5
+"balanced_C16000","shared","BM",2,"spread_only","heterogeneity",28,"TN > Chla > geographic_distance > TP",0.122222222222222,"TN",0.5
+"balanced_C16000","shared","BM",2,"spread_only","occupancy",28,"TN > geographic_distance > TP > Chla",0.423809523809524,"TN",0.607142857142857
+"balanced_C16000","shared","BM",2,"spread_only","total",28,"TN > geographic_distance > TP > Chla",0.603703703703704,"TN",0.642857142857143
+"balanced_C16000","shared","BM",5,"additive","heterogeneity",30,"TN > TP > geographic_distance > Chla",0.580229885057471,"TN",0.6
+"balanced_C16000","shared","BM",5,"additive","occupancy",30,"TN > TP > geographic_distance > Chla",0.654712643678161,"TN",0.6
+"balanced_C16000","shared","BM",5,"additive","total",30,"TP > TN > Chla > geographic_distance",0.890114942528736,"TP",1
+"balanced_C16000","shared","BM",5,"spread_only","heterogeneity",30,"TN > TP > geographic_distance > Chla",0.533333333333333,"TN",0.866666666666667
+"balanced_C16000","shared","BM",5,"spread_only","occupancy",30,"TN > TP > geographic_distance > Chla",0.593103448275862,"TN",0.9
+"balanced_C16000","shared","BM",5,"spread_only","total",30,"TP > TN > Chla > geographic_distance",0.771954022988506,"TP",0.666666666666667
+"balanced_C16000","shared","ZP",2,"additive","heterogeneity",29,"geographic_distance > TP > TN",0.739153439153439,"Chla",0.689655172413793
+"balanced_C16000","shared","ZP",2,"additive","occupancy",29,"geographic_distance > TP > TN",0.786772486772487,"Chla",0.517241379310345
+"balanced_C16000","shared","ZP",2,"additive","total",29,"geographic_distance > TP > TN",0.766666666666667,"geographic_distance",0.724137931034483
+"balanced_C16000","shared","ZP",2,"spread_only","heterogeneity",27,"geographic_distance > Chla > TN > TP",0.854131054131054,"geographic_distance",0.814814814814815
+"balanced_C16000","shared","ZP",2,"spread_only","occupancy",27,"geographic_distance > Chla > TN > TP",0.892877492877493,"geographic_distance",0.962962962962963
+"balanced_C16000","shared","ZP",2,"spread_only","total",27,"geographic_distance > Chla > TN > TP",0.794871794871795,"geographic_distance",0.962962962962963
+"balanced_C16000","shared","ZP",4,"additive","heterogeneity",30,"Chla > geographic_distance > TP > TN",0.511264367816092,"Chla",0.833333333333333
+"balanced_C16000","shared","ZP",4,"additive","occupancy",30,"Chla > geographic_distance > TP > TN",0.505287356321839,"Chla",0.866666666666667
+"balanced_C16000","shared","ZP",4,"additive","total",30,"Chla > TP > geographic_distance > TN",0.623448275862069,"Chla",0.933333333333333
+"balanced_C16000","shared","ZP",4,"spread_only","heterogeneity",30,"geographic_distance > Chla > TN > TP",0.741149425287356,"geographic_distance",0.866666666666667
+"balanced_C16000","shared","ZP",4,"spread_only","occupancy",30,"geographic_distance > Chla > TN > TP",0.739310344827586,"geographic_distance",0.866666666666667
+"balanced_C16000","shared","ZP",4,"spread_only","total",30,"geographic_distance > Chla > TP > TN",0.495632183908046,"geographic_distance",0.9
+"balanced_C4000","full","BM",2,"additive","heterogeneity",29,"geographic_distance > TP > Chla",0.0170940170940171,"TN",0.344827586206897
+"balanced_C4000","full","BM",2,"additive","occupancy",29,"geographic_distance > TP > Chla",0.301424501424501,"TN",0.448275862068966
+"balanced_C4000","full","BM",2,"additive","total",29,"TP > geographic_distance > Chla",0.493447293447294,"TN",0.551724137931034
+"balanced_C4000","full","BM",2,"spread_only","heterogeneity",29,"TN > geographic_distance > Chla > TP",0.110344827586207,"TN",0.379310344827586
+"balanced_C4000","full","BM",2,"spread_only","occupancy",29,"TN > geographic_distance > TP > Chla",0.47192118226601,"TN",0.517241379310345
+"balanced_C4000","full","BM",2,"spread_only","total",29,"TN > geographic_distance > TP > Chla",0.576354679802956,"TN",0.620689655172414
+"balanced_C4000","full","BM",5,"additive","heterogeneity",30,"TN > geographic_distance",0.739153439153439,"TN",0.7
+"balanced_C4000","full","BM",5,"additive","occupancy",30,"TN > geographic_distance",0.725396825396825,"TN",0.633333333333333
+"balanced_C4000","full","BM",5,"additive","total",30,"TN > geographic_distance",0.895238095238095,"TP",0.933333333333333
+"balanced_C4000","full","BM",5,"spread_only","heterogeneity",29,"TN > TP > geographic_distance > Chla",0.754679802955665,"TN",1
+"balanced_C4000","full","BM",5,"spread_only","occupancy",29,"TN > TP > geographic_distance > Chla",0.74679802955665,"TN",0.96551724137931
+"balanced_C4000","full","BM",5,"spread_only","total",29,"TP > TN > Chla > geographic_distance",0.847290640394089,"TP",0.655172413793103
+"balanced_C4000","full","ZP",2,"additive","heterogeneity",28,"Chla > geographic_distance > TP > TN",0.612169312169312,"Chla",0.571428571428571
+"balanced_C4000","full","ZP",2,"additive","occupancy",28,"geographic_distance > Chla > TP > TN",0.678835978835979,"geographic_distance",0.571428571428571
+"balanced_C4000","full","ZP",2,"additive","total",28,"geographic_distance > Chla > TP > TN",0.582539682539683,"geographic_distance",0.678571428571429
+"balanced_C4000","full","ZP",2,"spread_only","heterogeneity",28,"geographic_distance > Chla > TN > TP",0.648148148148148,"geographic_distance",0.678571428571429
+"balanced_C4000","full","ZP",2,"spread_only","occupancy",28,"geographic_distance > Chla > TN > TP",0.69047619047619,"geographic_distance",0.857142857142857
+"balanced_C4000","full","ZP",2,"spread_only","total",28,"geographic_distance > Chla > TP > TN",0.507407407407407,"geographic_distance",0.857142857142857
+"balanced_C4000","full","ZP",4,"additive","heterogeneity",30,"geographic_distance > TP",0.535978835978836,"Chla",0.8
+"balanced_C4000","full","ZP",4,"additive","occupancy",30,"geographic_distance > TP",0.566666666666667,"Chla",0.8
+"balanced_C4000","full","ZP",4,"additive","total",30,"TP > geographic_distance",0.731746031746032,"Chla",0.9
+"balanced_C4000","full","ZP",4,"spread_only","heterogeneity",29,"geographic_distance > TN > Chla > TP",0.696551724137931,"geographic_distance",0.862068965517241
+"balanced_C4000","full","ZP",4,"spread_only","occupancy",29,"geographic_distance > Chla > TN > TP",0.736945812807882,"geographic_distance",0.931034482758621
+"balanced_C4000","full","ZP",4,"spread_only","total",29,"geographic_distance > Chla > TN > TP",0.551724137931034,"geographic_distance",0.931034482758621
+"balanced_C4000","shared","BM",2,"additive","heterogeneity",29,"geographic_distance > TN > Chla",-0.0132275132275132,"TN",0.344827586206897
+"balanced_C4000","shared","BM",2,"additive","occupancy",29,"TN > geographic_distance > Chla",0.206878306878307,"TN",0.344827586206897
+"balanced_C4000","shared","BM",2,"additive","total",29,"TN > geographic_distance > Chla",0.496825396825397,"TN",0.482758620689655
+"balanced_C4000","shared","BM",2,"spread_only","heterogeneity",28,"Chla > geographic_distance > TN > TP",0.151851851851852,"TN",0.357142857142857
+"balanced_C4000","shared","BM",2,"spread_only","occupancy",28,"TN > geographic_distance > TP > Chla",0.382539682539683,"TN",0.535714285714286
+"balanced_C4000","shared","BM",2,"spread_only","total",28,"TN > geographic_distance > TP > Chla",0.598412698412698,"TN",0.607142857142857
+"balanced_C4000","shared","BM",5,"additive","heterogeneity",29,"TN > TP > geographic_distance > Chla",0.524137931034483,"TN",0.620689655172414
+"balanced_C4000","shared","BM",5,"additive","occupancy",29,"TN > TP > geographic_distance > Chla",0.596059113300493,"TN",0.551724137931034
+"balanced_C4000","shared","BM",5,"additive","total",29,"TP > TN > Chla > geographic_distance",0.868965517241379,"TP",0.96551724137931
+"balanced_C4000","shared","BM",5,"spread_only","heterogeneity",29,"TN > TP > geographic_distance > Chla",0.564532019704434,"TN",0.931034482758621
+"balanced_C4000","shared","BM",5,"spread_only","occupancy",29,"TN > TP > geographic_distance > Chla",0.616748768472906,"TN",0.96551724137931
+"balanced_C4000","shared","BM",5,"spread_only","total",29,"TP > TN > Chla > geographic_distance",0.770443349753695,"TP",0.586206896551724
+"balanced_C4000","shared","ZP",2,"additive","heterogeneity",30,"geographic_distance > TP > TN",0.696296296296296,"Chla",0.6
+"balanced_C4000","shared","ZP",2,"additive","occupancy",30,"geographic_distance > TP > TN",0.748148148148148,"geographic_distance",0.566666666666667
+"balanced_C4000","shared","ZP",2,"additive","total",30,"geographic_distance > TP > TN",0.746560846560847,"geographic_distance",0.733333333333333
+"balanced_C4000","shared","ZP",2,"spread_only","heterogeneity",29,"geographic_distance > Chla > TN > TP",0.812807881773399,"geographic_distance",0.862068965517241
+"balanced_C4000","shared","ZP",2,"spread_only","occupancy",29,"geographic_distance > Chla > TN > TP",0.837931034482759,"geographic_distance",0.96551724137931
+"balanced_C4000","shared","ZP",2,"spread_only","total",29,"geographic_distance > Chla > TP > TN",0.733004926108374,"geographic_distance",0.931034482758621
+"balanced_C4000","shared","ZP",4,"additive","heterogeneity",29,"Chla > geographic_distance > TP",0.56984126984127,"Chla",0.827586206896552
+"balanced_C4000","shared","ZP",4,"additive","occupancy",29,"Chla > geographic_distance > TP",0.541798941798942,"Chla",0.862068965517241
+"balanced_C4000","shared","ZP",4,"additive","total",29,"Chla > geographic_distance > TP",0.588888888888889,"Chla",0.896551724137931
+"balanced_C4000","shared","ZP",4,"spread_only","heterogeneity",29,"geographic_distance > Chla > TN > TP",0.803940886699507,"geographic_distance",0.931034482758621
+"balanced_C4000","shared","ZP",4,"spread_only","occupancy",29,"geographic_distance > Chla > TN > TP",0.830541871921182,"geographic_distance",0.96551724137931
+"balanced_C4000","shared","ZP",4,"spread_only","total",29,"geographic_distance > Chla > TP > TN",0.555665024630542,"geographic_distance",0.862068965517241
+"balanced_C6000","full","BM",2,"additive","heterogeneity",30,"geographic_distance > TN > TP > Chla",-0.0027586206896552,"TN",0.333333333333333
+"balanced_C6000","full","BM",2,"additive","occupancy",30,"TN > geographic_distance > TP > Chla",0.332873563218391,"TN",0.433333333333333
+"balanced_C6000","full","BM",2,"additive","total",30,"TN > TP > geographic_distance > Chla",0.468045977011494,"TN",0.6
+"balanced_C6000","full","BM",2,"spread_only","heterogeneity",30,"TN > geographic_distance > Chla > TP",0.145747126436782,"TN",0.433333333333333
+"balanced_C6000","full","BM",2,"spread_only","occupancy",30,"TN > geographic_distance > TP > Chla",0.445977011494253,"TN",0.533333333333333
+"balanced_C6000","full","BM",2,"spread_only","total",30,"TN > geographic_distance > TP > Chla",0.64,"TN",0.666666666666667
+"balanced_C6000","full","BM",5,"additive","heterogeneity",30,"TN > Chla > geographic_distance",0.735467980295567,"TN",0.7
+"balanced_C6000","full","BM",5,"additive","occupancy",30,"TN > geographic_distance > Chla",0.772906403940887,"TN",0.633333333333333
+"balanced_C6000","full","BM",5,"additive","total",30,"TN > Chla > geographic_distance",0.903448275862069,"TP",0.933333333333333
+"balanced_C6000","full","BM",5,"spread_only","heterogeneity",30,"TN > TP > geographic_distance > Chla",0.719080459770115,"TN",1
+"balanced_C6000","full","BM",5,"spread_only","occupancy",30,"TN > TP > geographic_distance > Chla",0.757701149425287,"TN",1
+"balanced_C6000","full","BM",5,"spread_only","total",30,"TP > TN > Chla > geographic_distance",0.83448275862069,"TP",0.6
+"balanced_C6000","full","ZP",2,"additive","heterogeneity",30,"Chla > geographic_distance > TN",0.695566502463054,"Chla",0.6
+"balanced_C6000","full","ZP",2,"additive","occupancy",30,"geographic_distance > Chla > TN",0.685714285714286,"geographic_distance",0.633333333333333
+"balanced_C6000","full","ZP",2,"additive","total",30,"geographic_distance > Chla > TN",0.627093596059113,"geographic_distance",0.833333333333333
+"balanced_C6000","full","ZP",2,"spread_only","heterogeneity",29,"geographic_distance > Chla > TN > TP",0.745812807881773,"geographic_distance",0.793103448275862
+"balanced_C6000","full","ZP",2,"spread_only","occupancy",29,"geographic_distance > Chla > TN > TP",0.757635467980296,"geographic_distance",0.896551724137931
+"balanced_C6000","full","ZP",2,"spread_only","total",29,"geographic_distance > Chla > TN > TP",0.56256157635468,"geographic_distance",0.931034482758621
+"balanced_C6000","full","ZP",4,"additive","heterogeneity",30,"Chla > geographic_distance > TN",0.617733990147783,"Chla",0.866666666666667
+"balanced_C6000","full","ZP",4,"additive","occupancy",30,"Chla > geographic_distance > TN",0.624630541871921,"Chla",0.9
+"balanced_C6000","full","ZP",4,"additive","total",30,"Chla > geographic_distance > TN",0.742857142857143,"Chla",0.966666666666667
+"balanced_C6000","full","ZP",4,"spread_only","heterogeneity",30,"geographic_distance > Chla > TN > TP",0.765977011494253,"geographic_distance",0.866666666666667
+"balanced_C6000","full","ZP",4,"spread_only","occupancy",30,"geographic_distance > Chla > TN > TP",0.80367816091954,"geographic_distance",0.9
+"balanced_C6000","full","ZP",4,"spread_only","total",30,"geographic_distance > TN > Chla > TP",0.592183908045977,"geographic_distance",1
+"balanced_C6000","shared","BM",2,"additive","heterogeneity",29,"geographic_distance",-0.0326666666666666,"Chla",0.310344827586207
+"balanced_C6000","shared","BM",2,"additive","occupancy",29,"geographic_distance",0.196,"geographic_distance",0.379310344827586
+"balanced_C6000","shared","BM",2,"additive","total",29,"geographic_distance",0.454666666666667,"TN",0.482758620689655
+"balanced_C6000","shared","BM",2,"spread_only","heterogeneity",28,"TN > geographic_distance > Chla > TP",0.158201058201058,"TN",0.5
+"balanced_C6000","shared","BM",2,"spread_only","occupancy",28,"TN > geographic_distance > TP > Chla",0.461904761904762,"TN",0.571428571428571
+"balanced_C6000","shared","BM",2,"spread_only","total",28,"TN > geographic_distance > TP > Chla",0.570899470899471,"TN",0.607142857142857
+"balanced_C6000","shared","BM",5,"additive","heterogeneity",30,"TN > geographic_distance > Chla",0.53448275862069,"TN",0.633333333333333
+"balanced_C6000","shared","BM",5,"additive","occupancy",30,"TN > geographic_distance > Chla",0.606896551724138,"TN",0.633333333333333
+"balanced_C6000","shared","BM",5,"additive","total",30,"TN > Chla > geographic_distance",0.883251231527094,"TP",0.966666666666667
+"balanced_C6000","shared","BM",5,"spread_only","heterogeneity",30,"TN > TP > geographic_distance > Chla",0.555862068965517,"TN",0.9
+"balanced_C6000","shared","BM",5,"spread_only","occupancy",30,"TN > TP > geographic_distance > Chla",0.597701149425288,"TN",0.9
+"balanced_C6000","shared","BM",5,"spread_only","total",30,"TP > TN > Chla > geographic_distance",0.762758620689655,"TP",0.6
+"balanced_C6000","shared","ZP",2,"additive","heterogeneity",30,"geographic_distance > TP",0.674074074074074,"Chla",0.666666666666667
+"balanced_C6000","shared","ZP",2,"additive","occupancy",30,"geographic_distance > TP",0.782905982905983,"geographic_distance",0.566666666666667
+"balanced_C6000","shared","ZP",2,"additive","total",30,"geographic_distance > TP",0.676353276353276,"geographic_distance",0.8
+"balanced_C6000","shared","ZP",2,"spread_only","heterogeneity",28,"geographic_distance > Chla > TN > TP",0.821164021164021,"geographic_distance",0.821428571428571
+"balanced_C6000","shared","ZP",2,"spread_only","occupancy",28,"geographic_distance > Chla > TN > TP",0.87037037037037,"geographic_distance",0.964285714285714
+"balanced_C6000","shared","ZP",2,"spread_only","total",28,"geographic_distance > Chla > TN > TP",0.762433862433862,"geographic_distance",0.928571428571429
+"balanced_C6000","shared","ZP",4,"additive","heterogeneity",30,"Chla > geographic_distance > TP > TN",0.47816091954023,"Chla",0.833333333333333
+"balanced_C6000","shared","ZP",4,"additive","occupancy",30,"Chla > geographic_distance > TP > TN",0.468045977011494,"Chla",0.833333333333333
+"balanced_C6000","shared","ZP",4,"additive","total",30,"Chla > TP > geographic_distance > TN",0.588505747126437,"Chla",0.933333333333333
+"balanced_C6000","shared","ZP",4,"spread_only","heterogeneity",30,"geographic_distance > Chla > TN > TP",0.810114942528736,"geographic_distance",0.933333333333333
+"balanced_C6000","shared","ZP",4,"spread_only","occupancy",30,"geographic_distance > Chla > TN > TP",0.783908045977012,"geographic_distance",0.933333333333333
+"balanced_C6000","shared","ZP",4,"spread_only","total",30,"geographic_distance > Chla > TN > TP",0.502068965517241,"geographic_distance",0.933333333333333
+"random_C6000","full","BM",2,"additive","heterogeneity",30,"TN > geographic_distance > Chla",0.062962962962963,"TN",0.466666666666667
+"random_C6000","full","BM",2,"additive","occupancy",30,"TN > geographic_distance > Chla",0.392063492063492,"TN",0.533333333333333
+"random_C6000","full","BM",2,"additive","total",30,"TN > geographic_distance > Chla",0.510582010582011,"TN",0.566666666666667
+"random_C6000","full","BM",2,"spread_only","heterogeneity",28,"TN > geographic_distance > Chla > TP",0.205291005291005,"TN",0.5
+"random_C6000","full","BM",2,"spread_only","occupancy",28,"geographic_distance > TN > TP > Chla",0.524338624338624,"TN",0.5
+"random_C6000","full","BM",2,"spread_only","total",28,"TN > geographic_distance > TP > Chla",0.539153439153439,"TN",0.571428571428571
+"random_C6000","full","ZP",2,"additive","heterogeneity",30,"geographic_distance",0.686769230769231,"Chla",0.566666666666667
+"random_C6000","full","ZP",2,"additive","occupancy",30,"geographic_distance",0.702769230769231,"geographic_distance",0.6
+"random_C6000","full","ZP",2,"additive","total",30,"geographic_distance",0.601846153846154,"geographic_distance",0.7
+"random_C6000","full","ZP",2,"spread_only","heterogeneity",29,"geographic_distance > Chla > TN > TP",0.75320197044335,"geographic_distance",0.724137931034483
+"random_C6000","full","ZP",2,"spread_only","occupancy",29,"geographic_distance > Chla > TN > TP",0.727586206896552,"geographic_distance",0.793103448275862
+"random_C6000","full","ZP",2,"spread_only","total",29,"geographic_distance > Chla > TP > TN",0.591625615763547,"geographic_distance",0.862068965517241
+"random_C6000","full","ZP",4,"additive","heterogeneity",30,"Chla > geographic_distance > TN > TP",0.615172413793104,"Chla",0.933333333333333
+"random_C6000","full","ZP",4,"additive","occupancy",30,"Chla > geographic_distance > TN > TP",0.674942528735632,"Chla",1
+"random_C6000","full","ZP",4,"additive","total",30,"Chla > geographic_distance > TP > TN",0.68367816091954,"Chla",0.966666666666667
+"random_C6000","full","ZP",4,"spread_only","heterogeneity",30,"geographic_distance > Chla > TN > TP",0.710344827586207,"geographic_distance",0.733333333333333
+"random_C6000","full","ZP",4,"spread_only","occupancy",30,"geographic_distance > Chla > TN > TP",0.708965517241379,"geographic_distance",0.766666666666667
+"random_C6000","full","ZP",4,"spread_only","total",30,"geographic_distance > Chla > TN > TP",0.725057471264368,"geographic_distance",0.966666666666667
+"random_C6000","shared","BM",2,"additive","heterogeneity",29,"geographic_distance > Chla",0.12022792022792,"TN",0.413793103448276
+"random_C6000","shared","BM",2,"additive","occupancy",29,"geographic_distance > Chla",0.24957264957265,"geographic_distance",0.551724137931034
+"random_C6000","shared","BM",2,"additive","total",29,"geographic_distance > Chla",0.463247863247863,"TN",0.448275862068966
+"random_C6000","shared","BM",2,"spread_only","heterogeneity",27,"geographic_distance > TN > Chla > TP",0.235327635327635,"geographic_distance",0.555555555555556
+"random_C6000","shared","BM",2,"spread_only","occupancy",27,"geographic_distance > TN > TP > Chla",0.504843304843305,"geographic_distance",0.62962962962963
+"random_C6000","shared","BM",2,"spread_only","total",27,"TN > geographic_distance > TP > Chla",0.62051282051282,"TN",0.518518518518518
+"random_C6000","shared","BM",5,"additive","heterogeneity",30,"TN > geographic_distance > Chla",0.586206896551724,"TP",0.533333333333333
+"random_C6000","shared","BM",5,"additive","occupancy",30,"TN > geographic_distance > Chla",0.617241379310345,"TP",0.633333333333333
+"random_C6000","shared","BM",5,"additive","total",30,"TN > Chla > geographic_distance",0.911330049261084,"TP",0.966666666666667
+"random_C6000","shared","BM",5,"spread_only","heterogeneity",30,"TN > TP > geographic_distance > Chla",0.578390804597701,"TN",0.666666666666667
+"random_C6000","shared","BM",5,"spread_only","occupancy",30,"TN > TP > geographic_distance > Chla",0.655632183908046,"TN",0.666666666666667
+"random_C6000","shared","BM",5,"spread_only","total",30,"TP > TN > Chla > geographic_distance",0.816091954022989,"TP",0.733333333333333
+"random_C6000","shared","ZP",2,"additive","heterogeneity",29,"geographic_distance > TN > TP",0.728571428571429,"Chla",0.655172413793103
+"random_C6000","shared","ZP",2,"additive","occupancy",29,"geographic_distance > TN > TP",0.737037037037037,"Chla",0.517241379310345
+"random_C6000","shared","ZP",2,"additive","total",29,"geographic_distance > TP > TN",0.61005291005291,"geographic_distance",0.620689655172414
+"random_C6000","shared","ZP",2,"spread_only","heterogeneity",28,"geographic_distance > Chla > TN > TP",0.801587301587302,"geographic_distance",0.821428571428571
+"random_C6000","shared","ZP",2,"spread_only","occupancy",28,"geographic_distance > Chla > TN > TP",0.857671957671958,"geographic_distance",0.928571428571429
+"random_C6000","shared","ZP",2,"spread_only","total",28,"geographic_distance > Chla > TN > TP",0.712698412698413,"geographic_distance",0.892857142857143
+"random_C6000","shared","ZP",4,"additive","heterogeneity",29,"Chla > geographic_distance > TN > TP",0.564039408866995,"Chla",0.931034482758621
+"random_C6000","shared","ZP",4,"additive","occupancy",29,"Chla > geographic_distance > TN > TP",0.575369458128079,"Chla",0.96551724137931
+"random_C6000","shared","ZP",4,"additive","total",29,"Chla > TP > geographic_distance > TN",0.666995073891626,"Chla",0.96551724137931
+"random_C6000","shared","ZP",4,"spread_only","heterogeneity",29,"geographic_distance > Chla > TN > TP",0.710344827586207,"geographic_distance",0.758620689655172
+"random_C6000","shared","ZP",4,"spread_only","occupancy",29,"geographic_distance > Chla > TN > TP",0.747783251231527,"geographic_distance",0.793103448275862
+"random_C6000","shared","ZP",4,"spread_only","total",29,"geographic_distance > Chla > TN > TP",0.6,"geographic_distance",0.793103448275862

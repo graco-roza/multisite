@@ -1,0 +1,265 @@
+"panel","model","component","cell","med","q25","q75","n"
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Occupancy-associated","Chl-a position",0.0834574074379258,0.0369552150361999,0.10256398795127,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Occupancy-associated","Chl-a spread",0.109569972540203,0.0784922790329697,0.122926279767697,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Occupancy-associated","Distance",0.306939102577922,0.257815351147581,0.351948427381078,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Occupancy-associated","TN position",0.0899624504516152,0.0621488384009381,0.112841269941487,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Occupancy-associated","TN spread",0.193130577587514,0.145206439179229,0.233961563856455,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Occupancy-associated","TP position",0.124543200159627,0.107981947226666,0.159097163937055,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Occupancy-associated","TP spread",0.122840083526445,0.0968404813927432,0.145559963986385,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Abundance heterogeneity","Chl-a position",0.0988374054243621,0.0571409381949963,0.136802879754628,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Abundance heterogeneity","Chl-a spread",0.137351898786575,0.106032314564598,0.174902118521514,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Abundance heterogeneity","Distance",0.290803780623197,0.255441073754422,0.33328258035,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Abundance heterogeneity","TN position",0.121380375014097,0.0761661559848086,0.152407403209953,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Abundance heterogeneity","TN spread",0.166724949890275,0.110280960238421,0.198085144456309,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Abundance heterogeneity","TP position",0.12799503191003,0.102008252492162,0.161066723922526,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Abundance heterogeneity","TP spread",0.10379694686715,0.077500551324773,0.131381949793583,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Total","Chl-a position",0.0693938971976265,0.0586187673298926,0.0831104915223938,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Total","Chl-a spread",0.0769634883630791,0.050780987167876,0.0983131250398502,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Total","Distance",0.279517253446457,0.236853284361924,0.301139218516956,29
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Total","TN position",0.0899465484792194,0.0694833630082766,0.107401108438907,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Total","TN spread",0.211155425036861,0.174311988226579,0.236491836029714,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Total","TP position",0.142078483546642,0.124835580073783,0.187300574626428,28
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Total","TP spread",0.134287977409161,0.119440973378942,0.167862526260956,28
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Occupancy-associated","Chl-a spread",0.162075386420553,0.139253186154782,0.192408397742035,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Occupancy-associated","Distance",0.342813605005083,0.276918760062556,0.36924794116551,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Occupancy-associated","TN spread",0.302986770434784,0.261189752707778,0.350065633369688,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Occupancy-associated","TP spread",0.217595211170468,0.166570483661105,0.237686883725654,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Abundance heterogeneity","Chl-a spread",0.260053802973277,0.20092779555261,0.297820397349069,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Abundance heterogeneity","Distance",0.308396746118313,0.242083543474857,0.362473505906687,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Abundance heterogeneity","TN spread",0.284800482339718,0.221737345507514,0.341399561172371,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Abundance heterogeneity","TP spread",0.182565852223747,0.12910708261254,0.227280338182327,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Total","Chl-a spread",0.122509756341749,0.0977196190329329,0.163003116150711,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Total","Distance",0.319079823942659,0.242648135715257,0.341055275100443,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Total","TN spread",0.321834730766563,0.252208410849245,0.358837261802877,27
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Total","TP spread",0.243746289563819,0.222138721664937,0.287524411426643,27
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Occupancy-associated","Chl-a position",0.0592113270638127,0.0321747722829128,0.076517593236657,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Occupancy-associated","Chl-a spread",0.0869830329507794,0.0727670786730314,0.107441358658451,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Occupancy-associated","Distance",0.142611643918974,0.103488582958727,0.220387923046654,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Occupancy-associated","TN position",0.0892212425823214,0.0631185025093082,0.11118714233818,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Occupancy-associated","TN spread",0.24313620175326,0.220655113124371,0.290671882641178,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Occupancy-associated","TP position",0.208277323769297,0.144318515752301,0.237954571481927,29
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Occupancy-associated","TP spread",0.179806643186008,0.155832618925793,0.201487666278805,29
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Abundance heterogeneity","Chl-a position",0.064445259628667,0.031943148054101,0.0862998674516678,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Abundance heterogeneity","Chl-a spread",0.0897354824073453,0.0735714081682687,0.11348723673517,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Abundance heterogeneity","Distance",0.146433423670198,0.102591485322537,0.24637034646358,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Abundance heterogeneity","TN position",0.100281450407708,0.060578746605932,0.119605946403099,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Abundance heterogeneity","TN spread",0.251065858960664,0.226793037937718,0.292744943082051,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Abundance heterogeneity","TP position",0.191413016741445,0.118260689808706,0.219697916295493,29
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Abundance heterogeneity","TP spread",0.185708073981095,0.150621940593276,0.202288910489686,29
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Total","Chl-a position",0.0529655046496001,0.0303672897394537,0.0598614312574901,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Total","Chl-a spread",0.0615252965051336,0.0506255611667729,0.0829425118734223,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Total","Distance",0.091085945138196,0.0726891584079805,0.114927846492992,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Total","TN position",0.0958617788343788,0.0776725021839165,0.103746059298087,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Total","TN spread",0.164938058133408,0.13660343793558,0.184001058731536,30
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Total","TP position",0.41137780711473,0.368641043539981,0.435117314905171,29
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Total","TP spread",0.147385563446036,0.119319773078247,0.157076095573301,29
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Occupancy-associated","Chl-a spread",0.141909528492613,0.107212978502735,0.160004660775791,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Occupancy-associated","Distance",0.190917707279255,0.135143233106519,0.25440667252768,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Occupancy-associated","TN spread",0.355464568997779,0.322695940786257,0.427572190006454,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Occupancy-associated","TP spread",0.307951377244035,0.265713349794205,0.349711258038883,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Abundance heterogeneity","Chl-a spread",0.142670113647131,0.108480832351887,0.163409949499867,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Abundance heterogeneity","Distance",0.195629790068599,0.136996877705994,0.27277719994552,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Abundance heterogeneity","TN spread",0.354846628674322,0.325116355860864,0.437632598299714,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Abundance heterogeneity","TP spread",0.29141404044372,0.252803270171936,0.344362818826383,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Total","Chl-a spread",0.141423156731123,0.121636263530023,0.175376802914287,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Total","Distance",0.131342675840927,0.0980381582340662,0.169715847679156,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Total","TN spread",0.335696133188828,0.292920560982203,0.376266212767536,30
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Total","TP spread",0.38618059207775,0.346494148875518,0.41325799998929,30
+"Zooplankton
+k = 2","Additive MS-GDUM","Occupancy-associated","Chl-a position",0.204355068956901,0.168855006742076,0.238815897195987,28
+"Zooplankton
+k = 2","Additive MS-GDUM","Occupancy-associated","Chl-a spread",0.15324155236227,0.130765539200283,0.178704726060536,28
+"Zooplankton
+k = 2","Additive MS-GDUM","Occupancy-associated","Distance",0.379865459811642,0.303975122040061,0.422556909034945,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Occupancy-associated","TN position",0.0461338652562723,0.0299562308318654,0.064681983362682,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Occupancy-associated","TN spread",0.089522524875857,0.0679403751507711,0.113312295207435,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Occupancy-associated","TP position",0.0684350401594793,0.0415106453274872,0.0880223573635374,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Occupancy-associated","TP spread",0.0719600652494534,0.0550929134998913,0.0941653402604093,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Abundance heterogeneity","Chl-a position",0.244643617938617,0.19667114851637,0.269812434082658,28
+"Zooplankton
+k = 2","Additive MS-GDUM","Abundance heterogeneity","Chl-a spread",0.158512934123273,0.136460063952777,0.180801079032672,28
+"Zooplankton
+k = 2","Additive MS-GDUM","Abundance heterogeneity","Distance",0.34277375189808,0.282661244792678,0.376772014524372,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Abundance heterogeneity","TN position",0.0647213680663972,0.035658162319257,0.0706919105082765,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Abundance heterogeneity","TN spread",0.0875350267640091,0.0789158244681112,0.106214011778306,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Abundance heterogeneity","TP position",0.0677524171576918,0.0528951133348585,0.0919012833355694,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Abundance heterogeneity","TP spread",0.0558178939739919,0.0322444608701641,0.0824675484022621,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Total","Chl-a position",0.165132497404035,0.104878301239281,0.212669730901831,28
+"Zooplankton
+k = 2","Additive MS-GDUM","Total","Chl-a spread",0.177632625658515,0.131343398565025,0.216358855269336,28
+"Zooplankton
+k = 2","Additive MS-GDUM","Total","Distance",0.42263227282313,0.317014900186198,0.510128479727772,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Total","TN position",0.0264412558037616,0.0083283294971409,0.050232165851699,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Total","TN spread",0.0982380591667992,0.0645765579556905,0.135103807686213,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Total","TP position",0.0527117250075336,0.0288095964282347,0.0696016629314524,29
+"Zooplankton
+k = 2","Additive MS-GDUM","Total","TP spread",0.0931944765904436,0.0659514935200163,0.121492804126434,29
+"Zooplankton
+k = 2","Spread-only MS-GDM","Occupancy-associated","Chl-a spread",0.27419241439107,0.250764489478945,0.32481655953712,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Occupancy-associated","Distance",0.447115042256767,0.395594056163051,0.479018326845953,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Occupancy-associated","TN spread",0.143665448224719,0.12488362215866,0.185437586609778,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Occupancy-associated","TP spread",0.12031093433045,0.0958118836157285,0.143107512582045,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Abundance heterogeneity","Chl-a spread",0.315289734506346,0.284614905275637,0.355467561795312,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Abundance heterogeneity","Distance",0.4115400053911,0.38295011363773,0.435706452062572,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Abundance heterogeneity","TN spread",0.161136010909711,0.138360174541787,0.198538995464252,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Abundance heterogeneity","TP spread",0.111230696055241,0.0748140261591871,0.142890404788995,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Total","Chl-a spread",0.260284107193963,0.2105464091588,0.341164551692389,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Total","Distance",0.481777876929126,0.383858695373926,0.565776099372909,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Total","TN spread",0.134215266682225,0.0867711467870838,0.182470399427183,28
+"Zooplankton
+k = 2","Spread-only MS-GDM","Total","TP spread",0.126396040145229,0.0957097039591627,0.152834624667101,28
+"Zooplankton
+k = 4","Additive MS-GDUM","Occupancy-associated","Chl-a position",0.339165635102576,0.292052911157722,0.438245108404427,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Occupancy-associated","Chl-a spread",0.121938616734703,0.0915165263854,0.14462372738667,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Occupancy-associated","Distance",0.212978592888221,0.163942122763957,0.25103195998032,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Occupancy-associated","TN position",0.0516152737242717,0.0405943891975642,0.0627392517092101,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Occupancy-associated","TN spread",0.108125844542561,0.0906864385623854,0.130769304707228,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Occupancy-associated","TP position",0.106539246637839,0.0872694059111988,0.151956953060254,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Occupancy-associated","TP spread",0.0412308504635575,0.0168586217264027,0.0600413554881824,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Abundance heterogeneity","Chl-a position",0.348712652201429,0.270037303834345,0.431949057650359,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Abundance heterogeneity","Chl-a spread",0.121241000737013,0.09361469704447,0.153921557477699,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Abundance heterogeneity","Distance",0.21586795858535,0.17787798338691,0.259799459754844,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Abundance heterogeneity","TN position",0.0552166677753383,0.0456786477536734,0.0641721593490387,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Abundance heterogeneity","TN spread",0.111107368304899,0.09413167265626,0.137487227767266,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Abundance heterogeneity","TP position",0.1003710765239,0.0823321112988125,0.14813756582393,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Abundance heterogeneity","TP spread",0.0415628135267226,0.0104237491104533,0.0653655684690043,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Total","Chl-a position",0.496463739747564,0.448900977015803,0.550440711577979,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Total","Chl-a spread",0.0927782767399192,0.065405286624535,0.129505017632851,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Total","Distance",0.149621969384537,0.105888467600898,0.212872024488432,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Total","TN position",0.0349897845651906,-0.0073017229335146,0.0434306818587345,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Total","TN spread",0.0692161665546289,0.0522811932034483,0.0827965788823264,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Total","TP position",0.125897587104447,0.0923898532263343,0.177883463993571,29
+"Zooplankton
+k = 4","Additive MS-GDUM","Total","TP spread",0.0478631698260001,0.0275602962213449,0.066202541600493,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Occupancy-associated","Chl-a spread",0.262670669820463,0.226149084371046,0.336608405944429,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Occupancy-associated","Distance",0.396760289983335,0.344004676015703,0.465256171466943,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Occupancy-associated","TN spread",0.207774443151244,0.180000466133374,0.256798395880795,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Occupancy-associated","TP spread",0.0859617508547303,0.0396501004892242,0.136259545611218,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Abundance heterogeneity","Chl-a spread",0.266575684087506,0.219591349115325,0.335620465943442,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Abundance heterogeneity","Distance",0.391176261372248,0.332784081354183,0.477176714897244,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Abundance heterogeneity","TN spread",0.219925973470623,0.183977937381463,0.257315801572947,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Abundance heterogeneity","TP spread",0.0841499346852902,0.0444103481652881,0.136554921321376,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Total","Chl-a spread",0.250716088673961,0.196491180881605,0.320455660331071,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Total","Distance",0.429378462837387,0.299282187792015,0.505443163779609,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Total","TN spread",0.188064342898272,0.138888284666592,0.227853880782358,29
+"Zooplankton
+k = 4","Spread-only MS-GDM","Total","TP spread",0.125849299846679,0.0819538703017398,0.168775989335044,29

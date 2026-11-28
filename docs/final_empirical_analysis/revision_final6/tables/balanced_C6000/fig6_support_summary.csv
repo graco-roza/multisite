@@ -1,0 +1,9 @@
+"pool","group","taxon","order","n_valid_common_intervals","matched_interval","interval_rule","matched_available","spread_from","spread_to","n_supported_reference_configurations","nn_threshold","max_common_profiles_any_spread","n_training_sets","n_unique_training_sets"
+"shared","BM","EPA macroinvertebrates",2,276,"7:17","common to both orders and both pools",TRUE,0.3,0.8,119,0.949596474302283,387,6000,5792
+"shared","BM","EPA macroinvertebrates",5,64,"7:17","common to both orders and both pools",TRUE,0.3,0.8,12,0.883330112224757,105,6000,6000
+"shared","ZP","EPA zooplankton",2,276,"2:17","common to both orders and both pools",TRUE,0.05,0.8,76,0.949596474302283,387,6000,5792
+"shared","ZP","EPA zooplankton",4,131,"2:17","common to both orders and both pools",TRUE,0.05,0.8,16,0.912174374880993,233,6000,5999
+"full","BM","EPA macroinvertebrates",2,253,"7:17","common to both orders and both pools",TRUE,0.3,0.8,143,0.960740287690733,393,6000,5788
+"full","BM","EPA macroinvertebrates",5,104,"7:17","common to both orders and both pools",TRUE,0.3,0.8,23,0.882143525835076,128,6000,6000
+"full","ZP","EPA zooplankton",2,276,"2:17","common to both orders and both pools",TRUE,0.05,0.8,128,0.967028704740555,376,6000,5808
+"full","ZP","EPA zooplankton",4,148,"2:17","common to both orders and both pools",TRUE,0.05,0.8,10,0.91417904553498,239,6000,5999

@@ -1,0 +1,217 @@
+"panel","model","xlab","component","pp"
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Low","Occupancy-associated",1.04107495091639
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Low","Abundance heterogeneity",-0.454143932235578
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Low","Total",0.586931018680809
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Int.","Occupancy-associated",0.820612599611728
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Int.","Abundance heterogeneity",-0.365446466630298
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Int.","Total",0.45516613298143
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","High","Occupancy-associated",0.619002685152433
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","High","Abundance heterogeneity",-0.271774653432712
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","High","Total",0.347228031719721
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Low","Occupancy-associated",0.7130225907051
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Low","Abundance heterogeneity",-0.325960766964702
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Low","Total",0.387061823740399
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Int.","Occupancy-associated",0.932672562211978
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Int.","Abundance heterogeneity",-0.35153670500602
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Int.","Total",0.581135857205959
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","High","Occupancy-associated",1.09492753055852
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","High","Abundance heterogeneity",-0.378664942819183
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","High","Total",0.716262587739333
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Low","Occupancy-associated",1.15245494508531
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Low","Abundance heterogeneity",-1.07931770641484
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Low","Total",0.0731372386704704
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Int.","Occupancy-associated",0.790490832770587
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Int.","Abundance heterogeneity",-0.739975454746418
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Int.","Total",0.0505153780241666
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","High","Occupancy-associated",0.53281265626663
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","High","Abundance heterogeneity",-0.497109533624626
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","High","Total",0.0357031226420048
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Low","Occupancy-associated",0.853816857917012
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Low","Abundance heterogeneity",-0.801231595993205
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Low","Total",0.052585261923808
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Int.","Occupancy-associated",0.877398248331706
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Int.","Abundance heterogeneity",-0.821485962501196
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Int.","Total",0.0559122858305098
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","High","Occupancy-associated",0.876556315942644
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","High","Abundance heterogeneity",-0.819586700445593
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","High","Total",0.0569696154970508
+"Zooplankton
+k = 2","Additive MS-GDUM","Low","Occupancy-associated",1.07922209502896
+"Zooplankton
+k = 2","Additive MS-GDUM","Low","Abundance heterogeneity",-0.760498700155945
+"Zooplankton
+k = 2","Additive MS-GDUM","Low","Total",0.318723394873018
+"Zooplankton
+k = 2","Additive MS-GDUM","Int.","Occupancy-associated",0.92410333059117
+"Zooplankton
+k = 2","Additive MS-GDUM","Int.","Abundance heterogeneity",-0.564221948587461
+"Zooplankton
+k = 2","Additive MS-GDUM","Int.","Total",0.359881382003709
+"Zooplankton
+k = 2","Additive MS-GDUM","High","Occupancy-associated",0.809016102078152
+"Zooplankton
+k = 2","Additive MS-GDUM","High","Abundance heterogeneity",-0.433969127414761
+"Zooplankton
+k = 2","Additive MS-GDUM","High","Total",0.375046974663391
+"Zooplankton
+k = 2","Spread-only MS-GDM","Low","Occupancy-associated",0.978241571533896
+"Zooplankton
+k = 2","Spread-only MS-GDM","Low","Abundance heterogeneity",-0.653044790792629
+"Zooplankton
+k = 2","Spread-only MS-GDM","Low","Total",0.325196780741268
+"Zooplankton
+k = 2","Spread-only MS-GDM","Int.","Occupancy-associated",1.09874003720124
+"Zooplankton
+k = 2","Spread-only MS-GDM","Int.","Abundance heterogeneity",-0.677219296111453
+"Zooplankton
+k = 2","Spread-only MS-GDM","Int.","Total",0.421520741089791
+"Zooplankton
+k = 2","Spread-only MS-GDM","High","Occupancy-associated",1.22698981078606
+"Zooplankton
+k = 2","Spread-only MS-GDM","High","Abundance heterogeneity",-0.73936588363061
+"Zooplankton
+k = 2","Spread-only MS-GDM","High","Total",0.487623927155453
+"Zooplankton
+k = 4","Additive MS-GDUM","Low","Occupancy-associated",0.778031568259929
+"Zooplankton
+k = 4","Additive MS-GDUM","Low","Abundance heterogeneity",-0.737447183857294
+"Zooplankton
+k = 4","Additive MS-GDUM","Low","Total",0.0405843844026366
+"Zooplankton
+k = 4","Additive MS-GDUM","Int.","Occupancy-associated",0.517862900999668
+"Zooplankton
+k = 4","Additive MS-GDUM","Int.","Abundance heterogeneity",-0.484306693354504
+"Zooplankton
+k = 4","Additive MS-GDUM","Int.","Total",0.0335562076451634
+"Zooplankton
+k = 4","Additive MS-GDUM","High","Occupancy-associated",0.351179787311049
+"Zooplankton
+k = 4","Additive MS-GDUM","High","Abundance heterogeneity",-0.323439353389456
+"Zooplankton
+k = 4","Additive MS-GDUM","High","Total",0.0277404339215946
+"Zooplankton
+k = 4","Spread-only MS-GDM","Low","Occupancy-associated",0.719684397118153
+"Zooplankton
+k = 4","Spread-only MS-GDM","Low","Abundance heterogeneity",-0.683961979953616
+"Zooplankton
+k = 4","Spread-only MS-GDM","Low","Total",0.035722417164537
+"Zooplankton
+k = 4","Spread-only MS-GDM","Int.","Occupancy-associated",0.769884629288454
+"Zooplankton
+k = 4","Spread-only MS-GDM","Int.","Abundance heterogeneity",-0.734563565292249
+"Zooplankton
+k = 4","Spread-only MS-GDM","Int.","Total",0.0353210639962044
+"Zooplankton
+k = 4","Spread-only MS-GDM","High","Occupancy-associated",0.79119544159479
+"Zooplankton
+k = 4","Spread-only MS-GDM","High","Abundance heterogeneity",-0.757003007027879
+"Zooplankton
+k = 4","Spread-only MS-GDM","High","Total",0.0341924345669122
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Position
+L-H","Occupancy-associated",9.43131550437946
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Position
+L-H","Abundance heterogeneity",-2.54623445687105
+"Macroinvertebrates
+k = 2","Additive MS-GDUM","Position
+L-H","Total",6.88508104750841
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Position
+L-H","Occupancy-associated",0.852554882166913
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Position
+L-H","Abundance heterogeneity",-0.0866964744559975
+"Macroinvertebrates
+k = 2","Spread-only MS-GDM","Position
+L-H","Total",0.765858407710915
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Position
+L-H","Occupancy-associated",8.11258623386089
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Position
+L-H","Abundance heterogeneity",-7.12338895776044
+"Macroinvertebrates
+k = 5","Additive MS-GDUM","Position
+L-H","Total",0.989197276100447
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Position
+L-H","Occupancy-associated",0.0684400990160048
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Position
+L-H","Abundance heterogeneity",-0.0571631190573773
+"Macroinvertebrates
+k = 5","Spread-only MS-GDM","Position
+L-H","Total",0.0112769799586271
+"Zooplankton
+k = 2","Additive MS-GDUM","Position
+L-H","Occupancy-associated",6.53132771253251
+"Zooplankton
+k = 2","Additive MS-GDUM","Position
+L-H","Abundance heterogeneity",-4.59794347822104
+"Zooplankton
+k = 2","Additive MS-GDUM","Position
+L-H","Total",1.93338423431147
+"Zooplankton
+k = 2","Spread-only MS-GDM","Position
+L-H","Occupancy-associated",0.225694936930019
+"Zooplankton
+k = 2","Spread-only MS-GDM","Position
+L-H","Abundance heterogeneity",-0.0769766383042659
+"Zooplankton
+k = 2","Spread-only MS-GDM","Position
+L-H","Total",0.148718298625752
+"Zooplankton
+k = 4","Additive MS-GDUM","Position
+L-H","Occupancy-associated",5.93992527258204
+"Zooplankton
+k = 4","Additive MS-GDUM","Position
+L-H","Abundance heterogeneity",-5.68831204956772
+"Zooplankton
+k = 4","Additive MS-GDUM","Position
+L-H","Total",0.251613223014319
+"Zooplankton
+k = 4","Spread-only MS-GDM","Position
+L-H","Occupancy-associated",0.0722846932122505
+"Zooplankton
+k = 4","Spread-only MS-GDM","Position
+L-H","Abundance heterogeneity",-0.0736313478065271
+"Zooplankton
+k = 4","Spread-only MS-GDM","Position
+L-H","Total",-0.0013466545942753
