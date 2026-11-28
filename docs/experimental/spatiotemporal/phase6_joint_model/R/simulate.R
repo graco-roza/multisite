@@ -1,7 +1,9 @@
 # Niche-filtered communities with temporally persistent latent thresholds.
 # S1 varies among sites only, T1 through time only (plus minor site noise), N1 and N2 are inert.
 st6_simulate <- function(seed, scenario = c("spatial", "temporal", "joint", "null"), n = 40L, times = 15L,
-                         species = 120L, effect = 1, persistence = .9, irregular = FALSE) {
+                         species = 120L, effect = 1, persistence = .9, irregular = FALSE,
+                         niche = c("logit", "directional", "unimodal")) {
+  niche <- match.arg(niche)
   scenario <- match.arg(scenario)
   set.seed(seed)
   xy <- matrix(runif(2 * n), n, 2, dimnames = list(as.character(seq_len(n)), NULL))
@@ -18,6 +20,12 @@ st6_simulate <- function(seed, scenario = c("spatial", "temporal", "joint", "nul
   alpha <- rnorm(species, -.8, 1)
   bS <- rnorm(species) * effect * (scenario %in% c("spatial", "joint"))
   bT <- rnorm(species) * effect * (scenario %in% c("temporal", "joint"))
+  if (niche == "directional") { bS <- abs(bS); bT <- abs(bT) }
+  optS <- if (niche == "unimodal") runif(species, -1.8, 1.8); optT <- if (niche == "unimodal") runif(species, -1.8, 1.8)
+  useS <- effect * (scenario %in% c("spatial", "joint")); useT <- effect * (scenario %in% c("temporal", "joint"))
+  predictor <- function(E) if (niche == "unimodal") rep(alpha + .8, each = nrow(E)) + .6 -
+    .6 * useS * outer(E[, 1], optS, "-")^2 - .6 * useT * outer(E[, 2], optT, "-")^2 else
+    outer(E[, 1], bS) + outer(E[, 2], bT) + rep(alpha, each = nrow(E))
   z <- matrix(rnorm(n * species), n)
   X <- array(FALSE, c(n, times, species))
   for (t in seq_len(times)) {
@@ -25,11 +33,11 @@ st6_simulate <- function(seed, scenario = c("spatial", "temporal", "joint", "nul
       rho <- persistence^(time[t] - time[t - 1])
       z <- rho * z + sqrt(1 - rho^2) * matrix(rnorm(n * species), n)
     }
-    X[, t, ] <- z < qnorm(plogis(outer(E[, t, 1], bS) + outer(E[, t, 2], bT) + rep(alpha, each = n)))
+    X[, t, ] <- z < qnorm(plogis(predictor(E[, t, ])))
   }
   list(records = data.frame(site = as.character(rep(seq_len(n), times)), time = rep(time, each = n)),
        incidence = matrix(X, n * times, species), env = matrix(E, n * times, 4, dimnames = list(NULL, dimnames(E)[[3]])),
-       xy = xy, times = time,
+       xy = xy, times = time, truth = list(predictor = predictor, persistence = persistence),
        blocks = setNames(as.integer(cut(rank(xy[, 1]), 4, labels = FALSE)), rownames(xy)))
 }
 
@@ -71,4 +79,33 @@ st6_reorganisation <- function(seed, n = 60L, episodes = 12L, species = 150L, st
        env = matrix(E, n * 2 * episodes, 2, dimnames = list(NULL, dimnames(E)[[3]])),
        partner = partner, windows = lapply(seq_len(episodes), function(h) as.list(times[2 * h - 1:0])),
        blocks = setNames(rep(1:3, length.out = n / 2)[rep(seq_len(n / 2), each = 2)], as.character(seq_len(n))))
+}
+
+# Bivariate normal probability, by quadrature of the derivative in the correlation.
+.st6_gl <- local({
+  n <- 24; i <- seq_len(n - 1); b <- i / sqrt(4 * i^2 - 1); J <- matrix(0, n, n)
+  J[cbind(i, i + 1)] <- J[cbind(i + 1, i)] <- b
+  e <- eigen(J, symmetric = TRUE); list(x = (e$values + 1) / 2, w = e$vectors[1, ]^2)
+})
+st6_bvn <- function(h, k, rho) {
+  out <- pnorm(h) * pnorm(k)
+  a <- asin(rho)
+  for (j in seq_along(.st6_gl$x)) {
+    t <- a * .st6_gl$x[j]
+    out <- out + .st6_gl$w[j] * a / (2 * pi) * exp(-(h^2 + k^2 - 2 * h * k * sin(t)) / (2 * cos(t)^2))
+  }
+  out
+}
+# Expected pairwise incidence dissimilarity (ratio of expectations) under st6_simulate().
+st6_oracle_joint <- function(sim, p, idx) {
+  g <- sim$truth
+  key <- match(paste(p$records$site, p$records$time), paste(sim$records$site, sim$records$time))
+  eta <- g$predictor(sim$env[key, , drop = FALSE])
+  h <- qnorm(plogis(eta)); pr <- pnorm(h)
+  a <- idx[, 1]; b <- idx[, 2]
+  rho <- ifelse(p$records$site[a] == p$records$site[b], g$persistence^abs(p$records$time[a] - p$records$time[b]), 0)
+  both <- pr[a, , drop = FALSE] * pr[b, , drop = FALSE]
+  s <- which(rho > 0)
+  if (length(s)) both[s, ] <- st6_bvn(h[a[s], , drop = FALSE], h[b[s], , drop = FALSE], rho[s])
+  1 - 2 * rowSums(both) / (rowSums(pr)[a] + rowSums(pr)[b])
 }

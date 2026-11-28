@@ -146,6 +146,29 @@ verify("rows with missing environment are flagged, not imputed", { d <- st6_desi
 one <- st6_design(pj, cb$idx[7, , drop = FALSE], bj)
 verify("single-combination designs", near(one$x, dj$x[7, , drop = FALSE]))
 
+dc <- st6_design(pj, cb$idx, bj, curvature = TRUE, lag_by_type = TRUE)
+verify("extended design keeps every original column", near(dc$x[, colnames(dj$x)], dj$x) && setequal(setdiff(colnames(dc$x), colnames(dj$x)), c("time_mixed", paste0(bj$vars, ":Q"))))
+verify("extended design is permutation invariant", near(dc$x, st6_design(pj, cb$idx[, 2:1], bj, curvature = TRUE, lag_by_type = TRUE)$x))
+verify("curvature is the sum of squared clamped conditions", { z <- .st6_spline(bj, "T1", pj$env[, "T1"])$z; vec(dc$x[, "T1:Q"], z[cb$idx[, 1]]^2 + z[cb$idx[, 2]]^2) })
+verify("separate lag slope applies to mixed comparisons only", all(dc$x[cb$class != "mixed", "time_mixed"] == 0) && vec(dc$x[cb$class == "mixed", "time_mixed"], dc$x[cb$class == "mixed", "time"]))
+# Expected dissimilarity used as simulation truth, against redrawn communities.
+verify("simulation truth matches Monte Carlo redraws", {
+  o <- st6_oracle_joint(big, pj, cb$idx); g <- big$truth
+  h <- qnorm(plogis(g$predictor(pj$env))); k <- which(pj$records$site[cb$idx[, 1]] == pj$records$site[cb$idx[, 2]])[1:4]
+  mc <- vapply(k, function(i) { a <- cb$idx[i, ]; r <- g$persistence^abs(diff(pj$records$time[a])); S <- ncol(h); n <- 3000
+    z1 <- matrix(rnorm(n * S), n); z2 <- r * z1 + sqrt(1 - r^2) * matrix(rnorm(n * S), n)
+    x <- z1 < rep(h[a[1], ], each = n); y <- z2 < rep(h[a[2], ], each = n); 1 - 2 * sum(x & y) / sum(x + y) }, 0)
+  max(abs(mc - o[k])) < .006 })
+
+# Local composition model.
+lz <- st6_local_data(pb)
+lb <- st5_basis(pb, lz); ld <- st6_local_design(pb, lz, lb)
+lf <- st6_local_fit(lz, ld, 1e-3, 30); lp <- st6_local_predict(lf, ld)
+verify("local contributions are nonnegative and sum to turnover", min(lz$phi, na.rm = TRUE) >= -1e-12 && vec(rowSums(lz$phi), lz$y))
+verify("local composition predictions are nonnegative and bounded", min(lp$phi, na.rm = TRUE) >= 0 && max(lp$endpoint, na.rm = TRUE) <= 1 && vec(rowSums(lp$phi), lp$endpoint))
+lv <- st6_local_validate(pb, lz, "temporal", grid = c(1e-4, 1e-2), splines = c(1, 30), blocks = 2L)
+verify("local importance is additive", { im <- st6_local_importance(lv); all(abs(tapply(im$importance, im$response, sum) - tapply(im$total_improvement, im$response, mean)) < 1e-9, na.rm = TRUE) })
+
 # Ecological process attribution.
 tm <- p$times
 pan <- colSums(!is.na(p$index)); i0 <- which.max(head(pan, -1) + pan[-1])

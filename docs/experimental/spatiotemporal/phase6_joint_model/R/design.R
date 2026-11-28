@@ -28,7 +28,7 @@ st6_basis <- function(p, obs, predictors = colnames(p$env)) {
 
 # Joint design over arbitrary site-time observations, shared by all comparison types.
 st6_design <- function(p, idx, basis, time_ref = 1, coords = NULL, geo = "euclidean", geo_ref = 1,
-                       deviations = FALSE, config = NULL) {
+                       deviations = FALSE, config = NULL, curvature = FALSE, lag_by_type = FALSE) {
   if (any(!is.finite(c(time_ref, geo_ref)) | c(time_ref, geo_ref) <= 0)) stop("Use positive references.")
   storage.mode(idx) <- "integer"
   if (is.null(config)) config <- st6_configuration(p, idx, coords, geo)
@@ -38,6 +38,8 @@ st6_design <- function(p, idx, basis, time_ref = 1, coords = NULL, geo = "euclid
   finite <- if (length(vars)) rowSums(!is.finite(E)) == 0 else rep(TRUE, nrow(p$x))
   missing <- rowSums(matrix(!finite[idx], n)) > 0
   nuisance <- cbind(time = log1p(config$L / time_ref), pi_temporal = config$pi_temporal, pi_mixed = config$pi_mixed)
+  # Lag erodes similarity within a site. Comparisons of different sites need their own lag slope.
+  if (lag_by_type) nuisance <- cbind(nuisance, time_mixed = log1p(config$L / time_ref) * config$pi_mixed)
   if (!is.null(coords)) nuisance <- cbind(nuisance, space = log1p(config$G / geo_ref))
   columns <- data.frame(name = colnames(nuisance), predictor = "", group = "nuisance")
   env <- matrix(NA_real_, n, 0L)
@@ -57,12 +59,25 @@ st6_design <- function(p, idx, basis, time_ref = 1, coords = NULL, geo = "euclid
     columns <- rbind(columns, data.frame(name = colnames(env), predictor = rep(vars, each = 4),
                                          group = rep(c("position", rep("spread", 3)), length(vars))))
   }
+  linear <- env
+  if (curvature && length(vars)) {
+    # Sum of squared standardized conditions, clamped to the training range like the splines.
+    sq <- do.call(cbind, lapply(seq_along(vars), function(j) {
+      knot <- attr(basis$native$splines[[j]], "Boundary.knots")
+      z <- pmin(pmax(.st6_spline(basis, vars[j], p$env[, vars[j]])$z, knot[1]), knot[2])
+      rowSums(matrix(z[idx]^2, n))
+    }))
+    colnames(sq) <- paste0(vars, ":Q")
+    env <- cbind(env, sq)
+    columns <- rbind(columns, data.frame(name = colnames(sq), predictor = vars, group = "position"))
+  }
   x <- cbind(nuisance, env)
-  if (deviations && length(vars)) {
-    dev <- cbind(env * config$pi_temporal, env * config$pi_mixed)
-    colnames(dev) <- c(paste0(colnames(env), "|temporal"), paste0(colnames(env), "|mixed"))
+  if (!isFALSE(deviations) && length(vars)) {
+    e <- if (identical(deviations, "spread")) linear[, grepl(":S[123]$", colnames(linear)), drop = FALSE] else linear
+    dev <- cbind(e * config$pi_temporal, e * config$pi_mixed)
+    colnames(dev) <- c(paste0(colnames(e), "|temporal"), paste0(colnames(e), "|mixed"))
     x <- cbind(x, dev)
-    columns <- rbind(columns, data.frame(name = colnames(dev), predictor = rep(rep(vars, each = 4), 2), group = "deviation"))
+    columns <- rbind(columns, data.frame(name = colnames(dev), predictor = sub(":.*$", "", colnames(dev)), group = "deviation"))
   }
   list(x = x, columns = columns, missing = missing, extrapolation = extrapolation, config = config,
        unsupported = basis$unsupported)

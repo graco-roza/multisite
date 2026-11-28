@@ -24,7 +24,8 @@ st6_fold_data <- function(p, f, q, metric, predictors, budget, test_budget, seed
   comb <- st6_combinations(p, q, budget, classes, obs = f$train, lag = opt$lag, seed = seed)
   if (!nrow(comb$idx)) return(NULL)
   basis <- st6_basis(p, f$train, predictors)
-  design <- function(idx) st6_design(p, idx, basis, opt$time_ref, opt$coords, opt$geo, opt$geo_ref, deviations)
+  design <- function(idx) st6_design(p, idx, basis, opt$time_ref, opt$coords, opt$geo, opt$geo_ref, deviations,
+                                      curvature = opt$curvature, lag_by_type = opt$lag_by_type)
   test <- function(obs, future = NULL) {
     ct <- st6_combinations(p, q, test_budget, classes, obs = obs, lag = opt$lag, future = future, seed = seed + 1L)
     if (!nrow(ct$idx)) return(NULL)
@@ -53,8 +54,10 @@ st6_tune <- function(data, grid, columns = NULL, weighting = "balanced", class =
 }
 
 # Shared options for all validation calls.
-st6_options <- function(time_ref = 1, coords = NULL, geo = "euclidean", geo_ref = 1, lag = NULL)
-  list(time_ref = time_ref, coords = coords, geo = geo, geo_ref = geo_ref, lag = lag)
+st6_options <- function(time_ref = 1, coords = NULL, geo = "euclidean", geo_ref = 1, lag = NULL,
+                        curvature = FALSE, lag_by_type = FALSE)
+  list(time_ref = time_ref, coords = coords, geo = geo, geo_ref = geo_ref, lag = lag,
+       curvature = curvature, lag_by_type = lag_by_type)
 
 # Phase V separate-response designs, evaluated on the rows of their own comparison type.
 .st6_m0 <- function(p, z, basis, class, time_ref) {
@@ -106,6 +109,7 @@ st6_validate <- function(p, q = 2L, metric = "incidence", method = "temporal", s
     base_cols <- function(d) d$a$columns$name[d$a$columns$group != "deviation"]
     d$pen <- st6_tune(d$inner, grid, base_cols)
     d$base <- base_cols(d)
+    if (!isFALSE(deviations)) d$pen_dev <- st6_tune(d$inner, grid)$lambda
     d
   })
   out <- Filter(Negate(is.null), out)
@@ -130,10 +134,7 @@ st6_validate <- function(p, q = 2L, metric = "incidence", method = "temporal", s
       l <- st6_tune(d$inner, grid, function(d) d$a$columns$name[d$a$columns$group != "deviation"], "natural")$lambda
       fits$M1_natural <- list(st6_fit(d$tr, d$a, l, d$base, "natural"), l)
     }
-    if (deviations) {
-      l <- st6_tune(d$inner, grid)$lambda
-      fits$M3 <- list(st6_fit(d$tr, d$a, l), l)
-    }
+    if (!isFALSE(deviations)) fits$M3 <- list(st6_fit(d$tr, d$a, d$pen_dev), d$pen_dev)
     targets <- Filter(Negate(is.null), list(strict = d$te, bridge = d$bridge))
     rows <- lapply(names(targets), function(task) do.call(rbind, lapply(names(fits), function(m)
       cbind(task, score(fits[[m]][[1]], m, fits[[m]][[2]], targets[[task]])))))

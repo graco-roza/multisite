@@ -62,6 +62,14 @@ test,passed
 "basis uses training observations only",TRUE
 "rows with missing environment are flagged, not imputed",TRUE
 "single-combination designs",TRUE
+"extended design keeps every original column",TRUE
+"extended design is permutation invariant",TRUE
+"curvature is the sum of squared clamped conditions",TRUE
+"separate lag slope applies to mixed comparisons only",TRUE
+"simulation truth matches Monte Carlo redraws",TRUE
+"local contributions are nonnegative and sum to turnover",TRUE
+"local composition predictions are nonnegative and bounded",TRUE
+"local importance is additive",TRUE
 "anchored additivity, incidence",TRUE
 "anchored initial state is the same-time spatial dissimilarity, incidence",TRUE
 "no attribution for unmatched sites, incidence",TRUE
