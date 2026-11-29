@@ -74,8 +74,8 @@ Between routes, dissimilarity is mostly turnover (mean 0.405) with little nested
 
 | Component | Mean |
 |---|---|
-| Loss of shared species (homogenises) | -0.0779 |
-| Loss of unshared species (differentiates) | 0.0951 |
+| Loss of unshared species (homogenises) | -0.0779 |
+| Loss of shared species (differentiates) | 0.0951 |
 | Gain of shared species (homogenises) | -0.0925 |
 | Gain of unshared species (differentiates) | 0.0774 |
 

@@ -2,7 +2,11 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-29.
 
-## Latest: Phase IX (Finnish fixed-route birds, 2007-2026)
+## Latest: Phase XI (independent benchmarks, partly done)
+
+[Report](phase11_empirical_benchmarks/PHASE11_BENCHMARK_REPORT.md), [methods](phase11_empirical_benchmarks/PHASE11_METHODS.md), [predeclared rules](phase11_empirical_benchmarks/PREDECLARED.md). Model frozen; Phase VI-VIII code reused. Done: Magurran 2015 fish (DATRAS) and Wayman 2024 British birds (Dryad, saved by hand). Not done: Lindholm 2019 macrophytes, because Dryad refuses scripted downloads and the files were not obtained; the three files must be saved by hand and `ST11_DIR` pointed to them. Fish: the published homogenisation is not reproduced from current DATRAS (band similarity falls in all 12 variants) and ST-MS-GDUM finds rising spatial dissimilarity; temperature was substituted by HadISST and adds no held-out skill. Birds: the original regional partition is reproduced (97.9% exact as archived; the archive pairs period files by row position, 648 hectads out of order); ST-MS-GDUM recovers colonisation-driven homogenisation and the generalist share, not extirpation-driven differentiation, and regional change predictors have no held-out skill for the gain components. Raw data and row-level pair tables are not committed.
+
+## Previous: Phase IX (Finnish fixed-route birds, 2007-2026)
 
 First large empirical application: [report](phase9_bird_monitoring/PHASE9_BIRD_REPORT.md), [predeclared rules](phase9_bird_monitoring/PREDECLARED.md). It reuses the Phase VI-VIII code unchanged. Network-wide spatial dissimilarity rose slightly (clearly for relative abundance, not distinguishably from zero for incidence), matched annual changes are near zero, and homogenising and differentiating components cancel while local turnover is large. Spatial dissimilarity is predicted well, the temporal configuration is not. The sampling-budget rule was not met, the bird data are not redistributed (point `ST9_BIRDS` to them), and a preliminary pairwise run on the same data was seen before the predeclaration.
 

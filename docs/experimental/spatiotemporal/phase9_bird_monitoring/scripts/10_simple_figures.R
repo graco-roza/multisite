@@ -97,7 +97,7 @@ save(rc, "s6_response_shapes", 9, 4.2)
 
 # ---- Fig 7: temporal change (loss and gain, and the four Tatsumi components) ----
 lo <- fread(file.path(root9, "results/simple_local.csv")); tt <- fread(file.path(root9, "results/simple_tatsumi.csv"))
-tt[, `:=`(lab = factor(component, c("loss_hom", "loss_dif", "gain_hom", "gain_dif"), c("Loss of shared\nspecies (homogenises)", "Loss of unshared\nspecies (differentiates)", "Gain of shared\nspecies (homogenises)", "Gain of unshared\nspecies (differentiates)")), dir = ifelse(mean < 0, "Lowers dissimilarity", "Raises dissimilarity"))]
+tt[, `:=`(lab = factor(component, c("loss_hom", "loss_dif", "gain_hom", "gain_dif"), c("Loss of unshared\nspecies (homogenises)", "Loss of shared\nspecies (differentiates)", "Gain of shared\nspecies (homogenises)", "Gain of unshared\nspecies (differentiates)")), dir = ifelse(mean < 0, "Lowers dissimilarity", "Raises dissimilarity"))]
 tc <- ggplot(tt, aes(lab, mean, fill = dir)) + geom_col(width = .65) + geom_hline(yintercept = 0, colour = ink, linewidth = .3) + geom_text(aes(label = sprintf("%+.3f", mean), vjust = ifelse(mean < 0, 1.4, -.4)), size = 3.2, colour = ink) +
   scale_fill_manual(values = c("Lowers dissimilarity" = "#2a6fdb", "Raises dissimilarity" = "#c23b2a"), name = NULL) + scale_y_continuous(expand = expansion(.15)) +
   labs(title = "Year-to-year change between routes: four opposing forces", subtitle = sprintf("Mean effect of one year of change on route-pair dissimilarity.\nThe four nearly cancel: net = %+.4f.", tt$net_change_in_dissimilarity[1]), x = NULL, y = "Mean contribution") + th
