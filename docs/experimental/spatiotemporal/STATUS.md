@@ -2,6 +2,10 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-29.
 
+## Latest: Phase IX (Finnish fixed-route birds, 2007-2026)
+
+First large empirical application: [report](phase9_bird_monitoring/PHASE9_BIRD_REPORT.md), [predeclared rules](phase9_bird_monitoring/PREDECLARED.md). It reuses the Phase VI-VIII code unchanged. Network-wide spatial dissimilarity rose slightly (clearly for relative abundance, not distinguishably from zero for incidence), matched annual changes are near zero, and homogenising and differentiating components cancel while local turnover is large. Spatial dissimilarity is predicted well, the temporal configuration is not. The sampling-budget rule was not met, the bird data are not redistributed (point `ST9_BIRDS` to them), and a preliminary pairwise run on the same data was seen before the predeclaration.
+
 ## Current direction (Phase VIII)
 
 Start with [the Phase VIII report](phase8_dynamic_zeta/PHASE8_REPORT.md), [methods](phase8_dynamic_zeta/PHASE8_METHODS.md) and [predeclared criteria](phase8_dynamic_zeta/PREDECLARED.md). The original Phase VI joint model still describes spatial, local temporal and mixed combinations of any distinct observed site–time keys. Phase VIII separately integrates the Phase VII gain–loss accounting at arbitrary order on matched spatial sets. Incidence, absolute and relative abundance matched all defined ecopart pair components, with representative confirmation on the original 181-site Swedish fish extraction. The fully crossed incidence partition remains optional.
@@ -39,6 +43,7 @@ On 100 fresh panels per setting, the true driver ranks first in 87-100% of panel
 | `phase6_joint_model` | Joint site-time dissimilarity model (`PHASE6_JOINT_REPORT.md`) |
 | `phase7_dynamic_components` | Pairwise dynamic components |
 | `phase8_dynamic_zeta` | Higher-order incidence and abundance dynamics, joint model integration and geography |
+| `phase9_bird_monitoring` | Finnish fixed-route bird survey application |
 
 ## Large files
 

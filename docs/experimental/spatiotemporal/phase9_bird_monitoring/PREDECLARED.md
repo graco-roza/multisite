@@ -16,7 +16,7 @@ Written 2026-11-29 after the data audit (`results/audit_*.csv`) and before the m
 7. Orders q = 2, 3, 4, 6. Metrics: incidence and relative abundance. No order, metric or lag is dropped because of its result.
 8. Local and matched dynamics: the annual transition (lag 1 year) is primary. Lags of 5 and 10 years are complementary.
 9. Validation: held-out dates in three blocks, random held-out route blocks, and latitude bands as an extrapolation sensitivity. Primary interpretation uses temporal blocks for dynamics and joint fits; held-route blocks are reported alongside.
-10. Sampling budget: matched-dynamics budgets of 64, 128, 256 and 512 combinations per date contrast, and joint budgets of 112, 224 and 448, are compared at q = 2 and q = 6 for incidence with three sampling seeds. The final budget is the smallest one for which the next larger budget changes the full-model skill by less than 0.01 and keeps predictor ranks with Spearman correlation at least 0.9. If none qualifies, the largest budget is used and this is stated.
+10. Sampling budget: matched-dynamics budgets of 64, 128, 256 and 512 combinations per date contrast, and joint budgets of 224, 448, 896 and 1792, are compared at q = 2 and q = 6 for incidence with three sampling seeds. The final budget is the smallest one for which the next larger budget changes the full-model skill by less than 0.01 and keeps predictor ranks with Spearman correlation at least 0.9. If none qualifies, the largest budget is used and this is stated.
 11. Importance: Phase VIII held-out Shapley values. Attribution schemes are run separately: individual predictors, position versus spread, initial versus change blocks, and climate versus land cover versus built surface (grouped, because temperature and built surface correlate at 0.49).
 12. A predictor ranking counts as strong only if the full model beats the nuisance-only model on held-out data (positive skill). Otherwise rankings are reported as not supported.
 13. Primary conclusions use the geography-adjusted fits. Unadjusted fits are reported for comparison.
@@ -25,3 +25,5 @@ Written 2026-11-29 after the data audit (`results/audit_*.csv`) and before the m
 14. Spatial turnover is expected to be well predicted, with temperature leading.
 15. Gain and loss dynamics are expected to have small skill, as in the Phase VII and Phase VIII lake results.
 16. Land cover is expected to carry little temporal signal, since it changes little within a route.
+
+*Amendment, before any convergence run:* the first draft listed joint budgets of 112, 224 and 448. A timing check (3-4 seconds per joint fit at 224) showed the larger set is affordable, so it replaces the first. No result had been produced at that point.

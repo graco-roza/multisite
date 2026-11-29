@@ -14,7 +14,7 @@ st9_groups <- function(scheme, change = FALSE, vars = st9_predictors) {
   switch(scheme, predictor = setNames(as.list(vars), vars), theme = list(climate = "climate", landcover = "landcover", built = "built"),
     type = if (change) list(initial_position = "position", initial_spread = "spread", change_position = "change_position", change_spread = "change_spread")
            else list(position = "position", spread = "spread"))
-}}
+}
 # Run `f` with the Phase VIII design relabelled for a scheme, restoring it afterwards.
 st9_with <- function(scheme, f) {
   orig <- get("st8_design", globalenv()); on.exit(assign("st8_design", orig, globalenv()))
