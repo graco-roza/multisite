@@ -16,3 +16,10 @@ A first, small version. Written before any climate was downloaded or any model w
 
 ## Rules for what counts as a result
 A predictor is called informative in a region only if its held-out importance is positive and the full model beats the nuisance-only model on held-out loss. Negative values are kept. Pilot results are suggestive, not a global test.
+
+## Addendum: land cover (written before the land-cover data were fetched)
+- Source: MODIS MCD12Q1 (IGBP, LC_Type1, 500 m, annual) through the ORNL DAAC subset service (no account), a 5 km x 5 km window (about 11 x 11 pixels) centred on the region centroid, one value per year.
+- Predictors: share of woody cover (IGBP classes 1-5 and 8-9) and share of human-modified cover (croplands 12, urban 13, cropland mosaic 14). Marine regions are excluded; the series start in 2001, so earlier years are dropped and a region needs at least 8 years from 2001.
+- Comparison: the same model and the same restricted site-years with climate only, and with climate plus land cover; land cover is judged by the change in held-out skill and by its grouped importance (four groups: temperature, precipitation, woody, human-modified).
+- Regions whose sites span more than 5 km are flagged because the centroid window does not describe them; a sensitivity run keeps only regions of at most 5 km extent.
+- Expectation: land cover changes slowly and MODIS is noisy, so the gain over climate alone is small. No direction is claimed for individual regions.

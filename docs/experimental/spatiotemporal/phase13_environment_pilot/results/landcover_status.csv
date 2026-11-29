@@ -1,0 +1,22 @@
+regional_level,years,land_variables_used
+alston_2021c_CENTRAL,11,""
+alston_2021c_NORTH,11,""
+alston_2021c_SOUTH,11,""
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,21,woody+human
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,21,human
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,21,human
+dugan_2021a_Santa Barbara Coastal LTER,11,""
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,10,""
+jacinto_2022_Lower Putah Creek,17,human
+moore_2022_Big Fill,20,woody
+moore_2022_Black Springs,20,woody
+moore_2022_Fry Park,20,woody
+moore_2022_Reese Tank,20,woody
+moore_2022_Rogers Lake,20,woody
+moore_2022_Wild Bill - Dispersed Quadrats,16,woody
+moore_2022_Wild Bill - Kendrick Panel,16,woody
+mushet_2017_Cottonwood Lake Study Area,15,human
+rennie_2017_moths_England,15,woody
+warren_2022_ESCA,20,""
+warren_2022_NDV,13,human
+warren_2022_riparian,16,""

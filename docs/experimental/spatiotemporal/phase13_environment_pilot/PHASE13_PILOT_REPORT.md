@@ -23,3 +23,23 @@ A first, small version, as requested: one predictor family, one model, no expans
 
 ## Not done (candidates for later)
 Land cover and human-pressure layers; seasonal and lagged climate; order 6; dynamic component regression; abundance; position and spread reported separately; a second-stage meta-regression on extent, duration and taxon; the 17 dropped regions with fewer species or no stable sites.
+
+## Addendum: land cover (MODIS MCD12Q1)
+Rules written before fetching are in the addendum of [PREDECLARED.md](PREDECLARED.md). Scripts `05`-`07`.
+- **Data:** annual IGBP land cover (500 m) from 2001 onwards in a 5 km window around each region centroid, as the share of woody cover and of human-modified cover (cropland, urban, cropland mosaic). 21 land and freshwater regions had at least 8 years since 2001; marine regions are excluded.
+- **Most regions barely change in land cover.** Woody share varies across years (SD above 0.01) in 9 regions and human-modified share in 6; in 8 regions neither varies, so they contribute only climate. MODIS land cover is annual, 500 m and noisy, so some of this variation is classification noise, not land-use change.
+- **The comparison uses the 14 regions (8 datasets) where at least one land-cover variable varies, with identical site-years, once with climate only and once with climate plus land cover.**
+
+| q | Class | Mean skill, climate | Mean skill, climate + land | Mean gain (study-level 95% interval) | Regions with a gain |
+|---|---|---|---|---|---|
+| 2 | spatial | +0.015 | -0.008 | -0.022 (-0.037 to +0.011) | 21% |
+| 2 | temporal | -0.017 | -0.018 | -0.001 (-0.062 to +0.022) | 50% |
+| 2 | mixed | +0.014 | +0.007 | -0.006 (-0.038 to +0.010) | 36% |
+| 4 | spatial | +0.026 | -0.013 | -0.039 (-0.072 to +0.031) | 43% |
+| 4 | temporal | +0.028 | -0.081 | -0.110 (-0.166 to +0.004) | 36% |
+| 4 | mixed | -0.002 | -0.047 | -0.045 (-0.074 to +0.011) | 36% |
+
+- **No consistent added value.** On average land cover lowers held-out skill slightly (temporal order 4: -0.11, interval barely including zero). Mean importance of the woody and human-modified shares is near zero with wide intervals (for example, woody in the temporal class at order 2: -0.015, interval -0.14 to +0.03).
+- **Some regions do gain:** at order 2, the Moore 2022 plant regions (Wild Bill Dispersed Quadrats +0.096, Kendrick Panel +0.074, Black Springs +0.071, Rogers Lake +0.044 in the temporal class; Rogers Lake and Reese Tank in the mixed class) and the Cottonwood Lake invertebrates (mixed, +0.043). Five of these regions belong to the same study (Moore 2022), so they are not independent evidence. Restricting to regions of at most 5 km extent (8 regions) leaves the mean gain near zero (-0.03 to +0.014).
+- **Reading:** with a changing predictor that is mostly constant or noisy, and 10 to 20 years per region, the model cannot attribute dynamics to land cover. This is a limit of the pilot's data, not a statement about land-use effects.
+- **Candidates:** a land-cover source with real change (for example annual forest-loss layers or the 1992-2022 ESA CCI series), per-site rather than centroid values for large-extent regions, and land cover as a region-level change predictor across the whole synthesis instead of within regions.
