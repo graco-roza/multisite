@@ -23,7 +23,10 @@ st9_panel <- function(dir = birds9, root = root9, radius = NULL) {
   if (!is.null(radius)) {
     # Land cover from the multi-radius MODIS table replaces forest and wetland and adds water. Eligibility is common to all radii.
     mod <- data.table::fread(file.path(root, "data/finland_modis_radii.csv.gz"))
-    ok <- mod[, .(ok = all(is.finite(forest))), .(vakio, year)][, .(vakio, year, ok)]; allr <- mod[, .(n = sum(is.finite(forest))), .(vakio, year)]
+    # The 2025 and 2026 MODIS maps are incomplete for 95 routes. Their last valid year is carried forward instead of dropping the surveys.
+    data.table::setorder(mod, radius_m, vakio, year); cols <- c("forest", "open", "wetland", "crop", "urban", "water", "barren")
+    mod[, (cols) := lapply(.SD, function(x) { ok <- is.finite(x); if (!any(ok)) return(x); x[cumsum(ok) > 0 & !ok] <- NA_real_; i <- cummax(seq_along(x) * ok); x[i > 0] <- x[i[i > 0]]; x }), by = .(radius_m, vakio), .SDcols = cols]
+    allr <- mod[, .(n = sum(is.finite(forest))), .(vakio, year)]
     m <- mod[radius_m == radius][match(paste(ev$vakio, ev$year), paste(vakio, year))]
     E <- cbind(E[, c("temp_breed", "prec_breed", "built")], forest = m$forest, wetland = m$wetland, water = m$water)[, c("temp_breed", "prec_breed", "forest", "wetland", "water", "built")]
     common <- allr[match(paste(ev$vakio, ev$year), paste(vakio, year)), n] == 4L; E[!common, ] <- NA

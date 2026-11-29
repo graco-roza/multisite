@@ -6,7 +6,7 @@ Written 2026-11-29 after the data audit (`results/audit_*.csv`) and before the m
 
 ## Data
 1. Unit: one survey of one route in one year (4,767 events, 566 routes). Counts are inner plus outer belt counts. The two repeated route-years keep their first row.
-2. Eligible: every survey with all predictors. No route is excluded for having few years. Missing surveys are never absences.
+2. Eligible: every survey with all predictors. No route is excluded for having few years. Missing surveys are never absences. *Amended 2026-11-29: the first version dropped 41 surveys on four island routes (no ERA5-Land value) and, in the radius sensitivity, 78 more (incomplete 2025-2026 MODIS maps). Both gaps are now filled (wide climate fill for the four islands; last valid land-cover year carried forward), so all 4,767 surveys on 566 routes are eligible. The earlier results used the reduced set and are being refitted.*
 3. Species: all recorded taxa, including rare ones.
 4. Predictors: breeding-season temperature (May-July ERA5-Land mean), log breeding-season rainfall, MODIS forest and wetland cover, log GHSL built surface. **Crop cover is excluded**, because 97% of eligible surveys have zero crop cover in a 3 km buffer. This rule uses the distribution only. It is stated before any fit and applies to any predictor with more than 95% identical values.
 5. Geography: route centroid latitude and longitude; mean pairwise great-circle distance in the joint model.
