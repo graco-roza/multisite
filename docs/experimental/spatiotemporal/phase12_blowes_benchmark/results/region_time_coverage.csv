@@ -1,0 +1,237 @@
+regional_level,dataset_id,checklist,n_sites,n_years,first,last,span,median_gap,max_gap,median_sites_per_year,coord
+alber_2022_grain_0.25_m2_GCE10,alber_2022_grain_0.25_m2,FALSE,6,9,2002,2020,19,1.5,7,4,TRUE
+alber_2022_grain_0.25_m2_GCE3,alber_2022_grain_0.25_m2,FALSE,4,12,2001,2020,20,1,6,4,TRUE
+alber_2022_grain_0.25_m2_GCE6,alber_2022_grain_0.25_m2,FALSE,4,7,2000,2011,12,1.5,3,4,TRUE
+alber_2022_grain_0.5_m2_GCE1,alber_2022_grain_0.5_m2,FALSE,7,10,2009,2020,12,1,2,6,TRUE
+alber_2022_grain_0.5_m2_GCE10,alber_2022_grain_0.5_m2,FALSE,11,13,2001,2020,20,1,6,11,TRUE
+alber_2022_grain_0.5_m2_GCE2,alber_2022_grain_0.5_m2,FALSE,7,12,2000,2020,21,1,9,7,TRUE
+alber_2022_grain_0.5_m2_GCE3,alber_2022_grain_0.5_m2,FALSE,4,13,2007,2020,14,1,2,4,TRUE
+alber_2022_grain_0.5_m2_GCE4,alber_2022_grain_0.5_m2,FALSE,8,12,2009,2020,12,1,1,8,TRUE
+alber_2022_grain_0.5_m2_GCE5,alber_2022_grain_0.5_m2,FALSE,8,12,2009,2020,12,1,1,7.5,TRUE
+alber_2022_grain_0.5_m2_GCE6,alber_2022_grain_0.5_m2,FALSE,7,12,2009,2020,12,1,1,6,TRUE
+alber_2022_grain_0.5_m2_GCE7,alber_2022_grain_0.5_m2,FALSE,4,2,2000,2012,13,12,12,4,TRUE
+alber_2022_grain_0.5_m2_GCE8,alber_2022_grain_0.5_m2,FALSE,5,2,2000,2010,11,10,10,5.5,TRUE
+alber_2022_grain_0.5_m2_GCE9,alber_2022_grain_0.5_m2,FALSE,7,12,2000,2020,21,1,9,7,TRUE
+alston_2021a_CENTRAL,alston_2021a,FALSE,103,9,2009,2019,11,1,2,106,TRUE
+alston_2021a_NORTH,alston_2021a,FALSE,75,8,2009,2018,10,1,2,72,TRUE
+alston_2021a_SOUTH,alston_2021a,FALSE,106,9,2009,2019,11,1,2,108,TRUE
+alston_2021c_CENTRAL,alston_2021c,FALSE,65,11,2009,2019,11,1,1,76,TRUE
+alston_2021c_NORTH,alston_2021c,FALSE,114,11,2009,2019,11,1,1,118,TRUE
+alston_2021c_SOUTH,alston_2021c,FALSE,131,11,2009,2019,11,1,1,139,TRUE
+alves_2022_Bacalar_Chico,alves_2022,FALSE,8,5,1997,2016,20,5,7,8,FALSE
+alves_2022_Calabash,alves_2022,FALSE,8,2,1999,2009,11,10,10,8,FALSE
+alves_2022_Gallows_Reef,alves_2022,FALSE,8,3,1999,2016,18,8.5,10,8,FALSE
+alves_2022_Goffs_Caye,alves_2022,FALSE,8,2,1999,2009,11,10,10,8,FALSE
+alves_2022_Halfmoon_Caye,alves_2022,FALSE,8,3,1999,2016,18,8.5,10,8,FALSE
+alves_2022_Hol_Chan,alves_2022,FALSE,6,4,1997,2016,20,6,11,6,FALSE
+alves_2022_Mexico_Rocks,alves_2022,FALSE,8,3,1997,2016,20,9.5,12,8,FALSE
+alves_2022_Middle_Caye,alves_2022,FALSE,6,5,1997,2016,20,5,7,7,FALSE
+alves_2022_Pompian,alves_2022,FALSE,8,2,1999,2009,11,10,10,8,FALSE
+alves_2022_South_Water,alves_2022,FALSE,7,2,1999,2009,11,10,10,7,FALSE
+alves_2022_South_of_Middle_Caye,alves_2022,FALSE,8,2,1999,2009,11,10,10,8,FALSE
+alves_2022_Southwest_Caye,alves_2022,FALSE,4,3,1997,2016,20,9.5,11,4,FALSE
+alves_2022_Tacklebox,alves_2022,FALSE,8,5,1997,2016,20,5,7,8,FALSE
+amesbury_1999_Gawel transects,amesbury_1999,FALSE,4,2,1974,1999,26,25,25,4,FALSE
+antonucci_2023_Germany,antonucci_2023,FALSE,4,8,2008,2018,11,1,3,4,TRUE
+baiser_2017_Antartic,baiser_2017,TRUE,4,2,,,,,,,TRUE
+baiser_2017_Azores,baiser_2017,TRUE,9,2,,,,,,,TRUE
+baiser_2017_Canaries,baiser_2017,TRUE,11,2,,,,,,,TRUE
+baiser_2017_Cape Verdes,baiser_2017,TRUE,13,2,,,,,,,TRUE
+baiser_2017_Comoros,baiser_2017,TRUE,4,2,,,,,,,TRUE
+baiser_2017_Cook Islands,baiser_2017,TRUE,15,2,,,,,,,TRUE
+baiser_2017_Galapagos,baiser_2017,TRUE,11,2,,,,,,,TRUE
+baiser_2017_Greater Antilles,baiser_2017,TRUE,4,2,,,,,,,TRUE
+baiser_2017_Hawaii,baiser_2017,TRUE,6,2,,,,,,,TRUE
+baiser_2017_Lesser Antilles,baiser_2017,TRUE,12,2,,,,,,,TRUE
+baiser_2017_Marianas,baiser_2017,TRUE,15,2,,,,,,,TRUE
+baiser_2017_New Zealand,baiser_2017,TRUE,8,2,,,,,,,TRUE
+baiser_2017_Pitcairns,baiser_2017,TRUE,4,2,,,,,,,TRUE
+baiser_2017_Society Islands,baiser_2017,TRUE,11,2,,,,,,,TRUE
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,bashevkin_2022_EMP_Macro,FALSE,27,50,1972,2021,50,1,1,16,TRUE
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,bashevkin_2022_EMP_Meso,FALSE,35,50,1972,2021,50,1,1,18.5,TRUE
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,bashevkin_2022_EMP_Micro,FALSE,35,50,1972,2021,50,1,1,18.5,TRUE
+beldade_2015_Mataiva,beldade_2015,FALSE,13,2,1981,2012,32,31,31,13,FALSE
+botham_2022_Channel Islands,botham_2022,TRUE,18,2,,,,,,,TRUE
+bowman_2021_NWT,bowman_2021,FALSE,5,16,1997,2017,21,1,4,5,FALSE
+brito_2020_Semiarid Brazil,brito_2020,TRUE,4,2,,,,,,,TRUE
+bruelheide_2020_Black Forest,bruelheide_2020,TRUE,119,2,,,,,,,FALSE
+burlakova_2021_Lake Ontario,burlakova_2021,FALSE,21,4,1990,2018,29,5,18,26.5,TRUE
+carlson_2004_New-York state,carlson_2004,TRUE,19,2,,,,,,,FALSE
+castro_2020_Chile,castro_2020,TRUE,29,2,,,,,,,FALSE
+cazelles_2019_Ontario,cazelles_2019,TRUE,544,2,,,,,,,FALSE
+cervantes-yoshida_2015_Alameda Creek Watershed,cervantes-yoshida_2015,FALSE,32,2,1996,2009,14,13,13,32,FALSE
+"chen_2010_Mount Kinabalu, Sabah, Borneo",chen_2010,FALSE,10,2,1965,2007,43,42,42,10,TRUE
+chiba_2011_Chichijima,chiba_2011,TRUE,7,2,,,,,,,FALSE
+"christensen_2021_Jornada Experimental Range, USA",christensen_2021,FALSE,54,64,1915,2016,102,1,15,21,FALSE
+closset-kopp_2018_Compiegne Forest,closset-kopp_2018,FALSE,5,2,1970,2015,46,45,45,5,FALSE
+continental-us_2020_USA,continental-us_2020,TRUE,49,2,,,,,,,FALSE
+corke_1992_Windward Islands,corke_1992,TRUE,7,2,,,,,,,TRUE
+countryside_survey_macrophytes_2017_Easterly lowlands (England),countryside_survey_macrophytes_2017,FALSE,43,2,1998,2007,10,9,9,43,FALSE
+countryside_survey_macrophytes_2017_Intermediate uplands and Islands (Scotland),countryside_survey_macrophytes_2017,FALSE,58,2,1998,2007,10,9,9,58,FALSE
+countryside_survey_macrophytes_2017_Lowlands (Scotland),countryside_survey_macrophytes_2017,FALSE,45,2,1998,2007,10,9,9,45,FALSE
+countryside_survey_macrophytes_2017_Lowlands (Wales),countryside_survey_macrophytes_2017,FALSE,16,2,1998,2007,10,9,9,16,FALSE
+countryside_survey_macrophytes_2017_True uplands (Scotland),countryside_survey_macrophytes_2017,FALSE,42,2,1998,2007,10,9,9,42,FALSE
+countryside_survey_macrophytes_2017_Uplands (Wales),countryside_survey_macrophytes_2017,FALSE,9,2,1998,2007,10,9,9,9,FALSE
+countryside_survey_macrophytes_2017_Westerly lowlands (England),countryside_survey_macrophytes_2017,FALSE,34,2,1998,2007,10,9,9,34,FALSE
+countryside_survey_plants_2017_100_sqm_England,countryside_survey_plants_2017_100_sqm,FALSE,228,2,1990,2007,18,17,17,228,FALSE
+countryside_survey_plants_2017_100_sqm_Scotland,countryside_survey_plants_2017_100_sqm,FALSE,105,2,1990,2007,18,17,17,105,FALSE
+countryside_survey_plants_2017_100_sqm_Wales,countryside_survey_plants_2017_100_sqm,FALSE,36,2,1990,2007,18,17,17,36,FALSE
+cumming_2023_Great Barrier Reef,cumming_2023,FALSE,84,24,1992,2015,24,1,1,96,TRUE
+dugan_2021a_Santa Barbara Coastal LTER,dugan_2021a,FALSE,5,10,2009,2019,11,1,2,5,TRUE
+economo_2017_Pacific Ocean,economo_2017,TRUE,19,2,,,,,,,TRUE
+ellingsen_2018_Ekofisk-region,ellingsen_2018,FALSE,10,6,1996,2011,16,3,3,11,TRUE
+fitzgerald_1997_Canagagigue Creek,fitzgerald_1997,TRUE,9,2,,,,,,,FALSE
+fitzgerald_1997_Laurel Creek,fitzgerald_1997,TRUE,4,2,,,,,,,FALSE
+gaget_2021_Allier,gaget_2021,FALSE,90,3,1991,2006,16,7.5,9,90,TRUE
+gaget_2021_Doubs,gaget_2021,FALSE,16,7,1993,2009,17,2,7,16,TRUE
+gaget_2021_Loire,gaget_2021,FALSE,198,4,1990,2011,22,6,9,198,TRUE
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,gaiser_2021_diatoms,FALSE,25,10,2005,2014,10,1,1,25,TRUE
+gibb_2019_Main Camp area of the Ethabuka Reserve,gibb_2019,FALSE,8,8,1995,2013,19,1,9,6,FALSE
+"gomez-gras_2021_Scandola Nature Reserve, France",gomez-gras_2021,FALSE,24,8,1999,2018,20,2,5,24,FALSE
+"green_2021_Vancouver Island, Canada",green_2021,FALSE,6,12,1966,2015,50,3,19,6,FALSE
+hoagstrom_2007_South Dakota,hoagstrom_2007,TRUE,16,2,,,,,,,TRUE
+jacinto_2022_Lower Putah Creek,jacinto_2022,FALSE,6,23,1993,2017,25,1,2,6,TRUE
+jones_2019_South Dakota,jones_2019,TRUE,5,2,,,,,,,TRUE
+keith_2017_Royal National Park,keith_2017,FALSE,55,10,1990,2014,25,3,5,56,FALSE
+"klinkovska_2022_grain_100_Jeseniky, CZ",klinkovska_2022_grain_100,FALSE,10,5,1974,2021,48,7,31,10,TRUE
+"klinkovska_2022_grain_16_Jeseniky, CZ",klinkovska_2022_grain_16,FALSE,62,3,2005,2021,17,8,11,62,TRUE
+"klinkovska_2022_grain_25_Jeseniky, CZ",klinkovska_2022_grain_25,FALSE,27,5,1974,2021,48,6,34,15,TRUE
+"klinkovska_2022_grain_6_Jeseniky, CZ",klinkovska_2022_grain_6,FALSE,4,2,2005,2021,17,16,16,4,TRUE
+kodric-brown_2007_Dalhousie Springs,kodric-brown_2007,TRUE,30,2,,,,,,,FALSE
+"kolasa_2022_Discovery Bay, Jamaica",kolasa_2022,FALSE,42,13,1989,2004,16,1,3,46,FALSE
+koleskinova_2021b_PP19,koleskinova_2021b,FALSE,8,3,2008,2018,11,5,9,8,FALSE
+koleskinova_2021b_PP36,koleskinova_2021b,FALSE,10,2,2003,2019,17,16,16,10,FALSE
+larkin_2015_Illinois,larkin_2015,FALSE,40,2,1976,2001,26,25,25,40,FALSE
+"larson_2023_Bellevue, IA",larson_2023,FALSE,22,20,1998,2018,21,1,2,42,TRUE
+"larson_2023_Lake City, MN",larson_2023,FALSE,40,20,1998,2018,21,1,2,52.5,TRUE
+"larson_2023_Onalaska, WI",larson_2023,FALSE,38,21,1998,2018,21,1,1,83,TRUE
+lelli_2020_Northern Apennines,lelli_2020,FALSE,22,2,1960,2018,59,58,58,22,TRUE
+lindholm_2019_Kokemäenjoki watershed,lindholm_2019,TRUE,27,2,,,,,,,TRUE
+macdonald_2023_trees_Alberta,macdonald_2023_trees,FALSE,5,3,1967,2012,46,22.5,23,5,TRUE
+maleki_2021_Lake Duparquet Research and Teaching Forest in western Quebec,maleki_2021,FALSE,5,3,1994,2011,18,8.5,10,5,TRUE
+matthews_2016_Piney Creek,matthews_2016,FALSE,12,6,1972,2012,41,10,12,12,TRUE
+meier_2021_grain_16_m2_Germany,meier_2021_grain_16_m2,FALSE,5,2,1995,2019,25,24,24,6.5,TRUE
+meier_2021_grain_25_m2_Germany,meier_2021_grain_25_m2,FALSE,11,3,1995,2019,25,12,23,11,TRUE
+meier_2021_grain_9_m2_Germany,meier_2021_grain_9_m2,FALSE,9,3,2001,2019,19,9,17,9,TRUE
+mendieta-leiva_2021_San Lorenzo crane plot,mendieta-leiva_2021,FALSE,207,2,2000,2012,13,12,12,207,FALSE
+miller_2022_Serpentine,miller_2022,TRUE,147,2,,,,,,,TRUE
+moore_2022_Big Fill,moore_2022,FALSE,9,19,2002,2021,20,1,2,9,TRUE
+moore_2022_Black Springs,moore_2022,FALSE,12,19,2002,2021,20,1,2,12,TRUE
+moore_2022_Fry Park,moore_2022,FALSE,9,19,2002,2021,20,1,2,10,TRUE
+moore_2022_Reese Tank,moore_2022,FALSE,9,19,2002,2021,20,1,2,6,TRUE
+moore_2022_Rogers Lake,moore_2022,FALSE,14,19,2002,2021,20,1,2,14,TRUE
+moore_2022_Wild Bill - Dispersed Quadrats,moore_2022,FALSE,9,15,2006,2021,16,1,2,9,TRUE
+moore_2022_Wild Bill - Kendrick Panel,moore_2022,FALSE,4,14,2006,2021,16,1,2,4,TRUE
+moore_2022_Wild Bill - Willaha,moore_2022,FALSE,4,5,2006,2021,16,2.5,9,4,TRUE
+mushet_2017_Cottonwood Lake Study Area,mushet_2017,FALSE,16,22,1993,2015,23,1,2,14,TRUE
+mushet_2018_Cottonwood Lake Study Area,mushet_2018,FALSE,16,24,1997,2021,25,1,2,13.5,TRUE
+muthukrishnan_2019_Becker,muthukrishnan_2019,FALSE,4,2,2003,2012,10,9,9,4.5,FALSE
+muthukrishnan_2019_Otter Tail,muthukrishnan_2019,FALSE,4,2,2003,2012,10,9,9,5,FALSE
+opedal_2020_Finnish Archipelago,opedal_2020,TRUE,471,2,,,,,,,TRUE
+price_2017_Illinois,price_2017,FALSE,48,4,2000,2015,16,5,5,48,FALSE
+pyle_2017_Hawaii archipelago,pyle_2017,TRUE,6,2,,,,,,,TRUE
+quimbayo_2022_arvoredo_island,quimbayo_2022,FALSE,10,2,2008,2019,12,11,11,10,FALSE
+quimbayo_2022_deserta_island,quimbayo_2022,FALSE,24,6,2007,2022,16,2,7,17,FALSE
+quimbayo_2022_xavier_island,quimbayo_2022,FALSE,12,7,2010,2022,13,2,4,11,FALSE
+reed_2022_fish_Santa Barbara Channel,reed_2022_fish,FALSE,33,22,2000,2021,22,1,1,39,TRUE
+reed_2022_macroalgae_Santa Barbara Channel,reed_2022_macroalgae,FALSE,34,22,2000,2021,22,1,1,40.5,TRUE
+reed_2022_mobile_invertebrates_Santa Barbara Channel,reed_2022_mobile_invertebrates,FALSE,33,22,2000,2021,22,1,1,40,TRUE
+reed_2022_sessile_invertebrates_Santa Barbara Channel,reed_2022_sessile_invertebrates,FALSE,34,22,2000,2021,22,1,1,41.5,TRUE
+rennie_2017_butterflies_T01,rennie_2017_butterflies,FALSE,11,14,1993,2011,19,1,4,12,FALSE
+rennie_2017_butterflies_T02,rennie_2017_butterflies,FALSE,14,9,1996,2011,16,1.5,4,13,FALSE
+rennie_2017_butterflies_T03,rennie_2017_butterflies,FALSE,9,10,1994,2011,18,1,5,10,FALSE
+rennie_2017_butterflies_T04,rennie_2017_butterflies,FALSE,7,9,2003,2012,10,1,2,7,FALSE
+rennie_2017_butterflies_T05,rennie_2017_butterflies,FALSE,15,17,1993,2011,19,1,2,15,FALSE
+rennie_2017_butterflies_T06,rennie_2017_butterflies,FALSE,12,14,1993,2010,18,1,2,12,FALSE
+rennie_2017_butterflies_T07,rennie_2017_butterflies,FALSE,6,8,1997,2009,13,1,4,6,FALSE
+rennie_2017_butterflies_T08,rennie_2017_butterflies,FALSE,13,17,1994,2011,18,1,2,13,FALSE
+rennie_2017_butterflies_T09,rennie_2017_butterflies,FALSE,4,6,2003,2015,13,2,5,4,FALSE
+rennie_2017_butterflies_T10,rennie_2017_butterflies,FALSE,15,18,1994,2012,19,1,2,15,FALSE
+rennie_2017_carabids_T01,rennie_2017_carabids,FALSE,19,16,1993,2009,17,1,2,30,FALSE
+rennie_2017_carabids_T02,rennie_2017_carabids,FALSE,22,19,1994,2012,19,1,1,27,FALSE
+rennie_2017_carabids_T03,rennie_2017_carabids,FALSE,30,23,1993,2015,23,1,1,30,FALSE
+rennie_2017_carabids_T04,rennie_2017_carabids,FALSE,7,17,1993,2015,23,1,2,7,FALSE
+rennie_2017_carabids_T05,rennie_2017_carabids,FALSE,28,21,1994,2015,22,1,2,29,FALSE
+rennie_2017_carabids_T06,rennie_2017_carabids,FALSE,30,16,1993,2009,17,1,2,30,FALSE
+rennie_2017_carabids_T07,rennie_2017_carabids,FALSE,16,19,1994,2012,19,1,1,27,FALSE
+rennie_2017_carabids_T08,rennie_2017_carabids,FALSE,22,22,1993,2014,22,1,1,28,FALSE
+rennie_2017_carabids_T09,rennie_2017_carabids,FALSE,28,21,1994,2014,21,1,1,30,FALSE
+rennie_2017_carabids_T10,rennie_2017_carabids,FALSE,22,19,1994,2013,20,1,2,29,FALSE
+rennie_2017_carabids_T11,rennie_2017_carabids,FALSE,26,15,1999,2013,15,1,1,27,FALSE
+rennie_2017_carabids_T12,rennie_2017_carabids,FALSE,23,10,1999,2008,10,1,1,18.5,FALSE
+rennie_2017_coarsegrain_T01,rennie_2017_coarsegrain,FALSE,1100,4,1993,2011,19,8,9,1132.5,FALSE
+rennie_2017_coarsegrain_T02,rennie_2017_coarsegrain,FALSE,1297,3,1994,2011,18,8.5,9,1299,FALSE
+rennie_2017_coarsegrain_T04,rennie_2017_coarsegrain,FALSE,1054,4,1993,2011,19,8,9,1116,FALSE
+rennie_2017_coarsegrain_T05,rennie_2017_coarsegrain,FALSE,819,4,1993,2011,19,8,9,872.5,FALSE
+rennie_2017_coarsegrain_T07,rennie_2017_coarsegrain,FALSE,1266,4,1993,2011,19,8,9,1266.5,FALSE
+rennie_2017_coarsegrain_T08,rennie_2017_coarsegrain,FALSE,1075,4,1993,2011,19,8,9,1103,FALSE
+rennie_2017_coarsegrain_T09,rennie_2017_coarsegrain,FALSE,901,4,1994,2011,18,8,8,879.5,FALSE
+rennie_2017_coarsegrain_T10,rennie_2017_coarsegrain,FALSE,722,4,1994,2012,19,8,8,573.5,FALSE
+rennie_2017_coarsegrain_T11,rennie_2017_coarsegrain,FALSE,858,3,1999,2010,12,5.5,10,858,FALSE
+rennie_2017_coarsegrain_T12,rennie_2017_coarsegrain,FALSE,673,3,1998,2011,14,6.5,9,673,FALSE
+rennie_2017_finegrain_T01,rennie_2017_finegrain,FALSE,120,16,1994,2012,19,1,2,120,FALSE
+rennie_2017_finegrain_T02,rennie_2017_finegrain,FALSE,136,16,1996,2014,19,1,3,140,FALSE
+rennie_2017_finegrain_T03,rennie_2017_finegrain,FALSE,145,17,1996,2015,20,1,2,119,FALSE
+rennie_2017_finegrain_T04,rennie_2017_finegrain,FALSE,240,19,1996,2015,20,1,2,240,FALSE
+rennie_2017_finegrain_T05,rennie_2017_finegrain,FALSE,100,15,1994,2014,21,1,3,110,FALSE
+rennie_2017_finegrain_T06,rennie_2017_finegrain,FALSE,60,8,1997,2014,18,1,6,73.5,FALSE
+rennie_2017_finegrain_T07,rennie_2017_finegrain,FALSE,180,18,1996,2014,19,1,2,110,FALSE
+rennie_2017_finegrain_T08,rennie_2017_finegrain,FALSE,99,19,1994,2015,22,1,3,140,FALSE
+rennie_2017_finegrain_T09,rennie_2017_finegrain,FALSE,348,12,1996,2014,19,1,3,272,FALSE
+rennie_2017_finegrain_T10,rennie_2017_finegrain,FALSE,248,10,1996,2011,16,1,5,263.5,FALSE
+rennie_2017_finegrain_T11,rennie_2017_finegrain,FALSE,140,11,1999,2012,14,1,3,140,FALSE
+rennie_2017_finegrain_T12,rennie_2017_finegrain,FALSE,89,7,2002,2014,13,2,3,139,FALSE
+rennie_2017_moths_England,rennie_2017_moths,FALSE,9,23,1993,2015,23,1,1,9,TRUE
+rennie_2017_woodland_T08,rennie_2017_woodland,FALSE,246,8,1993,2012,20,3,4,269,FALSE
+rennie_2017_woodland_T09,rennie_2017_woodland,FALSE,171,8,1994,2014,21,3,3,212.5,FALSE
+rosenblad_2016a_global,rosenblad_2016a,TRUE,11,2,,,,,,,FALSE
+rosenblad_2016b_global,rosenblad_2016b,TRUE,20,2,,,,,,,TRUE
+russell-smith_2017_shrubs_Kakadu,russell-smith_2017_shrubs,FALSE,38,11,1994,2014,21,1,4,46,TRUE
+russell-smith_2017_shrubs_Litchfield,russell-smith_2017_shrubs,FALSE,19,7,1995,2016,22,4.5,5,36,TRUE
+russell-smith_2017_shrubs_Nitmiluk,russell-smith_2017_shrubs,FALSE,33,6,1995,2015,21,5,5,43.5,TRUE
+russell-smith_2017_trees_Kakadu,russell-smith_2017_trees,FALSE,38,11,1994,2014,21,1,4,46,TRUE
+russell-smith_2017_trees_Litchfield,russell-smith_2017_trees,FALSE,21,7,1995,2016,22,4.5,5,35,TRUE
+russell-smith_2017_trees_Nitmiluk,russell-smith_2017_trees,FALSE,32,6,1995,2015,21,5,5,43,TRUE
+santana_2017_SPA Castro Verde High-intensity,santana_2017,FALSE,24,6,1995,2012,18,1,13,25,FALSE
+santana_2017_SPA Castro Verde Low-intensity,santana_2017,FALSE,43,6,1995,2012,18,1,13,42.5,FALSE
+sciberras_2012_Comino,sciberras_2012,TRUE,6,2,,,,,,,TRUE
+sciberras_2012_Gozo,sciberras_2012,TRUE,4,2,,,,,,,TRUE
+seipel_2022_AUN,seipel_2022,FALSE,84,3,2007,2017,11,5,5,84,TRUE
+seipel_2022_CHE,seipel_2022,FALSE,64,3,2007,2017,11,5,5,64,TRUE
+seipel_2022_CLC,seipel_2022,FALSE,58,3,2007,2017,11,5,5,58,TRUE
+seipel_2022_CLS,seipel_2022,FALSE,174,3,2007,2017,11,5,5,174,TRUE
+seipel_2022_ESP,seipel_2022,FALSE,103,2,2008,2018,11,10,10,103,TRUE
+seipel_2022_MTN,seipel_2022,FALSE,105,3,2007,2017,11,5,5,105,TRUE
+sonnier_2022_Buck Island Ranch,sonnier_2022,FALSE,40,12,2006,2020,15,1,2,40,FALSE
+"sperandii_2020_Coastal dunes, Italy",sperandii_2020,FALSE,256,2,2007,2017,11,10,10,256,FALSE
+starko_2019_Barkley Sound,starko_2019,FALSE,47,4,1993,2018,26,2,22,47.5,TRUE
+su_2021_Afrotropical,su_2021,TRUE,202,2,,,,,,,TRUE
+su_2021_Australian,su_2021,TRUE,534,2,,,,,,,TRUE
+su_2021_Nearctic,su_2021,TRUE,241,2,,,,,,,TRUE
+su_2021_Neotropical,su_2021,TRUE,375,2,,,,,,,TRUE
+su_2021_Oriental,su_2021,TRUE,336,2,,,,,,,TRUE
+su_2021_Palearctic,su_2021,TRUE,768,2,,,,,,,TRUE
+swenson_2020_SEFDP,swenson_2020,FALSE,359,3,1976,2007,32,15.5,20,364,FALSE
+"szydlowski_2022_macrophytes_Vilas County, Wisconsin",szydlowski_2022_macrophytes,FALSE,7,4,1987,2020,34,9,15,8,FALSE
+"szydlowski_2022_snails_Vilas County, Wisconsin",szydlowski_2022_snails,FALSE,7,2,2011,2020,10,9,9,7,TRUE
+"tanner_2022_North Crest, Heron Island",tanner_2022,FALSE,5,28,1963,2012,50,1,6,5,TRUE
+thorn_2022_Bavaria,thorn_2022,TRUE,198,2,,,,,,,FALSE
+tirvengadum_1985_Mascarene,tirvengadum_1985,TRUE,4,2,,,,,,,TRUE
+valtonen_2018_Hungary,valtonen_2018,FALSE,7,38,1962,2009,48,1,6,6,FALSE
+van-cleve_2021_Bonanza Creek LTER,van-cleve_2021,FALSE,24,10,1989,2018,30,4,5,17.5,FALSE
+vernon_2013_Hawaii Archipelago,vernon_2013,TRUE,8,2,,,,,,,TRUE
+vojik_2018_Klinec forest,vojik_2018,FALSE,29,2,1957,2015,59,58,58,29,FALSE
+wahren_2016_PV_OUT_G,wahren_2016,FALSE,43,12,1947,2013,67,5,13,43.5,FALSE
+wardle_2014_mammals_Simpson Desert,wardle_2014_mammals,FALSE,13,8,1999,2017,19,1,6,9.5,FALSE
+wardle_2014_plants_Simpson Desert,wardle_2014_plants,FALSE,21,25,1993,2018,26,1,2,20,FALSE
+wardle_2014_reptile_Simpson Desert,wardle_2014_reptile,FALSE,10,17,1994,2018,25,1,4,9,FALSE
+warren_2022_ESCA,warren_2022,FALSE,21,21,2000,2020,21,1,1,37,TRUE
+warren_2022_NDV,warren_2022,FALSE,5,11,2004,2016,13,1,3,5,TRUE
+warren_2022_riparian,warren_2022,FALSE,11,15,2001,2016,16,1,2,11,TRUE
+werner_2014_ES George Reserve,werner_2014,FALSE,26,15,1996,2010,15,1,1,31,FALSE
+wiemers_2019_Europe,wiemers_2019,TRUE,45,2,,,,,,,TRUE
+wiles_2005a_Micronesia,wiles_2005a,TRUE,9,2,,,,,,,TRUE
+wiles_2005b_Micronesia,wiles_2005b,TRUE,7,2,,,,,,,TRUE
+wright_2021_desert grassland,wright_2021,FALSE,5,16,2002,2019,18,1,3,5,FALSE
+wright_2021_desert shrubland,wright_2021,FALSE,5,15,2002,2019,18,1,3,5,FALSE
+wright_2021_plain grasslands,wright_2021,FALSE,5,16,2002,2019,18,1,3,5,FALSE

@@ -1,0 +1,13 @@
+q,class,feature,regions_informative,regions
+2,mixed,temperature,6,27
+2,mixed,precipitation,6,21
+2,spatial,temperature,9,27
+2,spatial,precipitation,7,21
+2,temporal,temperature,4,27
+2,temporal,precipitation,1,21
+4,mixed,temperature,9,27
+4,mixed,precipitation,8,21
+4,spatial,temperature,11,27
+4,spatial,precipitation,9,21
+4,temporal,temperature,9,27
+4,temporal,precipitation,7,21

@@ -1,0 +1,961 @@
+regional_level,q,adjust,class,weighting,method,model,component,feature,importance,skill,rank
+alston_2021c_CENTRAL,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0103139610029548,-0.0231518047398021,1
+alston_2021c_CENTRAL,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0128378437368473,-0.0231518047398021,2
+alston_2021c_CENTRAL,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0084605301406615,-0.0171497072963454,1
+alston_2021c_CENTRAL,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00868917715568385,-0.0171497072963454,2
+alston_2021c_CENTRAL,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0225294294848976,-0.0452114394604539,1
+alston_2021c_CENTRAL,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0226820099755564,-0.0452114394604539,2
+alston_2021c_CENTRAL,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.020796623707462,-0.0400573574423995,2
+alston_2021c_CENTRAL,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0192607337349374,-0.0400573574423995,1
+alston_2021c_CENTRAL,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00735282974853813,-0.0224479092025922,1
+alston_2021c_CENTRAL,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0150950794540541,-0.0224479092025922,2
+alston_2021c_CENTRAL,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00672856008582923,-0.0175440894269387,1
+alston_2021c_CENTRAL,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0108155293411095,-0.0175440894269387,2
+alston_2021c_CENTRAL,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00206405326563175,-0.0206662391959689,1
+alston_2021c_CENTRAL,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0227302924616006,-0.0206662391959689,2
+alston_2021c_CENTRAL,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.000315393813079434,-0.0166634886204855,1
+alston_2021c_CENTRAL,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0169788824335649,-0.0166634886204855,2
+alston_2021c_CENTRAL,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0351323744233021,-0.0607747644053485,2
+alston_2021c_CENTRAL,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0256423899820464,-0.0607747644053485,1
+alston_2021c_CENTRAL,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0323938181593068,-0.0558009974930529,2
+alston_2021c_CENTRAL,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0234071793337461,-0.0558009974930529,1
+alston_2021c_CENTRAL,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.000162896195297524,4.6460944290061e-05,1
+alston_2021c_CENTRAL,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.000116435251007463,4.6460944290061e-05,2
+alston_2021c_CENTRAL,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.000577843507628406,0.000294666341024041,1
+alston_2021c_CENTRAL,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.000283177166604365,0.000294666341024041,2
+alston_2021c_CENTRAL,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00190328766258807,-0.00208656184247413,1
+alston_2021c_CENTRAL,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0039898495050622,-0.00208656184247413,2
+alston_2021c_CENTRAL,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.000838255995843251,-0.0023311594860731,1
+alston_2021c_CENTRAL,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00149290349022985,-0.0023311594860731,2
+alston_2021c_CENTRAL,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.000274466705770082,0.000139664740295697,1
+alston_2021c_CENTRAL,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.000134801965474385,0.000139664740295697,2
+alston_2021c_CENTRAL,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.000655275022082402,0.000338577950161234,1
+alston_2021c_CENTRAL,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.000316697071921168,0.000338577950161234,2
+alston_2021c_CENTRAL,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00950581357147662,0.011710307015469,1
+alston_2021c_CENTRAL,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00220449344399243,0.011710307015469,2
+alston_2021c_CENTRAL,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00629213816689661,0.0066599299716279,1
+alston_2021c_CENTRAL,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.000367791804731288,0.0066599299716279,2
+alston_2021c_CENTRAL,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.00144326572565395,-0.00344428044917411,1
+alston_2021c_CENTRAL,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00488754617482806,-0.00344428044917411,2
+alston_2021c_CENTRAL,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.00172269415945348,-0.00338967597314355,2
+alston_2021c_CENTRAL,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00166698181369007,-0.00338967597314355,1
+alston_2021c_NORTH,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00325377794388526,0.0046579225823784,1
+alston_2021c_NORTH,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00140414463849314,0.0046579225823784,2
+alston_2021c_NORTH,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00352609486874472,0.00399609537395407,1
+alston_2021c_NORTH,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.000470000505209345,0.00399609537395407,2
+alston_2021c_NORTH,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00157297512421484,-0.0045661923235496,1
+alston_2021c_NORTH,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00613916744776444,-0.0045661923235496,2
+alston_2021c_NORTH,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00154414388686952,-0.00564252421674505,1
+alston_2021c_NORTH,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00718666810361457,-0.00564252421674505,2
+alston_2021c_NORTH,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00312204934614385,0.00125951008263903,1
+alston_2021c_NORTH,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00186253926350483,0.00125951008263903,2
+alston_2021c_NORTH,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00314989828352052,0.000565603583714713,1
+alston_2021c_NORTH,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00258429469980581,0.000565603583714713,2
+alston_2021c_NORTH,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00337076159300487,-0.00511058103944007,1
+alston_2021c_NORTH,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00848134263244493,-0.00511058103944007,2
+alston_2021c_NORTH,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00287903067068634,-0.00613952649854022,1
+alston_2021c_NORTH,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00901855716922656,-0.00613952649854022,2
+alston_2021c_NORTH,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.000655507062300997,-0.00885342924187693,1
+alston_2021c_NORTH,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00819792217957593,-0.00885342924187693,2
+alston_2021c_NORTH,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.000466116090988455,-0.0102198568720833,1
+alston_2021c_NORTH,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00975374078109481,-0.0102198568720833,2
+alston_2021c_NORTH,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00600400093682801,0.00877685118004079,1
+alston_2021c_NORTH,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00277285024321278,0.00877685118004079,2
+alston_2021c_NORTH,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00680470681799178,0.0106073668532469,1
+alston_2021c_NORTH,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00380266003525515,0.0106073668532469,2
+alston_2021c_NORTH,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00187774766889248,-0.00329605530933041,2
+alston_2021c_NORTH,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00141830764043793,-0.00329605530933041,1
+alston_2021c_NORTH,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00397654635174571,0.00529949095353965,1
+alston_2021c_NORTH,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00132294460179394,0.00529949095353965,2
+alston_2021c_NORTH,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00605115374590098,0.0088297158889471,1
+alston_2021c_NORTH,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00277856214304612,0.0088297158889471,2
+alston_2021c_NORTH,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00678881162007211,0.0105352320819746,1
+alston_2021c_NORTH,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00374642046190249,0.0105352320819746,2
+alston_2021c_NORTH,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00754789824546631,0.0101585256560371,1
+alston_2021c_NORTH,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00261062741057083,0.0101585256560371,2
+alston_2021c_NORTH,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00555213506018032,0.00641298452759276,1
+alston_2021c_NORTH,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.000860849467412439,0.00641298452759276,2
+alston_2021c_NORTH,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0209810785262224,-0.0312823743020663,2
+alston_2021c_NORTH,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0103012957758438,-0.0312823743020663,1
+alston_2021c_NORTH,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.00186821068992871,0.00262913009725363,1
+alston_2021c_NORTH,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.000760919407324923,0.00262913009725363,2
+alston_2021c_SOUTH,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0181770279118556,-0.0316641770536465,1
+alston_2021c_SOUTH,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0498412049655022,-0.0316641770536465,2
+alston_2021c_SOUTH,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.017336445331163,-0.0332073471932828,1
+alston_2021c_SOUTH,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0505437925244458,-0.0332073471932828,2
+alston_2021c_SOUTH,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.024737493204791,-0.0291133226222027,1
+alston_2021c_SOUTH,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0538508158269936,-0.0291133226222027,2
+alston_2021c_SOUTH,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0234130503236645,-0.0282332617499321,1
+alston_2021c_SOUTH,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0516463120735967,-0.0282332617499321,2
+alston_2021c_SOUTH,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.018252974078952,-0.0149966613711989,1
+alston_2021c_SOUTH,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0332496354501509,-0.0149966613711989,2
+alston_2021c_SOUTH,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0168561507966815,-0.0169567107009909,1
+alston_2021c_SOUTH,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0338128614976724,-0.0169567107009909,2
+alston_2021c_SOUTH,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0184257413442592,0.0124771689783266,1
+alston_2021c_SOUTH,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00594857236593255,0.0124771689783266,2
+alston_2021c_SOUTH,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.01568366140125,0.00948882196824419,1
+alston_2021c_SOUTH,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00619483943300581,0.00948882196824419,2
+alston_2021c_SOUTH,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0307531288854158,-0.049939645675025,1
+alston_2021c_SOUTH,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0806927745604408,-0.049939645675025,2
+alston_2021c_SOUTH,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0299778655122391,-0.0460639107007075,1
+alston_2021c_SOUTH,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0760417762129466,-0.0460639107007075,2
+alston_2021c_SOUTH,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00118960216719977,-0.0145261679478772,1
+alston_2021c_SOUTH,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0133365657806774,-0.0145261679478772,2
+alston_2021c_SOUTH,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00162376228503147,-0.0121868166381596,1
+alston_2021c_SOUTH,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0105630543531281,-0.0121868166381596,2
+alston_2021c_SOUTH,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0421297479385803,-0.0050105189159797,1
+alston_2021c_SOUTH,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.04714026685456,-0.0050105189159797,2
+alston_2021c_SOUTH,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0359360317053536,0.0041093012883564,1
+alston_2021c_SOUTH,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0318267304169972,0.0041093012883564,2
+alston_2021c_SOUTH,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.000788043144699824,-0.0134822872958538,1
+alston_2021c_SOUTH,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0126942441511539,-0.0134822872958538,2
+alston_2021c_SOUTH,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0012006001697763,-0.0112347076037191,1
+alston_2021c_SOUTH,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0100341074339428,-0.0112347076037191,2
+alston_2021c_SOUTH,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0111604623065801,0.011864572327848,1
+alston_2021c_SOUTH,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.000704110021267856,0.011864572327848,2
+alston_2021c_SOUTH,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0105426585263091,0.0110073570059193,1
+alston_2021c_SOUTH,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.000464698479610115,0.0110073570059193,2
+alston_2021c_SOUTH,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0586418738666225,-0.00819147781676177,1
+alston_2021c_SOUTH,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0668333516833843,-0.00819147781676177,2
+alston_2021c_SOUTH,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0507220264962799,0.00517702769949902,1
+alston_2021c_SOUTH,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0455449987967809,0.00517702769949902,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.221338867209899,0.213430384899921,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00790848230997843,0.213430384899921,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.21266774710967,0.202678798190395,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00998894891927521,0.202678798190395,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.181763245852492,0.174168998000014,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00759424785247781,0.174168998000014,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.177320879305963,0.169146792200805,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00817408710515721,0.169146792200805,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.215380393982046,0.207658243893084,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00772215008896166,0.207658243893084,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.207629882099874,0.19808960665276,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00954027544711361,0.19808960665276,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0679378340069313,0.0557061653329212,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0122316686740102,0.0557061653329212,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0639358533274707,0.0539760931345884,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00995976019288225,0.0539760931345884,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.192772991145521,0.187825627453463,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00494736369205773,0.187825627453463,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.192918028573142,0.187743140711056,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00517488786208642,0.187743140711056,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.201049257386313,0.202886621589582,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00183736420326908,0.202886621589582,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.196666608460283,0.199131722489408,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00246511402912458,0.199131722489408,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.187753871577513,0.194205383740741,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0064515121632277,0.194205383740741,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.178627845921319,0.185788249497436,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00716040357611669,0.185788249497436,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.201025574472352,0.202872431685201,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00184685721284883,0.202872431685201,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.19663695469689,0.199111962911357,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00247500821446761,0.199111962911357,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.198371747646908,0.197282908238025,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00108883940888382,0.197282908238025,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.186396192045005,0.185622282254177,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.000773909790828253,0.185622282254177,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.164239024772977,0.181323178322965,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.017084153549988,0.181323178322965,2
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.151375668044059,0.169413856159346,1
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0180381881152865,0.169413856159346,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0365756992990043,-0.0451831523901958,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00860745309119143,-0.0451831523901958,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0712014425139564,-0.0670394475860536,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00416199492790281,-0.0670394475860536,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0298051543207905,-0.0366060992536785,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00680094493288802,-0.0366060992536785,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.068055840429301,-0.0574399423108831,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0106158981184178,-0.0574399423108831,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0356874420622474,-0.0447896852886749,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0091022432264275,-0.0447896852886749,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0710194008474984,-0.0667300528305646,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00428934801693387,-0.0667300528305646,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0088782199937919,0.0521412600934579,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0610194800872498,0.0521412600934579,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0367214852040363,0.0629914108242414,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0997128960282777,0.0629914108242414,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0382572449053586,-0.100519566111552,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.062262321206193,-0.100519566111552,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0879202078894281,-0.13725748159876,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0493372737093314,-0.13725748159876,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.109120399846879,-0.156308731182499,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0471883313356198,-0.156308731182499,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.103141556787838,-0.186058247785077,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.082916690997239,-0.186058247785077,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0724670249378379,-0.0842570485818139,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0117900236439761,-0.0842570485818139,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.107822817545775,-0.155302485359843,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0474796678140686,-0.155302485359843,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.109103425881573,-0.156276560515068,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.047173134633495,-0.156276560515068,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.103147033208724,-0.186052954904957,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0829059216962337,-0.186052954904957,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00129151219046536,0.0670125478922729,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0683040600827382,0.0670125478922729,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0844474817745433,-0.0230419593019926,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0614055224725507,-0.0230419593019926,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0897798512815383,-0.126624781738766,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0368449304572279,-0.126624781738766,1
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.13235093000307,-0.21536967328058,2
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0830187432775107,-0.21536967328058,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00496636269000378,0.0187235097681348,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0236898724581385,0.0187235097681348,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0145283577971692,0.00558248951879981,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.020110847315969,0.00558248951879981,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00875465346523718,-0.00436652494535861,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00438812851987858,-0.00436652494535861,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0119958165403788,0.00235257841964864,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0143483949600275,0.00235257841964864,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0059511679309513,0.0137932209391294,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0197443888700807,0.0137932209391294,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0144289702240034,0.00403357297031159,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.018462543194315,0.00403357297031159,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00370794301289923,0.0201843504447911,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0164764074318918,0.0201843504447911,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00714933114133087,0.0500619666839216,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0429126355425907,0.0500619666839216,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0323000335088832,-0.0715008885423185,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0392008550334353,-0.0715008885423185,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0382072483530702,-0.0759616226550455,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0377543743019753,-0.0759616226550455,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0169245692395125,-0.00875740832971861,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00816716090979386,-0.00875740832971861,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00765750268116977,0.0241105538537818,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.016453051172612,0.0241105538537818,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0134696701282552,-0.00874848561018049,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00472118451807468,-0.00874848561018049,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.000416814453317038,0.00966630959493342,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00924949514161638,0.00966630959493342,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0169349730549431,-0.00878348112726091,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00815149192768222,-0.00878348112726091,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00763987296935154,0.0240790125845948,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0164391396152432,0.0240790125845948,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0185934217060776,0.0519545570161002,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0333611353100226,0.0519545570161002,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0256197420768137,0.0514210051167662,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0258012630399525,0.0514210051167662,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0654379449337523,-0.112493469466229,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0470555245324769,-0.112493469466229,1
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0523505154357049,-0.0799626582326256,2
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0276121427969207,-0.0799626582326256,1
+cumming_2023_Great Barrier Reef,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00496271886975896,-0.00496271886975896,1
+cumming_2023_Great Barrier Reef,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00767439540026949,0.00767439540026949,1
+cumming_2023_Great Barrier Reef,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00531080133415474,-0.00531080133415474,1
+cumming_2023_Great Barrier Reef,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00227431971677228,0.00227431971677228,1
+cumming_2023_Great Barrier Reef,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00436571258892604,-0.00436571258892604,1
+cumming_2023_Great Barrier Reef,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00650034820466738,0.00650034820466738,1
+cumming_2023_Great Barrier Reef,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00022862333186624,-0.00022862333186624,1
+cumming_2023_Great Barrier Reef,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00201097138567397,-0.00201097138567397,1
+cumming_2023_Great Barrier Reef,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0210159204393903,-0.0210159204393903,1
+cumming_2023_Great Barrier Reef,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.00223416110180308,-0.00223416110180308,1
+cumming_2023_Great Barrier Reef,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.056305226878401,-0.056305226878401,1
+cumming_2023_Great Barrier Reef,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0711258715722594,-0.0711258715722594,1
+cumming_2023_Great Barrier Reef,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.188798976550633,-0.188798976550633,1
+cumming_2023_Great Barrier Reef,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.220277128463154,-0.220277128463154,1
+cumming_2023_Great Barrier Reef,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0572461620988638,-0.0572461620988638,1
+cumming_2023_Great Barrier Reef,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0723303078316229,-0.0723303078316229,1
+cumming_2023_Great Barrier Reef,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.497286425480951,-0.497286425480951,1
+cumming_2023_Great Barrier Reef,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.635336914574946,-0.635336914574946,1
+cumming_2023_Great Barrier Reef,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0805009594410122,-0.0805009594410122,1
+cumming_2023_Great Barrier Reef,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0470908040797062,-0.0470908040797062,1
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.034101992249097,-0.0401443674583837,1
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0742463597074807,-0.0401443674583837,2
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.008839219761968,0.0123640130804847,1
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00352479331851674,0.0123640130804847,2
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0250589615631883,-0.067380510162969,1
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0423215485997807,-0.067380510162969,2
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0257601957284745,-0.0296923678946979,2
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00393217216622332,-0.0296923678946979,1
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00109952198979024,-0.0537327573970214,1
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0548322793868117,-0.0537327573970214,2
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00999606219603677,-0.0105480999509444,2
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.000552037754907642,-0.0105480999509444,1
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0291977162167385,-0.0431142432553047,2
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0139165270385662,-0.0431142432553047,1
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0117589275844169,-0.0179315759714349,2
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00617264838701803,-0.0179315759714349,1
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0589893369306421,-0.0991322355811699,2
+dugan_2021a_Santa Barbara Coastal LTER,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0401428986505278,-0.0991322355811699,1
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0533205266097241,-0.0601257792283072,2
+dugan_2021a_Santa Barbara Coastal LTER,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00680525261858311,-0.0601257792283072,1
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0462991730703408,0.0787218385522994,1
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0324226654819586,0.0787218385522994,2
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0389573114489654,0.0649585595123783,1
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0260012480634129,0.0649585595123783,2
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0459158439956076,0.0945873334699996,2
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.048671489474392,0.0945873334699996,1
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0358310388040421,0.0762498169247637,2
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0404187781207216,0.0762498169247637,1
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0470372540355173,0.079966339057195,1
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0329290850216777,0.079966339057195,2
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0395885904492333,0.0660386402559459,1
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0264500498067126,0.0660386402559459,2
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.131533022098528,0.220976091399873,1
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0894430693013451,0.220976091399873,2
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.115843629541552,0.193987825656985,1
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0781441961154327,0.193987825656985,2
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0601647668477907,-0.0527178409549296,2
+dugan_2021a_Santa Barbara Coastal LTER,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.00744692589286111,-0.0527178409549296,1
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0655687144705135,-0.0635426887731749,2
+dugan_2021a_Santa Barbara Coastal LTER,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.00202602569733856,-0.0635426887731749,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00134743932695242,0.00401083912113587,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00266339979418345,0.00401083912113587,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00587481189770184,1.12727919260314e-05,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00588608468962787,1.12727919260314e-05,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00434676874513612,-0.0027800349175493,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00156673382758682,-0.0027800349175493,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0143746294459393,-0.0153252158676092,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.000950586421669897,-0.0153252158676092,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.000191278798216676,0.00250937697992015,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00270065577813683,0.00250937697992015,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00892158498466633,-0.00321100065381796,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00571058433084837,-0.00321100065381796,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00245490507775775,0.000126658525224643,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0025815636029824,0.000126658525224643,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0159778094333772,-0.0080130017174942,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00796480771588298,-0.0080130017174942,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0150338410513805,-0.016457085079935,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00142324402855454,-0.016457085079935,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0252847534013511,-0.0514582755933593,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0261735221920082,-0.0514582755933593,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0192184336020883,-0.0624292363686869,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0432108027665986,-0.0624292363686869,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0216434534867412,-0.0640535703444087,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0424101168576675,-0.0640535703444087,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0163855307897766,-0.0567520834404223,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0403665526506457,-0.0567520834404223,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0164227407479459,-0.0526065471699067,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0361838064219607,-0.0526065471699067,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.019093379457122,-0.0622627611525377,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0431693816954157,-0.0622627611525377,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0215668008607225,-0.0640543843260848,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0424875834653623,-0.0640543843260848,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0190503138608545,-0.0674602420288728,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0484099281680183,-0.0674602420288728,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0230915560843202,-0.0787405862813413,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0556490301970211,-0.0787405862813413,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0619128395528342,-0.251999825085579,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.190086985532745,-0.251999825085579,2
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0246921503923901,-0.107826976267073,1
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0831348258746824,-0.107826976267073,2
+jacinto_2022_Lower Putah Creek,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0163236973487234,-0.0354882739886149,1
+jacinto_2022_Lower Putah Creek,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0191645766398915,-0.0354882739886149,2
+jacinto_2022_Lower Putah Creek,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0134461634219276,-0.0298925543898283,1
+jacinto_2022_Lower Putah Creek,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0164463909679007,-0.0298925543898283,2
+jacinto_2022_Lower Putah Creek,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0243842286522551,-0.0451822048148269,2
+jacinto_2022_Lower Putah Creek,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0207979761625718,-0.0451822048148269,1
+jacinto_2022_Lower Putah Creek,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0309491120795984,-0.0540169888169666,2
+jacinto_2022_Lower Putah Creek,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0230678767373682,-0.0540169888169666,1
+jacinto_2022_Lower Putah Creek,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0199315231630531,-0.0399721543962062,1
+jacinto_2022_Lower Putah Creek,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.020040631233153,-0.0399721543962062,2
+jacinto_2022_Lower Putah Creek,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0204635086132212,-0.0392579496034216,2
+jacinto_2022_Lower Putah Creek,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0187944409902003,-0.0392579496034216,1
+jacinto_2022_Lower Putah Creek,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00897000823931282,-0.0228287888936265,1
+jacinto_2022_Lower Putah Creek,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0138587806543137,-0.0228287888936265,2
+jacinto_2022_Lower Putah Creek,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0132615793308101,-0.0359494588898834,1
+jacinto_2022_Lower Putah Creek,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0226878795590734,-0.0359494588898834,2
+jacinto_2022_Lower Putah Creek,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0638186211698054,-0.0989297589505824,2
+jacinto_2022_Lower Putah Creek,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.035111137780777,-0.0989297589505824,1
+jacinto_2022_Lower Putah Creek,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0818035992544968,-0.1156672262239,2
+jacinto_2022_Lower Putah Creek,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0338636269694028,-0.1156672262239,1
+jacinto_2022_Lower Putah Creek,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0107514869280811,-0.0359474037989396,1
+jacinto_2022_Lower Putah Creek,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0251959168708584,-0.0359474037989396,2
+jacinto_2022_Lower Putah Creek,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0130826489259337,-0.0353770484929439,1
+jacinto_2022_Lower Putah Creek,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0222943995670102,-0.0353770484929439,2
+jacinto_2022_Lower Putah Creek,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0540029252604227,-0.0724443190774022,2
+jacinto_2022_Lower Putah Creek,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0184413938169795,-0.0724443190774022,1
+jacinto_2022_Lower Putah Creek,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0596130015103994,-0.0779782322273002,2
+jacinto_2022_Lower Putah Creek,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0183652307169008,-0.0779782322273002,1
+jacinto_2022_Lower Putah Creek,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0109375872974837,-0.0360243892607739,1
+jacinto_2022_Lower Putah Creek,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0250868019632902,-0.0360243892607739,2
+jacinto_2022_Lower Putah Creek,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0132822763634497,-0.0354888141434688,1
+jacinto_2022_Lower Putah Creek,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0222065377800191,-0.0354888141434688,2
+jacinto_2022_Lower Putah Creek,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0788691726335586,-0.155757098090478,2
+jacinto_2022_Lower Putah Creek,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0768879254569195,-0.155757098090478,1
+jacinto_2022_Lower Putah Creek,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0885369689248692,-0.156665824617519,2
+jacinto_2022_Lower Putah Creek,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0681288556926496,-0.156665824617519,1
+jacinto_2022_Lower Putah Creek,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0702893411369479,-0.0454455388824357,2
+jacinto_2022_Lower Putah Creek,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0248438022545122,-0.0454455388824357,1
+jacinto_2022_Lower Putah Creek,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.074996268491466,-0.0544302680170155,2
+jacinto_2022_Lower Putah Creek,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0205660004744505,-0.0544302680170155,1
+moore_2022_Big Fill,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00642827702955162,0.00738036819165633,2
+moore_2022_Big Fill,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.013808645221208,0.00738036819165633,1
+moore_2022_Big Fill,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.014865607850201,-0.0152815151360426,2
+moore_2022_Big Fill,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.000415907285841621,-0.0152815151360426,1
+moore_2022_Big Fill,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0215546218563301,-0.0539594936793759,1
+moore_2022_Big Fill,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0324048718230459,-0.0539594936793759,2
+moore_2022_Big Fill,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00993917205369788,-0.0163650304819007,2
+moore_2022_Big Fill,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00642585842820287,-0.0163650304819007,1
+moore_2022_Big Fill,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0152359887101291,-0.0271958077252956,2
+moore_2022_Big Fill,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0119598190151665,-0.0271958077252956,1
+moore_2022_Big Fill,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0122112899845905,-0.0158273386042933,2
+moore_2022_Big Fill,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00361604861970277,-0.0158273386042933,1
+moore_2022_Big Fill,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0354929265749373,-0.0683598470005769,2
+moore_2022_Big Fill,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0328669204256395,-0.0683598470005769,1
+moore_2022_Big Fill,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.018073970149609,-0.0360281075154039,2
+moore_2022_Big Fill,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0179541373657949,-0.0360281075154039,1
+moore_2022_Big Fill,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0187059350859085,-0.0648879258574273,1
+moore_2022_Big Fill,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0461819907715189,-0.0648879258574273,2
+moore_2022_Big Fill,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.00448089392901729,-0.00726814381419594,2
+moore_2022_Big Fill,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00278724988517864,-0.00726814381419594,1
+moore_2022_Big Fill,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0122798656558164,-0.0171036945903937,2
+moore_2022_Big Fill,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00482382893457733,-0.0171036945903937,1
+moore_2022_Big Fill,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.014554638243285,-0.0170069667667871,2
+moore_2022_Big Fill,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00245232852350219,-0.0170069667667871,1
+moore_2022_Big Fill,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0112555298810542,0.00567009476188252,1
+moore_2022_Big Fill,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00558543511917164,0.00567009476188252,2
+moore_2022_Big Fill,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00480419770973095,-0.000968504542642412,1
+moore_2022_Big Fill,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00577270225237336,-0.000968504542642412,2
+moore_2022_Big Fill,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0118523848867915,-0.0166878225088221,2
+moore_2022_Big Fill,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00483543762203054,-0.0166878225088221,1
+moore_2022_Big Fill,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0141615049011564,-0.0166771767306644,2
+moore_2022_Big Fill,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00251567182950796,-0.0166771767306644,1
+moore_2022_Big Fill,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0325753063839563,-0.0353353960305289,2
+moore_2022_Big Fill,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00276008964657259,-0.0353353960305289,1
+moore_2022_Big Fill,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0474320181873623,-0.0432288831779326,2
+moore_2022_Big Fill,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0042031350094297,-0.0432288831779326,1
+moore_2022_Big Fill,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0201263619156998,0.0140251729552338,1
+moore_2022_Big Fill,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00610118896046608,0.0140251729552338,2
+moore_2022_Big Fill,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0150267015145643,0.00732681241202793,1
+moore_2022_Big Fill,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00769988910253638,0.00732681241202793,2
+moore_2022_Black Springs,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00218017630391465,-0.00604732172295508,1
+moore_2022_Black Springs,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00822749802686973,-0.00604732172295508,2
+moore_2022_Black Springs,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.000681213803838898,-0.00922477046551595,1
+moore_2022_Black Springs,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00854355666167706,-0.00922477046551595,2
+moore_2022_Black Springs,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00299595117262785,-0.0121264608957132,1
+moore_2022_Black Springs,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0151224120683411,-0.0121264608957132,2
+moore_2022_Black Springs,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00350587960639315,-0.0186254653975395,1
+moore_2022_Black Springs,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0221313450039327,-0.0186254653975395,2
+moore_2022_Black Springs,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00165984796352436,-0.0101192721518664,1
+moore_2022_Black Springs,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0117791201153907,-0.0101192721518664,2
+moore_2022_Black Springs,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.000792342060449203,-0.0147069191087035,1
+moore_2022_Black Springs,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0154992611691527,-0.0147069191087035,2
+moore_2022_Black Springs,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.022731632580272,-0.0299446309515403,2
+moore_2022_Black Springs,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00721299837126832,-0.0299446309515403,1
+moore_2022_Black Springs,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0157038766936135,-0.0258439998201456,2
+moore_2022_Black Springs,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0101401231265321,-0.0258439998201456,1
+moore_2022_Black Springs,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0123040983751901,-0.00742678265108232,1
+moore_2022_Black Springs,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0197308810262724,-0.00742678265108232,2
+moore_2022_Black Springs,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0115364147701945,-0.018494691469376,1
+moore_2022_Black Springs,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0300311062395705,-0.018494691469376,2
+moore_2022_Black Springs,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.150143013294215,-0.276616597596155,2
+moore_2022_Black Springs,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.126473584301939,-0.276616597596155,1
+moore_2022_Black Springs,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.104871206937185,-0.19723289318241,2
+moore_2022_Black Springs,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0923616862452249,-0.19723289318241,1
+moore_2022_Black Springs,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.114407980214662,0.175747667157255,1
+moore_2022_Black Springs,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0613396869425937,0.175747667157255,2
+moore_2022_Black Springs,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.123261398047696,0.159484663364169,1
+moore_2022_Black Springs,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0362232653164737,0.159484663364169,2
+moore_2022_Black Springs,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.138626356001637,-0.25583979880326,2
+moore_2022_Black Springs,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.117213442801624,-0.25583979880326,1
+moore_2022_Black Springs,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0963229256400924,-0.183229200354871,2
+moore_2022_Black Springs,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0869062747147791,-0.183229200354871,1
+moore_2022_Black Springs,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.157599557067814,-0.133265981770113,2
+moore_2022_Black Springs,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0243335752977018,-0.133265981770113,1
+moore_2022_Black Springs,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.134253289307474,-0.129601635263393,2
+moore_2022_Black Springs,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00465165404408152,-0.129601635263393,1
+moore_2022_Black Springs,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.140192182657362,0.207319864828533,1
+moore_2022_Black Springs,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0671276821711703,0.207319864828533,2
+moore_2022_Black Springs,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.151697577105674,0.193189660829602,1
+moore_2022_Black Springs,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0414920837239272,0.193189660829602,2
+moore_2022_Fry Park,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0131307572603974,-0.0191220526800513,2
+moore_2022_Fry Park,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00599129541965393,-0.0191220526800513,1
+moore_2022_Fry Park,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0153386195487584,-0.0226144840778399,2
+moore_2022_Fry Park,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00727586452908158,-0.0226144840778399,1
+moore_2022_Fry Park,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00562429623631477,-0.0136378926767744,1
+moore_2022_Fry Park,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00801359644045963,-0.0136378926767744,2
+moore_2022_Fry Park,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00475804751337944,0.00187328388192753,1
+moore_2022_Fry Park,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0028847636314519,0.00187328388192753,2
+moore_2022_Fry Park,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00997578934061594,-0.0165542661361524,2
+moore_2022_Fry Park,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00657847679553647,-0.0165542661361524,1
+moore_2022_Fry Park,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0061474716905302,-0.0110913732334295,2
+moore_2022_Fry Park,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00494390154289925,-0.0110913732334295,1
+moore_2022_Fry Park,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0122019852455453,-0.0103363381368002,2
+moore_2022_Fry Park,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00186564710874504,-0.0103363381368002,1
+moore_2022_Fry Park,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.010230456012888,-0.0081125812295384,2
+moore_2022_Fry Park,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00211787478334957,-0.0081125812295384,1
+moore_2022_Fry Park,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.00342752488507819,-0.012701097143192,1
+moore_2022_Fry Park,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0161286220282702,-0.012701097143192,2
+moore_2022_Fry Park,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.022286564772699,0.0186884311097519,1
+moore_2022_Fry Park,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00359813366294703,0.0186884311097519,2
+moore_2022_Fry Park,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.129754398562464,-0.0521550805675715,2
+moore_2022_Fry Park,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.077599317994893,-0.0521550805675715,1
+moore_2022_Fry Park,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.129502457789351,-0.0510798774113486,2
+moore_2022_Fry Park,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0784225803780024,-0.0510798774113486,1
+moore_2022_Fry Park,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.115763746007391,-0.00745822284437359,1
+moore_2022_Fry Park,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.123221968851765,-0.00745822284437359,2
+moore_2022_Fry Park,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.104134514321032,-0.0192431349332347,1
+moore_2022_Fry Park,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.123377649254267,-0.0192431349332347,2
+moore_2022_Fry Park,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.125840287705977,-0.0513828914216326,2
+moore_2022_Fry Park,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0744573962843441,-0.0513828914216326,1
+moore_2022_Fry Park,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.126132173417971,-0.0505491699579277,2
+moore_2022_Fry Park,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0755830034600434,-0.0505491699579277,1
+moore_2022_Fry Park,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0249709818646898,-0.0148889070414959,2
+moore_2022_Fry Park,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0100820748231939,-0.0148889070414959,1
+moore_2022_Fry Park,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0271252475256724,-0.0111145709619116,2
+moore_2022_Fry Park,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0160106765637608,-0.0111145709619116,1
+moore_2022_Fry Park,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.137659642441585,-0.00402749145286907,1
+moore_2022_Fry Park,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.141687133894454,-0.00402749145286907,2
+moore_2022_Fry Park,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.127124165501369,-0.0169958533203272,1
+moore_2022_Fry Park,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.144120018821696,-0.0169958533203272,2
+moore_2022_Reese Tank,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00656159376986198,0.0653706220344826,2
+moore_2022_Reese Tank,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0719322158043446,0.0653706220344826,1
+moore_2022_Reese Tank,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00951625523531896,0.061789801983642,2
+moore_2022_Reese Tank,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.071306057218961,0.061789801983642,1
+moore_2022_Reese Tank,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.044173088751335,-0.042698903631083,2
+moore_2022_Reese Tank,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00147418512025205,-0.042698903631083,1
+moore_2022_Reese Tank,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0459216113073901,-0.0467477340797993,2
+moore_2022_Reese Tank,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.000826122772409121,-0.0467477340797993,1
+moore_2022_Reese Tank,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0309874547860139,-0.00724966856635834,2
+moore_2022_Reese Tank,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0237377862196556,-0.00724966856635834,1
+moore_2022_Reese Tank,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0328400516250643,-0.00980327803397318,2
+moore_2022_Reese Tank,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0230367735910911,-0.00980327803397318,1
+moore_2022_Reese Tank,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0340411554858114,0.0203364479850429,2
+moore_2022_Reese Tank,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0543776034708543,0.0203364479850429,1
+moore_2022_Reese Tank,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0342602496704443,0.0158520087727334,2
+moore_2022_Reese Tank,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0501122584431777,0.0158520087727334,1
+moore_2022_Reese Tank,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0724152783759782,-0.144618692477357,2
+moore_2022_Reese Tank,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0722034141013785,-0.144618692477357,1
+moore_2022_Reese Tank,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0780843212200494,-0.162000171136241,1
+moore_2022_Reese Tank,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0839158499161917,-0.162000171136241,2
+moore_2022_Reese Tank,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0282290119546219,-0.0186313476027968,2
+moore_2022_Reese Tank,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00959766435182507,-0.0186313476027968,1
+moore_2022_Reese Tank,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00294667980466673,0.0181030614084123,2
+moore_2022_Reese Tank,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0210497412130791,0.0181030614084123,1
+moore_2022_Reese Tank,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.184288553943702,-0.192191051629974,2
+moore_2022_Reese Tank,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00790249768627138,-0.192191051629974,1
+moore_2022_Reese Tank,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.000948304729803007,-0.00420584168129823,1
+moore_2022_Reese Tank,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00325753695149522,-0.00420584168129823,2
+moore_2022_Reese Tank,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0319906174660529,-0.0231996009236997,2
+moore_2022_Reese Tank,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00879101654235326,-0.0231996009236997,1
+moore_2022_Reese Tank,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00288865322237836,0.017378688262395,2
+moore_2022_Reese Tank,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0202673414847733,0.017378688262395,1
+moore_2022_Reese Tank,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.278677789376969,-0.229656028302135,2
+moore_2022_Reese Tank,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0490217610748338,-0.229656028302135,1
+moore_2022_Reese Tank,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.000318168463377511,-0.00472522058853953,1
+moore_2022_Reese Tank,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00440705212516201,-0.00472522058853953,2
+moore_2022_Reese Tank,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.200827403315853,-0.228200747634074,2
+moore_2022_Reese Tank,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0273733443182208,-0.228200747634074,1
+moore_2022_Reese Tank,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.000632228746588637,-0.00920274405310995,1
+moore_2022_Reese Tank,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00857051530652131,-0.00920274405310995,2
+moore_2022_Rogers Lake,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0241861196327011,-0.00879661245782915,2
+moore_2022_Rogers Lake,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.015389507174872,-0.00879661245782915,1
+moore_2022_Rogers Lake,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0246202646704319,-0.0128837951594742,2
+moore_2022_Rogers Lake,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0117364695109576,-0.0128837951594742,1
+moore_2022_Rogers Lake,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0167087304596066,-0.0318676530554929,2
+moore_2022_Rogers Lake,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0151589225958862,-0.0318676530554929,1
+moore_2022_Rogers Lake,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0181749903085594,-0.0338720122256757,2
+moore_2022_Rogers Lake,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0156970219171163,-0.0338720122256757,1
+moore_2022_Rogers Lake,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0196905934442096,-0.00997381163423561,2
+moore_2022_Rogers Lake,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00971678180997398,-0.00997381163423561,1
+moore_2022_Rogers Lake,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0202847086085212,-0.0129451325527776,2
+moore_2022_Rogers Lake,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00733957605574359,-0.0129451325527776,1
+moore_2022_Rogers Lake,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0123026709995515,0.0493398599276668,2
+moore_2022_Rogers Lake,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0370371889281153,0.0493398599276668,1
+moore_2022_Rogers Lake,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0125990582861935,0.0553135657296136,2
+moore_2022_Rogers Lake,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.04271450744342,0.0553135657296136,1
+moore_2022_Rogers Lake,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0325283729826801,-0.105227138858383,1
+moore_2022_Rogers Lake,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0726987658757031,-0.105227138858383,2
+moore_2022_Rogers Lake,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0343229649458794,-0.104805086448749,1
+moore_2022_Rogers Lake,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0704821215028693,-0.104805086448749,2
+moore_2022_Rogers Lake,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0002038366190662,0.00781750056358366,2
+moore_2022_Rogers Lake,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00802133718264986,0.00781750056358366,1
+moore_2022_Rogers Lake,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0038790500013518,0.01870930779963,2
+moore_2022_Rogers Lake,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0148302577982782,0.01870930779963,1
+moore_2022_Rogers Lake,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0523620426635231,-0.102933414435409,1
+moore_2022_Rogers Lake,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.155295457098933,-0.102933414435409,2
+moore_2022_Rogers Lake,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0536154349810759,-0.0880591817662166,1
+moore_2022_Rogers Lake,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.141674616747292,-0.0880591817662166,2
+moore_2022_Rogers Lake,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-8.00169686417385e-05,0.00757166501169782,2
+moore_2022_Rogers Lake,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00765168198033955,0.00757166501169782,1
+moore_2022_Rogers Lake,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00398820552444767,0.0184618957882405,2
+moore_2022_Rogers Lake,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0144736902637929,0.0184618957882405,1
+moore_2022_Rogers Lake,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00617913998089276,0.0447215511569063,2
+moore_2022_Rogers Lake,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0509006911377991,0.0447215511569063,1
+moore_2022_Rogers Lake,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00619112003950689,0.052615176180351,2
+moore_2022_Rogers Lake,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0588062962198578,0.052615176180351,1
+moore_2022_Rogers Lake,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0614704137791641,-0.124415947793862,1
+moore_2022_Rogers Lake,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.185886361573026,-0.124415947793862,2
+moore_2022_Rogers Lake,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0623899449279028,-0.108016318096064,1
+moore_2022_Rogers Lake,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.170406263023967,-0.108016318096064,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0381226792706669,-0.04338783366993,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00526515439926312,-0.04338783366993,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0402698814006598,-0.0460833797617404,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00581349836108058,-0.0460833797617404,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0722706240884899,-0.0807291649122615,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00845854082377151,-0.0807291649122615,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0662826020409782,-0.0753193421898393,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00903674014886102,-0.0753193421898393,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0436032057996414,-0.0495552072781942,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00595200147855279,-0.0495552072781942,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0436472886724724,-0.0501529046528007,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00650561598032828,-0.0501529046528007,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00233068043346646,-0.00615442227718788,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00382374184372142,-0.00615442227718788,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00439397433053401,-0.00877104727729905,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00437707294676504,-0.00877104727729905,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.207022749521172,-0.225639268894186,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0186165193730136,-0.225639268894186,1
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.181260358177745,-0.200643032654978,2
+moore_2022_Wild Bill - Dispersed Quadrats,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0193826744772327,-0.200643032654978,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0380089478564812,-0.080587608671193,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0425786608147117,-0.080587608671193,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0196001427677986,-0.0355788596307589,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0159787168629603,-0.0355788596307589,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.141402820693711,-0.143463343079425,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00206052238571347,-0.143463343079425,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.144293211825801,-0.158868346506693,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0145751346808923,-0.158868346506693,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0382062546065094,-0.0804016765187472,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0421954219122378,-0.0804016765187472,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0199486553122883,-0.0358122588053698,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0158636034930815,-0.0358122588053698,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0466805026127661,0.0933540642577788,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0466735616450127,0.0933540642577788,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0456903435691516,0.074102019502856,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0284116759337044,0.074102019502856,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.160925692513884,-0.161816488482307,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.000890795968422398,-0.161816488482307,1
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.164427743740327,-0.180964344979253,2
+moore_2022_Wild Bill - Dispersed Quadrats,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0165366012389264,-0.180964344979253,1
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0275342305816509,0.136741712369327,2
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.109207481787676,0.136741712369327,1
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0254613132640113,0.116966754152111,2
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0915054408880997,0.116966754152111,1
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0138985937968453,0.105995031855637,2
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0920964380587921,0.105995031855637,1
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0122241134689805,0.0904479000543162,2
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0782237865853357,0.0904479000543162,1
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0196406839953007,0.115899373437133,2
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0962586894418322,0.115899373437133,1
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.01763545308032,0.0988071891153657,2
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0811717360350457,0.0988071891153657,1
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0220339735946982,0.163602988640933,2
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.141569015046234,0.163602988640933,1
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0222067778428982,0.145056525080113,2
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.122849747237215,0.145056525080113,1
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0147035350883543,-0.0179861419061216,2
+moore_2022_Wild Bill - Kendrick Panel,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.00328260681776726,-0.0179861419061216,1
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0164179547318558,-0.0146819608596995,2
+moore_2022_Wild Bill - Kendrick Panel,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.00173599387215623,-0.0146819608596995,1
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.112824443132758,0.0303353339119877,2
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.143159777044746,0.0303353339119877,1
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0615962344473228,-0.0442450904955281,2
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0173511439517947,-0.0442450904955281,1
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0684016720186736,0.1133312570472,2
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.181732929065873,0.1133312570472,1
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0171171509258157,0.0870606395145177,2
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.104177790440333,0.0870606395145177,1
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.112471203160504,0.0311426307084549,2
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.143613833868959,0.0311426307084549,1
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0612252037900772,-0.0428698806331638,2
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0183553231569135,-0.0428698806331638,1
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0366600935495039,0.163619281935469,2
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.200279375484973,0.163619281935469,1
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0172289231868777,0.14649950757196,2
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.129270584385082,0.14649950757196,1
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0598600456083544,0.135065109741564,2
+moore_2022_Wild Bill - Kendrick Panel,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.194925155349919,0.135065109741564,1
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0112763781780465,0.131513613682889,2
+moore_2022_Wild Bill - Kendrick Panel,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.142789991860936,0.131513613682889,1
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0038506905312764,-0.0162527913966641,1
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0124021008653877,-0.0162527913966641,2
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00392560875229364,-0.0158981487271868,1
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0119725399748931,-0.0158981487271868,2
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00899150163377005,-0.0306039145016734,1
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0216124128679034,-0.0306039145016734,2
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00862836601866257,-0.0296040840076677,1
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0209757179890051,-0.0296040840076677,2
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00520407714561166,-0.019671052805073,1
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0144669756594613,-0.019671052805073,2
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0051418777954233,-0.019111389601818,1
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0139695118063947,-0.019111389601818,2
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00734645889035379,-0.021973745193054,1
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0146272863027002,-0.021973745193054,2
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00684915673770414,-0.0208066000156979,1
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0139574432779938,-0.0208066000156979,2
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0169763623730442,-0.0584549855361409,1
+mushet_2017_Cottonwood Lake Study Area,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0414786231630967,-0.0584549855361409,2
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0164553200430946,-0.0574882807234411,1
+mushet_2017_Cottonwood Lake Study Area,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0410329606803466,-0.0574882807234411,2
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00612554093934969,0.00672779458611106,2
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0128533355254608,0.00672779458611106,1
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00597422981017903,0.00834560161488351,2
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0143198314250625,0.00834560161488351,1
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0142710846141496,-0.0363844901312524,1
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0221134055171028,-0.0363844901312524,2
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.012897173597843,-0.0325950075443031,1
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0196978339464601,-0.0325950075443031,2
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00618130750290652,0.00653854572315349,2
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.01271985322606,0.00653854572315349,1
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00602412684182141,0.00816504854128375,2
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0141891753831052,0.00816504854128375,1
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0232952500847825,-0.0480666907110487,1
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0247714406262662,-0.0480666907110487,2
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0209326852067003,-0.0431598578171593,1
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0222271726104589,-0.0431598578171593,2
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.00939800595789275,-0.056076159241129,1
+mushet_2017_Cottonwood Lake Study Area,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0466781532832362,-0.056076159241129,2
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0081314541403118,-0.0522155215045428,1
+mushet_2017_Cottonwood Lake Study Area,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.044084067364231,-0.0522155215045428,2
+reed_2022_fish_Santa Barbara Channel,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00719744313721571,-0.00719744313721571,1
+reed_2022_fish_Santa Barbara Channel,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00388619646090982,-0.00388619646090982,1
+reed_2022_fish_Santa Barbara Channel,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0319281815101655,-0.0319281815101655,1
+reed_2022_fish_Santa Barbara Channel,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0221974152020008,-0.0221974152020008,1
+reed_2022_fish_Santa Barbara Channel,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0109730277473543,-0.0109730277473543,1
+reed_2022_fish_Santa Barbara Channel,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00765593373234808,-0.00765593373234808,1
+reed_2022_fish_Santa Barbara Channel,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0228333593579406,-0.0228333593579406,1
+reed_2022_fish_Santa Barbara Channel,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0236059384667104,-0.0236059384667104,1
+reed_2022_fish_Santa Barbara Channel,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0593088061869553,-0.0593088061869553,1
+reed_2022_fish_Santa Barbara Channel,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0360082570074456,-0.0360082570074456,1
+reed_2022_fish_Santa Barbara Channel,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0277466547405811,-0.0277466547405811,1
+reed_2022_fish_Santa Barbara Channel,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.035654641886268,-0.035654641886268,1
+reed_2022_fish_Santa Barbara Channel,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0371287121460515,-0.0371287121460515,1
+reed_2022_fish_Santa Barbara Channel,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0480913224136994,-0.0480913224136994,1
+reed_2022_fish_Santa Barbara Channel,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0276537878923382,-0.0276537878923382,1
+reed_2022_fish_Santa Barbara Channel,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0355512619959519,-0.0355512619959519,1
+reed_2022_fish_Santa Barbara Channel,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00340570188922362,0.00340570188922362,1
+reed_2022_fish_Santa Barbara Channel,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00125160012986214,-0.00125160012986214,1
+reed_2022_fish_Santa Barbara Channel,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0574530431764397,-0.0574530431764397,1
+reed_2022_fish_Santa Barbara Channel,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0762269611956481,-0.0762269611956481,1
+reed_2022_macroalgae_Santa Barbara Channel,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0408764097548768,-0.0408764097548768,1
+reed_2022_macroalgae_Santa Barbara Channel,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.035795558796704,-0.035795558796704,1
+reed_2022_macroalgae_Santa Barbara Channel,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0300016633150944,-0.0300016633150944,1
+reed_2022_macroalgae_Santa Barbara Channel,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0280394150842436,-0.0280394150842436,1
+reed_2022_macroalgae_Santa Barbara Channel,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0369465596177614,-0.0369465596177614,1
+reed_2022_macroalgae_Santa Barbara Channel,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0331541576069256,-0.0331541576069256,1
+reed_2022_macroalgae_Santa Barbara Channel,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0187600684706968,-0.0187600684706968,1
+reed_2022_macroalgae_Santa Barbara Channel,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0209238148806763,-0.0209238148806763,1
+reed_2022_macroalgae_Santa Barbara Channel,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0329406673607964,-0.0329406673607964,1
+reed_2022_macroalgae_Santa Barbara Channel,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0289022419380318,-0.0289022419380318,1
+reed_2022_macroalgae_Santa Barbara Channel,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0166404815546245,0.0166404815546245,1
+reed_2022_macroalgae_Santa Barbara Channel,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0195202372469699,0.0195202372469699,1
+reed_2022_macroalgae_Santa Barbara Channel,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0308123079642648,-0.0308123079642648,1
+reed_2022_macroalgae_Santa Barbara Channel,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0284775724031061,-0.0284775724031061,1
+reed_2022_macroalgae_Santa Barbara Channel,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0162894470710131,0.0162894470710131,1
+reed_2022_macroalgae_Santa Barbara Channel,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0191356849203591,0.0191356849203591,1
+reed_2022_macroalgae_Santa Barbara Channel,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.100655206988116,-0.100655206988116,1
+reed_2022_macroalgae_Santa Barbara Channel,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.110345598652538,-0.110345598652538,1
+reed_2022_macroalgae_Santa Barbara Channel,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0105875938157409,-0.0105875938157409,1
+reed_2022_macroalgae_Santa Barbara Channel,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.000242616094400905,0.000242616094400905,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00699339599442661,-0.00699339599442661,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00509919226078837,-0.00509919226078837,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00221776688228315,0.00221776688228315,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00704193617726356,0.00704193617726356,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00343171733695691,-0.00343171733695691,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00134466739586325,-0.00134466739586325,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0161005854625522,0.0161005854625522,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0185859596147957,0.0185859596147957,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.00480433221503995,-0.00480433221503995,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.00782634511875846,0.00782634511875846,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0544307249862246,-0.0544307249862246,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0491741459965946,-0.0491741459965946,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0696807368227022,-0.0696807368227022,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0523226957986143,-0.0523226957986143,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0544075967536715,-0.0544075967536715,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.049140496792621,-0.049140496792621,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0420354469498616,-0.0420354469498616,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0342945008611062,-0.0342945008611062,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0964987100301071,-0.0964987100301071,1
+reed_2022_mobile_invertebrates_Santa Barbara Channel,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0656707162079737,-0.0656707162079737,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00126751958134763,0.00126751958134763,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.00239616281489197,0.00239616281489197,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0140534624534097,-0.0140534624534097,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0136643105850727,-0.0136643105850727,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00193004512548711,0.00193004512548711,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.00295918998289146,0.00295918998289146,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0130130395245655,0.0130130395245655,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0136505613805613,0.0136505613805613,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0695739315688437,-0.0695739315688437,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0677741402553291,-0.0677741402553291,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0166146665845001,0.0166146665845001,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0158683547352286,0.0158683547352286,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00995793971166226,0.00995793971166226,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00754404713660339,0.00754404713660339,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0166756384598341,0.0166756384598341,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0159212259195705,0.0159212259195705,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0396800709193272,0.0396800709193272,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0365255615192888,0.0365255615192888,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.00297245084178743,-0.00297245084178743,1
+reed_2022_sessile_invertebrates_Santa Barbara Channel,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.00587860918077943,-0.00587860918077943,1
+rennie_2017_moths_England,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00880159630723831,-0.00284948457692158,2
+rennie_2017_moths_England,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00595211173031673,-0.00284948457692158,1
+rennie_2017_moths_England,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.000649373803101927,-0.00407212285699377,1
+rennie_2017_moths_England,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00342274905389184,-0.00407212285699377,2
+rennie_2017_moths_England,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00770118174769513,-0.000208706463219244,2
+rennie_2017_moths_England,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00749247528447589,-0.000208706463219244,1
+rennie_2017_moths_England,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.00233776652942147,0.0124079830965734,2
+rennie_2017_moths_England,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.010070216567152,0.0124079830965734,1
+rennie_2017_moths_England,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00849220637430897,-0.00186066614278912,2
+rennie_2017_moths_England,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00663154023151985,-0.00186066614278912,1
+rennie_2017_moths_England,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.000443607662545975,0.00210301899306187,2
+rennie_2017_moths_England,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00165941133051589,0.00210301899306187,1
+rennie_2017_moths_England,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.000591522413900092,0.00247923001976502,2
+rennie_2017_moths_England,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00307075243366511,0.00247923001976502,1
+rennie_2017_moths_England,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00517581222030661,0.0101384208848679,1
+rennie_2017_moths_England,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00496260866456133,0.0101384208848679,2
+rennie_2017_moths_England,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0148388271000311,-0.000711020244670957,2
+rennie_2017_moths_England,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0141278068553601,-0.000711020244670957,1
+rennie_2017_moths_England,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.00209152391114648,0.026822647345655,2
+rennie_2017_moths_England,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0247311234345085,0.026822647345655,1
+rennie_2017_moths_England,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00760573655822672,-0.0144146533122866,2
+rennie_2017_moths_England,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00680891675405992,-0.0144146533122866,1
+rennie_2017_moths_England,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00072626628059036,0.0159789712605098,2
+rennie_2017_moths_England,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.0167052375411002,0.0159789712605098,1
+rennie_2017_moths_England,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0132882491878443,-0.0206817787237716,2
+rennie_2017_moths_England,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00739352953592731,-0.0206817787237716,1
+rennie_2017_moths_England,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00504382050673968,0.0238765401813089,2
+rennie_2017_moths_England,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0289203606880486,0.0238765401813089,1
+rennie_2017_moths_England,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00760859182082208,-0.0144297404129721,2
+rennie_2017_moths_England,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00682114859215,-0.0144297404129721,1
+rennie_2017_moths_England,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.000740698006158114,0.0160306795557733,2
+rennie_2017_moths_England,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0167713775619314,0.0160306795557733,1
+rennie_2017_moths_England,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0191766123087624,-0.0581100340342502,1
+rennie_2017_moths_England,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0389334217254878,-0.0581100340342502,2
+rennie_2017_moths_England,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0101322083309416,0.000825385232640752,1
+rennie_2017_moths_England,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00930682309830089,0.000825385232640752,2
+rennie_2017_moths_England,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0134116852618182,-0.0136752128982662,2
+rennie_2017_moths_England,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.000263527636447991,-0.0136752128982662,1
+rennie_2017_moths_England,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0107427158886363,0.0329482118780127,2
+rennie_2017_moths_England,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.043690927766649,0.0329482118780127,1
+"tanner_2022_North Crest, Heron Island",2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0336606718792793,-0.0336606718792793,1
+"tanner_2022_North Crest, Heron Island",2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0336606718792793,-0.0336606718792793,1
+"tanner_2022_North Crest, Heron Island",2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0644129515272538,-0.0644129515272538,1
+"tanner_2022_North Crest, Heron Island",2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0644129515272538,-0.0644129515272538,1
+"tanner_2022_North Crest, Heron Island",2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0431527587316896,-0.0431527587316896,1
+"tanner_2022_North Crest, Heron Island",2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0431527587316896,-0.0431527587316896,1
+"tanner_2022_North Crest, Heron Island",2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.133770848405124,-0.133770848405124,1
+"tanner_2022_North Crest, Heron Island",2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.133770848405124,-0.133770848405124,1
+"tanner_2022_North Crest, Heron Island",2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0437204774522335,-0.0437204774522335,1
+"tanner_2022_North Crest, Heron Island",2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0437204774522335,-0.0437204774522335,1
+"tanner_2022_North Crest, Heron Island",4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0161157826799864,0.0161157826799864,1
+"tanner_2022_North Crest, Heron Island",4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,0.0161157826799864,0.0161157826799864,1
+"tanner_2022_North Crest, Heron Island",4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0036225837639583,-0.0036225837639583,1
+"tanner_2022_North Crest, Heron Island",4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0036225837639583,-0.0036225837639583,1
+"tanner_2022_North Crest, Heron Island",4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0161703856828991,0.0161703856828991,1
+"tanner_2022_North Crest, Heron Island",4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,0.0161703856828991,0.0161703856828991,1
+"tanner_2022_North Crest, Heron Island",4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0603748888800493,-0.0603748888800493,1
+"tanner_2022_North Crest, Heron Island",4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0603748888800493,-0.0603748888800493,1
+"tanner_2022_North Crest, Heron Island",4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0182089835441053,0.0182089835441053,1
+"tanner_2022_North Crest, Heron Island",4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0182089835441053,0.0182089835441053,1
+warren_2022_ESCA,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0134224408389221,-0.0110059629296198,2
+warren_2022_ESCA,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00241647790930233,-0.0110059629296198,1
+warren_2022_ESCA,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0138222242942261,-0.0121206709797548,2
+warren_2022_ESCA,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00170155331447136,-0.0121206709797548,1
+warren_2022_ESCA,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0162370231971077,-0.0116533819732561,2
+warren_2022_ESCA,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00458364122385163,-0.0116533819732561,1
+warren_2022_ESCA,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0141821606288997,-0.00941474157341382,2
+warren_2022_ESCA,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.00476741905548589,-0.00941474157341382,1
+warren_2022_ESCA,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0123977144882749,-0.010094272170017,2
+warren_2022_ESCA,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00230344231825791,-0.010094272170017,1
+warren_2022_ESCA,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0127409998074894,-0.0113214975292555,2
+warren_2022_ESCA,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.0014195022782339,-0.0113214975292555,1
+warren_2022_ESCA,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00406816972219887,-0.00336299412200369,2
+warren_2022_ESCA,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.000705175600195174,-0.00336299412200369,1
+warren_2022_ESCA,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00494169133995659,-0.00648382273451542,2
+warren_2022_ESCA,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00154213139455883,-0.00648382273451542,1
+warren_2022_ESCA,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0442589709298312,-0.0283556416722817,2
+warren_2022_ESCA,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0159033292575495,-0.0283556416722817,1
+warren_2022_ESCA,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0313708131353816,-0.00973453046083295,2
+warren_2022_ESCA,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0216362826745486,-0.00973453046083295,1
+warren_2022_ESCA,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0429365036112594,-0.0429510326853508,2
+warren_2022_ESCA,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-1.4529074091385e-05,-0.0429510326853508,1
+warren_2022_ESCA,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0383829417655144,-0.0284400805199916,2
+warren_2022_ESCA,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00994286124552285,-0.0284400805199916,1
+warren_2022_ESCA,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.090384831612549,-0.0808573871974818,2
+warren_2022_ESCA,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0095274444150672,-0.0808573871974818,1
+warren_2022_ESCA,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.053491523648614,-0.0419681564154968,2
+warren_2022_ESCA,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0115233672331173,-0.0419681564154968,1
+warren_2022_ESCA,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0428361083036268,-0.0428691153472227,2
+warren_2022_ESCA,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-3.30070435958785e-05,-0.0428691153472227,1
+warren_2022_ESCA,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0382947514785648,-0.0284121724094621,2
+warren_2022_ESCA,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00988257906910261,-0.0284121724094621,1
+warren_2022_ESCA,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0173318483416279,-0.0200788513958701,2
+warren_2022_ESCA,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00274700305424219,-0.0200788513958701,1
+warren_2022_ESCA,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0175134113609875,-0.02363835108976,2
+warren_2022_ESCA,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00612493972877248,-0.02363835108976,1
+warren_2022_ESCA,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.15200982312453,-0.131325195088264,2
+warren_2022_ESCA,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0206846280362664,-0.131325195088264,1
+warren_2022_ESCA,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0784746419611187,-0.0576713442407868,2
+warren_2022_ESCA,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0208032977203319,-0.0576713442407868,1
+warren_2022_NDV,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00895402245544608,-0.0120663258864973,2
+warren_2022_NDV,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00311230343105118,-0.0120663258864973,1
+warren_2022_NDV,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00843863353125429,-0.0110310205565993,2
+warren_2022_NDV,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.00259238702534503,-0.0110310205565993,1
+warren_2022_NDV,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0028895474517977,-0.011783274057005,1
+warren_2022_NDV,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00889372660520726,-0.011783274057005,2
+warren_2022_NDV,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00257137889789505,-0.0111780806902246,1
+warren_2022_NDV,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00860670179232958,-0.0111780806902246,2
+warren_2022_NDV,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00116722665741359,-0.00579103981787066,1
+warren_2022_NDV,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00462381316045707,-0.00579103981787066,2
+warren_2022_NDV,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00081744846412346,-0.00510788833403431,1
+warren_2022_NDV,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.00429043986991085,-0.00510788833403431,2
+warren_2022_NDV,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0265492243460865,0.0294702622182341,1
+warren_2022_NDV,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00292103787214765,0.0294702622182341,2
+warren_2022_NDV,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0264933350576951,0.0293897393298561,1
+warren_2022_NDV,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.00289640427216098,0.0293897393298561,2
+warren_2022_NDV,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0233102722406707,-0.0463614370800298,2
+warren_2022_NDV,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0230511648393591,-0.0463614370800298,1
+warren_2022_NDV,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.022770459048709,-0.0453965015263729,2
+warren_2022_NDV,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0226260424776639,-0.0453965015263729,1
+warren_2022_NDV,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0165542922561807,-0.0134620766094695,2
+warren_2022_NDV,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00309221564671119,-0.0134620766094695,1
+warren_2022_NDV,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0152641338582359,-0.0113538951601331,2
+warren_2022_NDV,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,0.00391023869810281,-0.0113538951601331,1
+warren_2022_NDV,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0316667096369893,0.0620285448380322,1
+warren_2022_NDV,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0303618352010429,0.0620285448380322,2
+warren_2022_NDV,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,0.0318601260095041,0.0624521724454027,1
+warren_2022_NDV,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,0.0305920464358986,0.0624521724454027,2
+warren_2022_NDV,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0154570638367429,-0.0118126751441809,2
+warren_2022_NDV,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00364438869256201,-0.0118126751441809,1
+warren_2022_NDV,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0142008854663804,-0.0097700302189927,2
+warren_2022_NDV,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,0.00443085524738768,-0.0097700302189927,1
+warren_2022_NDV,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.0814703926482646,0.126581372945551,1
+warren_2022_NDV,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0451109802972861,0.126581372945551,2
+warren_2022_NDV,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.079085901943949,0.12153750776384,1
+warren_2022_NDV,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,0.0424516058198905,0.12153750776384,2
+warren_2022_NDV,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0177280351171011,0.0810257067594113,2
+warren_2022_NDV,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0632976716423102,0.0810257067594113,1
+warren_2022_NDV,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.0202520322620425,0.0878628105850931,2
+warren_2022_NDV,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0676107783230505,0.0878628105850931,1
+warren_2022_riparian,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00370323406011963,-0.031741603861619,1
+warren_2022_riparian,2,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0280383698014993,-0.031741603861619,2
+warren_2022_riparian,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.00346357207218051,-0.0250815743807793,1
+warren_2022_riparian,2,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0216180023085988,-0.0250815743807793,2
+warren_2022_riparian,2,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00635015161795549,-0.0154361334945248,1
+warren_2022_riparian,2,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00908598187656928,-0.0154361334945248,2
+warren_2022_riparian,2,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00310400486741647,-0.0114484969642044,1
+warren_2022_riparian,2,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.00834449209678789,-0.0114484969642044,2
+warren_2022_riparian,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00331191079179283,-0.0242955833818084,1
+warren_2022_riparian,2,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0209836725900155,-0.0242955833818084,2
+warren_2022_riparian,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.00320561293213961,-0.0200424516232152,1
+warren_2022_riparian,2,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.0168368386910756,-0.0200424516232152,2
+warren_2022_riparian,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,0.00286486772020045,0.00142665331864222,1
+warren_2022_riparian,2,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00143821440155822,0.00142665331864222,2
+warren_2022_riparian,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00217893313093409,-0.00629672661394154,1
+warren_2022_riparian,2,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.00411779348300745,-0.00629672661394154,2
+warren_2022_riparian,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0241654746410536,-0.0183843943044799,2
+warren_2022_riparian,2,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.00578108033657371,-0.0183843943044799,1
+warren_2022_riparian,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.00398367511855857,-0.000415597664999323,2
+warren_2022_riparian,2,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.00356807745355925,-0.000415597664999323,1
+warren_2022_riparian,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.0309046082394494,-0.0574811914947691,2
+warren_2022_riparian,4,FALSE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.0265765832553196,-0.0574811914947691,1
+warren_2022_riparian,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,temperature,-0.02952516231833,-0.073887627635983,1
+warren_2022_riparian,4,TRUE,mixed,balanced,temporal,joint,dissimilarity,precipitation,-0.044362465317653,-0.073887627635983,2
+warren_2022_riparian,4,FALSE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.0202517069545658,-0.0483035481250544,1
+warren_2022_riparian,4,FALSE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0280518411704886,-0.0483035481250544,2
+warren_2022_riparian,4,TRUE,overall,balanced,temporal,joint,dissimilarity,temperature,-0.00908905290037143,-0.0211873271851677,1
+warren_2022_riparian,4,TRUE,overall,balanced,temporal,joint,dissimilarity,precipitation,-0.0120982742847963,-0.0211873271851677,2
+warren_2022_riparian,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0307923474707018,-0.0575456136582748,2
+warren_2022_riparian,4,FALSE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.026753266187573,-0.0575456136582748,1
+warren_2022_riparian,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,temperature,-0.0294460563803274,-0.0738515730151894,1
+warren_2022_riparian,4,TRUE,overall_natural,balanced,temporal,joint,dissimilarity,precipitation,-0.044405516634862,-0.0738515730151894,2
+warren_2022_riparian,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.00825016851187821,-0.0743813434531429,1
+warren_2022_riparian,4,FALSE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0661311749412646,-0.0743813434531429,2
+warren_2022_riparian,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,temperature,-0.0164944136059676,-0.0737340697310867,1
+warren_2022_riparian,4,TRUE,spatial,balanced,temporal,joint,dissimilarity,precipitation,-0.0572396561251191,-0.0737340697310867,2
+warren_2022_riparian,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,temperature,-0.0200835671783268,-0.0333318712310844,2
+warren_2022_riparian,4,FALSE,temporal,balanced,temporal,joint,dissimilarity,precipitation,-0.0132483040527576,-0.0333318712310844,1
+warren_2022_riparian,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,temperature,0.00163925730428199,0.0183673103811969,2
+warren_2022_riparian,4,TRUE,temporal,balanced,temporal,joint,dissimilarity,precipitation,0.0167280530769149,0.0183673103811969,1

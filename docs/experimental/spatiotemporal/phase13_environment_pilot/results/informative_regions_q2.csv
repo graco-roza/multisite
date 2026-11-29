@@ -1,0 +1,35 @@
+regional_level,q,class,dataset_id,realm,feature,informative,skill
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,mixed,bashevkin_2022_EMP_Macro,Freshwater,temperature,TRUE,0.213430384899921
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,mixed,bashevkin_2022_EMP_Macro,Freshwater,temperature,TRUE,0.202678798190395
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,temporal,bashevkin_2022_EMP_Macro,Freshwater,temperature,TRUE,0.187825627453463
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,2,temporal,bashevkin_2022_EMP_Macro,Freshwater,temperature,TRUE,0.187743140711056
+moore_2022_Wild Bill - Kendrick Panel,2,mixed,moore_2022,Terrestrial,temperature,TRUE,0.136741712369327
+moore_2022_Wild Bill - Kendrick Panel,2,mixed,moore_2022,Terrestrial,precipitation,TRUE,0.136741712369327
+moore_2022_Wild Bill - Kendrick Panel,2,mixed,moore_2022,Terrestrial,temperature,TRUE,0.116966754152111
+moore_2022_Wild Bill - Kendrick Panel,2,mixed,moore_2022,Terrestrial,precipitation,TRUE,0.116966754152111
+moore_2022_Reese Tank,2,mixed,moore_2022,Terrestrial,precipitation,TRUE,0.0653706220344826
+moore_2022_Reese Tank,2,mixed,moore_2022,Terrestrial,precipitation,TRUE,0.061789801983642
+rennie_2017_moths_England,2,temporal,rennie_2017_moths,Terrestrial,temperature,TRUE,0.026822647345655
+rennie_2017_moths_England,2,temporal,rennie_2017_moths,Terrestrial,precipitation,TRUE,0.026822647345655
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,mixed,bashevkin_2022_EMP_Micro,Freshwater,precipitation,TRUE,0.0187235097681348
+moore_2022_Fry Park,2,temporal,moore_2022,Terrestrial,temperature,TRUE,0.0186884311097519
+dugan_2021a_Santa Barbara Coastal LTER,2,mixed,dugan_2021a,Terrestrial,temperature,TRUE,0.0123640130804847
+dugan_2021a_Santa Barbara Coastal LTER,2,mixed,dugan_2021a,Terrestrial,precipitation,TRUE,0.0123640130804847
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,temporal,reed_2022_mobile_invertebrates,Marine,temperature,TRUE,0.00782634511875846
+cumming_2023_Great Barrier Reef,2,mixed,cumming_2023,Marine,temperature,TRUE,0.00767439540026949
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,2,mixed,bashevkin_2022_EMP_Micro,Freshwater,precipitation,TRUE,0.00558248951879981
+alston_2021c_NORTH,2,mixed,alston_2021c,Terrestrial,temperature,TRUE,0.0046579225823784
+alston_2021c_NORTH,2,mixed,alston_2021c,Terrestrial,precipitation,TRUE,0.0046579225823784
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,mixed,gaiser_2021_diatoms,Freshwater,precipitation,TRUE,0.00401083912113587
+alston_2021c_NORTH,2,mixed,alston_2021c,Terrestrial,temperature,TRUE,0.00399609537395407
+alston_2021c_NORTH,2,mixed,alston_2021c,Terrestrial,precipitation,TRUE,0.00399609537395407
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,mixed,reed_2022_sessile_invertebrates,Marine,temperature,TRUE,0.00239616281489197
+reed_2022_sessile_invertebrates_Santa Barbara Channel,2,mixed,reed_2022_sessile_invertebrates,Marine,temperature,TRUE,0.00126751958134763
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,2,mixed,gaiser_2021_diatoms,Freshwater,precipitation,TRUE,1.12727919260314e-05
+rennie_2017_moths_England,2,temporal,rennie_2017_moths,Terrestrial,temperature,TRUE,-0.000711020244670957
+rennie_2017_moths_England,2,temporal,rennie_2017_moths,Terrestrial,precipitation,TRUE,-0.000711020244670957
+reed_2022_mobile_invertebrates_Santa Barbara Channel,2,temporal,reed_2022_mobile_invertebrates,Marine,temperature,TRUE,-0.00480433221503995
+cumming_2023_Great Barrier Reef,2,mixed,cumming_2023,Marine,temperature,TRUE,-0.00496271886975896
+moore_2022_Fry Park,2,temporal,moore_2022,Terrestrial,temperature,TRUE,-0.012701097143192
+dugan_2021a_Santa Barbara Coastal LTER,2,mixed,dugan_2021a,Terrestrial,temperature,TRUE,-0.0401443674583837
+dugan_2021a_Santa Barbara Coastal LTER,2,mixed,dugan_2021a,Terrestrial,precipitation,TRUE,-0.0401443674583837

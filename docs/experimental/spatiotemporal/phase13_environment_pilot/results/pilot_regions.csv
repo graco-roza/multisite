@@ -1,0 +1,28 @@
+regional_level,dataset_id,realm,taxon,years,first,last,sites,site_years,species,lat,lon
+alston_2021c_CENTRAL,alston_2021c,Terrestrial,Plants,11,2009,2019,74,729,142,0.403489104799322,36.9111289978027
+alston_2021c_NORTH,alston_2021c,Terrestrial,Plants,11,2009,2019,117,1203,132,0.480340628797173,36.8718068375547
+alston_2021c_SOUTH,alston_2021c,Terrestrial,Plants,11,2009,2019,139,1469,176,0.283930571602403,36.8936647373996
+bashevkin_2022_EMP_Macro_Upper San Francisco Estuary,bashevkin_2022_EMP_Macro,Freshwater,Invertebrates,50,1972,2021,10,462,15,38.0801387786865,-121.834027862549
+bashevkin_2022_EMP_Meso_Upper San Francisco Estuary,bashevkin_2022_EMP_Meso,Freshwater,Invertebrates,50,1972,2021,13,630,19,38.0670509338379,-121.765961867112
+bashevkin_2022_EMP_Micro_Upper San Francisco Estuary,bashevkin_2022_EMP_Micro,Freshwater,Invertebrates,50,1972,2021,13,629,18,38.0670509338379,-121.765961867112
+cumming_2023_Great Barrier Reef,cumming_2023,Marine,Fish,24,1992,2015,98,1759,232,-18.6256664918394,148.316334938516
+dugan_2021a_Santa Barbara Coastal LTER,dugan_2021a,Terrestrial,Birds,10,2009,2019,5,50,102,34.420418548584,-119.82596282959
+gaiser_2021_diatoms_Florida Coastal Everglades LTER,gaiser_2021_diatoms,Freshwater,Plants,10,2005,2014,25,247,264,25.8814749908447,-80.6453472900391
+jacinto_2022_Lower Putah Creek,jacinto_2022,Freshwater,Fish,23,1993,2017,6,134,35,38.5178108215332,-121.845512390137
+moore_2022_Big Fill,moore_2022,Terrestrial,Plants,19,2002,2021,7,120,55,35.1882296970912,-111.553831917899
+moore_2022_Black Springs,moore_2022,Terrestrial,Plants,19,2002,2021,8,147,37,35.1232719421387,-111.682289123535
+moore_2022_Fry Park,moore_2022,Terrestrial,Plants,19,2002,2021,7,127,54,35.0709778921945,-111.793489728655
+moore_2022_Reese Tank,moore_2022,Terrestrial,Plants,19,2002,2021,4,69,23,35.395320892334,-111.672962188721
+moore_2022_Rogers Lake,moore_2022,Terrestrial,Plants,19,2002,2021,12,227,62,35.1339070002238,-111.790840148926
+moore_2022_Wild Bill - Dispersed Quadrats,moore_2022,Terrestrial,Plants,15,2006,2021,9,131,43,35.3426907857259,-111.814596388075
+moore_2022_Wild Bill - Kendrick Panel,moore_2022,Terrestrial,Plants,14,2006,2021,4,56,21,35.3817930221558,-111.831739425659
+mushet_2017_Cottonwood Lake Study Area,mushet_2017,Freshwater,Invertebrates,22,1993,2015,12,222,150,47.0988165537516,-99.0986003875732
+reed_2022_fish_Santa Barbara Channel,reed_2022_fish,Marine,Fish,22,2000,2021,39,807,66,34.3866485204452,-119.878110054212
+reed_2022_macroalgae_Santa Barbara Channel,reed_2022_macroalgae,Marine,Marine plants,22,2000,2021,38,794,41,34.3844059392026,-119.871102784809
+reed_2022_mobile_invertebrates_Santa Barbara Channel,reed_2022_mobile_invertebrates,Marine,Invertebrates,22,2000,2021,38,796,33,34.3844059392026,-119.871102784809
+reed_2022_sessile_invertebrates_Santa Barbara Channel,reed_2022_sessile_invertebrates,Marine,Invertebrates,22,2000,2021,39,825,69,34.3866485204452,-119.878110054212
+rennie_2017_moths_England,rennie_2017_moths,Terrestrial,Invertebrates,23,1993,2015,8,165,461,53.1011643409729,-1.92593125253916
+"tanner_2022_North Crest, Heron Island",tanner_2022,Marine,Invertebrates,28,1963,2012,4,112,79,-23.4342498779297,151.927307128906
+warren_2022_ESCA,warren_2022,Terrestrial,Birds,21,2000,2020,37,646,185,33.530027853476,-112.094034761996
+warren_2022_NDV,warren_2022,Terrestrial,Birds,11,2004,2016,5,55,84,33.3122131347656,-111.679734802246
+warren_2022_riparian,warren_2022,Terrestrial,Birds,15,2001,2016,12,164,210,33.584423383077,-112.017307917277

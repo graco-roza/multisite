@@ -2,7 +2,11 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-29.
 
-## Latest: Phase XII (Blowes et al. 2024 benchmark)
+## Latest: Phase XIII pilot (annual climate, joint model)
+
+[Report](phase13_environment_pilot/PHASE13_PILOT_REPORT.md), [predeclared rules](phase13_environment_pilot/PREDECLARED.md). A first small version on 27 multi-year resurvey regions (17 datasets; land, freshwater, marine) from the Blowes compilation, with annual temperature and precipitation (Open-Meteo ERA5 archive) or sea temperature (HadISST) and the Phase VIII joint model, held-out year blocks. No general climate effect: mean held-out skill is about zero (spatial and mixed) or slightly negative (temporal, -0.04 at q = 2, interval excludes zero); a few regions respond (Upper San Francisco Estuary macro-zooplankton, two Wild Bill plant regions). Phase XII also gained feasibility tables (coordinates, sampled years per region, environment feasibility). Not done: land cover and human pressure, seasonal and lagged climate, order 6, dynamic components, meta-regression on extent and duration.
+
+## Previous: Phase XII (Blowes et al. 2024 benchmark)
 
 [Report](phase12_blowes_benchmark/PHASE12_BLOWES_REPORT.md), [methods](phase12_blowes_benchmark/PHASE12_METHODS.md), [predeclared rules](phase12_blowes_benchmark/PREDECLARED.md). Model frozen. The authors' empirical mandala is reproduced from their processed tables (271 differentiating, 247 homogenising, 7 unchanged of 525 regions; checklists lean homogenising). Community matrices could be rebuilt only for the Homogenisation resurveys and checklists (259 regions, 236 matching published regions); the rest of the 525 regions ship only as aggregated richness. Zeta recovers the approximate balance at orders 2, 3, 4 and 6, agrees with Whittaker beta on direction in 95% (q = 2) to 79% (q = 6) of regions where both detect change, and shows that Whittaker-stable regions carry large opposing gross changes (median about 0.21 each at q = 2). No environmental regression: the compilation has no predictors and none were downloaded. Zenodo refused scripted downloads; the GitHub repositories were used.
 
