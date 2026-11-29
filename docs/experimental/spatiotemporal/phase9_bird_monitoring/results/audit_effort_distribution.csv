@@ -1,0 +1,8 @@
+quantity,min,q05,median,q95,max
+"line length",1504,5895.5,6003,6392.5,8005
+"duration (min)",72,197,268,344,491
+"day of year",1,152,162,175,190
+"inner share of individuals",0,0.0684576238011353,0.155019379844961,0.291666666666667,0.795698924731183
+"total individuals",13,124,250,425,835
+"richness",3,20,38,59,93
+"linelength outside 5-7 km",NA,NA,NA,NA,0.00825222175201016
