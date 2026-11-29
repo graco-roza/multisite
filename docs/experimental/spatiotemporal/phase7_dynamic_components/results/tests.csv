@@ -1,0 +1,15 @@
+"test","value","pass"
+"four components sum to Sorensen change",1.22124532708767e-15,TRUE
+"turnover loss + gain equal Simpson change",1.66533453693773e-16,TRUE
+"nestedness loss + gain equal nestedness change",4.71844785465692e-16,TRUE
+"crossed losses equal Tatsumi loss",1.11022302462516e-16,TRUE
+"crossed gains equal Tatsumi gain",1.11022302462516e-16,TRUE
+"sign of the four components",0,TRUE
+"site order is irrelevant",0,TRUE
+"no change gives zero",0,TRUE
+"only losses give zero gain terms",0,TRUE
+"only gains give zero loss terms",0,TRUE
+"endpoints equal betapart",1.11022302462516e-16,TRUE
+"equals the authors' ecopart",8.88178419700125e-16,TRUE
+"ecopart rows missing",0,TRUE
+"local loss + gain equal Sorensen",1.11022302462516e-16,TRUE

@@ -1,5 +1,7 @@
 # Experimental spatiotemporal MS-GDUM
 
+> Latest status and reading order: [STATUS.md](STATUS.md).
+
 This prototype operates on repeatedly sampled sites and separates spatial occupancy, persistence across surveys, and positive abundance. It is sourced from this directory and uses the existing `zetaGDUM` package for the spatial response and environmental basis. The [technical report](REPORT.md) gives the definitions, likelihood, simulation results and limits of inference.
 
 ## Reproduce
