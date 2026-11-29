@@ -1,0 +1,13 @@
+dataset,metric,q,component,n,eligible,defined,mean
+"phytoplankton","incidence",2,"loss",2686,2686,2686,0.191789131041083
+"phytoplankton","incidence",2,"gain",2686,2686,2686,0.189146652428491
+"littoral","incidence",2,"loss",2530,2530,2530,0.185395441047535
+"littoral","incidence",2,"gain",2530,2530,2530,0.190680213634847
+"profundal","incidence",2,"loss",2534,2534,2534,0.190206472818472
+"profundal","incidence",2,"gain",2534,2534,2534,0.18730331945642
+"phytoplankton","relative",2,"loss",2686,2686,2686,0.276276742264822
+"phytoplankton","relative",2,"gain",2686,2686,2686,0.276276742264822
+"littoral","relative",2,"loss",2530,2530,2530,0.209715075822608
+"littoral","relative",2,"gain",2530,2530,2530,0.209715075822608
+"profundal","relative",2,"loss",2534,2534,2534,0.190634425579691
+"profundal","relative",2,"gain",2534,2534,2534,0.190634425579691
