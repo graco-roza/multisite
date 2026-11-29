@@ -1,0 +1,475 @@
+case,species,k0,k1,n,cls0,cls1,delta
+rennie_2017_finegrain_T05,22,21,34,100,low occupancy,mid occupancy,13
+rennie_2017_finegrain_T05,410,0,5,100,low occupancy,low occupancy,5
+rennie_2017_finegrain_T05,53,1,15,100,low occupancy,low occupancy,14
+rennie_2017_finegrain_T05,Agrostis canina,9,0,100,low occupancy,low occupancy,-9
+rennie_2017_finegrain_T05,Agrostis capillaris,6,11,100,low occupancy,low occupancy,5
+rennie_2017_finegrain_T05,Agrostis gigantea,2,0,100,low occupancy,low occupancy,-2
+rennie_2017_finegrain_T05,Agrostis stolonifera,43,61,100,mid occupancy,mid occupancy,18
+rennie_2017_finegrain_T05,Alopecurus geniculatus,1,17,100,low occupancy,low occupancy,16
+rennie_2017_finegrain_T05,Angelica sylvestris,2,2,100,low occupancy,low occupancy,0
+rennie_2017_finegrain_T05,Anthoxanthum odoratum,13,15,100,low occupancy,low occupancy,2
+rennie_2017_finegrain_T05,Brachythecium,7,0,100,low occupancy,low occupancy,-7
+rennie_2017_finegrain_T05,Bryophytes,0,14,100,low occupancy,low occupancy,14
+rennie_2017_finegrain_T05,Cardamine flexuosa,8,0,100,low occupancy,low occupancy,-8
+rennie_2017_finegrain_T05,Cardamine pratensis,5,2,100,low occupancy,low occupancy,-3
+rennie_2017_finegrain_T05,Carex ovalis,1,1,100,low occupancy,low occupancy,0
+rennie_2017_finegrain_T05,Cerastium fontanum,2,10,100,low occupancy,low occupancy,8
+rennie_2017_finegrain_T05,Cerastium glomeratum,5,0,100,low occupancy,low occupancy,-5
+rennie_2017_finegrain_T05,Cirsium arvense,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Cirsium palustre,7,10,100,low occupancy,low occupancy,3
+rennie_2017_finegrain_T05,Cynosurus cristatus,10,20,100,low occupancy,low occupancy,10
+rennie_2017_finegrain_T05,Dactylis glomerata,4,0,100,low occupancy,low occupancy,-4
+rennie_2017_finegrain_T05,Deschampsia cespitosa subsp. cespitosa,11,13,100,low occupancy,low occupancy,2
+rennie_2017_finegrain_T05,Epilobium obscurum,2,0,100,low occupancy,low occupancy,-2
+rennie_2017_finegrain_T05,Epilobium palustre,0,4,100,low occupancy,low occupancy,4
+rennie_2017_finegrain_T05,Festuca pratensis,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Filipendula ulmaria,19,20,100,low occupancy,low occupancy,1
+rennie_2017_finegrain_T05,Galium aparine,9,1,100,low occupancy,low occupancy,-8
+rennie_2017_finegrain_T05,Galium palustre,6,8,100,low occupancy,low occupancy,2
+rennie_2017_finegrain_T05,Galium uliginosum,0,8,100,low occupancy,low occupancy,8
+rennie_2017_finegrain_T05,Holcus lanatus,51,64,100,mid occupancy,mid occupancy,13
+rennie_2017_finegrain_T05,Hylocomium splendens,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Hypochaeris radicata,0,3,100,low occupancy,low occupancy,3
+rennie_2017_finegrain_T05,Juncus acutiflorus,14,31,100,low occupancy,low occupancy,17
+rennie_2017_finegrain_T05,Juncus conglomeratus,8,3,100,low occupancy,low occupancy,-5
+rennie_2017_finegrain_T05,Juncus effusus,16,17,100,low occupancy,low occupancy,1
+rennie_2017_finegrain_T05,Leucanthemum vulgare,0,2,100,low occupancy,low occupancy,2
+rennie_2017_finegrain_T05,Lolium perenne,80,72,100,high occupancy,high occupancy,-8
+rennie_2017_finegrain_T05,Lophocolea bidentata,3,0,100,low occupancy,low occupancy,-3
+rennie_2017_finegrain_T05,Lotus pedunculatus,5,3,100,low occupancy,low occupancy,-2
+rennie_2017_finegrain_T05,Lychnis flos-cuculi,2,0,100,low occupancy,low occupancy,-2
+rennie_2017_finegrain_T05,Mentha aquatica,1,7,100,low occupancy,low occupancy,6
+rennie_2017_finegrain_T05,Molinia caerulea,5,13,100,low occupancy,low occupancy,8
+rennie_2017_finegrain_T05,Myosotis laxa,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Oenanthe crocata,8,14,100,low occupancy,low occupancy,6
+rennie_2017_finegrain_T05,Phleum bertolonii,53,0,100,mid occupancy,low occupancy,-53
+rennie_2017_finegrain_T05,Phleum pratense,1,17,100,low occupancy,low occupancy,16
+rennie_2017_finegrain_T05,Plantago lanceolata,0,4,100,low occupancy,low occupancy,4
+rennie_2017_finegrain_T05,Poa annua,39,0,100,mid occupancy,low occupancy,-39
+rennie_2017_finegrain_T05,Poa trivialis,77,15,100,high occupancy,low occupancy,-62
+rennie_2017_finegrain_T05,Potentilla erecta,4,0,100,low occupancy,low occupancy,-4
+rennie_2017_finegrain_T05,Pulicaria dysenterica,0,2,100,low occupancy,low occupancy,2
+rennie_2017_finegrain_T05,Quercus,0,1,100,low occupancy,low occupancy,1
+rennie_2017_finegrain_T05,Ranunculus acris,0,16,100,low occupancy,low occupancy,16
+rennie_2017_finegrain_T05,Ranunculus flammula,6,0,100,low occupancy,low occupancy,-6
+rennie_2017_finegrain_T05,Ranunculus repens,9,28,100,low occupancy,low occupancy,19
+rennie_2017_finegrain_T05,Rhinanthus minor,0,6,100,low occupancy,low occupancy,6
+rennie_2017_finegrain_T05,Rhytidiadelphus squarrosus,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Rubus fruticosus agg.,1,14,100,low occupancy,low occupancy,13
+rennie_2017_finegrain_T05,Rumex acetosa,12,10,100,low occupancy,low occupancy,-2
+rennie_2017_finegrain_T05,Rumex obtusifolius,5,12,100,low occupancy,low occupancy,7
+rennie_2017_finegrain_T05,Rumex sanguineus,0,6,100,low occupancy,low occupancy,6
+rennie_2017_finegrain_T05,Salix repens,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Stellaria uliginosa,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Taraxacum sect. Ruderalia,3,12,100,low occupancy,low occupancy,9
+rennie_2017_finegrain_T05,Thuidium tamariscinum,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Trifolium dubium,0,4,100,low occupancy,low occupancy,4
+rennie_2017_finegrain_T05,Trifolium pratense,0,10,100,low occupancy,low occupancy,10
+rennie_2017_finegrain_T05,Trifolium repens,28,21,100,low occupancy,low occupancy,-7
+rennie_2017_finegrain_T05,Urtica dioica,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_finegrain_T05,Valeriana officinalis,6,12,100,low occupancy,low occupancy,6
+rennie_2017_finegrain_T05,Veronica serpyllifolia subsp. serpyllifolia,1,0,100,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T01,21,6,0,1100,low occupancy,low occupancy,-6
+rennie_2017_coarsegrain_T01,22,259,161,1100,low occupancy,low occupancy,-98
+rennie_2017_coarsegrain_T01,3334,0,8,1100,low occupancy,low occupancy,8
+rennie_2017_coarsegrain_T01,52,15,49,1100,low occupancy,low occupancy,34
+rennie_2017_coarsegrain_T01,53,167,169,1100,low occupancy,low occupancy,2
+rennie_2017_coarsegrain_T01,Agrostis capillaris,4,10,1100,low occupancy,low occupancy,6
+rennie_2017_coarsegrain_T01,Agrostis stolonifera,87,299,1100,low occupancy,low occupancy,212
+rennie_2017_coarsegrain_T01,Alliaria petiolata,0,1,1100,low occupancy,low occupancy,1
+rennie_2017_coarsegrain_T01,Alopecurus pratensis,2,174,1100,low occupancy,low occupancy,172
+rennie_2017_coarsegrain_T01,Anisantha sterilis,2,84,1100,low occupancy,low occupancy,82
+rennie_2017_coarsegrain_T01,Anthriscus sylvestris,0,147,1100,low occupancy,low occupancy,147
+rennie_2017_coarsegrain_T01,Arctium minus,0,2,1100,low occupancy,low occupancy,2
+rennie_2017_coarsegrain_T01,Arrhenatherum elatius,0,546,1100,low occupancy,mid occupancy,546
+rennie_2017_coarsegrain_T01,Arum maculatum,0,1,1100,low occupancy,low occupancy,1
+rennie_2017_coarsegrain_T01,Bromus hordeaceus subsp. hordeaceus,0,760,1100,low occupancy,high occupancy,760
+rennie_2017_coarsegrain_T01,Bryonia dioica,2,0,1100,low occupancy,low occupancy,-2
+rennie_2017_coarsegrain_T01,Bryophytes,93,48,1100,low occupancy,low occupancy,-45
+rennie_2017_coarsegrain_T01,Capsella bursa-pastoris,12,2,1100,low occupancy,low occupancy,-10
+rennie_2017_coarsegrain_T01,Cerastium fontanum,0,49,1100,low occupancy,low occupancy,49
+rennie_2017_coarsegrain_T01,Cirsium arvense,0,62,1100,low occupancy,low occupancy,62
+rennie_2017_coarsegrain_T01,Cirsium vulgare,5,7,1100,low occupancy,low occupancy,2
+rennie_2017_coarsegrain_T01,Convolvulus arvensis,0,6,1100,low occupancy,low occupancy,6
+rennie_2017_coarsegrain_T01,Crataegus monogyna,2,1,1100,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T01,Cynosurus cristatus,0,26,1100,low occupancy,low occupancy,26
+rennie_2017_coarsegrain_T01,Dactylis glomerata,29,198,1100,low occupancy,low occupancy,169
+rennie_2017_coarsegrain_T01,Elytrigia repens,5,239,1100,low occupancy,low occupancy,234
+rennie_2017_coarsegrain_T01,Epilobium,0,1,1100,low occupancy,low occupancy,1
+rennie_2017_coarsegrain_T01,Festuca pratensis,0,4,1100,low occupancy,low occupancy,4
+rennie_2017_coarsegrain_T01,Festuca rubra,0,26,1100,low occupancy,low occupancy,26
+rennie_2017_coarsegrain_T01,Galium aparine,2,39,1100,low occupancy,low occupancy,37
+rennie_2017_coarsegrain_T01,Geranium dissectum,0,88,1100,low occupancy,low occupancy,88
+rennie_2017_coarsegrain_T01,Hedera helix,0,9,1100,low occupancy,low occupancy,9
+rennie_2017_coarsegrain_T01,Holcus lanatus,1,296,1100,low occupancy,low occupancy,295
+rennie_2017_coarsegrain_T01,Hordeum murinum,94,1,1100,low occupancy,low occupancy,-93
+rennie_2017_coarsegrain_T01,Hordeum secalinum,2,84,1100,low occupancy,low occupancy,82
+rennie_2017_coarsegrain_T01,Ligustrum vulgare,1,0,1100,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T01,Lolium perenne,1086,792,1100,high occupancy,high occupancy,-294
+rennie_2017_coarsegrain_T01,Medicago lupulina,0,5,1100,low occupancy,low occupancy,5
+rennie_2017_coarsegrain_T01,Phleum bertolonii,21,0,1100,low occupancy,low occupancy,-21
+rennie_2017_coarsegrain_T01,Phleum pratense,30,229,1100,low occupancy,low occupancy,199
+rennie_2017_coarsegrain_T01,Plantago major,2,2,1100,low occupancy,low occupancy,0
+rennie_2017_coarsegrain_T01,Poa annua,270,1,1100,low occupancy,low occupancy,-269
+rennie_2017_coarsegrain_T01,Poa pratensis s.str.,23,85,1100,low occupancy,low occupancy,62
+rennie_2017_coarsegrain_T01,Poa trivialis,961,1053,1100,high occupancy,high occupancy,92
+rennie_2017_coarsegrain_T01,Prunus spinosa,9,30,1100,low occupancy,low occupancy,21
+rennie_2017_coarsegrain_T01,Quercus robur,1,0,1100,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T01,Ranunculus acris,0,2,1100,low occupancy,low occupancy,2
+rennie_2017_coarsegrain_T01,Ranunculus bulbosus,0,11,1100,low occupancy,low occupancy,11
+rennie_2017_coarsegrain_T01,Ranunculus repens,0,32,1100,low occupancy,low occupancy,32
+rennie_2017_coarsegrain_T01,Rubus fruticosus agg.,10,4,1100,low occupancy,low occupancy,-6
+rennie_2017_coarsegrain_T01,Rumex crispus,5,0,1100,low occupancy,low occupancy,-5
+rennie_2017_coarsegrain_T01,Rumex obtusifolius,0,31,1100,low occupancy,low occupancy,31
+rennie_2017_coarsegrain_T01,Sonchus asper,1,0,1100,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T01,Sonchus oleraceus,1,0,1100,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T01,Stellaria media,62,0,1100,low occupancy,low occupancy,-62
+rennie_2017_coarsegrain_T01,Taraxacum sect. Ruderalia,44,335,1100,low occupancy,low occupancy,291
+rennie_2017_coarsegrain_T01,Tragopogon pratensis,0,2,1100,low occupancy,low occupancy,2
+rennie_2017_coarsegrain_T01,Trifolium dubium,0,44,1100,low occupancy,low occupancy,44
+rennie_2017_coarsegrain_T01,Trifolium repens,9,40,1100,low occupancy,low occupancy,31
+rennie_2017_coarsegrain_T01,Trisetum flavescens,0,2,1100,low occupancy,low occupancy,2
+rennie_2017_coarsegrain_T01,Urtica dioica,24,71,1100,low occupancy,low occupancy,47
+alston_2021a_SOUTH,Acacia_brevispica,90,94,106,high occupancy,high occupancy,4
+alston_2021a_SOUTH,Acacia_drepanolobium,2,0,106,low occupancy,low occupancy,-2
+alston_2021a_SOUTH,Acacia_etbaica,91,95,106,high occupancy,high occupancy,4
+alston_2021a_SOUTH,Acacia_etbaica_hybrid,0,2,106,low occupancy,low occupancy,2
+alston_2021a_SOUTH,Acacia_gerrardii,1,0,106,low occupancy,low occupancy,-1
+alston_2021a_SOUTH,Acacia_mellifera,25,40,106,low occupancy,mid occupancy,15
+alston_2021a_SOUTH,Acacia_nilotica,32,8,106,low occupancy,low occupancy,-24
+alston_2021a_SOUTH,Asparagus_falcatus,0,2,106,low occupancy,low occupancy,2
+alston_2021a_SOUTH,Balanites_rotundifolia,2,3,106,low occupancy,low occupancy,1
+alston_2021a_SOUTH,Boscia_angustifolia,34,33,106,low occupancy,low occupancy,-1
+alston_2021a_SOUTH,Canthium_pseudosetiflorum,0,9,106,low occupancy,low occupancy,9
+alston_2021a_SOUTH,Commiphora_habessinica,0,8,106,low occupancy,low occupancy,8
+alston_2021a_SOUTH,Commiphora_spp,2,0,106,low occupancy,low occupancy,-2
+alston_2021a_SOUTH,Cordia_monoica,0,2,106,low occupancy,low occupancy,2
+alston_2021a_SOUTH,Croton_dichogamus,65,87,106,mid occupancy,high occupancy,22
+alston_2021a_SOUTH,Cyperus_spp,12,0,106,low occupancy,low occupancy,-12
+alston_2021a_SOUTH,Euclea_divinorum,23,20,106,low occupancy,low occupancy,-3
+alston_2021a_SOUTH,Grewia_kakothamnos,63,88,106,mid occupancy,high occupancy,25
+alston_2021a_SOUTH,Jasminum_fluminense,0,3,106,low occupancy,low occupancy,3
+alston_2021a_SOUTH,Lycium_europaeum,2,5,106,low occupancy,low occupancy,3
+alston_2021a_SOUTH,Maerua_angolensis,0,6,106,low occupancy,low occupancy,6
+alston_2021a_SOUTH,Opuntia_ficus-indica,0,31,106,low occupancy,low occupancy,31
+alston_2021a_SOUTH,Pavetta_gardeniifolia,0,1,106,low occupancy,low occupancy,1
+alston_2021a_SOUTH,Phyllanthus_sepialis,0,7,106,low occupancy,low occupancy,7
+alston_2021a_SOUTH,Pyrostria_phyllanthoidea,0,15,106,low occupancy,low occupancy,15
+alston_2021a_SOUTH,Rhus_natalensis,18,2,106,low occupancy,low occupancy,-16
+rennie_2017_coarsegrain_T02,134,2,6,1297,low occupancy,low occupancy,4
+rennie_2017_coarsegrain_T02,142,26,29,1297,low occupancy,low occupancy,3
+rennie_2017_coarsegrain_T02,143,21,25,1297,low occupancy,low occupancy,4
+rennie_2017_coarsegrain_T02,150,10,1,1297,low occupancy,low occupancy,-9
+rennie_2017_coarsegrain_T02,200,2,0,1297,low occupancy,low occupancy,-2
+rennie_2017_coarsegrain_T02,21,126,60,1297,low occupancy,low occupancy,-66
+rennie_2017_coarsegrain_T02,22,193,242,1297,low occupancy,low occupancy,49
+rennie_2017_coarsegrain_T02,23,0,42,1297,low occupancy,low occupancy,42
+rennie_2017_coarsegrain_T02,52,0,25,1297,low occupancy,low occupancy,25
+rennie_2017_coarsegrain_T02,53,190,182,1297,low occupancy,low occupancy,-8
+rennie_2017_coarsegrain_T02,Agrimonia eupatoria,1,0,1297,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T02,Agrostis canina,0,210,1297,low occupancy,low occupancy,210
+rennie_2017_coarsegrain_T02,Agrostis capillaris,165,428,1297,low occupancy,low occupancy,263
+rennie_2017_coarsegrain_T02,Agrostis stolonifera,0,3,1297,low occupancy,low occupancy,3
+rennie_2017_coarsegrain_T02,Agrostis vinealis,33,81,1297,low occupancy,low occupancy,48
+rennie_2017_coarsegrain_T02,Alchemilla xanthochlora,31,38,1297,low occupancy,low occupancy,7
+rennie_2017_coarsegrain_T02,Alliaria petiolata,47,31,1297,low occupancy,low occupancy,-16
+rennie_2017_coarsegrain_T02,Anthoxanthum odoratum,70,256,1297,low occupancy,low occupancy,186
+rennie_2017_coarsegrain_T02,Arrhenatherum elatius,0,6,1297,low occupancy,low occupancy,6
+rennie_2017_coarsegrain_T02,Aulacomnium palustre,0,25,1297,low occupancy,low occupancy,25
+rennie_2017_coarsegrain_T02,Blechnum spicant,25,14,1297,low occupancy,low occupancy,-11
+rennie_2017_coarsegrain_T02,Brachythecium,0,23,1297,low occupancy,low occupancy,23
+rennie_2017_coarsegrain_T02,Brachythecium rutabulum,0,36,1297,low occupancy,low occupancy,36
+rennie_2017_coarsegrain_T02,Bryophytes,969,27,1297,high occupancy,low occupancy,-942
+rennie_2017_coarsegrain_T02,Calliergonella cuspidata,0,7,1297,low occupancy,low occupancy,7
+rennie_2017_coarsegrain_T02,Calluna vulgaris,684,657,1297,mid occupancy,mid occupancy,-27
+rennie_2017_coarsegrain_T02,Calypogeia,0,3,1297,low occupancy,low occupancy,3
+rennie_2017_coarsegrain_T02,Campanula rotundifolia,3,10,1297,low occupancy,low occupancy,7
+rennie_2017_coarsegrain_T02,Campylopus introflexus,0,19,1297,low occupancy,low occupancy,19
+rennie_2017_coarsegrain_T02,Cardamine,0,21,1297,low occupancy,low occupancy,21
+rennie_2017_coarsegrain_T02,Cardamine flexuosa,29,0,1297,low occupancy,low occupancy,-29
+rennie_2017_coarsegrain_T02,Cardamine pratensis,0,35,1297,low occupancy,low occupancy,35
+rennie_2017_coarsegrain_T02,Carex,68,99,1297,low occupancy,low occupancy,31
+rennie_2017_coarsegrain_T02,Carex binervis,26,18,1297,low occupancy,low occupancy,-8
+rennie_2017_coarsegrain_T02,Carex echinata,0,15,1297,low occupancy,low occupancy,15
+rennie_2017_coarsegrain_T02,Carex nigra,2,53,1297,low occupancy,low occupancy,51
+rennie_2017_coarsegrain_T02,Carex panicea,0,9,1297,low occupancy,low occupancy,9
+rennie_2017_coarsegrain_T02,Carex pilulifera,0,2,1297,low occupancy,low occupancy,2
+rennie_2017_coarsegrain_T02,Centaurium pulchellum,1,0,1297,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T02,Cerastium fontanum,156,147,1297,low occupancy,low occupancy,-9
+rennie_2017_coarsegrain_T02,Cirsium arvense,11,0,1297,low occupancy,low occupancy,-11
+rennie_2017_coarsegrain_T02,Cirsium palustre,12,66,1297,low occupancy,low occupancy,54
+rennie_2017_coarsegrain_T02,Cirsium vulgare,25,10,1297,low occupancy,low occupancy,-15
+rennie_2017_coarsegrain_T02,Cladonia,0,35,1297,low occupancy,low occupancy,35
+rennie_2017_coarsegrain_T02,Cladonia portentosa,0,7,1297,low occupancy,low occupancy,7
+rennie_2017_coarsegrain_T02,Cladonia squamosa,1,46,1297,low occupancy,low occupancy,45
+rennie_2017_coarsegrain_T02,Cryptogramma crispa,1,1,1297,low occupancy,low occupancy,0
+rennie_2017_coarsegrain_T02,Dactylis glomerata,21,10,1297,low occupancy,low occupancy,-11
+rennie_2017_coarsegrain_T02,Deschampsia cespitosa subsp. cespitosa,2,2,1297,low occupancy,low occupancy,0
+rennie_2017_coarsegrain_T02,Deschampsia flexuosa,668,555,1297,mid occupancy,mid occupancy,-113
+rennie_2017_coarsegrain_T02,Dicranella heteromalla,0,5,1297,low occupancy,low occupancy,5
+rennie_2017_coarsegrain_T02,Dicranum majus,0,26,1297,low occupancy,low occupancy,26
+rennie_2017_coarsegrain_T02,Dicranum scoparium,0,278,1297,low occupancy,low occupancy,278
+rennie_2017_coarsegrain_T02,Digitalis purpurea,0,17,1297,low occupancy,low occupancy,17
+rennie_2017_coarsegrain_T02,Dryopteris carthusiana,0,5,1297,low occupancy,low occupancy,5
+rennie_2017_coarsegrain_T02,Empetrum nigrum subsp. nigrum,100,162,1297,low occupancy,low occupancy,62
+rennie_2017_coarsegrain_T02,Epilobium montanum,3,0,1297,low occupancy,low occupancy,-3
+rennie_2017_coarsegrain_T02,Epilobium palustre,0,30,1297,low occupancy,low occupancy,30
+rennie_2017_coarsegrain_T02,Erica cinerea,149,118,1297,low occupancy,low occupancy,-31
+rennie_2017_coarsegrain_T02,Erica tetralix,125,180,1297,low occupancy,low occupancy,55
+rennie_2017_coarsegrain_T02,Eriophorum angustifolium,49,48,1297,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T02,Eriophorum vaginatum,152,161,1297,low occupancy,low occupancy,9
+rennie_2017_coarsegrain_T02,Euphrasia,0,1,1297,low occupancy,low occupancy,1
+rennie_2017_coarsegrain_T02,Festuca ovina,41,140,1297,low occupancy,low occupancy,99
+rennie_2017_coarsegrain_T02,Festuca rubra,0,135,1297,low occupancy,low occupancy,135
+rennie_2017_coarsegrain_T02,Galium saxatile,381,492,1297,low occupancy,mid occupancy,111
+rennie_2017_coarsegrain_T02,Helictotrichon pubescens,0,12,1297,low occupancy,low occupancy,12
+rennie_2017_coarsegrain_T02,Holcus lanatus,71,125,1297,low occupancy,low occupancy,54
+rennie_2017_coarsegrain_T02,Holcus mollis,246,140,1297,low occupancy,low occupancy,-106
+rennie_2017_coarsegrain_T02,Hylocomium splendens,1,240,1297,low occupancy,low occupancy,239
+rennie_2017_coarsegrain_T02,Hypnum jutlandicum,0,508,1297,low occupancy,mid occupancy,508
+rennie_2017_coarsegrain_T02,Juncus acutiflorus,25,25,1297,low occupancy,low occupancy,0
+rennie_2017_coarsegrain_T02,Juncus effusus,43,99,1297,low occupancy,low occupancy,56
+rennie_2017_coarsegrain_T02,Juncus squarrosus,83,84,1297,low occupancy,low occupancy,1
+rennie_2017_coarsegrain_T02,Kindbergia praelonga,0,68,1297,low occupancy,low occupancy,68
+rennie_2017_coarsegrain_T02,Leucobryum glaucum,0,24,1297,low occupancy,low occupancy,24
+rennie_2017_coarsegrain_T02,Lichenes,92,8,1297,low occupancy,low occupancy,-84
+rennie_2017_coarsegrain_T02,Listera cordata,6,15,1297,low occupancy,low occupancy,9
+rennie_2017_coarsegrain_T02,Lolium perenne,45,94,1297,low occupancy,low occupancy,49
+rennie_2017_coarsegrain_T02,Lophocolea bidentata,0,69,1297,low occupancy,low occupancy,69
+rennie_2017_coarsegrain_T02,Luzula,0,14,1297,low occupancy,low occupancy,14
+rennie_2017_coarsegrain_T02,Luzula campestris,98,34,1297,low occupancy,low occupancy,-64
+rennie_2017_coarsegrain_T02,Luzula campestris/multiflora,0,81,1297,low occupancy,low occupancy,81
+rennie_2017_coarsegrain_T02,Luzula multiflora,48,141,1297,low occupancy,low occupancy,93
+rennie_2017_coarsegrain_T02,Luzula pilosa,8,0,1297,low occupancy,low occupancy,-8
+rennie_2017_coarsegrain_T02,Luzula sylvatica,7,1,1297,low occupancy,low occupancy,-6
+rennie_2017_coarsegrain_T02,Marchantiophyta,0,84,1297,low occupancy,low occupancy,84
+rennie_2017_coarsegrain_T02,Mnium hornum,0,6,1297,low occupancy,low occupancy,6
+rennie_2017_coarsegrain_T02,Montia fontana,0,34,1297,low occupancy,low occupancy,34
+rennie_2017_coarsegrain_T02,Myosotis,0,10,1297,low occupancy,low occupancy,10
+rennie_2017_coarsegrain_T02,Nardus stricta,42,52,1297,low occupancy,low occupancy,10
+rennie_2017_coarsegrain_T02,Narthecium ossifragum,1,13,1297,low occupancy,low occupancy,12
+rennie_2017_coarsegrain_T02,Oxalis acetosella,41,88,1297,low occupancy,low occupancy,47
+rennie_2017_coarsegrain_T02,Pinus sylvestris,0,1,1297,low occupancy,low occupancy,1
+rennie_2017_coarsegrain_T02,Plagiomnium undulatum,0,34,1297,low occupancy,low occupancy,34
+rennie_2017_coarsegrain_T02,Plagiothecium undulatum,0,108,1297,low occupancy,low occupancy,108
+rennie_2017_coarsegrain_T02,Plantago lanceolata,1,0,1297,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T02,Pleurozium schreberi,0,394,1297,low occupancy,low occupancy,394
+rennie_2017_coarsegrain_T02,Poa annua,247,19,1297,low occupancy,low occupancy,-228
+rennie_2017_coarsegrain_T02,Poa palustris,1,0,1297,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T02,Poa pratensis s.str.,95,179,1297,low occupancy,low occupancy,84
+rennie_2017_coarsegrain_T02,Poa trivialis,16,75,1297,low occupancy,low occupancy,59
+rennie_2017_coarsegrain_T02,Pohlia,0,5,1297,low occupancy,low occupancy,5
+rennie_2017_coarsegrain_T02,Polygala serpyllifolia,0,13,1297,low occupancy,low occupancy,13
+rennie_2017_coarsegrain_T02,Polygonum aviculare,0,16,1297,low occupancy,low occupancy,16
+rennie_2017_coarsegrain_T02,Polytrichastrum formosum,0,18,1297,low occupancy,low occupancy,18
+rennie_2017_coarsegrain_T02,Polytrichum,0,5,1297,low occupancy,low occupancy,5
+rennie_2017_coarsegrain_T02,Polytrichum commune,0,103,1297,low occupancy,low occupancy,103
+rennie_2017_coarsegrain_T02,Potentilla erecta,193,209,1297,low occupancy,low occupancy,16
+rennie_2017_coarsegrain_T02,Potentilla palustris,13,0,1297,low occupancy,low occupancy,-13
+rennie_2017_coarsegrain_T02,Pseudoscleropodium purum,0,88,1297,low occupancy,low occupancy,88
+rennie_2017_coarsegrain_T02,Pteridium aquilinum,174,208,1297,low occupancy,low occupancy,34
+rennie_2017_coarsegrain_T02,Quercus,0,1,1297,low occupancy,low occupancy,1
+rennie_2017_coarsegrain_T02,Racomitrium canescens s.l.,0,19,1297,low occupancy,low occupancy,19
+rennie_2017_coarsegrain_T02,Ranunculus acris,0,22,1297,low occupancy,low occupancy,22
+rennie_2017_coarsegrain_T02,Ranunculus flammula,0,1,1297,low occupancy,low occupancy,1
+rennie_2017_coarsegrain_T02,Ranunculus repens,31,36,1297,low occupancy,low occupancy,5
+rennie_2017_coarsegrain_T02,Rhytidiadelphus loreus,0,51,1297,low occupancy,low occupancy,51
+rennie_2017_coarsegrain_T02,Rhytidiadelphus squarrosus,0,601,1297,low occupancy,mid occupancy,601
+rennie_2017_coarsegrain_T02,Rubus chamaemorus,52,18,1297,low occupancy,low occupancy,-34
+rennie_2017_coarsegrain_T02,Rubus fruticosus agg.,0,9,1297,low occupancy,low occupancy,9
+rennie_2017_coarsegrain_T02,Rumex acetosa,38,48,1297,low occupancy,low occupancy,10
+rennie_2017_coarsegrain_T02,Rumex acetosella,92,131,1297,low occupancy,low occupancy,39
+rennie_2017_coarsegrain_T02,Rumex obtusifolius,3,0,1297,low occupancy,low occupancy,-3
+rennie_2017_coarsegrain_T02,Sagina procumbens,77,12,1297,low occupancy,low occupancy,-65
+rennie_2017_coarsegrain_T02,Sorbus aucuparia,2,4,1297,low occupancy,low occupancy,2
+rennie_2017_coarsegrain_T02,Sphagnum,113,0,1297,low occupancy,low occupancy,-113
+rennie_2017_coarsegrain_T02,Sphagnum capillifolium,0,147,1297,low occupancy,low occupancy,147
+rennie_2017_coarsegrain_T02,Sphagnum palustre,0,41,1297,low occupancy,low occupancy,41
+rennie_2017_coarsegrain_T02,Sphagnum papillosum,0,34,1297,low occupancy,low occupancy,34
+rennie_2017_coarsegrain_T02,Stellaria,0,3,1297,low occupancy,low occupancy,3
+rennie_2017_coarsegrain_T02,Stellaria media,43,4,1297,low occupancy,low occupancy,-39
+rennie_2017_coarsegrain_T02,Taraxacum sect. Ruderalia,7,2,1297,low occupancy,low occupancy,-5
+rennie_2017_coarsegrain_T02,Teucrium scorodonia,41,26,1297,low occupancy,low occupancy,-15
+rennie_2017_coarsegrain_T02,Thuidium tamariscinum,0,13,1297,low occupancy,low occupancy,13
+rennie_2017_coarsegrain_T02,Trientalis europaea,13,6,1297,low occupancy,low occupancy,-7
+rennie_2017_coarsegrain_T02,Trifolium repens,108,129,1297,low occupancy,low occupancy,21
+rennie_2017_coarsegrain_T02,Ulex europaeus,2,16,1297,low occupancy,low occupancy,14
+rennie_2017_coarsegrain_T02,Urtica dioica,0,4,1297,low occupancy,low occupancy,4
+rennie_2017_coarsegrain_T02,Vaccinium myrtillus,514,651,1297,mid occupancy,mid occupancy,137
+rennie_2017_coarsegrain_T02,Vaccinium vitis-idaea,50,59,1297,low occupancy,low occupancy,9
+rennie_2017_coarsegrain_T02,Veronica,32,0,1297,low occupancy,low occupancy,-32
+rennie_2017_coarsegrain_T02,Veronica agrestis,3,0,1297,low occupancy,low occupancy,-3
+rennie_2017_coarsegrain_T02,Veronica chamaedrys,1,25,1297,low occupancy,low occupancy,24
+rennie_2017_coarsegrain_T02,Veronica hederifolia,1,0,1297,low occupancy,low occupancy,-1
+rennie_2017_coarsegrain_T02,Veronica officinalis,19,5,1297,low occupancy,low occupancy,-14
+rennie_2017_coarsegrain_T02,Veronica persica,16,4,1297,low occupancy,low occupancy,-12
+rennie_2017_coarsegrain_T02,Veronica serpyllifolia subsp. serpyllifolia,16,0,1297,low occupancy,low occupancy,-16
+rennie_2017_coarsegrain_T02,Viola palustris,12,1,1297,low occupancy,low occupancy,-11
+rennie_2017_coarsegrain_T02,Viola riviniana,18,10,1297,low occupancy,low occupancy,-8
+alber_2022_grain_0.25_m2_GCE10,Detracia,0,2,6,low occupancy,low occupancy,2
+alber_2022_grain_0.25_m2_GCE10,Geukensia,3,5,6,mid occupancy,high occupancy,2
+alber_2022_grain_0.25_m2_GCE10,Littoraria,6,5,6,high occupancy,high occupancy,-1
+alber_2022_grain_0.25_m2_GCE10,Melampus,1,0,6,low occupancy,low occupancy,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Agrostis stolonifera,2,7,16,low occupancy,mid occupancy,5
+countryside_survey_macrophytes_2017_Lowlands (Wales),Alisma plantago-aquatica,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Amblystegium fluviatile,1,1,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Amblystegium riparium,1,0,16,low occupancy,low occupancy,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Apium inundatum,1,0,16,low occupancy,low occupancy,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Apium nodiflorum,3,4,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Berula erecta,2,1,16,low occupancy,low occupancy,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Brachythecium rivulare,0,2,16,low occupancy,low occupancy,2
+countryside_survey_macrophytes_2017_Lowlands (Wales),Callitriche sp,3,3,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Cladophora (aggregate),4,1,16,low occupancy,low occupancy,-3
+countryside_survey_macrophytes_2017_Lowlands (Wales),Dichodontium pellucidum,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Elodea canadensis,1,1,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Equisetum fluviatile,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Fontinalis antipyretica,1,1,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Glyceria fluitans,3,2,16,low occupancy,low occupancy,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Hyocomium armoricum,1,2,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Iris pseudacorus,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Lemna minor,1,1,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Lophocolea bidentata,1,0,16,low occupancy,low occupancy,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Mnium hornum,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Myosotis scorpioides,1,1,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Nuphar lutea,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Oenanthe crocata,1,5,16,low occupancy,low occupancy,4
+countryside_survey_macrophytes_2017_Lowlands (Wales),Pellia sp,0,2,16,low occupancy,low occupancy,2
+countryside_survey_macrophytes_2017_Lowlands (Wales),Phalaris arundinacea,3,1,16,low occupancy,low occupancy,-2
+countryside_survey_macrophytes_2017_Lowlands (Wales),Phragmites australis,3,3,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Polytrichum commune,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Ranunculus flammula,0,3,16,low occupancy,low occupancy,3
+countryside_survey_macrophytes_2017_Lowlands (Wales),Ranunculus fluitans,1,0,16,low occupancy,low occupancy,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Ranunculus penicillatus penicillatus,0,2,16,low occupancy,low occupancy,2
+countryside_survey_macrophytes_2017_Lowlands (Wales),Ranunculus sceleratus,1,0,16,low occupancy,low occupancy,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Rhynchostegium riparioides,1,1,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Rorippa nasturtium-aquaticum,2,3,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Scapania undulata,1,1,16,low occupancy,low occupancy,0
+countryside_survey_macrophytes_2017_Lowlands (Wales),Sparganium emersum,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Sparganium erectum,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Vaucheria sp,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Veronica anagallis-aquatica,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Veronica beccabunga,0,1,16,low occupancy,low occupancy,1
+countryside_survey_macrophytes_2017_Lowlands (Wales),Veronica catenata x anagallis-aquatica,1,0,16,low occupancy,low occupancy,-1
+kodric-brown_2007_Dalhousie Springs,Catfish,15,29,30,mid occupancy,high occupancy,14
+kodric-brown_2007_Dalhousie Springs,Goby,30,18,30,high occupancy,mid occupancy,-12
+kodric-brown_2007_Dalhousie Springs,Gudgeon,21,27,30,high occupancy,high occupancy,6
+kodric-brown_2007_Dalhousie Springs,Hardyhead,10,30,30,low occupancy,high occupancy,20
+kodric-brown_2007_Dalhousie Springs,Perch,7,28,30,low occupancy,high occupancy,21
+mushet_2018_Cottonwood Lake Study Area,Ambystoma mavortium,16,16,16,high occupancy,high occupancy,0
+mushet_2018_Cottonwood Lake Study Area,Chrysemys picta,2,0,16,low occupancy,low occupancy,-2
+mushet_2018_Cottonwood Lake Study Area,Lithobates pipiens,15,16,16,high occupancy,high occupancy,1
+mushet_2018_Cottonwood Lake Study Area,Lithobates sylvaticus,4,0,16,low occupancy,low occupancy,-4
+mushet_2018_Cottonwood Lake Study Area,Lithobates tadpole,13,12,16,high occupancy,high occupancy,-1
+mushet_2018_Cottonwood Lake Study Area,Pseudacris maculata,2,0,16,low occupancy,low occupancy,-2
+mushet_2018_Cottonwood Lake Study Area,Thamnophis radix,4,0,16,low occupancy,low occupancy,-4
+wiles_2005b_Micronesia,Bos taurus,0,1,7,low occupancy,low occupancy,1
+wiles_2005b_Micronesia,Bubalus bubalis,0,1,7,low occupancy,low occupancy,1
+wiles_2005b_Micronesia,Capra hircus,0,2,7,low occupancy,low occupancy,2
+wiles_2005b_Micronesia,Cervus mariannus,0,3,7,low occupancy,mid occupancy,3
+wiles_2005b_Micronesia,Dugong dugon,1,1,7,low occupancy,low occupancy,0
+wiles_2005b_Micronesia,Emballonura semicaudata,5,4,7,high occupancy,mid occupancy,-1
+wiles_2005b_Micronesia,Felis catus,0,3,7,low occupancy,mid occupancy,3
+wiles_2005b_Micronesia,Macaca fascicularis,0,1,7,low occupancy,low occupancy,1
+wiles_2005b_Micronesia,Mus musculus,0,6,7,low occupancy,high occupancy,6
+wiles_2005b_Micronesia,Physeter macrocephalus,1,1,7,low occupancy,low occupancy,0
+wiles_2005b_Micronesia,Pteropus insularis,1,1,7,low occupancy,low occupancy,0
+wiles_2005b_Micronesia,Pteropus mariannus,5,5,7,high occupancy,high occupancy,0
+wiles_2005b_Micronesia,Pteropus molossinus,1,1,7,low occupancy,low occupancy,0
+wiles_2005b_Micronesia,Pteropus phaeocephalus,1,1,7,low occupancy,low occupancy,0
+wiles_2005b_Micronesia,Pteropus pilosus,1,0,7,low occupancy,low occupancy,-1
+wiles_2005b_Micronesia,Pteropus tokudae,1,0,7,low occupancy,low occupancy,-1
+wiles_2005b_Micronesia,Rattus exulans,0,7,7,low occupancy,high occupancy,7
+wiles_2005b_Micronesia,Rattus nitidus,0,1,7,low occupancy,low occupancy,1
+wiles_2005b_Micronesia,Rattus norvegicus,0,4,7,low occupancy,mid occupancy,4
+wiles_2005b_Micronesia,Rattus tanezumi,0,7,7,low occupancy,high occupancy,7
+wiles_2005b_Micronesia,Stenella longirostris,1,1,7,low occupancy,low occupancy,0
+wiles_2005b_Micronesia,Suncus murinus,0,4,7,low occupancy,mid occupancy,4
+wiles_2005b_Micronesia,Sus scrofa,0,5,7,low occupancy,high occupancy,5
+starko_2019_Barkley Sound,Alaria marginata,30,16,47,mid occupancy,mid occupancy,-14
+starko_2019_Barkley Sound,Costaria costata,28,10,47,mid occupancy,low occupancy,-18
+starko_2019_Barkley Sound,Egregia menzieii,43,37,47,high occupancy,high occupancy,-6
+starko_2019_Barkley Sound,Eisenia arborea,10,4,47,low occupancy,low occupancy,-6
+starko_2019_Barkley Sound,Fucus spp,42,45,47,high occupancy,high occupancy,3
+starko_2019_Barkley Sound,Laminaria ephemera,2,0,47,low occupancy,low occupancy,-2
+starko_2019_Barkley Sound,Laminaria setchellii,24,20,47,mid occupancy,mid occupancy,-4
+starko_2019_Barkley Sound,Lessoniopsis littoralis,16,9,47,mid occupancy,low occupancy,-7
+starko_2019_Barkley Sound,Macrocystis pyrifera,32,15,47,high occupancy,low occupancy,-17
+starko_2019_Barkley Sound,Nereocystis luetkeana,21,11,47,mid occupancy,low occupancy,-10
+starko_2019_Barkley Sound,Phyllospadix spp,31,24,47,mid occupancy,mid occupancy,-7
+starko_2019_Barkley Sound,Pleurophycus gardneri,7,0,47,low occupancy,low occupancy,-7
+starko_2019_Barkley Sound,Postelsia palmaeformes,1,1,47,low occupancy,low occupancy,0
+starko_2019_Barkley Sound,Pterygophora californica,10,0,47,low occupancy,low occupancy,-10
+starko_2019_Barkley Sound,Saccharina latissima,1,1,47,low occupancy,low occupancy,0
+starko_2019_Barkley Sound,Saccharina nigripes,6,1,47,low occupancy,low occupancy,-5
+starko_2019_Barkley Sound,Saccharina sessilis,16,19,47,mid occupancy,mid occupancy,3
+starko_2019_Barkley Sound,Sargassum muticum,17,20,47,mid occupancy,mid occupancy,3
+moore_2022_Wild Bill - Kendrick Panel,Achillea millefolium,0,1,4,low occupancy,low occupancy,1
+moore_2022_Wild Bill - Kendrick Panel,Acmispon wrightii,2,0,4,mid occupancy,low occupancy,-2
+moore_2022_Wild Bill - Kendrick Panel,Artemisia carruthii,2,1,4,mid occupancy,low occupancy,-1
+moore_2022_Wild Bill - Kendrick Panel,Astragalus humistratus,2,1,4,mid occupancy,low occupancy,-1
+moore_2022_Wild Bill - Kendrick Panel,Cirsium wheeleri,2,2,4,mid occupancy,mid occupancy,0
+moore_2022_Wild Bill - Kendrick Panel,Erigeron flagellaris,4,2,4,high occupancy,mid occupancy,-2
+moore_2022_Wild Bill - Kendrick Panel,Erigeron formosissimus,1,1,4,low occupancy,low occupancy,0
+moore_2022_Wild Bill - Kendrick Panel,Eriogonum alatum,1,1,4,low occupancy,low occupancy,0
+moore_2022_Wild Bill - Kendrick Panel,Houstonia wrightii,0,1,4,low occupancy,low occupancy,1
+moore_2022_Wild Bill - Kendrick Panel,Oxytropis lambertii,0,1,4,low occupancy,low occupancy,1
+moore_2022_Wild Bill - Kendrick Panel,Pinus ponderosa,4,1,4,high occupancy,low occupancy,-3
+moore_2022_Wild Bill - Kendrick Panel,Taraxacum officinale,2,1,4,mid occupancy,low occupancy,-1
+moore_2022_Wild Bill - Kendrick Panel,Unknown forb,1,2,4,low occupancy,mid occupancy,1
+baiser_2017_Galapagos,Anas_bahamensis,6,6,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Anous_stolidus,11,11,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Ardea_alba,5,5,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Ardea_herodias,6,6,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Asio_flammeus,10,10,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Bubulcus_ibis,4,4,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Buteo_galapagoensis,9,6,11,high occupancy,mid occupancy,-3
+baiser_2017_Galapagos,Butorides_striata,5,5,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Camarhynchus_heliobates,2,2,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Camarhynchus_pallidus,6,6,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Camarhynchus_parvulus,9,9,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Camarhynchus_pauper,1,1,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Camarhynchus_psittacula,5,5,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Certhidea_olivacea,11,11,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Coccyzus_melacoryphus,6,6,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Creagrus_furcatus,11,11,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Crotophaga_ani,3,3,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Fregata_magnificens,4,4,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Fregata_minor,3,3,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Gallinula_chloropus,4,4,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Geospiza_conirostris,2,2,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Geospiza_difficilis,7,3,11,mid occupancy,low occupancy,-4
+baiser_2017_Galapagos,Geospiza_fortis,9,9,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Geospiza_fuliginosa,10,10,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Geospiza_magnirostris,9,7,11,high occupancy,mid occupancy,-2
+baiser_2017_Galapagos,Geospiza_scandens,7,7,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Haematopus_palliatus,7,7,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Himantopus_mexicanus,6,6,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Laterallus_spilonotus,4,4,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Leucophaeus_fuliginosus,11,11,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Mimus_macdonaldi,1,1,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Mimus_melanotis,1,1,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Mimus_parvulus,6,6,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Mimus_trifasciatus,1,0,11,low occupancy,low occupancy,-1
+baiser_2017_Galapagos,Myiarchus_magnirostris,10,10,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Neocrex_erythrops,4,4,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Nyctanassa_violacea,11,11,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Oceanites_gracilis,1,1,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Oceanodroma_castro,2,2,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Oceanodroma_tethys,2,2,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Pelecanus_occidentalis,7,7,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Phaethon_aethereus,8,8,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Phalacrocorax_harrisi,2,2,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Phoebastria_irrorata,1,1,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Phoenicopterus_ruber,4,4,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Platyspiza_crassirostris,6,6,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Progne_modesta,7,7,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Pterodroma_phaeopygia,4,4,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Puffinus_lherminieri,11,11,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Pyrocephalus_rubinus,7,7,11,mid occupancy,mid occupancy,0
+baiser_2017_Galapagos,Setophaga_petechia,11,11,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Spheniscus_mendiculus,2,2,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Sula_nebouxii,9,9,11,high occupancy,high occupancy,0
+baiser_2017_Galapagos,Sula_sula,2,2,11,low occupancy,low occupancy,0
+baiser_2017_Galapagos,Tyto_alba,6,5,11,mid occupancy,mid occupancy,-1
+baiser_2017_Galapagos,Zenaida_galapagoensis,6,6,11,mid occupancy,mid occupancy,0

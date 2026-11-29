@@ -1,0 +1,32 @@
+case,class_at_start,species_lost_from_region,species_gained,net_site_occupancy_change
+rennie_2017_finegrain_T05,low occupancy,21,14,180
+rennie_2017_finegrain_T05,mid occupancy,2,0,-61
+rennie_2017_finegrain_T05,high occupancy,0,0,-70
+rennie_2017_coarsegrain_T01,low occupancy,9,24,3221
+rennie_2017_coarsegrain_T01,high occupancy,0,0,-202
+alston_2021a_SOUTH,high occupancy,0,0,8
+alston_2021a_SOUTH,low occupancy,4,11,44
+alston_2021a_SOUTH,mid occupancy,0,0,47
+rennie_2017_coarsegrain_T02,low occupancy,16,61,4515
+rennie_2017_coarsegrain_T02,high occupancy,0,0,-942
+rennie_2017_coarsegrain_T02,mid occupancy,0,0,-3
+alber_2022_grain_0.25_m2_GCE10,low occupancy,1,1,1
+alber_2022_grain_0.25_m2_GCE10,mid occupancy,0,0,2
+alber_2022_grain_0.25_m2_GCE10,high occupancy,0,0,-1
+countryside_survey_macrophytes_2017_Lowlands (Wales),low occupancy,6,16,20
+kodric-brown_2007_Dalhousie Springs,mid occupancy,0,0,14
+kodric-brown_2007_Dalhousie Springs,high occupancy,0,0,-6
+kodric-brown_2007_Dalhousie Springs,low occupancy,0,0,41
+mushet_2018_Cottonwood Lake Study Area,high occupancy,0,0,0
+mushet_2018_Cottonwood Lake Study Area,low occupancy,4,0,-12
+wiles_2005b_Micronesia,low occupancy,2,13,43
+wiles_2005b_Micronesia,high occupancy,0,0,-1
+starko_2019_Barkley Sound,mid occupancy,0,0,-54
+starko_2019_Barkley Sound,high occupancy,0,0,-20
+starko_2019_Barkley Sound,low occupancy,3,0,-30
+moore_2022_Wild Bill - Kendrick Panel,low occupancy,0,3,4
+moore_2022_Wild Bill - Kendrick Panel,mid occupancy,1,0,-5
+moore_2022_Wild Bill - Kendrick Panel,high occupancy,0,0,-5
+baiser_2017_Galapagos,mid occupancy,0,0,-5
+baiser_2017_Galapagos,high occupancy,0,0,-5
+baiser_2017_Galapagos,low occupancy,1,0,-1

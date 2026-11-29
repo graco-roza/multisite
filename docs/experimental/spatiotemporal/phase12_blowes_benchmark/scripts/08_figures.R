@@ -1,0 +1,48 @@
+# Six principal figures. Homogenisation = blue, differentiation = amber, no clear change = grey, everywhere.
+suppressMessages({library(ggplot2); library(data.table); library(patchwork)}); R <- "docs/experimental/spatiotemporal/phase12_blowes_benchmark/results/"; Fg <- "docs/experimental/spatiotemporal/phase12_blowes_benchmark/figures/"; dir.create(Fg, showWarnings = FALSE)
+HOM <- "#2a6fdb"; DIF <- "#e08a00"; NON <- "#9ca3af"; GREY <- "#6b7280"
+th <- theme_minimal(base_size = 10, base_family = "Arial") + theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold", size = 10), strip.text = element_text(face = "bold"), legend.position = "bottom")
+save <- function(p, n, w, h) { ragg::agg_png(paste0(Fg, n, ".png"), w, h, units = "in", res = 200); print(p); dev.off(); cairo_pdf(paste0(Fg, n, ".pdf"), w, h); print(p); dev.off() }
+pc <- c(homogenisation = HOM, differentiation = DIF, `no clear change` = NON, `no change` = NON); rd <- function(f) fread(paste0(R, f))
+# Figure 1: reproduction of the empirical mandala (authors' processed tables, all 525 regions)
+pub <- rd("published_regions_mandala.csv"); pub <- pub[local_mu > -0.15 & local_mu < 0.15 & regional_mu > -0.15 & regional_mu < 0.15]
+lim <- c(-.1, .1); f1a <- ggplot(pub[local_mu > -.1 & local_mu < .1], aes(local_mu, regional_mu, colour = pattern, shape = sample_type)) + geom_hline(yintercept = 0, linetype = 2, colour = GREY) + geom_vline(xintercept = 0, linetype = 2, colour = GREY) + geom_abline(linetype = 2, colour = GREY) +
+  geom_point(alpha = .55, size = 1.6) + scale_colour_manual(values = pc, name = NULL) + scale_shape_manual(values = c(resurvey = 16, checklist = 17), name = NULL) + coord_cartesian(xlim = lim, ylim = lim) +
+  annotate("text", x = -.095, y = .085, label = "above the diagonal: differentiation", hjust = 0, size = 3, colour = DIF) + annotate("text", x = .095, y = -.085, label = "below: homogenisation", hjust = 1, size = 3, colour = HOM) +
+  labs(title = "Empirical mandala, 525 regions (reproduced from the authors' tables)", x = "Change in mean local richness, log(S2/S1)/year", y = "Change in regional richness, log(S2/S1)/year") + th
+cnt <- rd("mandala_counts_published.csv"); cnt$group <- factor(cnt$group, c("all", "resurvey", "checklist")); cnt <- cnt[pattern != "no change in beta"]
+f1b <- ggplot(cnt, aes(group, n, fill = pattern)) + geom_col(position = position_dodge(.7), width = .65) + geom_text(aes(label = n), position = position_dodge(.7), vjust = -.4, size = 3) + scale_fill_manual(values = pc, name = NULL) + labs(title = "Counts of regions (7 have no change in beta)", x = NULL, y = "Regions") + th
+save(f1a + f1b + plot_layout(widths = c(1.7, 1)), "fig1_mandala_reproduction", 10.5, 4.8)
+# Figure 2: mandala of the rebuilt regions coloured by zeta classification at each order
+a <- rd("region_comparison.csv"); P <- a[matched == TRUE]; P[is.na(cls_Z), cls_Z := "not estimable"]; P[, cls_Z := factor(cls_Z, c(names(pc)[1:3], "not estimable"))]; pc <- c(pc, `not estimable` = "#d1d5db")
+f2 <- ggplot(P, aes(r_alpha_site, r_gamma, colour = cls_Z)) + geom_hline(yintercept = 0, linetype = 2, colour = GREY) + geom_vline(xintercept = 0, linetype = 2, colour = GREY) + geom_abline(linetype = 2, colour = GREY) + geom_point(alpha = .7, size = 1.4) + facet_wrap(~q, labeller = as_labeller(function(x) paste("Order q =", x)), nrow = 1) +
+  scale_colour_manual(values = pc, name = "Zeta dissimilarity (90% site-subsampling interval)") + coord_cartesian(xlim = lim, ylim = lim) + labs(title = "The same regions coloured by normalized zeta change (matched regions)", x = "Change in mean local richness /year", y = "Change in regional richness /year") + th
+save(f2, "fig2_mandala_zeta", 11, 3.9)
+# Figure 3: global distributions
+d3 <- rbind(a[matched == TRUE, .(regional_level, q = 1L, metric = "Whittaker r_beta", value = est_r_beta, checklist)], a[matched == TRUE, .(regional_level, q, metric = "Zeta, mean D (annualised)", value = dD_year, checklist)], a[matched == TRUE, .(regional_level, q, metric = "Zeta, D-tilde (annualised)", value = est_dD_tilde / 1, checklist)])
+d3[, scale := ifelse(checklist, "checklists (long, large extent)", "resurveys")]; d3[, lab := ifelse(q == 1L, "Whittaker", paste0("q = ", q))]; d3[, lab := factor(lab, c("Whittaker", "q = 2", "q = 3", "q = 4", "q = 6"))]
+syn <- rd("synthesis.csv")[set %in% c("resurvey", "checklist") & quantity %in% c("mean_r_beta", "mean_dD_year")]; syn[, scale := ifelse(set == "checklist", "checklists (long, large extent)", "resurveys")]; syn[, lab := factor(ifelse(quantity == "mean_r_beta", "Whittaker", paste0("q = ", q)), levels(d3$lab))]
+syn <- unique(syn[, .(scale, lab, est, lo, hi)]); syn[, metric := fifelse(lab == "Whittaker", "Whittaker r_beta", "Zeta, mean D (annualised)")]
+f3 <- ggplot(d3[metric != "Zeta, D-tilde (annualised)" & abs(value) < .03], aes(lab, value)) + geom_hline(yintercept = 0, colour = GREY) + geom_violin(fill = "grey90", colour = NA, scale = "width") + geom_jitter(width = .12, size = .5, alpha = .35, colour = "grey30") +
+  geom_pointrange(data = syn, aes(y = est, ymin = lo, ymax = hi), colour = DIF, size = .5) + facet_wrap(~scale, scales = "free_y") + labs(title = "Annualised change in beta diversity (Whittaker) and zeta dissimilarity, by order", subtitle = "Orange: mean with study-level cluster-bootstrap 95% interval. Positive = differentiation, negative = homogenisation.", x = NULL, y = "Change per year") + th
+save(f3, "fig3_distributions", 9.5, 5)
+# Figure 4: four components within mandala categories
+tc <- rd("tatsumi_by_mandala_category.csv")[q %in% c(2, 6) & concept != "on an axis"]; tc <- melt(tc[, .(q, concept, regions, loss_hom, gain_hom, loss_dif, gain_dif)], c("q", "concept", "regions"), variable.name = "component")
+lab <- c(loss_hom = "Loss, homogenises", gain_hom = "Gain, homogenises", loss_dif = "Loss, differentiates", gain_dif = "Gain, differentiates"); tc[, component := factor(component, names(lab))]
+tc[, concept := factor(concept, c("Lose low occupancy", "High occupancy replace low", "Gain high occupancy", "Lose high occupancy", "Low occupancy replace high", "Gain low occupancy"))]
+f4 <- ggplot(tc, aes(concept, value, fill = component)) + geom_hline(yintercept = 0, colour = "grey30") + geom_col(position = position_dodge(.8), width = .75) + facet_wrap(~q, ncol = 1, labeller = as_labeller(function(x) paste("Order q =", x))) +
+  scale_fill_manual(values = c(loss_hom = HOM, gain_hom = "#79a6ee", loss_dif = DIF, gain_dif = "#f2bd66"), labels = lab, name = NULL) + labs(title = "Gain and loss components within the original mandala categories (matched regions)", x = NULL, y = "Mean contribution to change in D") + th + theme(axis.text.x = element_text(angle = 25, hjust = 1))
+save(f4, "fig4_components_by_category", 9, 7)
+# Figure 5: cases
+cs <- rd("case_studies.csv"); oc <- rd("case_occupancy.csv"); oc <- merge(oc, cs[, .(case = regional_level, case_type, r_beta, dD_year_q2, dD_year_q6, sites)], by = "case"); oc[, title := paste0(case_type, "\n", substr(case, 1, 38), " (", sites, " sites)\nr_beta ", sprintf("%+.4f", r_beta), "; dD(q=2) ", sprintf("%+.4f", dD_year_q2), "; dD(q=6) ", sprintf("%+.4f", dD_year_q6))]
+od <- rbind(oc[, .(title, species, occ = k0 / n, when = "start")], oc[, .(title, species, occ = k1 / n, when = "end")]); od[, when := factor(when, c("start", "end"))]
+f5 <- ggplot(od, aes(occ, fill = when)) + geom_histogram(position = "identity", alpha = .6, bins = 12, boundary = 0) + facet_wrap(~title, scales = "free_y", ncol = 3) + scale_fill_manual(values = c(start = "#9ca3af", end = "#7c3aed"), name = "Endpoint") + labs(title = "Species occupancy distributions before and after: agreement and disagreement cases (fixed selection rule)", x = "Share of sites occupied", y = "Species") + th + theme(strip.text = element_text(size = 6.5))
+save(f5, "fig5_cases", 11, 9.5)
+# Figure 6: incidence vs abundance
+ab <- rd("abundance_vs_incidence_regions.csv"); oi <- rd("abundance_original_indices.csv"); sm <- rd("abundance_vs_incidence.csv")
+f6a <- ggplot(ab, aes(dD_incidence, dD_abundance)) + geom_hline(yintercept = 0, colour = GREY) + geom_vline(xintercept = 0, colour = GREY) + geom_abline(linetype = 2, colour = GREY) + geom_point(alpha = .5, size = 1, colour = "#7c3aed") + facet_wrap(~q, nrow = 1, labeller = as_labeller(function(x) paste("q =", x))) + coord_cartesian(xlim = c(-.03, .03), ylim = c(-.03, .03)) +
+  labs(title = "Relative-abundance vs incidence zeta change (abundance regions)", x = "Incidence, annualised change in D", y = "Relative abundance, annualised change in D") + th
+d6 <- rbind(data.table(measure = oi$index, share = oi$share_homog, src = "Original indices (processed tables)"), data.table(measure = paste0("Zeta q = ", sm$q, ", incidence"), share = sm$share_homog_incidence, src = "ST-MS-GDUM"), data.table(measure = paste0("Zeta q = ", sm$q, ", relative abundance"), share = sm$share_homog_abundance, src = "ST-MS-GDUM"))
+f6b <- ggplot(d6, aes(share, reorder(measure, share), fill = src)) + geom_vline(xintercept = .5, linetype = 2, colour = GREY) + geom_col(width = .65) + scale_fill_manual(values = c("Original indices (processed tables)" = "#374151", `ST-MS-GDUM` = HOM), name = NULL) + scale_x_continuous(limits = c(0, 1), labels = scales::percent) + labs(title = "Share of regions that homogenise", x = NULL, y = NULL) + th
+f6c <- ggplot() + annotate("text", x = 0, y = 0, label = "Environmental attribution: not run.\nThe compilation carries no environmental\npredictors and none were downloaded.", size = 3.4, colour = GREY) + theme_void(base_family = "Arial")
+save(f6a / (f6b | f6c) + plot_layout(heights = c(1, 1.1)), "fig6_abundance", 10, 7)

@@ -2,7 +2,11 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-29.
 
-## Latest: Phase XI (independent benchmarks, partly done)
+## Latest: Phase XII (Blowes et al. 2024 benchmark)
+
+[Report](phase12_blowes_benchmark/PHASE12_BLOWES_REPORT.md), [methods](phase12_blowes_benchmark/PHASE12_METHODS.md), [predeclared rules](phase12_blowes_benchmark/PREDECLARED.md). Model frozen. The authors' empirical mandala is reproduced from their processed tables (271 differentiating, 247 homogenising, 7 unchanged of 525 regions; checklists lean homogenising). Community matrices could be rebuilt only for the Homogenisation resurveys and checklists (259 regions, 236 matching published regions); the rest of the 525 regions ship only as aggregated richness. Zeta recovers the approximate balance at orders 2, 3, 4 and 6, agrees with Whittaker beta on direction in 95% (q = 2) to 79% (q = 6) of regions where both detect change, and shows that Whittaker-stable regions carry large opposing gross changes (median about 0.21 each at q = 2). No environmental regression: the compilation has no predictors and none were downloaded. Zenodo refused scripted downloads; the GitHub repositories were used.
+
+## Previous: Phase XI (independent benchmarks, partly done)
 
 [Report](phase11_empirical_benchmarks/PHASE11_BENCHMARK_REPORT.md), [methods](phase11_empirical_benchmarks/PHASE11_METHODS.md), [predeclared rules](phase11_empirical_benchmarks/PREDECLARED.md). Model frozen; Phase VI-VIII code reused. Done: Magurran 2015 fish (DATRAS) and Wayman 2024 British birds (Dryad, saved by hand). Not done: Lindholm 2019 macrophytes, because Dryad refuses scripted downloads and the files were not obtained; the three files must be saved by hand and `ST11_DIR` pointed to them. Fish: the published homogenisation is not reproduced from current DATRAS (band similarity falls in all 12 variants) and ST-MS-GDUM finds rising spatial dissimilarity; temperature was substituted by HadISST and adds no held-out skill. Birds: the original regional partition is reproduced (97.9% exact as archived; the archive pairs period files by row position, 648 hectads out of order); ST-MS-GDUM recovers colonisation-driven homogenisation and the generalist share, not extirpation-driven differentiation, and regional change predictors have no held-out skill for the gain components. Raw data and row-level pair tables are not committed.
 
