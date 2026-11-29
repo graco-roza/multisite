@@ -1,0 +1,4 @@
+dataset,q,class,possible,drawn,exhaustive,approximate_count,natural_weight,observations,observations_used,observations_environment
+"moths",2,"spatial",1551,1551,TRUE,FALSE,1,282,282,282
+"moths",2,"temporal",2719,2719,TRUE,FALSE,1,282,282,282
+"moths",2,"mixed",35351,35351,TRUE,FALSE,1,282,282,282

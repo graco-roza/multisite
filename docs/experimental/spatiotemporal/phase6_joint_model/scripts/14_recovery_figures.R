@@ -1,0 +1,28 @@
+source("docs/experimental/spatiotemporal/phase6_joint_model/scripts/common.R")
+library(ggplot2); library(patchwork)
+src <- readLines(file.path(phase, "scripts/08_figures.R")); eval(parse(text = src[2:(grep("^# 1$", src) - 1)]))
+mods <- c(original = "Original M1", extended = "Extended, shared slopes", extended_deviations = "Extended, type-specific spread")
+mc <- setNames(c("#c2541b", "#0d6fb8", "#7a4fb0"), mods)
+s <- read_result("recovery_joint_summary"); s <- subset(s, scenario == "joint")
+s$model <- factor(mods[s$model], mods); s$niche <- factor(s$niche, c("logit", "directional", "unimodal"), c("Mixed-sign niches", "One-direction niches*", "Unimodal niches*"))
+s$scheme <- factor(s$scheme, c("panel", "spatial", "temporal"), c("Whole panel", "Held-out sites", "Held-out dates"))
+pl <- function(y, lab, ref) ggplot(s, aes(fc(class), .data[[y]], colour = model, shape = model)) + geom_hline(yintercept = ref, linetype = 2, colour = "#8d8b85") + geom_point(size = 2.6, position = position_dodge(.55)) +
+  facet_grid(scheme ~ niche) + scale_colour_manual(values = mc, name = NULL) + scale_shape_manual(values = c(17, 16, 15), name = NULL) + labs(x = NULL, y = lab)
+f <- pl("cor", "Correlation with true expected dissimilarity", 1) + coord_cartesian(ylim = c(-.3, 1)) + labs(title = "Agreement with the truth")
+g <- pl("slope", "Calibration slope (truth on prediction)", 1) + coord_cartesian(ylim = c(-.2, 2)) + labs(title = "Calibration", caption = "Means (correlation) and medians (slope) over 100 fresh panels of the two-driver scenario. Dashed line is perfect. * generators not used in development.")
+save(f / g + plot_layout(guides = "collect"), "11_joint_recovery", 10, 11)
+k <- read_result("recovery_known_summary"); k <- subset(k, !grepl(":S[123]$", term))
+k$lambda <- factor(k$lambda, c(1e-4, 1e-2), c("Penalty 0.0001", "Penalty 0.01"))
+save(ggplot(k, aes(estimate - truth_mean, reorder(term, truth_mean), xmin = lower, xmax = upper)) + geom_vline(xintercept = 0, colour = "#8d8b85", linetype = 2) + geom_pointrange(colour = "#0d6fb8", size = .35) +
+  facet_wrap(~lambda) + labs(x = "Estimate minus truth (mean and 5–95% range)", y = NULL, title = "Recovery of known joint-model parameters", caption = "100 panels generated from the model with shared observation effects. Spread is the net curve change over the 5–95% predictor range."), "12_known_parameters", 9, 6)
+l <- subset(read_result("recovery_local_summary"), scenario == "multiple")
+l$model <- factor(l$model, c("linear", "simplex"), c("Linear (Phase V)", "Local composition")); lm_c <- c("Linear (Phase V)" = "#c2541b", "Local composition" = "#0d6fb8")
+l$process <- factor(l$process, c("expansion", "contraction", "redistribution")); l$method <- factor(l$method, names(sch), sch)
+h <- function(y, lab, ref) ggplot(l, aes(factor(effect), .data[[y]], colour = model, shape = model)) + geom_hline(yintercept = ref, linetype = 2, colour = "#8d8b85") + geom_point(size = 2.8, position = position_dodge(.4)) +
+  facet_grid(method ~ process) + scale_colour_manual(values = lm_c, name = NULL) + scale_shape_discrete(name = NULL) + labs(x = "Driver effect", y = lab)
+rk <- subset(read_result("recovery_local_rank"), model == "simplex" & metric == "excess" & process %in% c("expansion", "contraction"))
+tr <- c(expansion = "E1", contraction = "E2"); rk <- subset(rk, feature == tr[process])
+rk$panel <- ifelse(rk$scenario == "null", "Null", paste("Effect", rk$effect))
+o <- ggplot(rk, aes(factor(panel, c("Null", "Effect 0.5", "Effect 1", "Effect 2")), share)) + geom_hline(yintercept = .25, linetype = 2, colour = "#8d8b85") + geom_point(size = 2.8, colour = "#0d6fb8", shape = 17) +
+  facet_grid(factor(process, c("expansion", "contraction")) ~ factor(method, names(sch), sch)) + scale_y_continuous(limits = c(0, 1), labels = scales::percent) + labs(x = NULL, y = "True driver ranked first", title = "Driver recovery from local turnover, local composition model", caption = "100 fresh panels per cell. Dashed lines: perfect agreement (top) and chance among four predictors (bottom).")
+save((h("cor", "Correlation with true contribution", 1) + labs(title = "Local process contributions against the truth")) / h("slope", "Calibration slope", 1) / o + plot_layout(guides = "collect", heights = c(1, 1, .8)), "13_local_recovery", 9.5, 12)

@@ -1,4 +1,5 @@
 source("docs/experimental/spatiotemporal/phase6_joint_model/scripts/common.R")
+if (!l10n_info()[["UTF-8"]]) stop("Run figure scripts in a UTF-8 locale, for example LC_ALL=en_US.UTF-8.")
 library(ggplot2); library(patchwork)
 cls <- c(spatial = "#0d6fb8", temporal = "#c2541b", mixed = "#7a4fb0", overall = "#8a8a00")
 prc <- c(expansion = "#0d6fb8", contraction = "#c2541b", redistribution = "#7a4fb0", numerical = "#8a8a00")
@@ -32,13 +33,13 @@ cv$dataset <- factor(cv$dataset, c("moths", names(lakes)), c("Moths", lakes))
 cv <- rbind(data.frame(cv[c("dataset", "class")], n = cv$possible, what = "Possible pairs"), data.frame(cv[c("dataset", "class")], n = cv$drawn, what = "Used per fit (budget)"))
 save(ggplot(cv, aes(n, fc(class), colour = fc(class))) + geom_line(aes(group = class), linewidth = .6, colour = "#b9b7b1") + geom_point(aes(shape = what), size = 3, fill = "white", stroke = 1) +
   geom_text(data = subset(cv, what == "Possible pairs"), aes(label = scales::comma(n)), colour = ink, size = 2.9, vjust = -1.1) + facet_wrap(~dataset, ncol = 2) +
-  scale_x_log10(labels = scales::comma, limits = c(400, 2e7)) + scale_shape_manual(values = c("Possible pairs" = 16, "Used per fit (budget)" = 21), name = NULL) +
+  scale_x_log10(labels = scales::comma, limits = c(400, 3e7)) + scale_shape_manual(values = c("Possible pairs" = 16, "Used per fit (budget)" = 21), name = NULL) +
   scale_colour_manual(values = cls, guide = "none") + labs(x = "Pairs (log scale)", y = NULL, title = "Sampling coverage by comparison type",
   caption = "Equal budgets per class keep temporal comparisons informative although mixed pairs dominate the space. Moth pairs are exhaustive."), "02_sampling_coverage", 9, 5)
 # 3
 cu <- read_result("lake_curves")
 cu$dataset <- factor(cu$dataset, names(lakes), lakes)
-l <- rbind(data.frame(cu[c("dataset", "seed", "predictor", "value")], f = cu$position, part = "Position (per community)"), data.frame(cu[c("dataset", "seed", "predictor", "value")], f = cu$spread, part = "Spread (relative to lowest value)"))
+l <- rbind(data.frame(cu[c("dataset", "seed", "predictor", "value")], f = cu$position, part = "Position (per community)"), data.frame(cu[c("dataset", "seed", "predictor", "value")], f = cu$spread, part = "Spread (zero is arbitrary)"))
 save(ggplot(l, aes(value, f, group = interaction(seed, part), colour = part)) + geom_hline(yintercept = 0, colour = "#b9b7b1", linewidth = .3) + geom_line(linewidth = .6, alpha = .75) +
   facet_grid(dataset ~ predictor, scales = "free") + scale_colour_manual(values = c("#0d6fb8", "#c2541b"), name = NULL) +
   labs(x = "Predictor value", y = "Contribution to the logit", title = "Joint environmental response curves, Swedish lakes",
@@ -60,7 +61,7 @@ li <- subset(read_result("lake_joint_summary_importance"), task == "strict" & lo
 p5b <- ggplot(li, aes(importance, feature, colour = fc(class))) + geom_vline(xintercept = 0, colour = "#8d8b85", linewidth = .3) +
   geom_pointrange(aes(xmin = min_seed, xmax = max_seed), position = position_dodge(width = .65), size = .25, linewidth = .5) + facet_grid(factor(dataset, names(lakes), lakes) ~ factor(method, names(sch), sch)) +
   scale_colour_manual(values = cls[1:3], name = NULL) + labs(x = "Held-out importance (squared-error skill over nuisance)", y = NULL, title = "Swedish lakes, Sørensen",
-  caption = "Simulations: mean and 5–95% range over 100 panels. Lakes: mean and range over five combination samples, pooled over folds. Negative values are retained.")
+  caption = "Simulations: mean and 5–95% range over 100 panels. Lakes: mean and range over five combination samples, pooled over folds. Negative values are retained. Intervals extending past the panel edge are cut at the edge.")
 save(p5 / p5b + plot_layout(guides = "collect"), "05_importance_by_type", 11, 10.5)
 # 6
 sw <- subset(read_result("sim_process_summary_swap"), response %in% c("redistribution", "total_change"))

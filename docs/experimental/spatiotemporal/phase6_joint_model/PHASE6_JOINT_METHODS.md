@@ -61,3 +61,21 @@ Moth and lake inputs, taxa, lake covariates (pH, log conductivity, air temperatu
 ## Reproduction
 
 From the repository root, with the branch's `zetaGDUM` installed and the Phase IV and IV-B prepared data in place, run `bash docs/experimental/spatiotemporal/phase6_joint_model/scripts/run_all.sh`. Dependencies are R, Rcpp, data.table, ggplot2, patchwork, scales, betapart (checks), splines2 and the Phase V dependencies. `ST6_REPS` and `ST6_WORKERS` set replicates and workers. Moth and lake prepared files are not redistributed here beyond what earlier phases committed.
+
+## Extension developed after the predeclared runs
+
+The predeclared model and its results are kept unchanged. Development used separate seeds (90001–97508), and the decision rules in [PREDECLARED_CONFIRMATION.md](PREDECLARED_CONFIRMATION.md) were committed before the confirmation seeds were used.
+
+**Extended joint design.** Two kinds of column are added. `v:Q` is the sum over the combination of squared standardized conditions, with conditions clamped to the training range, so the effect of position can be curved. `time_mixed` is the product of the lag column and \(\pi_{mixed}\), so mixed combinations have their own lag slope. Environmental coefficients are still shared by all comparison types. Both columns are off by default (`st6_options()`), so predeclared runs reproduce. The **extended model with deviations** adds \(\pi_{temporal}\) and \(\pi_{mixed}\) times every spread column, with ten times the ridge penalty.
+
+**Local composition model.** For one site at two dates, local turnover is the sum of nonnegative process contributions, and the rest is retained similarity. `st6_local_fit()` is a fractional multinomial logit for {retained similarity, expansion, contraction, redistribution}. Predicted contributions are nonnegative, add to the predicted turnover exactly, and stay in [0,1]. The design is the Phase V local design with log initial local richness, which is known before the transition, as a nuisance column. The ridge penalty (\(10^{-6}\) to 1) and the relative penalty of spline columns (1, 30, 1000) are tuned by nested blocks. The ecological decomposition is unchanged. The model does not replace the coherent endpoint and contrast equations, which are still used for changes in spatial dissimilarity. It applies only to local (`temporal`) contributions and pairwise order.
+
+**Truth.** Joint panels come from a bivariate latent normal threshold model, so the expected pairwise dissimilarity is computed as expected shared over expected total occurrences from quadrature of the bivariate normal. Local truth is the mean contribution over 60 redrawn transitions from the observed initial state, at six transitions per panel. Agreement is reported as correlation, calibration slope of truth on prediction, RMSE to truth and bias, not as a fit to the noisy observations.
+
+**Known parameters.** Responses are also drawn from the extended model itself, with shared observation effects, for the 100 logit-niche panels of scenario C. Three correlated spline coefficients per predictor are summarized by the net change of the curve over the 5–95% range of the predictor.
+
+**Confirmation.** 100 panels per cell. Local seeds are 410001–410100 (effects 0.5, 1, 2 and the null). Joint seeds are 420001–420100 (scenarios A, B, C, G with mixed-sign logit niches, and C with one-direction and unimodal niches, which were never used in development), with 430001–430100 for known parameters. The lakes are refitted with the extended design in script 12 and the local model in script 11, where no truth exists.
+
+**State diagnostic.** Script 15 uses development seeds only and gives local calibration by transition beside the share of absent sites among expanding taxa and of occupied sites among contracting taxa.
+
+Figure scripts need a UTF-8 locale. Result tables above 5 MB are stored as `.csv.gz`.
