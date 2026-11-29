@@ -1,6 +1,6 @@
 # Main fits: matched dynamics, spatial turnover/nestedness, local gain/loss and the joint model, for q = 2, 3, 4, 6 and two metrics.
 source("docs/experimental/spatiotemporal/phase9_bird_monitoring/scripts/common.R"); library(data.table)
-smoke <- nzchar(Sys.getenv("ST9_SMOKE"))
+smoke <- nzchar(Sys.getenv("ST9_SMOKE")); tag <- Sys.getenv("ST9_TAG", "")
 b <- st9_panel(); s <- st9_input(b); p <- s$p; xy <- s$coords[p$sites, , drop = FALSE]; stopifnot(all(is.finite(xy)))
 ch <- read9("budget_choice"); Bd <- ch$budget[ch$kind == "dynamic"]; Bj <- ch$budget[ch$kind == "joint"]; if (smoke) { Bd <- 64L; Bj <- 224L }
 rn <- .st6_seeded(9031, setNames(sample(rep(1:3, length.out = length(p$sites))), p$sites))
@@ -31,6 +31,6 @@ res <- work9 <- parallel::mclapply(seq_len(nrow(tasks)), function(i) tryCatch({ 
   else { j <- st9_joint(p, k$q, k$metric, V$method, V$site_blocks, xy, scheme = k$scheme, budget = Bj, seed = 8L + 100L * k$seed, weightings = if (k$q == 2L && k$validation == "temporal" && k$seed == 1L && k$scheme == "predictor") c("balanced", "natural") else "balanced")
     names(j) <- sub("^", "joint_", names(j)); store(setNames(list(j$joint_scores, j$joint_importance, NULL), c("scores", "importance", "configuration")), cbind(key, sampled = Bj, eligible = NA)) }
 }, error = function(e) list(error = data.frame(id = i, message = conditionMessage(e)))), mc.cores = as.integer(Sys.getenv("ST9_WORKERS", "6")), mc.preschedule = FALSE)
-err <- rbindlist(lapply(res, function(x) x$error), fill = TRUE); if (nrow(err)) { print(err); write9(cbind(tasks[err$id, ], err), "fit_errors") }
-for (n in c("scores", "importance", "configuration")) write9(rbindlist(lapply(res, function(x) x[[n]]), fill = TRUE), paste0("fit_", n), raw = TRUE)
-write9(tasks, "fit_tasks", raw = TRUE); cat("done\n")
+err <- rbindlist(lapply(res, function(x) x$error), fill = TRUE); if (nrow(err)) { print(err); write9(cbind(tasks[err$id, ], err), paste0("fit_errors", tag)) }
+for (n in c("scores", "importance", "configuration")) write9(rbindlist(lapply(res, function(x) x[[n]]), fill = TRUE), paste0("fit_", n, tag), raw = TRUE)
+write9(tasks, paste0("fit_tasks", tag), raw = TRUE); cat("done\n")

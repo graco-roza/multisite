@@ -6,10 +6,10 @@ item,value
 "routes",566
 "years",20
 "surveys with a bird record of zero total",0
-"eligible surveys (complete predictors)",4726
-"eligible routes",562
-"eligible species with a record",309
+"eligible surveys (complete predictors)",4767
+"eligible routes",566
+"eligible species with a record",311
 "eligible zero-total surveys",0
 "routes with 1 eligible year",0
-"routes with >=8 eligible years",279
+"routes with >=8 eligible years",283
 "routes with all 20 years",3

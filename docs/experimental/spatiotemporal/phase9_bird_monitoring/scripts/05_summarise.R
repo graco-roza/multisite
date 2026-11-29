@@ -1,6 +1,7 @@
 # Compact summaries of the raw fits (raw/ is not committed).
 source("docs/experimental/spatiotemporal/phase9_bird_monitoring/scripts/common.R"); library(data.table)
-S <- fread(file.path(root9, "raw/fit_scores.csv")); I <- fread(file.path(root9, "raw/fit_importance.csv"))
+tag <- Sys.getenv("ST9_TAG", ""); w9 <- write9; write9 <- function(x, name, raw = FALSE) w9(x, paste0(name, tag), raw)
+S <- fread(file.path(root9, paste0("raw/fit_scores", tag, ".csv"))); I <- fread(file.path(root9, paste0("raw/fit_importance", tag, ".csv")))
 S[task == "joint", `:=`(loss = mse, component = class, model = "joint")]; S <- S[weighting %in% c(NA, "balanced")]; S[, full := mask == max(mask), .(id)]
 key <- c("task", "q", "metric", "lag", "validation", "scheme", "seed", "adjust", "model", "component", "reorganisation")
 S[, lag := fifelse(is.na(lag), -1, as.numeric(lag))]; I[, lag := fifelse(is.na(lag), -1, as.numeric(lag))]

@@ -1,7 +1,7 @@
 # Observed site-year communities for the Finnish fixed-route survey. Surveys with no record are not in the panel, so they are never absences.
 # Predictors are fixed in advance (PREDECLARED.md): breeding-season temperature and rainfall, forest and wetland cover, built surface (crop cover has 97% zeros and is excluded before any model is fitted).
 st9_predictors <- c("temp_breed", "prec_breed", "forest", "wetland", "built")
-st9_panel <- function(dir = birds9, root = root9, radius = NULL) {
+st9_panel <- function(dir = birds9, root = root9, radius = NULL, climate = Sys.getenv("ST9_CLIMATE", "era5")) {
   sv <- data.table::fread(file.path(dir, "Finnish_fixed_routes_20261124_Caio.csv"))
   ob <- data.table::fread(file.path(dir, "Finnish_fixed_routes_observations_20261124_Caio.csv"))
   ee <- data.table::fread(file.path(root, "data/finland_ee_predictors.csv.gz")); gh <- data.table::fread(file.path(root, "data/finland_ghsl_epochs.csv.gz"))
@@ -20,6 +20,11 @@ st9_panel <- function(dir = birds9, root = root9, radius = NULL) {
   built <- mapply(function(v, y) { d <- gh[vakio == v][order(epoch)]; if (!nrow(d)) NA_real_ else approx(d$epoch, d$built_m2, y, rule = 2)$y }, ev$vakio, ev$year)
   env <- merge(ev[, .(eventId, vakio, year)], ee, by = c("vakio", "year"), all.x = TRUE, sort = FALSE)[match(keys, eventId)]
   E <- cbind(temp_breed = env$temp_breed, prec_breed = log1p(env$prec_breed), forest = env$forest, crop = env$crop, wetland = env$wetland, built = log1p(built))[, c("temp_breed", "prec_breed", "forest", "wetland", "built")]
+  if (climate == "fmi") {
+    # FMI 1 km daily grid: breeding-season mean temperature and total rainfall in a 3 km circle (scripts 00c, 00d).
+    f <- data.table::fread(file.path(root, "data/finland_fmi_breeding.csv.gz")); k <- match(paste(ev$vakio, ev$year), paste(f$vakio, f$year))
+    E[, "temp_breed"] <- f$temp_fmi[k]; E[, "prec_breed"] <- log1p(f$rain_fmi[k])
+  }
   if (!is.null(radius)) {
     # Land cover from the multi-radius MODIS table replaces forest and wetland and adds water. Eligibility is common to all radii.
     mod <- data.table::fread(file.path(root, "data/finland_modis_radii.csv.gz"))

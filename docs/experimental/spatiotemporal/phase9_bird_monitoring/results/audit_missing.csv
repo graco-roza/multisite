@@ -1,8 +1,7 @@
 variable,missing,n_missing
-"temp_breed",0.00860079714705265,41
-"prec_breed",0.00860079714705265,41
+"temp_breed",0,0
+"prec_breed",0,0
 "forest",0,0
-"crop",0,0
 "wetland",0,0
 "built",0,0
-"any predictor",0.00860079714705265,41
+"any predictor",0,0
