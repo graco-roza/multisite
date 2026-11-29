@@ -1,7 +1,7 @@
 # Grouped attribution. The Phase VIII Shapley routine groups design columns by their `predictor` label, so a scheme only relabels the
 # columns of the unchanged design. Schemes: "predictor" (as designed), "type" (position, spread, and for changes their initial and change blocks),
 # "theme" (climate, land cover, built surface). A scheme never changes a column or a fit; it changes only which columns are removed together.
-st9_themes <- c(temp_breed = "climate", prec_breed = "climate", forest = "landcover", wetland = "landcover", built = "built")
+st9_themes <- c(temp_breed = "climate", prec_breed = "climate", forest = "landcover", wetland = "landcover", water = "landcover", built = "built")
 st9_relabel <- function(columns, scheme) {
   if (scheme == "predictor") return(columns)
   n <- columns$name; k <- columns$predictor != ""
@@ -10,7 +10,7 @@ st9_relabel <- function(columns, scheme) {
     ifelse(grepl(":T[123]$", n[k]), "reorganisation", ifelse(grepl(":S[123]$", n[k]), "spread", "position"))))
   columns
 }
-st9_groups <- function(scheme, change = FALSE, vars = st9_predictors) {
+st9_groups <- function(scheme, change = FALSE, vars = getOption("st9.vars", st9_predictors)) {
   switch(scheme, predictor = setNames(as.list(vars), vars), theme = list(climate = "climate", landcover = "landcover", built = "built"),
     type = if (change) list(initial_position = "position", initial_spread = "spread", change_position = "change_position", change_spread = "change_spread")
            else list(position = "position", spread = "spread"))

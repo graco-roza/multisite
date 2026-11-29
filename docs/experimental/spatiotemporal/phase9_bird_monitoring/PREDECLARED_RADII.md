@@ -1,0 +1,10 @@
+# Land-cover radius sensitivity: rules fixed before the fits
+
+Written 2026-11-29 after the extraction (`data/finland_modis_radii.csv.gz`) and its descriptive summary, before any model used it. The main Phase IX results (3 km, five predictors) are unchanged and remain the primary result. This is a sensitivity analysis.
+
+1. **Radii:** 1, 3, 10 and 25 km circles around route centroids. All four are fitted and reported. No radius is selected because it predicts best, and no combined multi-radius model is fitted (the radii correlate 0.62-0.92).
+2. **Predictors at each radius:** breeding-season temperature, log rainfall, log built surface (unchanged), plus MODIS forest, wetland and water fractions at that radius. Crop cover is omitted (negligible at every radius). The rule "exclude a predictor with more than 95% identical values" is applied per radius. The largest identical share is 92% (wetland at 1 km), so none is excluded.
+3. **Eligible surveys:** those with every predictor at every radius (4,648 surveys on 562 routes). The 3 km model here is therefore not identical to the main Phase IX model, which has 4,726 surveys and no water term. Radii are compared with each other.
+4. **Fits:** every order (2, 3, 4, 6) and both metrics, for the matched dynamics (annual lag), the spatial partition, the local gain and loss (q = 2 incidence) and the joint model. Validation: held-out dates and held-out routes. One sampling seed per cell. Budgets as in the main analysis (512 and 1,792). Both the geography-adjusted and unadjusted fits are run.
+5. **Reading:** a response is called radius-sensitive if its held-out skill differs by more than 0.03 between radii, or if its top-ranked predictor changes. The importance of the land-cover group (forest, wetland and water together, grouped Shapley) is compared across radii. Where the skill is at or below zero, rankings are not reported as findings.
+6. **Expected:** forest importance falls and water importance rises with radius; temporal responses stay unpredictable because land cover does not change through time.
