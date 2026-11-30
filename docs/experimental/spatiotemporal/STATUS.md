@@ -2,7 +2,11 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-30.
 
-## Latest: Phase XV (BioTIME at cell level, annual climate and land cover, one joint model)
+## Latest: Phase XVI (BioTIME as it comes, 127 studies, for a later meta-analysis)
+
+[Report](phase16_biotime_all/PHASE16_REPORT.md), [predeclared rules](phase16_biotime_all/PREDECLARED.md). Model frozen. Every BioTIME study with at least 3 years, 4 cells (0.25 degrees), 30 cell-years and 10 species since 2001, no rarefaction, repeated or non-repeated sites as they come; ERA5-Land climate, MODIS land cover (HadISST sea-surface temperature for open-sea cells) via Google Earth Engine. 116 studies fitted at q = 2, 7 not estimable (3 years), 4 model errors. Environment adds held-out skill for spatial and mixed change in about 72-74% of studies at q = 2 (median 0.038 and 0.036), none for temporal change (median 0.008; mean -0.001). Weak rank correlations with study descriptors; per-study table `results/meta_input_b300.csv` is the meta-analysis input. Rarefied and second-seed sensitivities not yet run. Phase XV is the narrower earlier subset (10 studies).
+
+## Previous: Phase XV (BioTIME at cell level, annual climate and land cover, one joint model)
 
 [Report](phase15_biotime_cells/PHASE15_REPORT.md), [predeclared rules](phase15_biotime_cells/PREDECLARED.md). Model frozen. 10 BioTIME studies (6 source databases), 0.5 degree cells, rarefied cell-year communities, ERA5-Land and MODIS land cover via Google Earth Engine. Predeclared rule for a general environmental effect (temporal and mixed skill interval above zero at q = 2 and 4) is **not met**: temporal skill is about zero (q = 2: -0.007, -0.047 to 0.011). Spatial skill is positive at q = 2 (0.099, 0.035 to 0.201; mixed 0.080) but driven largely by the Swedish birds and amphibians, and is not clear at q = 4 in two of three runs. Same pattern with a second rarefaction draw and pair budget 1500. Raw BioTIME stays outside the repository.
 

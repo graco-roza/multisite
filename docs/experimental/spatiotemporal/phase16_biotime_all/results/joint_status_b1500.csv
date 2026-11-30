@@ -1,0 +1,255 @@
+regional_level,site_years_in,site_years_with_env,vars,q,status,seconds
+S120,247,247,temperature+woody+human,2,ok,1.89586591720581
+S120,247,247,temperature+woody+human,4,ok,1.93100714683533
+S172,1794,1794,temperature+woody,2,ok,2.13053011894226
+S172,1794,1794,temperature+woody,4,ok,2.18020606040955
+S171,87,87,temperature+woody,2,ok,0.642736911773682
+S171,87,87,temperature+woody,4,ok,1.64286804199219
+S169,1377,1377,temperature+woody+human,2,ok,2.83651900291443
+S169,1377,1377,temperature+woody+human,4,ok,2.15388107299805
+S69,383,306,temperature+precipitation+woody+human,2,failed: no output,0.000161170959472656
+S69,383,306,temperature+precipitation+woody+human,4,failed: no output,9.58442687988281e-05
+S67,725,725,temperature+precipitation+woody+human,2,ok,5.57647609710693
+S67,725,725,temperature+precipitation+woody+human,4,ok,5.86844706535339
+S195,2100,2100,temperature+precipitation+woody+human,2,ok,7.19638919830322
+S195,2100,2100,temperature+precipitation+woody+human,4,ok,9.71357488632202
+S148,747,747,temperature+woody,2,ok,0.340395927429199
+S148,747,747,temperature+woody,4,ok,0.336136817932129
+S289,60,60,temperature+woody,2,ok,0.817804098129273
+S289,60,60,temperature+woody,4,ok,1.19069600105286
+S119,1826,1826,temperature+woody,2,ok,2.27117300033569
+S119,1826,1826,temperature+woody,4,ok,2.95260691642761
+S286,129,129,temperature+woody+human,2,ok,1.67893815040588
+S286,129,129,temperature+woody+human,4,ok,2.47598886489868
+S287,196,196,temperature+woody+human,2,ok,1.90254402160645
+S287,196,196,temperature+woody+human,4,ok,1.95084404945374
+S123,364,364,temperature+woody+human,2,ok,2.43693017959595
+S123,364,364,temperature+woody+human,4,ok,3.05106782913208
+S121,196,196,temperature+woody+human,2,ok,2.73069000244141
+S121,196,196,temperature+woody+human,4,ok,3.77617001533508
+S178,404,204,temperature+precipitation+woody+human,2,ok,2.44298505783081
+S178,404,204,temperature+precipitation+woody+human,4,ok,2.33300304412842
+S163,1200,1200,temperature+woody,2,ok,0.346628904342651
+S163,1200,1200,temperature+woody,4,ok,0.320800065994263
+S186,531,531,temperature+woody+human,2,ok,0.555227994918823
+S186,531,531,temperature+woody+human,4,ok,0.593485116958618
+S162,723,610,temperature+precipitation+woody+human,2,ok,1.2923378944397
+S162,723,610,temperature+precipitation+woody+human,4,ok,1.14607405662537
+S187,161,161,temperature+woody+human,2,ok,0.422593832015991
+S187,161,161,temperature+woody+human,4,ok,0.584207057952881
+S78,34,34,temperature+woody+human,2,ok,0.112097978591919
+S78,34,34,temperature+woody+human,4,ok,0.242077827453613
+S122,149,149,temperature+woody+human,2,ok,0.435225009918213
+S122,149,149,temperature+woody+human,4,ok,0.586092948913574
+S176,951,951,temperature+woody,2,ok,1.78639006614685
+S176,951,951,temperature+woody,4,ok,1.60109496116638
+S184,458,422,temperature,2,ok,0.183284997940063
+S184,458,422,temperature,4,ok,0.19524097442627
+S173,103,103,temperature+woody+human,2,ok,1.90790987014771
+S173,103,103,temperature+woody+human,4,ok,3.57597303390503
+S90,132,132,temperature+woody+human,2,failed: no output,0.000116109848022461
+S90,132,132,temperature+woody+human,4,failed: no output,9.89437103271484e-05
+S117,98,98,temperature,2,failed: no output,0.000132083892822266
+S117,98,98,temperature,4,failed: no output,0.000113010406494141
+S182,1087,1087,temperature+woody,2,ok,2.05749416351318
+S182,1087,1087,temperature+woody,4,ok,1.85294699668884
+S164,63,56,temperature+precipitation+woody+human,2,ok,0.353471040725708
+S164,63,56,temperature+precipitation+woody+human,4,ok,0.687422037124634
+S183,1957,1957,temperature+woody,2,ok,2.39829897880554
+S183,1957,1957,temperature+woody,4,ok,4.03019213676453
+S273,78,67,temperature+precipitation+woody+human,2,ok,1.31976103782654
+S273,78,67,temperature+precipitation+woody+human,4,ok,2.43075609207153
+S214,94,94,temperature+precipitation+woody+human,2,ok,2.22829222679138
+S214,94,94,temperature+precipitation+woody+human,4,ok,5.14755010604858
+S229,56,56,temperature+precipitation,2,ok,0.416468143463135
+S229,56,56,temperature+precipitation,4,ok,0.791989088058472
+S271,77,66,temperature+precipitation+woody+human,2,ok,1.21836805343628
+S271,77,66,temperature+precipitation+woody+human,4,ok,2.11350297927856
+S272,78,67,temperature+precipitation+woody+human,2,ok,1.44216012954712
+S272,78,67,temperature+precipitation+woody+human,4,ok,2.26532816886902
+S274,78,67,temperature+precipitation+woody+human,2,ok,1.61852717399597
+S274,78,67,temperature+precipitation+woody+human,4,ok,2.93509793281555
+S213,2151,2151,temperature+woody+human,2,ok,3.13422012329102
+S213,2151,2151,temperature+woody+human,4,ok,6.34731602668762
+S217,792,792,temperature+precipitation+woody+human,2,ok,2.92910313606262
+S217,792,792,temperature+precipitation+woody+human,4,ok,5.3470630645752
+S296,66,42,temperature+precipitation+woody+human,2,ok,0.809791088104248
+S296,66,42,temperature+precipitation+woody+human,4,ok,2.02718496322632
+S295,66,42,temperature+precipitation+woody+human,2,ok,0.972880840301514
+S295,66,42,temperature+precipitation+woody+human,4,ok,2.81005907058716
+S356,50,50,temperature+precipitation+woody+human,2,ok,1.5281138420105
+S356,50,50,temperature+precipitation+woody+human,4,ok,6.88643503189087
+S359,57,48,temperature+precipitation+woody+human,2,ok,0.696909904479981
+S359,57,48,temperature+precipitation+woody+human,4,ok,1.79092597961426
+S367,49,49,temperature+precipitation+woody+human,2,ok,0.838121175765991
+S367,49,49,temperature+precipitation+woody+human,4,ok,4.48684620857239
+S375,193,186,temperature+precipitation+woody+human,2,ok,3.50445890426636
+S375,193,186,temperature+precipitation+woody+human,4,ok,14.3419198989868
+S370,36,36,temperature+precipitation+woody+human,2,ok,0.541847944259644
+S370,36,36,temperature+precipitation+woody+human,4,ok,2.93113994598389
+S371,36,36,temperature+precipitation+woody+human,2,ok,0.542914152145386
+S371,36,36,temperature+precipitation+woody+human,4,ok,2.13593316078186
+S376,401,392,temperature+precipitation+woody+human,2,ok,1.18462204933167
+S376,401,392,temperature+precipitation+woody+human,4,ok,1.21137881278992
+S377,662,641,temperature+precipitation+woody+human,2,ok,2.64510107040405
+S377,662,641,temperature+precipitation+woody+human,4,ok,2.81052112579346
+S374,791,747,temperature+precipitation+woody+human,2,ok,5.85114789009094
+S374,791,747,temperature+precipitation+woody+human,4,ok,6.77963614463806
+S373,135,135,temperature+precipitation+woody+human,2,ok,2.92958092689514
+S373,135,135,temperature+precipitation+woody+human,4,failed: attempt to set 'colnames' on an object with less than two dimensions,1.05995988845825
+S917,49,49,temperature+precipitation+woody+human,2,ok,0.721430063247681
+S917,49,49,temperature+precipitation+woody+human,4,ok,1.9854679107666
+S372,302,300,temperature+precipitation+woody+human,2,ok,2.8104739189148
+S372,302,300,temperature+precipitation+woody+human,4,ok,4.2803750038147
+S430,1350,1348,temperature+precipitation+woody+human,2,ok,4.12984108924866
+S430,1350,1348,temperature+precipitation+woody+human,4,ok,4.81866693496704
+S431,470,461,temperature+precipitation+woody+human,2,ok,4.47780799865723
+S431,470,461,temperature+precipitation+woody+human,4,ok,4.22941517829895
+S432,344,340,temperature+precipitation+woody+human,2,ok,3.27761292457581
+S432,344,340,temperature+precipitation+woody+human,4,ok,3.55574584007263
+S428,308,308,temperature+precipitation+woody+human,2,ok,2.98239588737488
+S428,308,308,temperature+precipitation+woody+human,4,ok,3.33828687667847
+S466,525,525,temperature+woody,2,ok,2.13936305046082
+S466,525,525,temperature+woody,4,ok,1.66683387756348
+S501,60,60,temperature+human,2,ok,0.413188934326172
+S501,60,60,temperature+human,4,ok,0.798253059387207
+S500,106,106,temperature+human,2,ok,1.11486411094666
+S500,106,106,temperature+human,4,ok,2.14685297012329
+S505,35,35,temperature+precipitation+woody+human,2,ok,0.197757959365845
+S505,35,35,temperature+precipitation+woody+human,4,ok,0.517982959747315
+S468,38,38,temperature,2,ok,0.255038022994995
+S468,38,38,temperature,4,ok,0.687610149383545
+S469,99,99,temperature,2,ok,0.562845945358276
+S469,99,99,temperature,4,ok,0.716946840286255
+S507,71,55,temperature+precipitation+woody+human,2,ok,0.794512033462524
+S507,71,55,temperature+precipitation+woody+human,4,ok,1.7960889339447
+S785,350,343,temperature+precipitation+woody+human,2,ok,3.77543210983276
+S785,350,343,temperature+precipitation+woody+human,4,ok,4.02805209159851
+S784,1622,1622,temperature+precipitation+woody+human,2,ok,4.90269589424133
+S784,1622,1622,temperature+precipitation+woody+human,4,ok,6.77461695671082
+S770,48,48,temperature,2,failed: no output,0.000114917755126953
+S770,48,48,temperature,4,failed: no output,9.89437103271484e-05
+S782,39,39,temperature+precipitation+woody+human,2,ok,0.535577058792114
+S782,39,39,temperature+precipitation+woody+human,4,failed: attempt to set 'colnames' on an object with less than two dimensions,0.503252029418945
+S781,104,86,temperature+precipitation+woody+human,2,ok,3.00190210342407
+S781,104,86,temperature+precipitation+woody+human,4,ok,5.09142994880676
+S771,30,30,temperature,2,failed: no output,0.000130891799926758
+S771,30,30,temperature,4,failed: no output,0.000110864639282227
+S775,30,30,temperature+precipitation+woody,2,ok,0.10175609588623
+S775,30,30,temperature+precipitation+woody,4,ok,0.240604877471924
+S629,48,48,temperature+precipitation+woody+human,2,failed: no output,0.000131130218505859
+S629,48,48,temperature+precipitation+woody+human,4,failed: no output,0.000108003616333008
+S630,48,48,temperature+precipitation+woody+human,2,failed: no output,0.000118017196655273
+S630,48,48,temperature+precipitation+woody+human,4,failed: no output,0.000110864639282227
+S558,136,136,temperature+precipitation+woody+human,2,ok,2.26578497886658
+S558,136,136,temperature+precipitation+woody+human,4,ok,3.9365861415863
+S561,66,66,temperature+precipitation+woody+human,2,ok,1.03419399261475
+S561,66,66,temperature+precipitation+woody+human,4,ok,1.89647102355957
+S570,155,155,temperature+precipitation+woody+human,2,ok,3.40274596214294
+S570,155,155,temperature+precipitation+woody+human,4,ok,4.95599102973938
+S733,140,138,temperature+precipitation+woody,2,ok,1.45121502876282
+S733,140,138,temperature+precipitation+woody,4,ok,2.15567302703857
+S571,199,197,temperature+precipitation+woody+human,2,ok,2.537348985672
+S571,199,197,temperature+precipitation+woody+human,4,ok,2.69677114486694
+S696,43,43,temperature,2,ok,0.0422539710998535
+S696,43,43,temperature,4,ok,0.0959761142730713
+S597,140,140,temperature+precipitation+woody+human,2,ok,2.43878197669983
+S597,140,140,temperature+precipitation+woody+human,4,ok,4.72568702697754
+S671,50,50,temperature+precipitation+woody+human,2,ok,0.860017776489258
+S671,50,50,temperature+precipitation+woody+human,4,ok,2.42024779319763
+S604,185,185,temperature+precipitation+woody,2,ok,2.31899404525757
+S604,185,185,temperature+precipitation+woody,4,ok,4.05673098564148
+S734,140,138,temperature+precipitation+woody,2,ok,1.6101348400116
+S734,140,138,temperature+precipitation+woody,4,ok,2.16903495788574
+S634,4890,4871,temperature+precipitation+woody+human,2,ok,6.18622398376465
+S634,4890,4871,temperature+precipitation+woody+human,4,ok,8.43880295753479
+S702,358,358,temperature+precipitation+woody+human,2,ok,5.01434803009033
+S702,358,358,temperature+precipitation+woody+human,4,ok,5.98882699012756
+S697,119,119,temperature+precipitation+woody+human,2,ok,1.57258200645447
+S697,119,119,temperature+precipitation+woody+human,4,ok,2.29337978363037
+S593,47,47,temperature+precipitation+woody+human,2,ok,1.25582718849182
+S593,47,47,temperature+precipitation+woody+human,4,ok,2.65115904808044
+S642,70,70,temperature+precipitation+woody+human,2,ok,0.942126035690308
+S642,70,70,temperature+precipitation+woody+human,4,ok,2.28635811805725
+S569,76,76,temperature+precipitation+woody+human,2,ok,2.77836012840271
+S569,76,76,temperature+precipitation+woody+human,4,ok,5.5716540813446
+S644,71,71,temperature+precipitation+woody+human,2,ok,3.35513997077942
+S644,71,71,temperature+precipitation+woody+human,4,ok,8.09615397453308
+S693,3689,3689,temperature+precipitation+woody+human,2,ok,6.54276490211487
+S693,3689,3689,temperature+precipitation+woody+human,4,ok,6.9197781085968
+S596,146,146,temperature+precipitation+woody+human,2,ok,3.06651210784912
+S596,146,146,temperature+precipitation+woody+human,4,ok,6.33088397979736
+S601,57,57,temperature+precipitation+woody+human,2,ok,0.774815082550049
+S601,57,57,temperature+precipitation+woody+human,4,ok,2.6003360748291
+S635,1927,1906,temperature+precipitation+woody+human,2,ok,4.36930203437805
+S635,1927,1906,temperature+precipitation+woody+human,4,ok,4.61295700073242
+S595,139,139,temperature,2,ok,0.551379203796387
+S595,139,139,temperature,4,ok,0.886770009994507
+S731,76,76,temperature+precipitation+woody+human,2,ok,1.6536271572113
+S731,76,76,temperature+precipitation+woody+human,4,ok,2.17650103569031
+S816,380,380,temperature+precipitation+woody+human,2,ok,3.49400806427002
+S816,380,380,temperature+precipitation+woody+human,4,ok,3.9972231388092
+S818,488,488,temperature+precipitation+woody+human,2,ok,4.12741589546204
+S818,488,488,temperature+precipitation+woody+human,4,ok,5.40297794342041
+S820,162,162,temperature+precipitation+woody+human,2,ok,2.66545104980469
+S820,162,162,temperature+precipitation+woody+human,4,ok,4.67134380340576
+S821,767,767,temperature+precipitation+woody+human,2,ok,4.93622899055481
+S821,767,767,temperature+precipitation+woody+human,4,ok,5.26196503639221
+S817,139,139,temperature+precipitation+woody+human,2,ok,3.42994594573975
+S817,139,139,temperature+precipitation+woody+human,4,ok,3.42854595184326
+S846,3396,3394,temperature+precipitation+woody+human,2,ok,5.80974292755127
+S846,3396,3394,temperature+precipitation+woody+human,4,ok,7.3557448387146
+S859,170,170,temperature+precipitation+woody+human,2,ok,1.64485192298889
+S859,170,170,temperature+precipitation+woody+human,4,ok,2.64280009269714
+S864,210,210,temperature+precipitation+woody+human,2,ok,2.53929686546326
+S864,210,210,temperature+precipitation+woody+human,4,ok,3.20773506164551
+S849,248,248,temperature+precipitation+woody+human,2,ok,4.35288906097412
+S849,248,248,temperature+precipitation+woody+human,4,ok,4.61755299568176
+S858,34,34,temperature+precipitation+woody+human,2,ok,0.584920167922974
+S858,34,34,temperature+precipitation+woody+human,4,failed: attempt to set 'colnames' on an object with less than two dimensions,0.0324480533599854
+S848,3216,3209,temperature+precipitation+woody+human,2,ok,6.02227401733398
+S848,3216,3209,temperature+precipitation+woody+human,4,ok,9.78658890724182
+S861,105,105,temperature+precipitation+woody+human,2,ok,1.50185394287109
+S861,105,105,temperature+precipitation+woody+human,4,ok,2.57989311218262
+S860,185,185,temperature+precipitation+woody+human,2,ok,2.56409621238709
+S860,185,185,temperature+precipitation+woody+human,4,ok,5.89989519119263
+S857,44,44,temperature+precipitation+woody+human,2,ok,0.600786924362183
+S857,44,44,temperature+precipitation+woody+human,4,ok,1.41778302192688
+S827,499,499,temperature+precipitation+woody+human,2,failed: attempt to set 'colnames' on an object with less than two dimensions,0.074692964553833
+S827,499,499,temperature+precipitation+woody+human,4,failed: attempt to set 'colnames' on an object with less than two dimensions,1.72641801834106
+S833,2688,2688,temperature+precipitation+woody+human,2,ok,7.23296189308167
+S833,2688,2688,temperature+precipitation+woody+human,4,ok,10.638808965683
+S832,1212,1212,temperature+precipitation+woody+human,2,ok,7.17025899887085
+S832,1212,1212,temperature+precipitation+woody+human,4,ok,6.78191113471985
+S831,5677,5677,temperature+precipitation+woody+human,2,ok,7.49295210838318
+S831,5677,5677,temperature+precipitation+woody+human,4,ok,10.8374450206757
+S828,421,421,temperature+precipitation+woody+human,2,ok,3.73001098632813
+S828,421,421,temperature+precipitation+woody+human,4,ok,3.31033706665039
+S825,141,141,temperature+precipitation+woody+human,2,failed: attempt to set 'colnames' on an object with less than two dimensions,0.0320520401000977
+S825,141,141,temperature+precipitation+woody+human,4,ok,3.18399405479431
+S826,175,175,temperature+precipitation+woody+human,2,failed: attempt to set 'colnames' on an object with less than two dimensions,0.0684890747070313
+S826,175,175,temperature+precipitation+woody+human,4,ok,1.88689494132996
+S824,141,141,temperature+precipitation+woody+human,2,failed: attempt to set 'colnames' on an object with less than two dimensions,0.0332551002502441
+S824,141,141,temperature+precipitation+woody+human,4,failed: attempt to set 'colnames' on an object with less than two dimensions,1.3035089969635
+S847,73,73,temperature+precipitation+woody+human,2,ok,1.45278882980347
+S847,73,73,temperature+precipitation+woody+human,4,ok,2.30462288856506
+S903,543,543,temperature+woody,2,ok,0.316778898239136
+S903,543,543,temperature+woody,4,ok,0.311118841171265
+S904,52,42,temperature+precipitation+woody+human,2,ok,0.772346019744873
+S904,52,42,temperature+precipitation+woody+human,4,ok,1.52877807617188
+S883,49,42,temperature+precipitation+woody+human,2,ok,0.488857984542847
+S883,49,42,temperature+precipitation+woody+human,4,ok,1.14313697814941
+S527,2889,2889,temperature+woody+human,2,ok,3.7355809211731
+S527,2889,2889,temperature+woody+human,4,ok,7.20363903045654
+S884,62,46,temperature+precipitation+woody+human,2,ok,0.631439924240112
+S884,62,46,temperature+precipitation+woody+human,4,ok,2.70034503936768
+S354,756,756,temperature+woody,2,ok,2.03444910049438
+S354,756,756,temperature+woody,4,ok,2.25769305229187
+S86,31,31,temperature+woody+human,2,ok,0.102615118026733
+S86,31,31,temperature+woody+human,4,failed: attempt to set 'colnames' on an object with less than two dimensions,0.0303969383239746
+S435,284,253,temperature,2,ok,1.02321100234985
+S435,284,253,temperature,4,ok,1.09651589393616
+S918,3259,3259,temperature+precipitation+woody+human,2,ok,7.92343497276306
+S918,3259,3259,temperature+precipitation+woody+human,4,ok,12.3513000011444
+S108,657,649,temperature+woody,2,ok,1.69599294662476
+S108,657,649,temperature+woody,4,ok,1.29812908172607
