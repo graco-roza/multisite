@@ -12,7 +12,7 @@ for (r in names(regs)) { x <- regs[[r]]; rec <- x$records; e <- env[regional_lev
   rr <- rec[ok, ]; X <- x$X[ok, , drop = FALSE]; X <- X[, colSums(X) > 0, drop = FALSE]
   p <- tryCatch(st5_input(rr, incidence = X, env = Ev), error = function(m) { message(r, ": ", conditionMessage(m)); NULL }); if (is.null(p)) { status[[r]] <- data.table(regional_level = r, spec = spec, status = "input failed"); next }
   xy <- x$coords[p$sites, , drop = FALSE]
-  for (q in c(2L, 4L)) { t0 <- Sys.time(); j <- tryCatch(st8_joint(p, q, "incidence", method = "temporal", coords = xy, budget = 300L), error = function(m) { message(r, " q", q, ": ", conditionMessage(m)); NULL })
+  for (q in c(2L, 4L)) { t0 <- Sys.time(); j <- tryCatch(st8_joint(p, q, "incidence", method = "temporal", coords = xy, budget = as.integer(Sys.getenv("P15_BUDGET", "300"))), error = function(m) { message(r, " q", q, ": ", conditionMessage(m)); NULL })
     if (!is.null(j) && nrow(j$importance)) { res_imp[[length(res_imp) + 1]] <- cbind(regional_level = r, spec = spec, q = q, j$importance); res_sc[[length(res_sc) + 1]] <- cbind(regional_level = r, spec = spec, q = q, j$scores); status[[paste(r, q)]] <- data.table(regional_level = r, spec = spec, status = paste("ok q", q), site_years = nrow(rr), seconds = as.numeric(difftime(Sys.time(), t0, units = "secs"))) } else status[[paste(r, q)]] <- data.table(regional_level = r, spec = spec, status = paste("failed q", q)) }
   cat(r, "done\n") }
 tag <- paste0(spec, sfx); fwrite(rbindlist(res_imp, fill = TRUE), paste0(out, "joint_importance_", tag, ".csv")); fwrite(rbindlist(res_sc, fill = TRUE), paste0(out, "joint_scores_", tag, ".csv")); fwrite(rbindlist(status, fill = TRUE), paste0(out, "joint_status_", tag, ".csv"))

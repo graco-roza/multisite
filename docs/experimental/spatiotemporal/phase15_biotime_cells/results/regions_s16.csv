@@ -1,0 +1,13 @@
+study,k,cells,status,regional_level,dataset_id,realm,taxon,years,first,last,site_years,species
+428,8,3,fewer than 8 cells,,,,,,,,,
+785,2,7,fewer than 8 cells,,,,,,,,,
+784,3,8,kept,S784,Finnish electrofishing register Hertta (2019),Freshwater,Fish,21,2001,2021,132,25
+634,1,201,kept,S634,"Swedish Bird Survey (Fixed Routes), Birds 1996-2019",Terrestrial,Birds,19,2001,2019,3512,234
+693,10,37,kept,S693,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States (1994-2015),Terrestrial,Amphibians,15,2001,2015,555,22
+821,1,9,kept,S821,BioNet Biological Assessment Database - Fish Survey,Freshwater,Fish,22,2001,2022,155,87
+846,4,34,kept,S846,Freshwater fish surveys (NFPD) (Electrofishing Catch Depletion),Freshwater,Fish,22,2001,2023,636,38
+848,3,38,kept,S848,Freshwater fish surveys (NFPD) (Electrofishing Single Catch),Freshwater,Fish,23,2001,2023,730,35
+833,1,70,kept,S833,A long-term monitoring database on fish and crayfish species in French rivers (Systematic point sampling-On boat),Freshwater,Fish,19,2004,2022,1155,75
+832,1,17,kept,S832,A long-term monitoring database on fish and crayfish species in French rivers (Systematic point sampling-Mixed),Freshwater,Fish,18,2005,2022,274,61
+831,1,216,kept,S831,A long-term monitoring database on fish and crayfish species in French rivers (Complete sampling single or multi pass-On foot),Freshwater,Fish,22,2001,2022,4453,74
+918,1,93,kept,S918,A long-term monitoring database on fish and crayfish species in French rivers (Systematic point sampling-On foot),Freshwater,Fish,18,2005,2022,1541,74

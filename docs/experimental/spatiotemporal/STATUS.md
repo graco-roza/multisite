@@ -1,8 +1,12 @@
 # Status for the next reader (human or AI)
 
-Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-29.
+Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-30.
 
-## Latest: Phase XIII pilot (annual climate, joint model)
+## Latest: Phase XV (BioTIME at cell level, annual climate and land cover, one joint model)
+
+[Report](phase15_biotime_cells/PHASE15_REPORT.md), [predeclared rules](phase15_biotime_cells/PREDECLARED.md). Model frozen. 10 BioTIME studies (6 source databases), 0.5 degree cells, rarefied cell-year communities, ERA5-Land and MODIS land cover via Google Earth Engine. Predeclared rule for a general environmental effect (temporal and mixed skill interval above zero at q = 2 and 4) is **not met**: temporal skill is about zero (q = 2: -0.007, -0.047 to 0.011). Spatial skill is positive at q = 2 (0.099, 0.035 to 0.201; mixed 0.080) but driven largely by the Swedish birds and amphibians, and is not clear at q = 4 in two of three runs. Same pattern with a second rarefaction draw and pair budget 1500. Raw BioTIME stays outside the repository.
+
+## Previous: Phase XIII pilot (annual climate, joint model)
 
 [Report](phase13_environment_pilot/PHASE13_PILOT_REPORT.md), [predeclared rules](phase13_environment_pilot/PREDECLARED.md). A first small version on 27 multi-year resurvey regions (17 datasets; land, freshwater, marine) from the Blowes compilation, with annual temperature and precipitation (Open-Meteo ERA5 archive) or sea temperature (HadISST) and the Phase VIII joint model, held-out year blocks. No general climate effect: mean held-out skill is about zero (spatial and mixed) or slightly negative (temporal, -0.04 at q = 2, interval excludes zero); a few regions respond (Upper San Francisco Estuary macro-zooplankton, two Wild Bill plant regions). Phase XII also gained feasibility tables (coordinates, sampled years per region, environment feasibility). Land cover (MODIS MCD12Q1, ORNL service) was then added for 14 regions where it varies: no consistent gain over climate alone (mean gain about zero, temporal order 4 -0.11; a few Moore 2022 plant regions gain). Not done: human pressure, seasonal and lagged climate, order 6, dynamic components, meta-regression on extent and duration.
 

@@ -1,0 +1,21 @@
+regional_level,spec,status,site_years,seconds
+S784,climate_land,ok q 2,132,1.32929396629334
+S784,climate_land,ok q 4,132,1.95186519622803
+S634,climate_land,ok q 2,3458,5.51069498062134
+S634,climate_land,ok q 4,3458,8.06446886062622
+S693,climate_land,ok q 2,555,6.03616189956665
+S693,climate_land,ok q 4,555,5.54559898376465
+S821,climate_land,ok q 2,155,2.57551097869873
+S821,climate_land,ok q 4,155,4.03350496292114
+S846,climate_land,ok q 2,636,4.27813601493835
+S846,climate_land,ok q 4,636,4.52990102767944
+S848,climate_land,ok q 2,730,5.44364905357361
+S848,climate_land,ok q 4,730,5.72645497322083
+S833,climate_land,ok q 2,1140,5.87960696220398
+S833,climate_land,ok q 4,1140,8.38615798950195
+S832,climate_land,ok q 2,274,4.32394003868103
+S832,climate_land,ok q 4,274,4.98039293289185
+S831,climate_land,ok q 2,4453,5.48842716217041
+S831,climate_land,ok q 4,4453,10.5362350940704
+S918,climate_land,ok q 2,1541,6.5872368812561
+S918,climate_land,ok q 4,1541,10.8630180358887
