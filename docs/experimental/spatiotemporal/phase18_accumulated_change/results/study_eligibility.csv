@@ -1,0 +1,259 @@
+study,lagcat,contrasts,combinations,valid,model,note,identity_response,identity_compensation,identity_regional,extreme_rows,extreme_row_share,zero_reference_supported_all,window_initial,window_final,window_duration,window_matched_cells,realm,taxon,source_database,years,cells,extent_km
+S195,annual,6,1800,1800,reused,"",2.77556e-17,5.20417e-18,5.42101e-19,0,0,TRUE,,,,,Terrestrial,Birds,Breeding birds survey North America,7,300,5028.84
+S195,5-year,2,600,600,fitted,"",3.1225e-17,8.67362e-18,2.1684e-19,0,0,TRUE,,,,,Terrestrial,Birds,Breeding birds survey North America,7,300,5028.84
+S195,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Birds,Breeding birds survey North America,7,300,5028.84
+S195,longest,1,300,,none,descriptive only,,,,,,,2001,2007,6,300,Terrestrial,Birds,Breeding birds survey North America,7,300,5028.84
+S214,annual,9,89,89,reused,"",1.11022e-16,1.40987e-16,1.11022e-16,23,0.258427,TRUE,,,,,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,10,29,1688.77
+S214,5-year,5,76,76,fitted,"",2.60902e-15,1.11022e-16,0,60,0.789474,TRUE,,,,,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,10,29,1688.77
+S214,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,10,29,1688.77
+S214,longest,1,6,,none,descriptive only,,,,,,,2001,2009,8,4,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,10,29,1688.77
+S217,annual,4,945,945,reused,"",6.245e-17,5.55112e-17,9.72946e-17,8,0.00846561,TRUE,,,,,Terrestrial,Birds,Landbird Monitoring Program,6,300,1126.41
+S217,5-year,1,45,45,fitted,"",2.77556e-16,1.54893e-16,1.76002e-16,35,0.777778,FALSE,,,,,Terrestrial,Birds,Landbird Monitoring Program,6,300,1126.41
+S217,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Birds,Landbird Monitoring Program,6,300,1126.41
+S217,longest,1,45,,none,descriptive only,,,,,,,2001,2006,5,10,Terrestrial,Birds,Landbird Monitoring Program,6,300,1126.41
+S229,annual,12,64,64,reused,"",1.11022e-16,1.11022e-16,1.11022e-16,8,0.125,TRUE,,,,,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,13,6,60.0668
+S229,5-year,8,43,43,fitted,"",4.44089e-16,8.79704e-17,1.3296e-16,23,0.534884,TRUE,,,,,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,13,6,60.0668
+S229,10-year,3,15,15,fitted,"",0,0,0,0,0,TRUE,,,,,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,13,6,60.0668
+S229,longest,1,6,,none,descriptive only,,,,,,,2001,2013,12,4,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,13,6,60.0668
+S356,annual,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Plants,Long-term stem inventory data from tropical rain forest plots in Australia,10,16,1097.56
+S356,5-year,1,6,6,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Terrestrial,Plants,Long-term stem inventory data from tropical rain forest plots in Australia,10,16,1097.56
+S356,10-year,1,15,15,fitted,"",0,0,0,0,0,FALSE,,,,,Terrestrial,Plants,Long-term stem inventory data from tropical rain forest plots in Australia,10,16,1097.56
+S356,longest,1,15,,ten-year model applied,model-based contributions from the ten-year model on 100% of combinations within its training range,,,,,,,2002,2012,10,6,Terrestrial,Plants,Long-term stem inventory data from tropical rain forest plots in Australia,10,16,1097.56
+S372,annual,7,1228,1228,reused,"",1.66533e-16,1.11022e-16,2.08167e-17,0,0,TRUE,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,9,72,2872.74
+S372,5-year,3,19,19,fitted,"",0,0,0,0,0,TRUE,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,9,72,2872.74
+S372,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,9,72,2872.74
+S372,longest,1,15,,none,descriptive only,,,,,,,2007,2012,5,6,Terrestrial,Birds,Japan Monitoring Sites 1000,9,72,2872.74
+S373,annual,6,1005,1005,reused,"",3.33067e-16,6.245e-17,2.77556e-17,0,0,TRUE,,,,,Terrestrial,Mammals,Japan Monitoring Sites 1000,8,30,1644.38
+S373,5-year,2,9,9,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Terrestrial,Mammals,Japan Monitoring Sites 1000,8,30,1644.38
+S373,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Mammals,Japan Monitoring Sites 1000,8,30,1644.38
+S373,longest,1,6,,none,descriptive only,,,,,,,2007,2012,5,4,Terrestrial,Mammals,Japan Monitoring Sites 1000,8,30,1644.38
+S375,annual,10,1288,1288,reused,"",7.63278e-17,1.38778e-16,3.46945e-18,0,0,TRUE,,,,,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,11,21,2350.08
+S375,5-year,6,640,640,fitted,"",6.93889e-17,1.11022e-16,1.04083e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,11,21,2350.08
+S375,10-year,1,28,28,fitted,"",9.15934e-16,9.85559e-17,0,25,0.892857,TRUE,,,,,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,11,21,2350.08
+S375,longest,1,28,,ten-year model applied,model-based contributions from the ten-year model on 100% of combinations within its training range,,,,,,,2004,2014,10,8,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,11,21,2350.08
+S376,annual,4,945,945,reused,"",1.38778e-16,3.41479e-16,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,5,247,2906.23
+S376,5-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,5,247,2906.23
+S376,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,5,247,2906.23
+S376,longest,1,21,,none,descriptive only,,,,,,,2005,2008,3,7,Terrestrial,Birds,Japan Monitoring Sites 1000,5,247,2906.23
+S377,annual,5,1500,1500,reused,"",1.38778e-16,1.249e-16,2.34188e-17,0,0,TRUE,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,6,300,2921.06
+S377,5-year,1,10,10,fitted,"",0,0,0,0,0,FALSE,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,6,300,2921.06
+S377,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Birds,Japan Monitoring Sites 1000,6,300,2921.06
+S377,longest,1,10,,none,descriptive only,,,,,,,2008,2013,5,5,Terrestrial,Birds,Japan Monitoring Sites 1000,6,300,2921.06
+S430,annual,15,4282,4282,reused,"",2.22045e-16,1.66533e-16,1.04083e-17,1,0.000233536,TRUE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,300,1339.84
+S430,5-year,11,2849,2849,fitted,"",3.88578e-16,2.70667e-16,1.73472e-17,0,0,TRUE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,300,1339.84
+S430,10-year,6,1420,1420,fitted,"",8.88178e-16,2.13403e-16,1.38778e-17,0,0,TRUE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,300,1339.84
+S430,longest,1,36,,ten-year model applied,model-based contributions from the ten-year model on 97% of combinations within its training range,,,,,,,2001,2016,15,9,Freshwater,Fish,NIWA freshwater fish database,16,300,1339.84
+S431,annual,14,1129,1129,reused,"",3.33067e-16,1.66533e-16,2.77556e-17,0,0,TRUE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,178,1431.27
+S431,5-year,10,551,551,fitted,"",2.498e-16,1.77215e-16,5.55112e-17,6,0.0108893,TRUE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,178,1431.27
+S431,10-year,5,62,62,fitted,"",2.33147e-15,1.14617e-16,0,47,0.758065,TRUE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,178,1431.27
+S431,longest,1,10,,none,ten-year model does not support the longest interval (40% of combinations within training range),,,,,,,2001,2014,13,5,Freshwater,Fish,NIWA freshwater fish database,16,178,1431.27
+S432,annual,14,269,269,reused,"",2.22045e-16,1.66533e-16,1.11022e-16,1,0.00371747,TRUE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,162,1393.72
+S432,5-year,8,56,56,fitted,"",3.10862e-15,2.11021e-16,8.29749e-17,36,0.642857,TRUE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,162,1393.72
+S432,10-year,2,22,22,fitted,"",1.52656e-16,0,-Inf,20,0.909091,FALSE,,,,,Freshwater,Fish,NIWA freshwater fish database,16,162,1393.72
+S432,longest,1,10,,none,ten-year model does not support the longest interval (0% of combinations within training range),,,,,,,2003,2014,11,5,Freshwater,Fish,NIWA freshwater fish database,16,162,1393.72
+S558,annual,20,323,323,reused,"",2.22045e-16,1.11022e-16,5.55112e-17,4,0.0123839,TRUE,,,,,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,21,7,91.9261
+S558,5-year,16,267,267,fitted,"",1.66533e-16,1.66533e-16,1.19002e-16,6,0.0224719,TRUE,,,,,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,21,7,91.9261
+S558,10-year,11,179,179,fitted,"",2.22045e-16,1.38778e-16,1.11022e-16,28,0.156425,TRUE,,,,,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,21,7,91.9261
+S558,longest,1,15,,none,ten-year model does not support the longest interval (60% of combinations within training range),,,,,,,2001,2021,20,6,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,21,7,91.9261
+S561,annual,9,157,157,reused,"",1.66533e-16,2.22045e-16,1.11022e-16,5,0.0318471,TRUE,,,,,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,11,7,86.2061
+S561,5-year,6,80,80,fitted,"",2.44249e-15,2.77556e-16,8.74951e-17,52,0.65,TRUE,,,,,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,11,7,86.2061
+S561,10-year,1,1,0,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,11,7,86.2061
+S561,longest,1,21,,none,descriptive only,,,,,,,2011,2019,8,7,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,11,7,86.2061
+S569,annual,18,96,96,reused,"",8.32667e-17,5.55112e-17,2.77556e-17,0,0,TRUE,,,,,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,20,4,35.8905
+S569,5-year,14,75,75,fitted,"",1.11022e-16,1.11022e-16,5.55112e-17,6,0.08,TRUE,,,,,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,20,4,35.8905
+S569,10-year,10,48,48,fitted,"",1.11022e-16,1.92532e-16,1.83887e-16,38,0.791667,TRUE,,,,,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,20,4,35.8905
+S569,longest,1,6,,none,descriptive only,,,,,,,2006,2022,16,4,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,20,4,35.8905
+S570,annual,14,682,682,reused,"",5.89806e-17,1.11022e-16,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,12,695.046
+S570,5-year,10,442,442,fitted,"",1.11022e-16,1.03022e-16,2.77556e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,12,695.046
+S570,10-year,5,144,144,fitted,"",1.11022e-16,1.47155e-16,2.77556e-17,5,0.0347222,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,12,695.046
+S570,longest,1,6,,none,descriptive only,,,,,,,2001,2015,14,4,Terrestrial,Invertebrates,UK Environmental Change Network,15,12,695.046
+S571,annual,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Plants,MIREN survey of plant species in mountains,7,105,18430.4
+S571,5-year,2,600,600,fitted,"",2.22045e-16,1.61391e-16,1.73472e-18,1,0.00166667,TRUE,,,,,Terrestrial,Plants,MIREN survey of plant species in mountains,7,105,18430.4
+S571,10-year,2,310,310,fitted,"",8.32667e-17,1.11022e-16,6.93889e-18,0,0,TRUE,,,,,Terrestrial,Plants,MIREN survey of plant species in mountains,7,105,18430.4
+S571,longest,1,300,,ten-year model applied,model-based contributions from the ten-year model on 100% of combinations within its training range,,,,,,,2007,2017,10,29,Terrestrial,Plants,MIREN survey of plant species in mountains,7,105,18430.4
+S593,annual,13,51,51,reused,"",5.55112e-17,1.66533e-16,1.11022e-16,12,0.235294,TRUE,,,,,Terrestrial,Birds,Christmas Bird Count - Bogota,14,4,39.2459
+S593,5-year,9,27,27,fitted,"",2.77556e-17,0,0,6,0.222222,TRUE,,,,,Terrestrial,Birds,Christmas Bird Count - Bogota,14,4,39.2459
+S593,10-year,4,12,12,fitted,"",0,0,0,0,0,FALSE,,,,,Terrestrial,Birds,Christmas Bird Count - Bogota,14,4,39.2459
+S593,longest,1,6,,none,descriptive only,,,,,,,2001,2005,4,4,Terrestrial,Birds,Christmas Bird Count - Bogota,14,4,39.2459
+S596,annual,14,588,588,reused,"",8.32667e-17,3.46945e-17,2.77556e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,12,695.046
+S596,5-year,10,352,352,fitted,"",1.11022e-16,9.71445e-17,6.93889e-18,0,0,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,12,695.046
+S596,10-year,5,96,96,fitted,"",3.33067e-16,1.66533e-16,5.55112e-17,10,0.104167,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,12,695.046
+S596,longest,1,10,,none,ten-year model does not support the longest interval (30% of combinations within training range),,,,,,,2001,2015,14,5,Terrestrial,Invertebrates,UK Environmental Change Network,15,12,695.046
+S597,annual,14,511,511,reused,"",7.28584e-17,2.77556e-17,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,11,695.046
+S597,5-year,10,355,355,fitted,"",7.28584e-17,5.55112e-17,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,11,695.046
+S597,10-year,5,157,157,fitted,"",2.22045e-16,1.66533e-16,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,UK Environmental Change Network,15,11,695.046
+S597,longest,1,36,,none,ten-year model does not support the longest interval (67% of combinations within training range),,,,,,,2001,2015,14,9,Terrestrial,Invertebrates,UK Environmental Change Network,15,11,695.046
+S604,annual,15,828,828,reused,"",6.245e-17,2.42861e-17,1.04083e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,16,14,1034
+S604,5-year,11,526,526,fitted,"",6.93889e-17,2.77556e-17,6.93889e-18,0,0,TRUE,,,,,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,16,14,1034
+S604,10-year,6,208,208,fitted,"",1.11022e-16,1.11022e-16,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,16,14,1034
+S604,longest,1,6,,none,descriptive only,,,,,,,2001,2016,15,4,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,16,14,1034
+S629,annual,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Plants,Swiss LWF forest monitoring,3,16,292.983
+S629,5-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Plants,Swiss LWF forest monitoring,3,16,292.983
+S629,10-year,1,120,120,fitted,"",,,0,120,1,FALSE,,,,,Terrestrial,Plants,Swiss LWF forest monitoring,3,16,292.983
+S629,longest,1,120,,ten-year model applied,model-based contributions from the ten-year model on 100% of combinations within its training range,,,,,,,2001,2011,10,16,Terrestrial,Plants,Swiss LWF forest monitoring,3,16,292.983
+S630,annual,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Plants,Swiss LWF forest monitoring,3,16,292.983
+S630,5-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Plants,Swiss LWF forest monitoring,3,16,292.983
+S630,10-year,1,120,120,fitted,"",,,0,120,1,FALSE,,,,,Terrestrial,Plants,Swiss LWF forest monitoring,3,16,292.983
+S630,longest,1,120,,ten-year model applied,model-based contributions from the ten-year model on 100% of combinations within its training range,,,,,,,2001,2011,10,16,Terrestrial,Plants,Swiss LWF forest monitoring,3,16,292.983
+S634,annual,18,5400,5400,reused,"",4.68375e-17,2.08167e-17,3.90313e-18,0,0,TRUE,,,,,Terrestrial,Birds,Swedish Bird Survey,19,300,1501.2
+S634,5-year,14,4200,4200,fitted,"",5.0307e-17,2.77556e-17,3.46945e-18,0,0,TRUE,,,,,Terrestrial,Birds,Swedish Bird Survey,19,300,1501.2
+S634,10-year,9,2700,2700,fitted,"",5.20417e-17,2.77556e-17,1.73472e-18,0,0,TRUE,,,,,Terrestrial,Birds,Swedish Bird Survey,19,300,1501.2
+S634,longest,1,300,,ten-year model applied,model-based contributions from the ten-year model on 95% of combinations within its training range,,,,,,,2001,2019,18,140,Terrestrial,Birds,Swedish Bird Survey,19,300,1501.2
+S635,annual,8,2400,2400,reused,"",2.22045e-16,8.32667e-17,6.93889e-18,0,0,TRUE,,,,,Terrestrial,Mammals,Swedish Bird Survey,9,300,1412.28
+S635,5-year,4,1200,1200,fitted,"",2.22045e-16,2.50067e-16,4.16334e-17,0,0,TRUE,,,,,Terrestrial,Mammals,Swedish Bird Survey,9,300,1412.28
+S635,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Mammals,Swedish Bird Survey,9,300,1412.28
+S635,longest,1,300,,none,descriptive only,,,,,,,2011,2019,8,161,Terrestrial,Mammals,Swedish Bird Survey,9,300,1412.28
+S642,annual,7,236,236,reused,"",1.11022e-16,1.11022e-16,2.77556e-17,1,0.00423729,TRUE,,,,,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",8,9,84.9969
+S642,5-year,3,92,92,fitted,"",2.22045e-16,2.20432e-16,1.27004e-16,85,0.923913,FALSE,,,,,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",8,9,84.9969
+S642,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",8,9,84.9969
+S642,longest,1,21,,none,descriptive only,,,,,,,2013,2020,7,7,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",8,9,84.9969
+S644,annual,17,97,97,reused,"",8.32667e-17,1.38778e-16,4.85723e-17,0,0,TRUE,,,,,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,18,5,66.3466
+S644,5-year,13,73,73,fitted,"",5.55112e-17,1.11022e-16,5.55112e-17,0,0,TRUE,,,,,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,18,5,66.3466
+S644,10-year,8,43,43,fitted,"",1.66533e-16,9.96559e-17,6.84242e-17,37,0.860465,TRUE,,,,,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,18,5,66.3466
+S644,longest,1,6,,none,descriptive only,,,,,,,2002,2018,16,4,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,18,5,66.3466
+S67,annual,5,1500,1500,reused,"",1.11022e-16,1.11022e-16,3.46945e-18,0,0,TRUE,,,,,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),6,184,1741.91
+S67,5-year,1,300,300,fitted,"",2.22045e-16,1.95492e-16,0,1,0.00333333,TRUE,,,,,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),6,184,1741.91
+S67,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),6,184,1741.91
+S67,longest,1,300,,none,descriptive only,,,,,,,2001,2006,5,75,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),6,184,1741.91
+S671,annual,8,73,73,reused,"",4.85723e-17,2.77556e-17,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,9,7,376.109
+S671,5-year,4,30,30,fitted,"",2.77556e-17,1.04083e-17,7.41316e-17,26,0.866667,FALSE,,,,,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,9,7,376.109
+S671,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,9,7,376.109
+S671,longest,1,6,,none,descriptive only,,,,,,,2001,2009,8,4,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,9,7,376.109
+S693,annual,14,4200,4200,reused,"",1.38778e-16,2.77556e-17,3.03577e-18,0,0,TRUE,,,,,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,15,300,2796.01
+S693,5-year,10,3000,3000,fitted,"",1.38778e-16,5.55112e-17,6.93889e-18,0,0,TRUE,,,,,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,15,300,2796.01
+S693,10-year,5,1500,1500,fitted,"",1.38778e-16,1.11022e-16,3.46945e-18,1,0.000666667,TRUE,,,,,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,15,300,2796.01
+S693,longest,1,300,,ten-year model applied,model-based contributions from the ten-year model on 97% of combinations within its training range,,,,,,,2001,2015,14,139,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,15,300,2796.01
+S697,annual,2,2,2,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Terrestrial,Birds,Disentangling the latitudinal and altitudinal shifts in in community composition induced by climate change: The case of riparian birds,6,62,569.921
+S697,5-year,2,2,2,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Terrestrial,Birds,Disentangling the latitudinal and altitudinal shifts in in community composition induced by climate change: The case of riparian birds,6,62,569.921
+S697,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Birds,Disentangling the latitudinal and altitudinal shifts in in community composition induced by climate change: The case of riparian birds,6,62,569.921
+S697,longest,1,300,,none,descriptive only,,,,,,,2002,2011,9,47,Terrestrial,Birds,Disentangling the latitudinal and altitudinal shifts in in community composition induced by climate change: The case of riparian birds,6,62,569.921
+S702,annual,22,2479,2479,reused,"",6.93889e-17,1.11022e-16,1.56125e-17,0,0,TRUE,,,,,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",23,16,124.709
+S702,5-year,18,1999,1999,fitted,"",8.32667e-17,5.55112e-17,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",23,16,124.709
+S702,10-year,13,1413,1413,fitted,"",1.11022e-16,1.11022e-16,1.38778e-17,0,0,TRUE,,,,,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",23,16,124.709
+S702,longest,1,105,,ten-year model applied,model-based contributions from the ten-year model on 77% of combinations within its training range,,,,,,,2001,2023,22,15,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",23,16,124.709
+S731,annual,14,105,105,reused,"",1.82632e-14,1.35295e-16,4.14296e-16,37,0.352381,TRUE,,,,,Terrestrial,Mammals,UK Environmental Change Network,15,10,672.153
+S731,5-year,10,60,60,fitted,"",1.22125e-15,1.90003e-16,2.43224e-16,40,0.666667,TRUE,,,,,Terrestrial,Mammals,UK Environmental Change Network,15,10,672.153
+S731,10-year,5,9,9,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Terrestrial,Mammals,UK Environmental Change Network,15,10,672.153
+S731,longest,1,6,,none,descriptive only,,,,,,,2002,2011,9,4,Terrestrial,Mammals,UK Environmental Change Network,15,10,672.153
+S733,annual,4,122,122,reused,"",4.44089e-16,2.5432e-16,5.55112e-17,17,0.139344,TRUE,,,,,Terrestrial,Plants,Three Parks Savanna plots,11,39,280.823
+S733,5-year,7,217,217,fitted,"",5.55112e-17,5.55112e-17,5.55112e-17,1,0.00460829,TRUE,,,,,Terrestrial,Plants,Three Parks Savanna plots,11,39,280.823
+S733,10-year,4,77,77,fitted,"",1.11022e-16,3.31319e-16,7.93317e-17,51,0.662338,TRUE,,,,,Terrestrial,Plants,Three Parks Savanna plots,11,39,280.823
+S733,longest,1,10,,none,ten-year model does not support the longest interval (60% of combinations within training range),,,,,,,2001,2016,15,5,Terrestrial,Plants,Three Parks Savanna plots,11,39,280.823
+S734,annual,4,122,122,reused,"",3.33067e-16,2.85134e-16,1.11022e-16,9,0.0737705,TRUE,,,,,Terrestrial,Plants,Three Parks Savanna plots,11,38,280.823
+S734,5-year,7,226,226,fitted,"",2.22045e-16,2.22045e-16,5.55112e-17,17,0.0752212,TRUE,,,,,Terrestrial,Plants,Three Parks Savanna plots,11,38,280.823
+S734,10-year,4,86,86,fitted,"",4.44089e-16,1.94131e-16,3.3688e-17,61,0.709302,TRUE,,,,,Terrestrial,Plants,Three Parks Savanna plots,11,38,280.823
+S734,longest,1,10,,none,ten-year model does not support the longest interval (60% of combinations within training range),,,,,,,2001,2016,15,5,Terrestrial,Plants,Three Parks Savanna plots,11,38,280.823
+S775,annual,4,60,60,reused,"",2.22045e-16,1.38778e-16,7.8055e-17,11,0.183333,TRUE,,,,,Terrestrial,Invertebrates,Jari Dung Beetles,5,6,62.1584
+S775,5-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Invertebrates,Jari Dung Beetles,5,6,62.1584
+S775,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Terrestrial,Invertebrates,Jari Dung Beetles,5,6,62.1584
+S775,longest,1,15,,none,descriptive only,,,,,,,2009,2013,4,6,Terrestrial,Invertebrates,Jari Dung Beetles,5,6,62.1584
+S781,annual,10,238,238,reused,"",8.32667e-17,1.11022e-16,1.04083e-17,2,0.00840336,TRUE,,,,,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,14,10,1482.69
+S781,5-year,6,140,140,fitted,"",1.11022e-16,8.32667e-17,8.32667e-17,16,0.114286,FALSE,,,,,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,14,10,1482.69
+S781,10-year,1,21,21,fitted,"",0,0,0,0,0,FALSE,,,,,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,14,10,1482.69
+S781,longest,1,21,,ten-year model applied,model-based contributions from the ten-year model on 100% of combinations within its training range,,,,,,,2004,2014,10,7,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,14,10,1482.69
+S782,annual,1,3,3,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Freshwater,Fish,Italian freshwater fish database,8,32,397.205
+S782,5-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Fish,Italian freshwater fish database,8,32,397.205
+S782,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Fish,Italian freshwater fish database,8,32,397.205
+S784,annual,20,5508,5508,reused,"",1.11022e-16,5.55112e-17,6.93889e-18,0,0,TRUE,,,,,Freshwater,Fish,Finnish electrofishing register Hertta,22,241,1099.75
+S784,5-year,17,4191,4191,fitted,"",1.11022e-16,2.47869e-16,1.73472e-17,0,0,TRUE,,,,,Freshwater,Fish,Finnish electrofishing register Hertta,22,241,1099.75
+S784,10-year,12,2561,2561,fitted,"",4.44089e-16,3.14358e-16,5.55112e-17,15,0.00585709,TRUE,,,,,Freshwater,Fish,Finnish electrofishing register Hertta,22,241,1099.75
+S784,longest,1,66,,ten-year model applied,model-based contributions from the ten-year model on 98% of combinations within its training range,,,,,,,2001,2021,20,12,Freshwater,Fish,Finnish electrofishing register Hertta,22,241,1099.75
+S785,annual,18,1147,1147,reused,"",1.11022e-16,6.245e-17,1.73472e-17,1,0.00087184,TRUE,,,,,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",19,30,493.752
+S785,5-year,14,1098,1098,fitted,"",1.66533e-16,2.0145e-16,2.77556e-17,0,0,TRUE,,,,,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",19,30,493.752
+S785,10-year,9,681,681,fitted,"",2.22045e-16,2.09781e-16,4.16334e-17,1,0.00146843,TRUE,,,,,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",19,30,493.752
+S785,longest,1,45,,ten-year model applied,model-based contributions from the ten-year model on 73% of combinations within its training range,,,,,,,2001,2019,18,10,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",19,30,493.752
+S816,annual,11,581,581,reused,"",4.44089e-16,2.22045e-16,1.66533e-16,29,0.0499139,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,22,109,532.729
+S816,5-year,10,101,101,fitted,"",1.88738e-15,1.88464e-16,1.71938e-16,27,0.267327,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,22,109,532.729
+S816,10-year,9,126,126,fitted,"",4.996e-16,2.70626e-16,1.54731e-16,72,0.571429,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,22,109,532.729
+S816,longest,1,15,,none,ten-year model does not support the longest interval (40% of combinations within training range),,,,,,,2002,2020,18,6,Freshwater,Invertebrates,BioNet Biological Assessment Database,22,109,532.729
+S817,annual,5,81,81,reused,"",8.32667e-16,2.43541e-16,1.33414e-16,38,0.469136,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,11,47,480.465
+S817,5-year,3,14,14,fitted,"",0,0,0,0,0,FALSE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,11,47,480.465
+S817,10-year,1,1,0,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,11,47,480.465
+S817,longest,1,6,,none,descriptive only,,,,,,,2012,2020,8,4,Freshwater,Invertebrates,BioNet Biological Assessment Database,11,47,480.465
+S818,annual,20,1046,1046,reused,"",1.11022e-16,1.38778e-16,2.77556e-17,0,0,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,22,90,523.173
+S818,5-year,17,569,569,fitted,"",1.11022e-16,1.11022e-16,5.55112e-17,0,0,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,22,90,523.173
+S818,10-year,11,328,328,fitted,"",1.66533e-16,2.75682e-16,1.66533e-16,2,0.00609756,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,22,90,523.173
+S818,longest,1,21,,none,ten-year model does not support the longest interval (33% of combinations within training range),,,,,,,2001,2022,21,7,Freshwater,Invertebrates,BioNet Biological Assessment Database,22,90,523.173
+S820,annual,13,132,132,reused,"",2.22045e-16,2.86849e-16,1.11022e-16,4,0.030303,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,21,46,416.666
+S820,5-year,8,47,47,fitted,"",,,0,47,1,TRUE,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,21,46,416.666
+S820,10-year,2,2,2,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Freshwater,Invertebrates,BioNet Biological Assessment Database,21,46,416.666
+S820,longest,1,6,,none,descriptive only,,,,,,,2010,2022,12,4,Freshwater,Invertebrates,BioNet Biological Assessment Database,21,46,416.666
+S821,annual,18,1910,1910,reused,"",1.66533e-16,2.07272e-16,2.08167e-17,0,0,TRUE,,,,,Freshwater,Fish,BioNet Biological Assessment Database,22,149,503.218
+S821,5-year,17,1282,1282,fitted,"",2.22045e-16,1.38778e-16,2.77556e-17,0,0,TRUE,,,,,Freshwater,Fish,BioNet Biological Assessment Database,22,149,503.218
+S821,10-year,11,429,429,fitted,"",2.22045e-16,1.66533e-16,5.53619e-17,23,0.0536131,TRUE,,,,,Freshwater,Fish,BioNet Biological Assessment Database,22,149,503.218
+S821,longest,1,66,,none,ten-year model does not support the longest interval (35% of combinations within training range),,,,,,,2001,2022,21,12,Freshwater,Fish,BioNet Biological Assessment Database,22,149,503.218
+S824,annual,5,1013,1013,reused,"",1.38778e-16,4.16334e-17,1.38778e-17,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),10,31,915.527
+S824,5-year,1,190,190,fitted,"",2.22045e-16,2.65124e-16,8.4455e-17,134,0.705263,FALSE,,,,,Freshwater,Fish,French river fish database (ASPE),10,31,915.527
+S824,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Fish,French river fish database (ASPE),10,31,915.527
+S824,longest,1,190,,none,descriptive only,,,,,,,2001,2006,5,20,Freshwater,Fish,French river fish database (ASPE),10,31,915.527
+S825,annual,5,918,918,reused,"",8.32667e-17,1.96056e-16,6.93889e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),9,35,938.074
+S825,5-year,2,137,137,fitted,"",,,1.55365e-16,137,1,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),9,35,938.074
+S825,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Fish,French river fish database (ASPE),9,35,938.074
+S825,longest,1,136,,none,descriptive only,,,,,,,2001,2006,5,17,Freshwater,Fish,French river fish database (ASPE),9,35,938.074
+S826,annual,5,1384,1384,reused,"",5.55112e-17,5.55112e-17,1.04083e-17,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),9,39,855.131
+S826,5-year,1,190,190,fitted,"",2.22045e-16,2.04036e-16,3.45782e-17,129,0.678947,FALSE,,,,,Freshwater,Fish,French river fish database (ASPE),9,39,855.131
+S826,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Fish,French river fish database (ASPE),9,39,855.131
+S826,longest,1,190,,none,descriptive only,,,,,,,2001,2006,5,20,Freshwater,Fish,French river fish database (ASPE),9,39,855.131
+S827,annual,5,1500,1500,reused,"",6.245e-17,5.55112e-17,6.93889e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),11,122,865.068
+S827,5-year,1,300,300,fitted,"",2.22045e-16,1.71916e-16,0,180,0.6,FALSE,,,,,Freshwater,Fish,French river fish database (ASPE),11,122,865.068
+S827,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Fish,French river fish database (ASPE),11,122,865.068
+S827,longest,1,300,,none,descriptive only,,,,,,,2001,2006,5,31,Freshwater,Fish,French river fish database (ASPE),11,122,865.068
+S828,annual,20,1532,1532,reused,"",2.22045e-16,1.11022e-16,2.77556e-17,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),22,85,922.251
+S828,5-year,16,331,331,fitted,"",2.22045e-16,2.61154e-16,8.32667e-17,63,0.190332,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),22,85,922.251
+S828,10-year,11,23,23,fitted,"",0,0,0,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),22,85,922.251
+S828,longest,1,300,,none,descriptive only,,,,,,,2001,2006,5,34,Freshwater,Fish,French river fish database (ASPE),22,85,922.251
+S831,annual,21,6300,6300,reused,"",9.02056e-17,7.97973e-17,3.46945e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),22,300,1293.2
+S831,5-year,17,5100,5100,fitted,"",9.71445e-17,5.55112e-17,1.04083e-17,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),22,300,1293.2
+S831,10-year,12,3600,3600,fitted,"",1.66533e-16,1.38778e-16,1.04083e-17,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),22,300,1293.2
+S831,longest,1,300,,ten-year model applied,model-based contributions from the ten-year model on 92% of combinations within its training range,,,,,,,2001,2022,21,214,Freshwater,Fish,French river fish database (ASPE),22,300,1293.2
+S832,annual,17,4271,4271,reused,"",9.71445e-17,1.11022e-16,6.93889e-18,1,0.000234137,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),18,172,1229.73
+S832,5-year,13,3029,3029,fitted,"",1.11022e-16,5.55112e-17,6.93889e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),18,172,1229.73
+S832,10-year,8,1873,1873,fitted,"",6.245e-17,5.55112e-17,6.93889e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),18,172,1229.73
+S832,longest,1,36,,ten-year model applied,model-based contributions from the ten-year model on 100% of combinations within its training range,,,,,,,2005,2022,17,9,Freshwater,Fish,French river fish database (ASPE),18,172,1229.73
+S833,annual,18,5103,5103,reused,"",8.32667e-17,5.55112e-17,3.46945e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),19,284,986.338
+S833,5-year,14,3901,3901,fitted,"",7.45931e-17,2.77556e-17,3.46945e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),19,284,986.338
+S833,10-year,9,2401,2401,fitted,"",7.63278e-17,3.1225e-17,5.20417e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),19,284,986.338
+S833,longest,1,300,,ten-year model applied,model-based contributions from the ten-year model on 100% of combinations within its training range,,,,,,,2005,2022,17,34,Freshwater,Fish,French river fish database (ASPE),19,284,986.338
+S846,annual,22,6013,6013,reused,"",1.94289e-16,8.32667e-17,1.9082e-17,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),23,284,635.771
+S846,5-year,18,5110,5110,fitted,"",1.38778e-16,1.11022e-16,2.77556e-17,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),23,284,635.771
+S846,10-year,13,3610,3610,fitted,"",1.11022e-16,8.32667e-17,3.1225e-17,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),23,284,635.771
+S846,longest,1,300,,ten-year model applied,model-based contributions from the ten-year model on 86% of combinations within its training range,,,,,,,2001,2023,22,47,Freshwater,Fish,NFPD freshwater fish (Environment Agency),23,284,635.771
+S847,annual,9,76,76,reused,"",3.05311e-15,1.84753e-16,1.43931e-16,53,0.697368,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),13,12,169.507
+S847,5-year,6,24,24,fitted,"",0,0,0,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),13,12,169.507
+S847,10-year,1,3,3,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),13,12,169.507
+S847,longest,1,6,,none,descriptive only,,,,,,,2002,2013,11,4,Freshwater,Fish,NFPD freshwater fish (Environment Agency),13,12,169.507
+S848,annual,22,6012,6012,reused,"",8.32667e-17,6.245e-17,6.50521e-18,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),23,295,667.624
+S848,5-year,18,5103,5103,fitted,"",1.11022e-16,4.16334e-17,1.04083e-17,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),23,295,667.624
+S848,10-year,13,3601,3601,fitted,"",2.22045e-16,1.11022e-16,1.73472e-17,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),23,295,667.624
+S848,longest,1,300,,ten-year model applied,model-based contributions from the ten-year model on 98% of combinations within its training range,,,,,,,2001,2023,22,41,Freshwater,Fish,NFPD freshwater fish (Environment Agency),23,295,667.624
+S849,annual,14,1718,1718,reused,"",1.11022e-16,1.11022e-16,1.38778e-17,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),19,32,242.671
+S849,5-year,11,586,586,fitted,"",2.22045e-16,2.38954e-16,2.77556e-17,2,0.00341297,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),19,32,242.671
+S849,10-year,7,20,20,fitted,"",0,0,0,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),19,32,242.671
+S849,longest,1,6,,none,descriptive only,,,,,,,2001,2014,13,4,Freshwater,Fish,NFPD freshwater fish (Environment Agency),19,32,242.671
+S857,annual,4,56,56,reused,"",,,-Inf,56,1,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),8,12,176.741
+S857,5-year,2,16,16,fitted,"",0,0,0,0,0,FALSE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),8,12,176.741
+S857,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),8,12,176.741
+S857,longest,1,15,,none,descriptive only,,,,,,,2002,2007,5,6,Freshwater,Fish,NFPD freshwater fish (Environment Agency),8,12,176.741
+S858,annual,2,2,2,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,7,195.107
+S858,5-year,1,1,0,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,7,195.107
+S858,10-year,0,0,0,none,no matched contrasts with two cells at both endpoints,,,,,,,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,7,195.107
+S859,annual,12,157,157,reused,"",2.22045e-16,2.48197e-16,5.55112e-17,3,0.0191083,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,34,366.166
+S859,5-year,12,149,149,fitted,"",3.33067e-16,3.16238e-16,2.22045e-16,7,0.0469799,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,34,366.166
+S859,10-year,7,49,49,fitted,"",2.9976e-15,1.69375e-16,-Inf,46,0.938776,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,34,366.166
+S859,longest,1,6,,none,descriptive only,,,,,,,2007,2023,16,4,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,34,366.166
+S860,annual,19,300,300,reused,"",1.66533e-16,1.87785e-16,1.11022e-16,0,0,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),22,38,433.261
+S860,5-year,13,137,137,fitted,"",1.11022e-16,1.7558e-16,2.91695e-16,19,0.138686,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),22,38,433.261
+S860,10-year,8,56,56,fitted,"",7.21645e-16,5.55112e-17,0,48,0.857143,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),22,38,433.261
+S860,longest,1,10,,none,ten-year model does not support the longest interval (0% of combinations within training range),,,,,,,2003,2023,20,5,Freshwater,Fish,NFPD freshwater fish (Environment Agency),22,38,433.261
+S861,annual,10,191,191,reused,"",3.33067e-16,9.71445e-17,5.55112e-17,4,0.0209424,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),15,19,204.37
+S861,5-year,6,68,68,fitted,"",3.33067e-16,2.52845e-16,6.18682e-17,37,0.544118,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),15,19,204.37
+S861,10-year,2,4,4,none,fewer than 10 valid combinations after environmental alignment,,,,,,,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),15,19,204.37
+S861,longest,1,6,,none,descriptive only,,,,,,,2011,2022,11,4,Freshwater,Fish,NFPD freshwater fish (Environment Agency),15,19,204.37
+S864,annual,11,565,565,reused,"",1.80411e-16,1.66533e-16,1.48166e-16,1,0.00176991,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,25,179.783
+S864,5-year,12,351,351,fitted,"",1.38778e-16,1.11022e-16,9.48678e-17,9,0.025641,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,25,179.783
+S864,10-year,7,90,90,fitted,"",2.22045e-16,1.80411e-16,7.50423e-17,34,0.377778,TRUE,,,,,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,25,179.783
+S864,longest,1,6,,none,descriptive only,,,,,,,2003,2023,20,4,Freshwater,Fish,NFPD freshwater fish (Environment Agency),20,25,179.783
+S918,annual,17,5100,5100,reused,"",6.93889e-17,4.85723e-17,3.46945e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),18,300,1279.34
+S918,5-year,13,3900,3900,fitted,"",1.00614e-16,4.16334e-17,2.60209e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),18,300,1279.34
+S918,10-year,8,2400,2400,fitted,"",6.93889e-17,5.55112e-17,3.46945e-18,0,0,TRUE,,,,,Freshwater,Fish,French river fish database (ASPE),18,300,1279.34
+S918,longest,1,300,,ten-year model applied,model-based contributions from the ten-year model on 99% of combinations within its training range,,,,,,,2005,2022,17,42,Freshwater,Fish,French river fish database (ASPE),18,300,1279.34

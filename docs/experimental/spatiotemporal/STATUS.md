@@ -2,7 +2,11 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-30.
 
-## Latest: Phase XVII extension (diagnostic response functions at k = 2)
+## Latest: Phase XVIII (accumulated environmental change and compensation among predictors, k = 2)
+
+[Report](phase18_accumulated_change/PHASE18_REPORT.md), [methods](phase18_accumulated_change/PHASE18_METHODS.md). Annual (Phase XVII coefficients reused), five-year, ten-year and longest-window transitions; unpenalised in-sample fits; exact additive decomposition of fitted environmental contributions along observed trajectories (checked to 1e-14) with within- and between-predictor compensation. Gross change rises 0.33 to 0.42 with the interval while net change stays small; land cover change accumulates (about 3 times by the longest window), temperature drifts about +0.03 C per year. In-sample deviance explained rises with the interval only because rows per parameter fall (22, 6.8, 3.0); at least 10 rows per parameter it is flat. Fitted environmental contributions are 5-10% of gross change; compensation is about 54-72% of them and split about equally within and between predictors; where observed net change is smallest, opposing fitted contributions exceed it in 76-88% of studies but remain small. Temperature heterogeneity is associated with less homogenisation. Caveats: 16-38% of study-interval models have overflowing contributions (excluded from figures, kept in tables), 45-54% of response curves unsupported under joint support. Stopped at k = 2.
+
+## Previous: Phase XVII extension (diagnostic response functions at k = 2)
 
 [Report](phase17_compensation/PHASE17_RESPONSE_REPORT.md). Unpenalised, in-sample coefficient-based diagnostics of the frozen four-component dynamic model, 58 of 65 non-marine studies fitted (all converged), annual transitions, spatial order k = 2 only; no validation, importance, resampling or testing. Response functions are rebuilt from altered two-cell environmental configurations; contrasts are 25th to 75th percentile. Median associations are small (mostly under 0.005; largest: woody cover position +0.023 on gross homogenisation, human cover position -0.017 on gross differentiation; initial spread of all four variables lowers homogenisation), signs differ across studies and realms, 12.5% of contrasts are extreme fitted responses. In-sample deviance explained 0.38 to 0.52 (environment adds 0.11 to 0.19), unlike the held-out result. Higher orders deferred.
 
