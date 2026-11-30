@@ -2,7 +2,11 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-30.
 
-## Latest: Phase XVI (BioTIME as it comes, 127 studies, for a later meta-analysis)
+## Latest: Phase XVII (environmental drivers of compensating biodiversity change)
+
+[Report](phase17_compensation/PHASE17_COMPENSATION_REPORT.md), [methods](phase17_compensation/PHASE17_METHODS.md), [predeclared protocol](phase17_compensation/PREDECLARED.md). 65 non-marine BioTIME studies (29 terrestrial, 36 freshwater; the Phase XVI split of 33 and 32 was a miscount, erratum added), frozen Phase VIII dynamic decomposition and regression. Gross homogenisation (0.176) and differentiation (0.164) per annual transition nearly cancel (|net| 0.0055, q = 2); 74% of studies keep mean within-combination compensation above 0.5 and the rest of the cancellation happens among configurations. No sampling-noise null yet. Environmental information is not validated: median held-out skill is negative for the four components, H, F, A and N (about -0.06 to -0.14), importance at or below zero for every variable; fitted contributions to H and F share a sign 58-64% of the time (C_env 0.33) but carry no held-out information. Robust to 1500 combinations, effort adjustment, no geography, held-site validation and all lags. H2, H3 and H4 not supported. Targeted rarefaction of eight studies leaves gross change at 92%.
+
+## Previous: Phase XVI (BioTIME as it comes, 127 studies, for a later meta-analysis)
 
 [Report](phase16_biotime_all/PHASE16_REPORT.md), [predeclared rules](phase16_biotime_all/PREDECLARED.md). Model frozen. Every BioTIME study with at least 3 years, 4 cells (0.25 degrees), 30 cell-years and 10 species since 2001, no rarefaction, repeated or non-repeated sites as they come; ERA5-Land climate, MODIS land cover (HadISST sea-surface temperature for open-sea cells) via Google Earth Engine. 116 studies fitted at q = 2, 7 not estimable (3 years), 4 model errors. Environment adds held-out skill for spatial and mixed change in about 72-74% of studies at q = 2 (median 0.038 and 0.036), none for temporal change (median 0.008; mean -0.001). Weak rank correlations with study descriptors; per-study table `results/meta_input_b300.csv` is the meta-analysis input. Rarefied and second-seed sensitivities not yet run. Phase XV is the narrower earlier subset (10 studies).
 

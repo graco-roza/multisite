@@ -34,6 +34,18 @@ st17_addeff <- function(d, p) {
   ki <- is.finite(rowSums(d$a$x[d$i, c("logE0", "dlogE", "cvE"), drop = FALSE])); kj <- is.finite(rowSums(d$b$x[d$j, c("logE0", "dlogE", "cvE"), drop = FALSE]))
   d$training <- d$training[ki]; d$i <- d$i[ki]; d$testing <- d$testing[kj]; d$j <- d$j[kj]; d
 }
+
+# Same exact Shapley formula as the frozen st8_shapley, but reports (instead of stopping on) a failed additivity check, which happens only when a coalition loss is astronomically large.
+st17_shapley <- function(score, feature) {
+  m <- length(feature); all <- 0:(2^m - 1)
+  rbindlist(lapply(split(score, interaction(score$model, score$component, drop = TRUE)), function(x) {
+    loss <- vapply(all, function(s) mean(x$loss[x$mask == s]), numeric(1))
+    V <- if (!is.finite(loss[1]) || loss[1] <= 1e-14) rep(NA_real_, length(all)) else 1 - loss / loss[1]
+    psi <- vapply(seq_len(m), function(j) { bit <- as.integer(2^(j - 1)); s <- all[bitwAnd(all, bit) == 0L]; size <- vapply(s, function(i) sum(as.logical(intToBits(i))), integer(1)); sum((V[s + bit + 1] - V[s + 1]) / (m * choose(m - 1, size))) }, numeric(1))
+    err <- if (all(is.finite(psi))) abs(sum(psi) - tail(V, 1)) / max(1, abs(tail(V, 1))) else NA_real_
+    data.table(model = x$model[1], component = x$component[1], feature, importance = psi, skill = tail(V, 1), rank = rank(-psi, na.last = "keep"), additivity_error = err)
+  }))
+}
 st17_fit <- function(p, z, coords, method = "temporal", site_blocks = NULL, blocks = 3L, grid = c(.0001, .01, 1), geography = TRUE, effort = FALSE) {
   folds <- st8_folds(p, z, method, blocks, site_blocks, coords, FALSE, "dynamic"); if (!length(folds)) return(NULL)
   vars <- colnames(p$env); gv <- setNames(as.list(vars), vars)
@@ -75,7 +87,7 @@ st17_metrics <- function(fits, which = "ind", vars) {
       change = lapply(f$change, function(l) lapply(l, function(x) x[okrow])), D0 = f$D0[okrow], pred_ind_end = f$D0[okrow] + rowSums(P[[nm]][okrow, , drop = FALSE]), sites = f$sites[okrow]) }
   if (!length(rows)) return(NULL)
   S <- rbindlist(sc); Sg <- rbindlist(stc)
-  shap <- function(S, feat, model) { x <- as.data.frame(S); x$model <- model; r <- st8_shapley(x, feat); r }
+  shap <- function(S, feat, model) { x <- as.data.frame(S); x$model <- model; st17_shapley(x, feat) }
   imp_var <- shap(S, vars, "independent"); imp_term <- shap(Sg, tg, "independent")
   mse <- S[, .(mse0 = mean(loss[mask == 0]), mse_full = mean(loss[mask == nm - 1])), component][, `:=`(skill = 1 - mse_full / mse0, mse_reduction = mse0 - mse_full)]
   cat_ <- function(x) do.call(rbind, x)
@@ -99,7 +111,7 @@ st17_summarise <- function(m, study, q, vars, prediction, label = "") {
   perf <- cbind(key, m$performance[, .(response = component, mse_nuisance = mse0, mse_full, skill, mse_reduction)])
   ncell <- length(unique(unlist(m$sites))); diag <- data.table(n_test = length(W), n_contrasts = length(unique(m$period)), n_cells = ncell, zero_sharing = .wm(m$Z0 == 0, W), dropped_share = m$dropped, extrapolated_share = .wm(m$extrap, W), shapley_identity_error = m$identity_error)
   perf <- cbind(perf, diag[rep(1, nrow(perf))])
-  iv <- cbind(key, level = "variable", as.data.table(m$importance_var)[, .(response = component, feature, importance, skill_full = skill)]); it <- cbind(key, level = "term", as.data.table(m$importance_term)[, .(response = component, feature, importance, skill_full = skill)])
+  iv <- cbind(key, level = "variable", as.data.table(m$importance_var)[, .(response = component, feature, importance, skill_full = skill, additivity_error)]); it <- cbind(key, level = "term", as.data.table(m$importance_term)[, .(response = component, feature, importance, skill_full = skill, additivity_error)])
   PSI <- m$PSI; sg <- rbindlist(lapply(seq_along(vars), function(j) { pH <- PSI[, j, 1] + PSI[, j, 3]; pF <- PSI[, j, 2] + PSI[, j, 4]; pN <- pF - pH; pA <- pF + pH; Kv <- abs(pH) + abs(pF) - abs(pN); den <- abs(pH) + abs(pF)
     both <- pH != 0 & pF != 0; mh <- .wm(pH, W); mf <- .wm(pF, W)
     cbind(key, data.table(predictor = vars[j], mean_abs_H = .wm(abs(pH), W), mean_abs_F = .wm(abs(pF), W), mean_abs_N = .wm(abs(pN), W), mean_abs_A = .wm(abs(pA), W), mean_H = mh, mean_F = mf, mean_N = .wm(pN, W), cov_HF = .wcov(pH, pF, W), cor_HF = suppressWarnings(.wcov(pH, pF, W) / sqrt(.wcov(pH, pH, W) * .wcov(pF, pF, W))),

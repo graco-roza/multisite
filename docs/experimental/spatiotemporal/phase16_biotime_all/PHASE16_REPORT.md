@@ -51,3 +51,6 @@ A second seed for the 300-cell cap (only studies with more than 300 cells are af
 
 ## Files
 `results/`: `study_structure.csv` (descriptors for all 558 studies and eligibility), `meta_input_b300.csv` and `_b1500.csv` (skill by class, order, study, plus descriptors), `joint_*_b300|b1500.csv`, `failures_*.csv`, `importance_overview_*.csv`, `descriptives_by_realm|taxon_q2_*.csv`, `descriptor_correlations_q2_*.csv`. The cell-year environment table (22 MB, derived from the public ERA5-Land and MODIS rasters) is not committed; `scripts/gee_rasters.js` and `02_extract_env.R` regenerate it. `figures/skill_by_taxon_q2.png`, `skill_vs_repeat_q2.png`.
+
+## Erratum (added in Phase XVII)
+The realm split of the 127 eligible studies is **62 marine, 36 freshwater and 29 terrestrial** (the text above says "62 marine, 32 freshwater, 33 terrestrial", a miscount). The land-cover rasters are MODIS **MCD12C1** averaged to 0.25 degrees (the repository file `scripts/gee_rasters.js` is the first MCD12Q1 draft that failed and was not used); the scripts as executed are archived in `phase17_compensation/scripts/gee_rasters_as_executed.js`.
