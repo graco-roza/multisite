@@ -1,0 +1,4 @@
+class,statistic,median,q25,q75,mean,n
+spatial,class_share_of_explained_full,0.243,0.2,0.2915,0.2472,65
+temporal,class_share_of_explained_full,0.4909,0.4038,0.5721,0.4875,65
+mixed,class_share_of_explained_full,0.2642,0.2236,0.3062,0.2653,65

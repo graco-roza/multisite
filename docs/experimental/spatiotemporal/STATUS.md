@@ -2,7 +2,11 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-30.
 
-## Latest: Phase XVIII (accumulated environmental change and compensation among predictors, k = 2)
+## Latest: Phase XIX (one joint model per dataset on all site-time pairs, q = 2)
+
+[Report](phase19_joint_all_pairs/PHASE19_REPORT.md), [methods](phase19_joint_all_pairs/PHASE19_METHODS.md). The Phase VIII joint configuration fitted once per study (65 non-marine) on all spatial, temporal and mixed pairs (enumerated where the class has at most 30,000 pairs, sampled otherwise); in-sample, class-balanced, with an exact accounting of pair type, lag, geography and the four environmental predictors. Median in-sample explained share 50.5%, of which environment 6.0%. Held-out environmental gain (Phase XVI scores) is about 6% for spatial and mixed pairs and about 0 for temporal pairs. Only temperature has a consistent direction (more dissimilar with a larger temperature difference in 83-85% of studies); no predictor dominates the shares. Nothing in earlier phases was changed.
+
+## Previous: Phase XVIII (accumulated environmental change and compensation among predictors, k = 2)
 
 [Report](phase18_accumulated_change/PHASE18_REPORT.md), [methods](phase18_accumulated_change/PHASE18_METHODS.md). Annual (Phase XVII coefficients reused), five-year, ten-year and longest-window transitions; unpenalised in-sample fits; exact additive decomposition of fitted environmental contributions along observed trajectories (checked to 1e-14) with within- and between-predictor compensation. Gross change rises 0.33 to 0.42 with the interval while net change stays small; land cover change accumulates (about 3 times by the longest window), temperature drifts about +0.03 C per year. In-sample deviance explained rises with the interval only because rows per parameter fall (22, 6.8, 3.0); at least 10 rows per parameter it is flat. Fitted environmental contributions are 5-10% of gross change; compensation is about 54-72% of them and split about equally within and between predictors; where observed net change is smallest, opposing fitted contributions exceed it in 76-88% of studies but remain small. Temperature heterogeneity is associated with less homogenisation. Caveats: 16-38% of study-interval models have overflowing contributions (excluded from figures, kept in tables), 45-54% of response curves unsupported under joint support. Stopped at k = 2.
 

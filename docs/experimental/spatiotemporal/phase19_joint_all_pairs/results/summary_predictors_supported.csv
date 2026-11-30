@@ -1,0 +1,13 @@
+class,predictor,studies,median_share,share_top,frac_spread_positive,median_spread_effect
+mixed,temperature,54,0.289,0.3148,0.8333,0.2704
+mixed,precipitation,54,0.08207,0.05556,0.5556,0.03241
+mixed,woody,54,0.32,0.2593,0.5926,0.03867
+mixed,human,53,0.2536,0.3774,0.5849,0.09153
+spatial,temperature,55,0.2737,0.3273,0.8,0.173
+spatial,precipitation,55,0.07949,0.01818,0.4909,-0.003677
+spatial,woody,55,0.2935,0.3273,0.6,0.04823
+spatial,human,54,0.2738,0.3333,0.5741,0.08333
+temporal,temperature,41,0.2275,0.3415,0.8049,0.07242
+temporal,precipitation,41,0.1221,0.122,0.5366,0.01737
+temporal,woody,41,0.2458,0.3659,0.6829,0.01146
+temporal,human,41,0.2511,0.1707,0.6098,0.005448
