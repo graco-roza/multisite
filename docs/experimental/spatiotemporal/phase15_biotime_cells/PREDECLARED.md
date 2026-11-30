@@ -19,10 +19,10 @@ Those with at least 8 cells sampled in at least 15 years since 2001: 831, 634, 9
 
 ## Environment
 - Temperature and precipitation: annual mean and annual sum per cell-year at the cell centroid of the records (Open-Meteo ERA5 archive; marine cells: HadISST sea-surface temperature).
-- Land cover: MODIS MCD12Q1 woody and human-dominated fractions within 2 km of the cell centroid (terrestrial and freshwater only); used only if it varies across years (SD > 0.01) in that cell. Land cover is a second, separate run.
+- Land cover: MODIS MCD12Q1 woody and human-dominated fractions within 2 km of the cell centroid (terrestrial and freshwater only); used only if it varies across years (SD > 0.01) in that cell. Climate and land cover enter ONE joint model together (temperature, precipitation, woody, human); there are no separate climate-only and climate-plus-land runs.
 
 ## Model
-`st8_joint`, orders q = 2 and 4, held-out year blocks, budget 300, balanced weighting, geography in the nuisance set (as Phase XIII). A predictor is informative in a region only if held-out importance > 0 and held-out skill > 0.
+Amendment (before any fitting): single joint model with all predictors above; land-cover variables with SD <= 0.01 across the region's site-years are dropped. `st8_joint`, orders q = 2 and 4, held-out year blocks, budget 300, balanced weighting, geography in the nuisance set (as Phase XIII). A predictor is informative in a region only if held-out importance > 0 and held-out skill > 0.
 
 ## Summary and decision rules
 - Region is the unit. Study-level cluster bootstrap by dataset (2000 draws).

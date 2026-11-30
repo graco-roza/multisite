@@ -1,6 +1,6 @@
 # Phase VIII joint model per BioTIME study at cell level: climate only, or climate + land cover (P15_SPEC). Held-out year blocks, q = 2 and 4.
 source("docs/experimental/spatiotemporal/phase8_dynamic_zeta/scripts/common.R"); suppressMessages(library(data.table))
-D <- Sys.getenv("P15_DIR"); out <- "docs/experimental/spatiotemporal/phase15_biotime_cells/results/"; spec <- Sys.getenv("P15_SPEC", "climate"); sfx <- Sys.getenv("P15_SUFFIX", ""); only <- Sys.getenv("P15_ONLY", "")
+D <- Sys.getenv("P15_DIR"); out <- "docs/experimental/spatiotemporal/phase15_biotime_cells/results/"; spec <- Sys.getenv("P15_SPEC", "climate_land"); sfx <- Sys.getenv("P15_SUFFIX", ""); only <- Sys.getenv("P15_ONLY", "")
 regs <- readRDS(file.path(D, paste0("p15_regions", sfx, ".rds"))); env <- fread(paste0(out, "climate_cell_year.csv")); setkey(env, regional_level, site, year)
 lc <- if (spec == "climate_land") fread(paste0(out, "landcover_cell_year.csv")) else NULL
 res_imp <- list(); res_sc <- list(); status <- list(); if (nzchar(only)) regs <- regs[strsplit(only, ",")[[1]]]
