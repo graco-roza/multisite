@@ -1,0 +1,704 @@
+study,component,model,n_rows,n_contrasts.x,n_columns_designed,n_columns_fitted,rank,dropped_constant,dropped_redundant,converged,max_score,nonfinite_predictions,max_prediction_ratio,saturated,status,realm,taxon,source_database,k,n_matched_combinations_valid,n_contrasts.y,feature_reconstruction_max_error
+S195,LH,null,1800,6,0,0,1,"","",TRUE,3.11945e-16,0,0.277953,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,LH,nuisance,1800,6,6,5,6,log_lag,"",TRUE,3.75115e-16,0,0.504148,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,LH,full,1800,6,42,41,42,log_lag,"",TRUE,3.20493e-16,0,0.623942,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,LD,null,1800,6,0,0,1,"","",TRUE,4.42196e-16,0,0.305292,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,LD,nuisance,1800,6,6,5,6,log_lag,"",TRUE,1.01758e-16,0,0.458591,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,LD,full,1800,6,42,41,42,log_lag,"",TRUE,3.34044e-16,0,0.596951,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,GH,null,1800,6,0,0,1,"","",TRUE,9.95165e-17,0,0.323033,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,GH,nuisance,1800,6,6,5,6,log_lag,"",TRUE,3.6987e-17,0,0.565242,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,GH,full,1800,6,42,41,42,log_lag,"",TRUE,7.32552e-17,0,0.543255,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,GD,null,1800,6,0,0,1,"","",TRUE,2.35865e-18,0,0.301547,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,GD,nuisance,1800,6,6,5,6,log_lag,"",TRUE,1.32166e-16,0,0.693669,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S195,GD,full,1800,6,42,41,42,log_lag,"",TRUE,2.46082e-16,0,0.995517,FALSE,fitted,Terrestrial,Birds,Breeding birds survey North America,2,1800,6,0
+S214,LH,null,89,9,0,0,1,"","",TRUE,1.27316e-16,0,0.20438,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,LH,nuisance,89,9,6,5,6,log_lag,"",TRUE,2.03706e-16,0,0.35682,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,LH,full,89,9,42,39,39,log_lag,human:Q;human:dS3,TRUE,4.09285e-09,0,0.952127,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,LD,null,89,9,0,0,1,"","",TRUE,9.29918e-17,0,0.258228,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,LD,nuisance,89,9,6,5,6,log_lag,"",TRUE,3.25471e-16,0,0.532925,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,LD,full,89,9,42,39,39,log_lag,human:Q;human:dS3,TRUE,1.45166e-07,0,0.921964,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,GH,null,89,9,0,0,1,"","",TRUE,2.34332e-16,0,0.234127,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,GH,nuisance,89,9,6,5,6,log_lag,"",TRUE,1.72237e-16,0,0.670214,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,GH,full,89,9,42,39,39,log_lag,human:Q;human:dS3,TRUE,4.4297e-08,0,0.915271,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,GD,null,89,9,0,0,1,"","",TRUE,9.12404e-17,0,0.142595,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,GD,nuisance,89,9,6,5,6,log_lag,"",TRUE,8.0428e-17,0,1.0657,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S214,GD,full,89,9,42,39,39,log_lag,human:Q;human:dS3,TRUE,3.3123e-10,0,1.14162,FALSE,fitted,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,89,9,0
+S217,LH,null,945,4,0,0,1,"","",TRUE,5.60869e-16,0,0.124906,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,LH,nuisance,945,4,6,5,6,log_lag,"",TRUE,1.40774e-16,0,0.313685,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,LH,full,945,4,42,41,42,log_lag,"",TRUE,1.12675e-16,0,0.432435,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,LD,null,945,4,0,0,1,"","",TRUE,5.10262e-16,0,0.120848,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,LD,nuisance,945,4,6,5,6,log_lag,"",TRUE,1.40649e-16,0,0.325321,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,LD,full,945,4,42,41,42,log_lag,"",TRUE,1.87377e-16,0,0.400692,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,GH,null,945,4,0,0,1,"","",TRUE,2.09132e-17,0,0.220158,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,GH,nuisance,945,4,6,5,6,log_lag,"",TRUE,1.74742e-16,0,0.382597,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,GH,full,945,4,42,41,42,log_lag,"",TRUE,6.07107e-16,0,0.900912,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,GD,null,945,4,0,0,1,"","",TRUE,9.79788e-17,0,0.242053,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,GD,nuisance,945,4,6,5,6,log_lag,"",TRUE,2.15232e-16,0,0.824393,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S217,GD,full,945,4,42,41,42,log_lag,"",TRUE,3.05448e-16,0,1.07127,FALSE,fitted,Terrestrial,Birds,Landbird Monitoring Program,2,945,4,0
+S229,LH,null,64,12,0,0,1,"","",TRUE,2.0442e-16,0,0.223596,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,LH,nuisance,64,12,6,5,6,log_lag,"",TRUE,1.34769e-16,0,0.695238,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,LH,full,64,12,42,38,39,log_lag,human:dS1;human:dS2;human:dS3,TRUE,6.40218e-16,0,1.00927,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,LD,null,64,12,0,0,1,"","",TRUE,1.06776e-16,0,0.22391,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,LD,nuisance,64,12,6,5,6,log_lag,"",TRUE,1.0317e-16,0,1.06418,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,LD,full,64,12,42,38,39,log_lag,human:dS1;human:dS2;human:dS3,TRUE,3.85117e-12,0,1.09997,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,GH,null,64,12,0,0,1,"","",TRUE,2.62519e-16,0,0.283783,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,GH,nuisance,64,12,6,5,6,log_lag,"",TRUE,1.98952e-16,0,1.4387,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,GH,full,64,12,42,38,39,log_lag,human:dS1;human:dS2;human:dS3,TRUE,1.57828e-16,0,1.05523,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,GD,null,64,12,0,0,1,"","",TRUE,7.07607e-17,0,0.387787,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,GD,nuisance,64,12,6,5,6,log_lag,"",TRUE,3.44574e-16,0,1.04239,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S229,GD,full,64,12,42,38,39,log_lag,human:dS1;human:dS2;human:dS3,TRUE,3.62271e-16,0,1.05208,FALSE,fitted,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,64,12,0
+S372,LH,null,1228,7,0,0,1,"","",TRUE,1.10293e-15,0,0.0594921,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,LH,nuisance,1228,7,6,5,6,log_lag,"",TRUE,7.76637e-17,0,0.17719,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,LH,full,1228,7,42,41,42,log_lag,"",TRUE,3.13215e-16,0,0.312347,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,LD,null,1228,7,0,0,1,"","",TRUE,6.08962e-15,0,0.0519891,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,LD,nuisance,1228,7,6,5,6,log_lag,"",TRUE,5.05572e-16,0,0.216524,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,LD,full,1228,7,42,41,42,log_lag,"",TRUE,2.94098e-16,0,0.370125,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,GH,null,1228,7,0,0,1,"","",TRUE,1.6931e-15,0,0.16767,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,GH,nuisance,1228,7,6,5,6,log_lag,"",TRUE,5.66087e-16,0,0.331519,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,GH,full,1228,7,42,41,42,log_lag,"",TRUE,2.80229e-16,0,0.962393,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,GD,null,1228,7,0,0,1,"","",TRUE,1.14042e-16,0,0.0819149,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,GD,nuisance,1228,7,6,5,6,log_lag,"",TRUE,2.71697e-16,0,1.09523,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S372,GD,full,1228,7,42,41,42,log_lag,"",TRUE,6.23365e-16,0,0.916577,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1228,7,0
+S373,LH,null,1005,6,0,0,1,"","",TRUE,7.96402e-17,0,0.076657,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,LH,nuisance,1005,6,6,5,6,log_lag,"",TRUE,2.18149e-16,0,0.200446,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,LH,full,1005,6,42,41,42,log_lag,"",TRUE,1.77574e-16,0,0.393786,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,LD,null,1005,6,0,0,1,"","",TRUE,2.64447e-15,0,0.0808836,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,LD,nuisance,1005,6,6,5,6,log_lag,"",TRUE,3.67466e-16,0,0.351752,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,LD,full,1005,6,42,41,42,log_lag,"",TRUE,3.40124e-16,0,0.922545,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,GH,null,1005,6,0,0,1,"","",TRUE,1.48701e-15,0,0.13972,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,GH,nuisance,1005,6,6,5,6,log_lag,"",TRUE,6.73286e-17,0,0.944724,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,GH,full,1005,6,42,41,42,log_lag,"",TRUE,3.14055e-16,0,1.78491,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,GD,null,1005,6,0,0,1,"","",TRUE,4.45811e-16,0,0.112748,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,GD,nuisance,1005,6,6,5,6,log_lag,"",TRUE,1.41368e-16,0,0.630729,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S373,GD,full,1005,6,42,41,42,log_lag,"",TRUE,2.38303e-16,0,0.865822,FALSE,fitted,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,1005,6,0
+S375,LH,null,1288,10,0,0,1,"","",TRUE,9.08971e-17,0,0.111667,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,LH,nuisance,1288,10,6,5,6,log_lag,"",TRUE,1.87413e-16,0,1.21232,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,LH,full,1288,10,42,41,42,log_lag,"",TRUE,3.66941e-16,0,1.32313,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,LD,null,1288,10,0,0,1,"","",TRUE,5.55568e-17,0,0.110688,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,LD,nuisance,1288,10,6,5,6,log_lag,"",TRUE,4.64044e-16,0,1.15633,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,LD,full,1288,10,42,41,42,log_lag,"",TRUE,1.82114e-16,0,1.09408,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,GH,null,1288,10,0,0,1,"","",TRUE,2.4979e-16,0,0.109644,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,GH,nuisance,1288,10,6,5,6,log_lag,"",TRUE,1.62324e-16,0,0.288302,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,GH,full,1288,10,42,41,42,log_lag,"",TRUE,1.37375e-16,0,0.483667,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,GD,null,1288,10,0,0,1,"","",TRUE,8.02598e-16,0,0.138381,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,GD,nuisance,1288,10,6,5,6,log_lag,"",TRUE,9.81846e-17,0,1.66984,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S375,GD,full,1288,10,42,41,42,log_lag,"",TRUE,2.62713e-16,0,1.33595,FALSE,fitted,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,1288,10,0
+S376,LH,null,945,4,0,0,1,"","",TRUE,1.86588e-16,0,0.0713974,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,LH,nuisance,945,4,6,5,6,log_lag,"",TRUE,1.83073e-16,0,0.399378,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,LH,full,945,4,42,41,42,log_lag,"",TRUE,7.50005e-17,0,0.368465,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,LD,null,945,4,0,0,1,"","",TRUE,1.46503e-17,0,0.0733044,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,LD,nuisance,945,4,6,5,6,log_lag,"",TRUE,2.93086e-16,0,0.536781,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,LD,full,945,4,42,41,42,log_lag,"",TRUE,2.68496e-16,0,0.560877,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,GH,null,945,4,0,0,1,"","",TRUE,6.53717e-16,0,0.286714,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,GH,nuisance,945,4,6,5,6,log_lag,"",TRUE,6.8656e-17,0,1.02614,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,GH,full,945,4,42,41,42,log_lag,"",TRUE,1.44519e-16,0,0.875979,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,GD,null,945,4,0,0,1,"","",TRUE,4.12981e-16,0,0.289144,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,GD,nuisance,945,4,6,5,6,log_lag,"",TRUE,1.71514e-16,0,0.666405,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S376,GD,full,945,4,42,41,42,log_lag,"",TRUE,1.9914e-16,0,0.831477,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,945,4,0
+S377,LH,null,1500,5,0,0,1,"","",TRUE,2.86733e-16,0,0.125102,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,LH,nuisance,1500,5,6,5,6,log_lag,"",TRUE,2.59289e-16,0,0.294661,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,LH,full,1500,5,42,41,42,log_lag,"",TRUE,1.72634e-16,0,0.448039,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,LD,null,1500,5,0,0,1,"","",TRUE,1.28971e-16,0,0.127119,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,LD,nuisance,1500,5,6,5,6,log_lag,"",TRUE,5.92305e-17,0,0.381915,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,LD,full,1500,5,42,41,42,log_lag,"",TRUE,1.08974e-16,0,0.453123,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,GH,null,1500,5,0,0,1,"","",TRUE,2.44052e-16,0,0.210941,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,GH,nuisance,1500,5,6,5,6,log_lag,"",TRUE,4.64367e-17,0,0.688023,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,GH,full,1500,5,42,41,42,log_lag,"",TRUE,2.83368e-16,0,0.806601,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,GD,null,1500,5,0,0,1,"","",TRUE,4.96622e-16,0,0.235845,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,GD,nuisance,1500,5,6,5,6,log_lag,"",TRUE,4.05552e-17,0,0.662916,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S377,GD,full,1500,5,42,41,42,log_lag,"",TRUE,1.4068e-16,0,0.645575,FALSE,fitted,Terrestrial,Birds,Japan Monitoring Sites 1000,2,1500,5,0
+S430,LH,null,4282,15,0,0,1,"","",TRUE,9.73119e-16,0,0.0607531,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,LH,nuisance,4282,15,6,5,6,log_lag,"",TRUE,2.15392e-16,0,0.649325,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,LH,full,4282,15,42,41,42,log_lag,"",TRUE,2.55396e-16,0,1.35106,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,LD,null,4282,15,0,0,1,"","",TRUE,2.41681e-15,0,0.0797628,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,LD,nuisance,4282,15,6,5,6,log_lag,"",TRUE,3.2796e-16,0,1.06999,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,LD,full,4282,15,42,41,42,log_lag,"",TRUE,2.11639e-16,0,2.45215,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,GH,null,4282,15,0,0,1,"","",TRUE,1.41491e-16,0,0.115036,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,GH,nuisance,4282,15,6,5,6,log_lag,"",TRUE,2.47995e-16,0,0.494195,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,GH,full,4282,15,42,41,42,log_lag,"",TRUE,2.34615e-16,0,0.582742,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,GD,null,4282,15,0,0,1,"","",TRUE,7.22831e-16,0,0.0720791,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,GD,nuisance,4282,15,6,5,6,log_lag,"",TRUE,3.58779e-16,0,1.11844,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S430,GD,full,4282,15,42,41,42,log_lag,"",TRUE,3.12236e-16,0,1.30802,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,4282,15,0
+S431,LH,null,1129,14,0,0,1,"","",TRUE,5.7064e-15,0,0.0895411,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,LH,nuisance,1129,14,6,5,6,log_lag,"",TRUE,4.15317e-16,0,0.71908,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,LH,full,1129,14,42,41,42,log_lag,"",TRUE,1.53882e-16,0,1.29941,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,LD,null,1129,14,0,0,1,"","",TRUE,2.70979e-15,0,0.0626832,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,LD,nuisance,1129,14,6,5,6,log_lag,"",TRUE,4.55817e-16,0,0.729456,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,LD,full,1129,14,42,41,42,log_lag,"",TRUE,1.98415e-16,0,1.09576,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,GH,null,1129,14,0,0,1,"","",TRUE,5.48311e-16,0,0.0645605,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,GH,nuisance,1129,14,6,5,6,log_lag,"",TRUE,3.41653e-16,0,0.324716,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,GH,full,1129,14,42,41,42,log_lag,"",TRUE,4.18407e-16,0,1.45936,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,GD,null,1129,14,0,0,1,"","",TRUE,2.79382e-16,0,0.0593749,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,GD,nuisance,1129,14,6,5,6,log_lag,"",TRUE,3.46722e-16,0,0.500829,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S431,GD,full,1129,14,42,41,42,log_lag,"",TRUE,2.91435e-16,0,0.886544,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,1129,14,0
+S432,LH,null,269,14,0,0,1,"","",TRUE,1.66797e-16,0,0.131043,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,LH,nuisance,269,14,6,5,6,log_lag,"",TRUE,1.45947e-16,0,0.673254,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,LH,full,269,14,42,41,42,log_lag,"",TRUE,3.15723e-16,0,0.836849,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,LD,null,269,14,0,0,1,"","",TRUE,2.8012e-16,0,0.114954,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,LD,nuisance,269,14,6,5,6,log_lag,"",TRUE,1.52793e-16,0,0.818547,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,LD,full,269,14,42,41,42,log_lag,"",TRUE,1.13548e-16,0,0.934951,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,GH,null,269,14,0,0,1,"","",TRUE,8.01944e-17,0,0.189276,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,GH,nuisance,269,14,6,5,6,log_lag,"",TRUE,9.16507e-17,0,0.406099,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,GH,full,269,14,42,41,42,log_lag,"",TRUE,4.01107e-16,0,0.775774,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,GD,null,269,14,0,0,1,"","",TRUE,1.56061e-16,0,0.151451,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,GD,nuisance,269,14,6,5,6,log_lag,"",TRUE,3.80912e-17,0,2.01913,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S432,GD,full,269,14,42,41,42,log_lag,"",TRUE,3.24404e-16,0,2.03418,FALSE,fitted,Freshwater,Fish,NIWA freshwater fish database,2,269,14,0
+S558,LH,null,323,20,0,0,1,"","",TRUE,4.93574e-16,0,0.0863277,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,LH,nuisance,323,20,6,5,6,log_lag,"",TRUE,1.59453e-16,0,0.402424,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,LH,full,323,20,42,41,42,log_lag,"",TRUE,7.46484e-16,0,1.52975,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,LD,null,323,20,0,0,1,"","",TRUE,1.35119e-16,0,0.114945,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,LD,nuisance,323,20,6,5,6,log_lag,"",TRUE,2.07984e-16,0,0.342433,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,LD,full,323,20,42,41,42,log_lag,"",TRUE,1.75744e-16,0,0.913772,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,GH,null,323,20,0,0,1,"","",TRUE,1.76674e-16,0,0.0668903,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,GH,nuisance,323,20,6,5,6,log_lag,"",TRUE,8.25457e-17,0,0.699605,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,GH,full,323,20,42,41,42,log_lag,"",TRUE,6.40008e-16,0,0.80915,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,GD,null,323,20,0,0,1,"","",TRUE,1.64791e-16,0,0.0503723,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,GD,nuisance,323,20,6,5,6,log_lag,"",TRUE,4.54893e-16,0,0.500398,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S558,GD,full,323,20,42,41,42,log_lag,"",TRUE,2.51812e-16,0,0.867626,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,323,20,0
+S561,LH,null,157,9,0,0,1,"","",TRUE,2.25572e-16,0,0.104781,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,LH,nuisance,157,9,6,5,6,log_lag,"",TRUE,4.39368e-17,0,0.376688,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,LH,full,157,9,42,41,42,log_lag,"",TRUE,4.05095e-16,0,0.820926,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,LD,null,157,9,0,0,1,"","",TRUE,1.51686e-16,0,0.137771,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,LD,nuisance,157,9,6,5,6,log_lag,"",TRUE,1.13438e-16,0,0.832424,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,LD,full,157,9,42,41,42,log_lag,"",TRUE,2.31914e-16,0,0.8993,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,GH,null,157,9,0,0,1,"","",TRUE,4.96863e-17,0,0.13529,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,GH,nuisance,157,9,6,5,6,log_lag,"",TRUE,3.58122e-16,0,0.654785,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,GH,full,157,9,42,41,42,log_lag,"",TRUE,4.73713e-16,0,0.970697,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,GD,null,157,9,0,0,1,"","",TRUE,4.37574e-16,0,0.177738,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,GD,nuisance,157,9,6,5,6,log_lag,"",TRUE,2.08214e-16,0,1.12666,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S561,GD,full,157,9,42,41,42,log_lag,"",TRUE,8.37554e-16,0,1.24634,FALSE,fitted,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,157,9,0
+S569,LH,null,96,18,0,0,1,"","",TRUE,4.65856e-17,0,0.281648,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,LH,nuisance,96,18,6,5,6,log_lag,"",TRUE,1.2637e-16,0,0.458486,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,LH,full,96,18,42,40,40,log_lag,human:dS3,TRUE,1.88313e-12,0,0.696935,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,LD,null,96,18,0,0,1,"","",TRUE,2.32723e-16,0,0.34159,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,LD,nuisance,96,18,6,5,6,log_lag,"",TRUE,4.50504e-16,0,0.66893,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,LD,full,96,18,42,40,40,log_lag,human:dS3,TRUE,2.51488e-11,0,1.15139,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,GH,null,96,18,0,0,1,"","",TRUE,1.86116e-16,0,0.250231,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,GH,nuisance,96,18,6,5,6,log_lag,"",TRUE,3.26358e-16,0,0.855751,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,GH,full,96,18,42,40,40,log_lag,human:dS3,TRUE,4.3919e-10,0,0.911088,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,GD,null,96,18,0,0,1,"","",TRUE,1.88461e-17,0,0.293286,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,GD,nuisance,96,18,6,5,6,log_lag,"",TRUE,1.28829e-16,0,0.698971,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S569,GD,full,96,18,42,40,40,log_lag,human:dS3,TRUE,1.57624e-10,0,0.873013,FALSE,fitted,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,96,18,0
+S570,LH,null,682,14,0,0,1,"","",TRUE,3.16965e-16,0,0.14298,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,LH,nuisance,682,14,6,5,6,log_lag,"",TRUE,6.24872e-17,0,0.610651,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,LH,full,682,14,42,41,42,log_lag,"",TRUE,4.33742e-16,0,0.717593,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,LD,null,682,14,0,0,1,"","",TRUE,2.92551e-16,0,0.153563,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,LD,nuisance,682,14,6,5,6,log_lag,"",TRUE,2.95447e-16,0,0.546507,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,LD,full,682,14,42,41,42,log_lag,"",TRUE,1.59665e-16,0,0.793622,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,GH,null,682,14,0,0,1,"","",TRUE,1.28681e-15,0,0.122823,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,GH,nuisance,682,14,6,5,6,log_lag,"",TRUE,2.88489e-16,0,0.272121,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,GH,full,682,14,42,41,42,log_lag,"",TRUE,1.90084e-16,0,0.609712,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,GD,null,682,14,0,0,1,"","",TRUE,1.32675e-16,0,0.177329,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,GD,nuisance,682,14,6,5,6,log_lag,"",TRUE,2.24692e-16,0,0.879895,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S570,GD,full,682,14,42,41,42,log_lag,"",TRUE,2.12528e-16,0,0.993492,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,682,14,0
+S593,LH,null,51,13,0,0,1,"","",TRUE,4.9287e-17,0,0.540335,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,LH,nuisance,51,13,6,5,6,log_lag,"",TRUE,1.11628e-16,0,0.992304,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,LH,full,51,13,42,41,42,log_lag,"",TRUE,1.97201e-15,0,0.97962,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,LD,null,51,13,0,0,1,"","",TRUE,1.95181e-16,0,0.399701,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,LD,nuisance,51,13,6,5,6,log_lag,"",TRUE,1.89937e-16,0,1.18931,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,LD,full,51,13,42,41,42,log_lag,"",TRUE,5.29767e-15,0,1.17531,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,GH,null,51,13,0,0,1,"","",TRUE,4.99126e-17,0,0.367091,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,GH,nuisance,51,13,6,5,6,log_lag,"",TRUE,2.14624e-16,0,1.00866,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,GH,full,51,13,42,41,42,log_lag,"",TRUE,3.63816e-15,0,1.10475,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,GD,null,51,13,0,0,1,"","",TRUE,2.53643e-16,0,0.424516,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,GD,nuisance,51,13,6,5,6,log_lag,"",TRUE,2.27404e-16,0,0.949327,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S593,GD,full,51,13,42,41,42,log_lag,"",TRUE,2.66474e-15,0,0.983199,FALSE,fitted,Terrestrial,Birds,Christmas Bird Count - Bogota,2,51,13,0
+S596,LH,null,588,14,0,0,1,"","",TRUE,4.06276e-16,0,0.17677,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,LH,nuisance,588,14,6,5,6,log_lag,"",TRUE,8.83208e-17,0,0.241886,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,LH,full,588,14,42,41,42,log_lag,"",TRUE,2.80149e-16,0,0.600132,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,LD,null,588,14,0,0,1,"","",TRUE,1.10679e-16,0,0.197486,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,LD,nuisance,588,14,6,5,6,log_lag,"",TRUE,1.76559e-16,0,0.372128,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,LD,full,588,14,42,41,42,log_lag,"",TRUE,2.4178e-16,0,0.888263,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,GH,null,588,14,0,0,1,"","",TRUE,5.43797e-16,0,0.175817,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,GH,nuisance,588,14,6,5,6,log_lag,"",TRUE,1.27032e-16,0,0.812459,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,GH,full,588,14,42,41,42,log_lag,"",TRUE,1.73764e-16,0,0.963038,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,GD,null,588,14,0,0,1,"","",TRUE,2.74956e-16,0,0.0914592,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,GD,nuisance,588,14,6,5,6,log_lag,"",TRUE,1.22549e-16,0,0.558291,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S596,GD,full,588,14,42,41,42,log_lag,"",TRUE,1.4039e-16,0,0.699905,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,588,14,0
+S597,LH,null,511,14,0,0,1,"","",TRUE,2.66397e-16,0,0.186626,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,LH,nuisance,511,14,6,5,6,log_lag,"",TRUE,2.78453e-16,0,0.294323,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,LH,full,511,14,42,41,42,log_lag,"",TRUE,3.03873e-16,0,0.489894,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,LD,null,511,14,0,0,1,"","",TRUE,7.42372e-17,0,0.190134,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,LD,nuisance,511,14,6,5,6,log_lag,"",TRUE,2.93914e-16,0,0.308582,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,LD,full,511,14,42,41,42,log_lag,"",TRUE,6.86278e-17,0,0.527546,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,GH,null,511,14,0,0,1,"","",TRUE,8.53963e-17,0,0.208342,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,GH,nuisance,511,14,6,5,6,log_lag,"",TRUE,1.39836e-16,0,0.582857,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,GH,full,511,14,42,41,42,log_lag,"",TRUE,9.87207e-17,0,0.862798,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,GD,null,511,14,0,0,1,"","",TRUE,8.06545e-17,0,0.465966,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,GD,nuisance,511,14,6,5,6,log_lag,"",TRUE,5.58429e-17,0,0.838033,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S597,GD,full,511,14,42,41,42,log_lag,"",TRUE,4.05337e-16,0,0.87739,FALSE,fitted,Terrestrial,Invertebrates,UK Environmental Change Network,2,511,14,0
+S604,LH,null,828,15,0,0,1,"","",TRUE,7.18276e-18,0,0.168036,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,LH,nuisance,828,15,6,5,6,log_lag,"",TRUE,1.23827e-16,0,0.397556,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,LH,full,828,15,42,41,42,log_lag,"",TRUE,3.78461e-16,0,0.397468,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,LD,null,828,15,0,0,1,"","",TRUE,2.03513e-16,0,0.256593,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,LD,nuisance,828,15,6,5,6,log_lag,"",TRUE,2.71395e-16,0,0.415276,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,LD,full,828,15,42,41,42,log_lag,"",TRUE,3.91089e-16,0,0.573472,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,GH,null,828,15,0,0,1,"","",TRUE,1.90741e-16,0,0.38427,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,GH,nuisance,828,15,6,5,6,log_lag,"",TRUE,3.20311e-16,0,0.887012,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,GH,full,828,15,42,41,42,log_lag,"",TRUE,4.24575e-17,0,1.00571,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,GD,null,828,15,0,0,1,"","",TRUE,3.32003e-17,0,0.412206,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,GD,nuisance,828,15,6,5,6,log_lag,"",TRUE,1.03323e-16,0,0.988149,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S604,GD,full,828,15,42,41,42,log_lag,"",TRUE,2.73679e-16,0,0.900406,FALSE,fitted,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,828,15,0
+S634,LH,null,5400,18,0,0,1,"","",TRUE,5.867e-17,0,0.227314,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,LH,nuisance,5400,18,6,5,6,log_lag,"",TRUE,1.4558e-16,0,0.527505,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,LH,full,5400,18,42,41,42,log_lag,"",TRUE,1.17614e-16,0,0.406473,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,LD,null,5400,18,0,0,1,"","",TRUE,9.79889e-17,0,0.208554,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,LD,nuisance,5400,18,6,5,6,log_lag,"",TRUE,8.25933e-17,0,0.380727,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,LD,full,5400,18,42,41,42,log_lag,"",TRUE,3.80381e-16,0,0.430988,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,GH,null,5400,18,0,0,1,"","",TRUE,1.90698e-16,0,0.226214,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,GH,nuisance,5400,18,6,5,6,log_lag,"",TRUE,6.24862e-17,0,0.370923,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,GH,full,5400,18,42,41,42,log_lag,"",TRUE,3.65804e-16,0,0.695784,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,GD,null,5400,18,0,0,1,"","",TRUE,6.9326e-17,0,0.316988,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,GD,nuisance,5400,18,6,5,6,log_lag,"",TRUE,3.09393e-17,0,0.988348,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S634,GD,full,5400,18,42,41,42,log_lag,"",TRUE,1.18039e-16,0,0.852965,FALSE,fitted,Terrestrial,Birds,Swedish Bird Survey,2,5400,18,0
+S635,LH,null,2400,8,0,0,1,"","",TRUE,1.78231e-15,0,0.131569,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,LH,nuisance,2400,8,6,5,6,log_lag,"",TRUE,2.99926e-16,0,0.745134,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,LH,full,2400,8,42,41,42,log_lag,"",TRUE,1.48007e-16,0,0.656886,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,LD,null,2400,8,0,0,1,"","",TRUE,2.50874e-15,0,0.0817815,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,LD,nuisance,2400,8,6,5,6,log_lag,"",TRUE,7.99167e-17,0,0.430634,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,LD,full,2400,8,42,41,42,log_lag,"",TRUE,3.44027e-16,0,0.669958,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,GH,null,2400,8,0,0,1,"","",TRUE,1.15525e-15,0,0.121365,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,GH,nuisance,2400,8,6,5,6,log_lag,"",TRUE,1.25595e-16,0,0.752387,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,GH,full,2400,8,42,41,42,log_lag,"",TRUE,1.67738e-16,0,1.18196,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,GD,null,2400,8,0,0,1,"","",TRUE,4.01311e-16,0,0.126336,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,GD,nuisance,2400,8,6,5,6,log_lag,"",TRUE,8.84495e-17,0,0.525236,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S635,GD,full,2400,8,42,41,42,log_lag,"",TRUE,6.84896e-17,0,0.914501,FALSE,fitted,Terrestrial,Mammals,Swedish Bird Survey,2,2400,8,0
+S642,LH,null,236,7,0,0,1,"","",TRUE,1.82018e-16,0,0.345751,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,LH,nuisance,236,7,6,5,6,log_lag,"",TRUE,1.83482e-16,0,0.669262,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,LH,full,236,7,42,41,42,log_lag,"",TRUE,2.33694e-16,0,0.93119,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,LD,null,236,7,0,0,1,"","",TRUE,3.96292e-17,0,0.253923,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,LD,nuisance,236,7,6,5,6,log_lag,"",TRUE,7.84324e-17,0,0.40999,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,LD,full,236,7,42,41,42,log_lag,"",TRUE,1.47608e-16,0,0.731038,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,GH,null,236,7,0,0,1,"","",TRUE,6.71849e-18,0,0.311353,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,GH,nuisance,236,7,6,5,6,log_lag,"",TRUE,3.90283e-16,0,0.58556,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,GH,full,236,7,42,41,42,log_lag,"",TRUE,1.94102e-16,0,0.790482,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,GD,null,236,7,0,0,1,"","",TRUE,1.47286e-16,0,0.373429,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,GD,nuisance,236,7,6,5,6,log_lag,"",TRUE,1.05956e-16,0,0.886624,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S642,GD,full,236,7,42,41,42,log_lag,"",TRUE,1.43139e-16,0,1.06734,FALSE,fitted,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,236,7,0
+S644,LH,null,97,17,0,0,1,"","",TRUE,1.61728e-16,0,0.309867,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,LH,nuisance,97,17,6,5,6,log_lag,"",TRUE,9.09241e-17,0,0.598792,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,LH,full,97,17,42,41,42,log_lag,"",TRUE,6.14814e-15,0,1.0436,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,LD,null,97,17,0,0,1,"","",TRUE,1.34869e-16,0,0.308311,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,LD,nuisance,97,17,6,5,6,log_lag,"",TRUE,3.10739e-16,0,0.458317,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,LD,full,97,17,42,41,42,log_lag,"",TRUE,3.57102e-14,0,0.764874,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,GH,null,97,17,0,0,1,"","",TRUE,4.40493e-16,0,0.261215,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,GH,nuisance,97,17,6,5,6,log_lag,"",TRUE,1.5557e-16,0,1.28347,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,GH,full,97,17,42,41,42,log_lag,"",TRUE,7.91029e-15,0,1.09209,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,GD,null,97,17,0,0,1,"","",TRUE,9.74322e-17,0,0.284259,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,GD,nuisance,97,17,6,5,6,log_lag,"",TRUE,2.05091e-16,0,0.625162,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S644,GD,full,97,17,42,41,42,log_lag,"",TRUE,1.6469e-14,0,0.797116,FALSE,fitted,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,97,17,0
+S67,LH,null,1500,5,0,0,1,"","",TRUE,1.56337e-15,0,0.03792,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,LH,nuisance,1500,5,6,5,6,log_lag,"",TRUE,2.0125e-16,0,0.36334,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,LH,full,1500,5,42,41,42,log_lag,"",TRUE,2.49417e-16,0,0.59252,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,LD,null,1500,5,0,0,1,"","",TRUE,9.23185e-16,0,0.0837504,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,LD,nuisance,1500,5,6,5,6,log_lag,"",TRUE,3.36856e-16,0,0.471267,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,LD,full,1500,5,42,41,42,log_lag,"",TRUE,1.9796e-16,0,0.618863,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,GH,null,1500,5,0,0,1,"","",TRUE,1.73393e-15,0,0.084054,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,GH,nuisance,1500,5,6,5,6,log_lag,"",TRUE,1.9217e-16,0,0.416845,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,GH,full,1500,5,42,41,42,log_lag,"",TRUE,3.9527e-16,0,0.833112,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,GD,null,1500,5,0,0,1,"","",TRUE,6.66316e-16,0,0.0553996,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,GD,nuisance,1500,5,6,5,6,log_lag,"",TRUE,1.25004e-16,0,0.622519,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S67,GD,full,1500,5,42,41,42,log_lag,"",TRUE,2.98394e-16,0,0.861485,FALSE,fitted,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,1500,5,0
+S671,LH,null,73,8,0,0,1,"","",TRUE,2.90535e-16,0,0.648029,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,LH,nuisance,73,8,6,5,6,log_lag,"",TRUE,1.26538e-16,0,0.897428,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,LH,full,73,8,42,41,42,log_lag,"",TRUE,1.72183e-16,0,0.989619,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,LD,null,73,8,0,0,1,"","",TRUE,2.92816e-17,0,0.534908,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,LD,nuisance,73,8,6,5,6,log_lag,"",TRUE,1.11663e-16,0,0.79636,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,LD,full,73,8,42,41,42,log_lag,"",TRUE,4.4073e-16,0,0.906967,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,GH,null,73,8,0,0,1,"","",TRUE,9.01976e-19,0,0.50177,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,GH,nuisance,73,8,6,5,6,log_lag,"",TRUE,7.93739e-17,0,0.917723,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,GH,full,73,8,42,41,42,log_lag,"",TRUE,4.02281e-16,0,1.04041,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,GD,null,73,8,0,0,1,"","",TRUE,2.89151e-17,0,0.717917,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,GD,nuisance,73,8,6,5,6,log_lag,"",TRUE,1.50547e-16,0,0.980598,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S671,GD,full,73,8,42,41,42,log_lag,"",TRUE,2.26342e-16,0,0.997089,FALSE,fitted,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,73,8,0
+S693,LH,null,4200,14,0,0,1,"","",TRUE,6.63654e-17,0,0.0358007,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,LH,nuisance,4200,14,6,5,6,log_lag,"",TRUE,1.48177e-16,0,0.0701553,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,LH,full,4200,14,42,41,42,log_lag,"",TRUE,1.4875e-16,0,0.0858872,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,LD,null,4200,14,0,0,1,"","",TRUE,6.18058e-16,0,0.0745275,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,LD,nuisance,4200,14,6,5,6,log_lag,"",TRUE,1.75064e-16,0,0.186543,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,LD,full,4200,14,42,41,42,log_lag,"",TRUE,2.61957e-16,0,0.245127,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,GH,null,4200,14,0,0,1,"","",TRUE,1.71927e-16,0,0.125079,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,GH,nuisance,4200,14,6,5,6,log_lag,"",TRUE,2.25859e-16,0,0.841509,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,GH,full,4200,14,42,41,42,log_lag,"",TRUE,6.79535e-17,0,0.986933,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,GD,null,4200,14,0,0,1,"","",TRUE,1.78399e-16,0,0.0683139,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,GD,nuisance,4200,14,6,5,6,log_lag,"",TRUE,2.11044e-16,0,1.35856,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S693,GD,full,4200,14,42,41,42,log_lag,"",TRUE,1.8251e-16,0,1.73685,FALSE,fitted,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,4200,14,0
+S702,LH,null,2479,22,0,0,1,"","",TRUE,1.28778e-16,0,0.132918,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,LH,nuisance,2479,22,6,5,6,log_lag,"",TRUE,1.50359e-16,0,0.166592,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,LH,full,2479,22,42,41,42,log_lag,"",TRUE,3.93816e-16,0,0.342861,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,LD,null,2479,22,0,0,1,"","",TRUE,2.97715e-16,0,0.168246,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,LD,nuisance,2479,22,6,5,6,log_lag,"",TRUE,9.56129e-17,0,0.226757,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,LD,full,2479,22,42,41,42,log_lag,"",TRUE,1.96881e-16,0,0.505963,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,GH,null,2479,22,0,0,1,"","",TRUE,2.41838e-16,0,0.313243,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,GH,nuisance,2479,22,6,5,6,log_lag,"",TRUE,3.56451e-16,0,0.676309,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,GH,full,2479,22,42,41,42,log_lag,"",TRUE,4.15686e-16,0,0.654493,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,GD,null,2479,22,0,0,1,"","",TRUE,4.09376e-16,0,0.380458,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,GD,nuisance,2479,22,6,5,6,log_lag,"",TRUE,2.7512e-16,0,0.649994,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S702,GD,full,2479,22,42,41,42,log_lag,"",TRUE,2.63797e-16,0,0.70509,FALSE,fitted,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,2479,22,0
+S731,LH,null,105,14,0,0,1,"","",TRUE,3.94024e-17,0,0.205454,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,LH,nuisance,105,14,6,5,6,log_lag,"",TRUE,3.2507e-16,0,0.822328,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,LH,full,105,14,42,41,42,log_lag,"",TRUE,1.55121e-15,0,1.20427,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,LD,null,105,14,0,0,1,"","",TRUE,3.57774e-16,0,0.124126,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,LD,nuisance,105,14,6,5,6,log_lag,"",TRUE,1.18639e-16,0,1.25079,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,LD,full,105,14,42,41,42,log_lag,"",TRUE,2.34311e-10,0,1,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,GH,null,105,14,0,0,1,"","",TRUE,3.8031e-17,0,0.119735,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,GH,nuisance,105,14,6,5,6,log_lag,"",TRUE,1.80293e-16,0,0.712298,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,GH,full,105,14,42,41,42,log_lag,"",TRUE,1.54816e-11,0,1,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,GD,null,105,14,0,0,1,"","",TRUE,9.07866e-17,0,0.254769,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,GD,nuisance,105,14,6,5,6,log_lag,"",TRUE,3.44989e-16,0,0.617246,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S731,GD,full,105,14,42,41,42,log_lag,"",TRUE,1.45178e-15,0,1.05911,FALSE,fitted,Terrestrial,Mammals,UK Environmental Change Network,2,105,14,0
+S733,LH,null,122,4,0,0,1,"","",TRUE,3.31103e-17,0,0.161363,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,LH,nuisance,122,4,6,5,6,log_lag,"",TRUE,2.95753e-16,0,0.929935,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,LH,full,122,4,33,32,33,log_lag,"",TRUE,4.26538e-16,0,1.00588,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,LD,null,122,4,0,0,1,"","",TRUE,1.82874e-16,0,0.166625,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,LD,nuisance,122,4,6,5,6,log_lag,"",TRUE,3.05765e-16,0,1.13098,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,LD,full,122,4,33,32,33,log_lag,"",TRUE,6.37006e-16,0,1.06342,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,GH,null,122,4,0,0,1,"","",TRUE,1.65757e-16,0,0.35961,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,GH,nuisance,122,4,6,5,6,log_lag,"",TRUE,1.29413e-16,0,0.880791,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,GH,full,122,4,33,32,33,log_lag,"",TRUE,6.47854e-16,0,0.983627,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,GD,null,122,4,0,0,1,"","",TRUE,3.78852e-18,0,0.293129,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,GD,nuisance,122,4,6,5,6,log_lag,"",TRUE,7.93574e-17,0,1.01607,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S733,GD,full,122,4,33,32,33,log_lag,"",TRUE,4.0324e-16,0,1.05403,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,LH,null,122,4,0,0,1,"","",TRUE,5.05301e-17,0,0.21296,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,LH,nuisance,122,4,6,5,6,log_lag,"",TRUE,1.77701e-16,0,1.40314,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,LH,full,122,4,33,32,33,log_lag,"",TRUE,3.29363e-16,0,0.96239,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,LD,null,122,4,0,0,1,"","",TRUE,4.80151e-17,0,0.21432,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,LD,nuisance,122,4,6,5,6,log_lag,"",TRUE,2.51584e-16,0,1.53499,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,LD,full,122,4,33,32,33,log_lag,"",TRUE,3.5716e-16,0,0.965842,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,GH,null,122,4,0,0,1,"","",TRUE,2.05983e-16,0,0.412662,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,GH,nuisance,122,4,6,5,6,log_lag,"",TRUE,1.32496e-16,0,0.976595,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,GH,full,122,4,33,32,33,log_lag,"",TRUE,1.31046e-16,0,1.05445,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,GD,null,122,4,0,0,1,"","",TRUE,8.83935e-17,0,0.29017,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,GD,nuisance,122,4,6,5,6,log_lag,"",TRUE,2.68063e-16,0,1.2183,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S734,GD,full,122,4,33,32,33,log_lag,"",TRUE,1.59731e-16,0,1.4931,FALSE,fitted,Terrestrial,Plants,Three Parks Savanna plots,2,122,4,0
+S775,LH,null,60,4,0,0,1,"","",TRUE,1.33614e-17,0,0.199963,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,LH,nuisance,60,4,6,5,6,log_lag,"",TRUE,1.20252e-16,0,0.71865,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,LH,full,60,4,33,32,33,log_lag,"",TRUE,4.37669e-16,0,0.956116,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,LD,null,60,4,0,0,1,"","",TRUE,1.08532e-16,0,0.24556,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,LD,nuisance,60,4,6,5,6,log_lag,"",TRUE,2.37056e-16,0,0.83694,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,LD,full,60,4,33,32,33,log_lag,"",TRUE,3.11005e-16,0,1.0287,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,GH,null,60,4,0,0,1,"","",TRUE,1.59102e-16,0,0.271671,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,GH,nuisance,60,4,6,5,6,log_lag,"",TRUE,1.90923e-16,0,0.934278,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,GH,full,60,4,33,32,33,log_lag,"",TRUE,2.17665e-16,0,0.942884,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,GD,null,60,4,0,0,1,"","",TRUE,1.02467e-16,0,0.298336,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,GD,nuisance,60,4,6,5,6,log_lag,"",TRUE,5.62565e-17,0,1.29492,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S775,GD,full,60,4,33,32,33,log_lag,"",TRUE,4.35151e-16,0,0.984017,FALSE,fitted,Terrestrial,Invertebrates,Jari Dung Beetles,2,60,4,0
+S781,LH,null,238,10,0,0,1,"","",TRUE,1.42423e-16,0,0.11665,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,LH,nuisance,238,10,6,5,6,log_lag,"",TRUE,2.00536e-16,0,0.300568,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,LH,full,238,10,42,41,42,log_lag,"",TRUE,1.33658e-15,0,0.782979,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,LD,null,238,10,0,0,1,"","",TRUE,5.09101e-17,0,0.160566,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,LD,nuisance,238,10,6,5,6,log_lag,"",TRUE,1.93892e-16,0,0.349613,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,LD,full,238,10,42,41,42,log_lag,"",TRUE,7.70722e-16,0,1.20859,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,GH,null,238,10,0,0,1,"","",TRUE,2.47853e-17,0,0.185463,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,GH,nuisance,238,10,6,5,6,log_lag,"",TRUE,8.71815e-17,0,0.30456,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,GH,full,238,10,42,41,42,log_lag,"",TRUE,3.17131e-16,0,1.07532,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,GD,null,238,10,0,0,1,"","",TRUE,1.50585e-16,0,0.160406,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,GD,nuisance,238,10,6,5,6,log_lag,"",TRUE,2.43842e-16,0,0.695839,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S781,GD,full,238,10,42,41,42,log_lag,"",TRUE,2.03722e-16,0,0.759812,FALSE,fitted,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,238,10,0
+S784,LH,null,5508,20,0,0,1,"","",TRUE,5.09965e-15,0,0.0453573,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,LH,nuisance,5508,20,6,5,6,log_lag,"",TRUE,4.76106e-16,0,0.140939,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,LH,full,5508,20,42,41,42,log_lag,"",TRUE,2.14402e-16,0,0.173684,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,LD,null,5508,20,0,0,1,"","",TRUE,3.17246e-15,0,0.0593826,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,LD,nuisance,5508,20,6,5,6,log_lag,"",TRUE,1.12835e-16,0,0.237489,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,LD,full,5508,20,42,41,42,log_lag,"",TRUE,3.01951e-16,0,0.271351,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,GH,null,5508,20,0,0,1,"","",TRUE,1.37855e-15,0,0.124374,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,GH,nuisance,5508,20,6,5,6,log_lag,"",TRUE,1.79243e-16,0,0.542018,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,GH,full,5508,20,42,41,42,log_lag,"",TRUE,5.07695e-16,0,0.671681,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,GD,null,5508,20,0,0,1,"","",TRUE,3.19862e-15,0,0.101111,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,GD,nuisance,5508,20,6,5,6,log_lag,"",TRUE,7.39035e-16,0,1.14747,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S784,GD,full,5508,20,42,41,42,log_lag,"",TRUE,1.25684e-16,0,1.16917,FALSE,fitted,Freshwater,Fish,Finnish electrofishing register Hertta,2,5508,20,0
+S785,LH,null,1147,18,0,0,1,"","",TRUE,1.30434e-16,0,0.145881,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,LH,nuisance,1147,18,6,5,6,log_lag,"",TRUE,3.19674e-16,0,0.332057,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,LH,full,1147,18,42,41,42,log_lag,"",TRUE,2.51696e-16,0,0.557778,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,LD,null,1147,18,0,0,1,"","",TRUE,2.83351e-16,0,0.0739922,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,LD,nuisance,1147,18,6,5,6,log_lag,"",TRUE,1.81716e-16,0,0.764966,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,LD,full,1147,18,42,41,42,log_lag,"",TRUE,1.44141e-15,0,0.858852,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,GH,null,1147,18,0,0,1,"","",TRUE,4.67109e-16,0,0.106505,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,GH,nuisance,1147,18,6,5,6,log_lag,"",TRUE,3.23137e-16,0,1.37814,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,GH,full,1147,18,42,41,42,log_lag,"",TRUE,3.26064e-16,0,1.46644,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,GD,null,1147,18,0,0,1,"","",TRUE,2.89531e-16,0,0.159517,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,GD,nuisance,1147,18,6,5,6,log_lag,"",TRUE,2.68783e-16,0,1.07306,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S785,GD,full,1147,18,42,41,42,log_lag,"",TRUE,3.66293e-16,0,1.25044,FALSE,fitted,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,1147,18,0
+S816,LH,null,581,11,0,0,1,"","",TRUE,1.64191e-16,0,0.0788864,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,LH,nuisance,581,11,6,5,6,log_lag,"",TRUE,1.31051e-16,0,0.48098,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,LH,full,581,11,42,41,42,log_lag,"",TRUE,2.97699e-16,0,0.681523,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,LD,null,581,11,0,0,1,"","",TRUE,1.21888e-16,0,0.0761518,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,LD,nuisance,581,11,6,5,6,log_lag,"",TRUE,1.88021e-16,0,0.702168,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,LD,full,581,11,42,41,42,log_lag,"",TRUE,2.07204e-16,0,0.934631,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,GH,null,581,11,0,0,1,"","",TRUE,8.14561e-17,0,0.163273,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,GH,nuisance,581,11,6,5,6,log_lag,"",TRUE,1.73537e-16,0,0.546353,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,GH,full,581,11,42,41,42,log_lag,"",TRUE,6.4466e-16,0,0.8669,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,GD,null,581,11,0,0,1,"","",TRUE,4.52128e-17,0,0.182248,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,GD,nuisance,581,11,6,5,6,log_lag,"",TRUE,7.85276e-17,0,1.45899,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S816,GD,full,581,11,42,41,42,log_lag,"",TRUE,1.47809e-15,0,1.29035,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,581,11,0
+S817,LH,null,81,5,0,0,1,"","",TRUE,0,0,0.409758,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,LH,nuisance,81,5,6,5,6,log_lag,"",TRUE,1.06514e-16,0,0.74364,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,LH,full,81,5,42,41,42,log_lag,"",TRUE,8.86727e-16,0,1.05961,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,LD,null,81,5,0,0,1,"","",TRUE,1.02912e-16,0,0.343872,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,LD,nuisance,81,5,6,5,6,log_lag,"",TRUE,9.11593e-17,0,0.86984,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,LD,full,81,5,42,41,42,log_lag,"",TRUE,1.88162e-15,0,0.964035,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,GH,null,81,5,0,0,1,"","",TRUE,7.83521e-17,0,0.332101,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,GH,nuisance,81,5,6,5,6,log_lag,"",TRUE,1.86973e-16,0,0.575612,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,GH,full,81,5,42,41,42,log_lag,"",TRUE,1.35042e-15,0,0.826693,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,GD,null,81,5,0,0,1,"","",TRUE,3.77292e-17,0,0.34807,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,GD,nuisance,81,5,6,5,6,log_lag,"",TRUE,1.09457e-16,0,1.01854,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S817,GD,full,81,5,42,41,42,log_lag,"",TRUE,9.55133e-16,0,1.06265,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,81,5,0
+S818,LH,null,1046,20,0,0,1,"","",TRUE,7.22843e-17,0,0.0528095,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,LH,nuisance,1046,20,6,5,6,log_lag,"",TRUE,1.31571e-16,0,0.166888,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,LH,full,1046,20,42,41,42,log_lag,"",TRUE,3.20831e-16,0,0.225759,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,LD,null,1046,20,0,0,1,"","",TRUE,3.48623e-17,0,0.0514556,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,LD,nuisance,1046,20,6,5,6,log_lag,"",TRUE,3.81099e-16,0,0.164611,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,LD,full,1046,20,42,41,42,log_lag,"",TRUE,2.11146e-16,0,0.227392,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,GH,null,1046,20,0,0,1,"","",TRUE,1.08338e-16,0,0.261386,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,GH,nuisance,1046,20,6,5,6,log_lag,"",TRUE,2.05935e-16,0,0.892458,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,GH,full,1046,20,42,41,42,log_lag,"",TRUE,2.92369e-16,0,0.926453,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,GD,null,1046,20,0,0,1,"","",TRUE,4.42058e-17,0,0.229568,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,GD,nuisance,1046,20,6,5,6,log_lag,"",TRUE,1.83594e-16,0,1.12572,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S818,GD,full,1046,20,42,41,42,log_lag,"",TRUE,2.42475e-16,0,1.28638,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,1046,20,0
+S820,LH,null,132,13,0,0,1,"","",TRUE,4.90188e-17,0,0.20321,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,LH,nuisance,132,13,6,5,6,log_lag,"",TRUE,6.34389e-17,0,0.680651,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,LH,full,132,13,42,41,42,log_lag,"",TRUE,1.92275e-15,0,0.855376,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,LD,null,132,13,0,0,1,"","",TRUE,8.42297e-17,0,0.199681,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,LD,nuisance,132,13,6,5,6,log_lag,"",TRUE,1.27231e-16,0,0.659904,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,LD,full,132,13,42,41,42,log_lag,"",TRUE,2.20907e-15,0,0.99484,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,GH,null,132,13,0,0,1,"","",TRUE,6.40663e-17,0,0.315405,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,GH,nuisance,132,13,6,5,6,log_lag,"",TRUE,1.36254e-16,0,0.98281,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,GH,full,132,13,42,41,42,log_lag,"",TRUE,1.58938e-14,0,1.46782,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,GD,null,132,13,0,0,1,"","",TRUE,2.93094e-16,0,0.216265,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,GD,nuisance,132,13,6,5,6,log_lag,"",TRUE,1.4474e-16,0,0.761114,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S820,GD,full,132,13,42,41,42,log_lag,"",TRUE,1.59278e-15,0,1.01816,FALSE,fitted,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,132,13,0
+S821,LH,null,1910,18,0,0,1,"","",TRUE,2.87811e-16,0,0.0656662,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,LH,nuisance,1910,18,6,5,6,log_lag,"",TRUE,1.5563e-16,0,0.26322,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,LH,full,1910,18,42,41,42,log_lag,"",TRUE,3.38056e-16,0,0.788276,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,LD,null,1910,18,0,0,1,"","",TRUE,6.96261e-17,0,0.0909615,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,LD,nuisance,1910,18,6,5,6,log_lag,"",TRUE,1.37321e-16,0,0.303914,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,LD,full,1910,18,42,41,42,log_lag,"",TRUE,2.41755e-16,0,1.02682,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,GH,null,1910,18,0,0,1,"","",TRUE,4.28588e-16,0,0.168535,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,GH,nuisance,1910,18,6,5,6,log_lag,"",TRUE,2.73486e-16,0,0.478821,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,GH,full,1910,18,42,41,42,log_lag,"",TRUE,3.39829e-16,0,0.866353,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,GD,null,1910,18,0,0,1,"","",TRUE,4.70431e-16,0,0.145509,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,GD,nuisance,1910,18,6,5,6,log_lag,"",TRUE,4.86498e-17,0,0.853804,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S821,GD,full,1910,18,42,41,42,log_lag,"",TRUE,1.61138e-16,0,1.1241,FALSE,fitted,Freshwater,Fish,BioNet Biological Assessment Database,2,1910,18,0
+S824,LH,null,1013,5,0,0,1,"","",TRUE,2.03122e-16,0,0.21612,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,LH,nuisance,1013,5,6,5,6,log_lag,"",TRUE,2.90735e-16,0,0.32599,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,LH,full,1013,5,42,41,42,log_lag,"",TRUE,9.25625e-17,0,0.51785,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,LD,null,1013,5,0,0,1,"","",TRUE,8.56082e-17,0,0.201115,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,LD,nuisance,1013,5,6,5,6,log_lag,"",TRUE,1.49445e-16,0,0.343617,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,LD,full,1013,5,42,41,42,log_lag,"",TRUE,8.82136e-17,0,0.565618,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,GH,null,1013,5,0,0,1,"","",TRUE,1.13086e-17,0,0.206729,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,GH,nuisance,1013,5,6,5,6,log_lag,"",TRUE,2.28763e-16,0,0.752353,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,GH,full,1013,5,42,41,42,log_lag,"",TRUE,2.27364e-16,0,1.10693,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,GD,null,1013,5,0,0,1,"","",TRUE,5.09892e-17,0,0.277315,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,GD,nuisance,1013,5,6,5,6,log_lag,"",TRUE,3.48605e-16,0,1.07251,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S824,GD,full,1013,5,42,41,42,log_lag,"",TRUE,8.96405e-17,0,0.830364,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1013,5,0
+S825,LH,null,918,5,0,0,1,"","",TRUE,6.91901e-17,0,0.148332,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,LH,nuisance,918,5,6,5,6,log_lag,"",TRUE,8.01297e-17,0,0.28483,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,LH,full,918,5,42,41,42,log_lag,"",TRUE,3.00275e-16,0,0.430243,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,LD,null,918,5,0,0,1,"","",TRUE,6.84145e-17,0,0.0999537,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,LD,nuisance,918,5,6,5,6,log_lag,"",TRUE,1.24673e-16,0,0.220055,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,LD,full,918,5,42,41,42,log_lag,"",TRUE,3.48924e-16,0,0.853026,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,GH,null,918,5,0,0,1,"","",TRUE,7.50386e-16,0,0.109036,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,GH,nuisance,918,5,6,5,6,log_lag,"",TRUE,1.36267e-16,0,0.268241,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,GH,full,918,5,42,41,42,log_lag,"",TRUE,3.63834e-16,0,0.763182,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,GD,null,918,5,0,0,1,"","",TRUE,1.32805e-16,0,0.193847,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,GD,nuisance,918,5,6,5,6,log_lag,"",TRUE,1.72171e-16,0,0.62168,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S825,GD,full,918,5,42,41,42,log_lag,"",TRUE,9.98742e-17,0,0.757355,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,918,5,0
+S826,LH,null,1384,5,0,0,1,"","",TRUE,1.19746e-16,0,0.234901,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,LH,nuisance,1384,5,6,5,6,log_lag,"",TRUE,2.15165e-16,0,0.370503,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,LH,full,1384,5,42,41,42,log_lag,"",TRUE,1.43496e-16,0,0.588508,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,LD,null,1384,5,0,0,1,"","",TRUE,2.10939e-16,0,0.218998,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,LD,nuisance,1384,5,6,5,6,log_lag,"",TRUE,9.12646e-17,0,0.436384,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,LD,full,1384,5,42,41,42,log_lag,"",TRUE,1.25145e-16,0,0.757158,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,GH,null,1384,5,0,0,1,"","",TRUE,6.97008e-17,0,0.192409,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,GH,nuisance,1384,5,6,5,6,log_lag,"",TRUE,6.18522e-17,0,0.491292,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,GH,full,1384,5,42,41,42,log_lag,"",TRUE,5.63292e-17,0,0.629316,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,GD,null,1384,5,0,0,1,"","",TRUE,2.08192e-16,0,0.315116,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,GD,nuisance,1384,5,6,5,6,log_lag,"",TRUE,6.32627e-17,0,0.827513,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S826,GD,full,1384,5,42,41,42,log_lag,"",TRUE,1.1244e-16,0,1.17868,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1384,5,0
+S827,LH,null,1500,5,0,0,1,"","",TRUE,1.35887e-16,0,0.278575,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,LH,nuisance,1500,5,6,5,6,log_lag,"",TRUE,1.6903e-16,0,0.479178,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,LH,full,1500,5,42,41,42,log_lag,"",TRUE,6.78631e-17,0,0.524269,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,LD,null,1500,5,0,0,1,"","",TRUE,3.21927e-16,0,0.228765,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,LD,nuisance,1500,5,6,5,6,log_lag,"",TRUE,7.56876e-17,0,0.430448,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,LD,full,1500,5,42,41,42,log_lag,"",TRUE,4.38444e-16,0,0.665283,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,GH,null,1500,5,0,0,1,"","",TRUE,5.56322e-17,0,0.196946,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,GH,nuisance,1500,5,6,5,6,log_lag,"",TRUE,2.63551e-16,0,0.831602,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,GH,full,1500,5,42,41,42,log_lag,"",TRUE,1.07878e-16,0,0.934729,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,GD,null,1500,5,0,0,1,"","",TRUE,2.98839e-16,0,0.279611,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,GD,nuisance,1500,5,6,5,6,log_lag,"",TRUE,4.48774e-16,0,1.1568,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S827,GD,full,1500,5,42,41,42,log_lag,"",TRUE,9.40195e-17,0,1.17094,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1500,5,0
+S828,LH,null,1532,20,0,0,1,"","",TRUE,2.36298e-16,0,0.352037,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,LH,nuisance,1532,20,6,5,6,log_lag,"",TRUE,3.58027e-16,0,0.666394,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,LH,full,1532,20,42,41,42,log_lag,"",TRUE,3.77718e-16,0,0.885869,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,LD,null,1532,20,0,0,1,"","",TRUE,6.91096e-16,0,0.130604,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,LD,nuisance,1532,20,6,5,6,log_lag,"",TRUE,1.68104e-16,0,0.335445,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,LD,full,1532,20,42,41,42,log_lag,"",TRUE,2.95245e-16,0,1.28899,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,GH,null,1532,20,0,0,1,"","",TRUE,9.05952e-17,0,0.11072,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,GH,nuisance,1532,20,6,5,6,log_lag,"",TRUE,1.67952e-16,0,0.632895,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,GH,full,1532,20,42,41,42,log_lag,"",TRUE,2.34454e-16,0,1.01661,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,GD,null,1532,20,0,0,1,"","",TRUE,3.2563e-16,0,0.323474,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,GD,nuisance,1532,20,6,5,6,log_lag,"",TRUE,2.97066e-16,0,1.15291,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S828,GD,full,1532,20,42,41,42,log_lag,"",TRUE,3.17362e-16,0,1.66498,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,1532,20,0
+S831,LH,null,6300,21,0,0,1,"","",TRUE,1.89754e-16,0,0.0485968,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,LH,nuisance,6300,21,6,5,6,log_lag,"",TRUE,4.46282e-16,0,0.203767,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,LH,full,6300,21,42,41,42,log_lag,"",TRUE,5.79173e-16,0,0.241329,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,LD,null,6300,21,0,0,1,"","",TRUE,6.04957e-15,0,0.0359115,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,LD,nuisance,6300,21,6,5,6,log_lag,"",TRUE,1.94074e-16,0,0.326498,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,LD,full,6300,21,42,41,42,log_lag,"",TRUE,2.36595e-16,0,0.291547,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,GH,null,6300,21,0,0,1,"","",TRUE,2.80813e-15,0,0.0889243,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,GH,nuisance,6300,21,6,5,6,log_lag,"",TRUE,9.75622e-17,0,0.336059,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,GH,full,6300,21,42,41,42,log_lag,"",TRUE,1.33837e-16,0,0.466357,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,GD,null,6300,21,0,0,1,"","",TRUE,4.04708e-16,0,0.0693184,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,GD,nuisance,6300,21,6,5,6,log_lag,"",TRUE,1.05628e-16,0,0.446771,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S831,GD,full,6300,21,42,41,42,log_lag,"",TRUE,1.12473e-16,0,0.666153,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,6300,21,0
+S832,LH,null,4271,17,0,0,1,"","",TRUE,7.15079e-17,0,0.134216,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,LH,nuisance,4271,17,6,5,6,log_lag,"",TRUE,6.65641e-17,0,0.202427,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,LH,full,4271,17,42,41,42,log_lag,"",TRUE,9.77347e-17,0,0.305029,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,LD,null,4271,17,0,0,1,"","",TRUE,5.8339e-17,0,0.10453,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,LD,nuisance,4271,17,6,5,6,log_lag,"",TRUE,6.65522e-17,0,0.217281,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,LD,full,4271,17,42,41,42,log_lag,"",TRUE,2.82022e-16,0,0.282381,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,GH,null,4271,17,0,0,1,"","",TRUE,7.09687e-17,0,0.136097,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,GH,nuisance,4271,17,6,5,6,log_lag,"",TRUE,1.95736e-16,0,1.04499,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,GH,full,4271,17,42,41,42,log_lag,"",TRUE,1.51743e-16,0,1.2221,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,GD,null,4271,17,0,0,1,"","",TRUE,1.01656e-16,0,0.234156,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,GD,nuisance,4271,17,6,5,6,log_lag,"",TRUE,1.51434e-16,0,0.849931,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S832,GD,full,4271,17,42,41,42,log_lag,"",TRUE,1.16722e-16,0,1.00925,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,4271,17,0
+S833,LH,null,5103,18,0,0,1,"","",TRUE,8.67828e-17,0,0.0691775,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,LH,nuisance,5103,18,6,5,6,log_lag,"",TRUE,1.18118e-16,0,0.114027,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,LH,full,5103,18,42,41,42,log_lag,"",TRUE,3.87496e-16,0,0.20925,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,LD,null,5103,18,0,0,1,"","",TRUE,3.97582e-16,0,0.0790714,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,LD,nuisance,5103,18,6,5,6,log_lag,"",TRUE,6.72889e-17,0,0.16054,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,LD,full,5103,18,42,41,42,log_lag,"",TRUE,1.87007e-16,0,0.245091,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,GH,null,5103,18,0,0,1,"","",TRUE,6.48426e-16,0,0.155079,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,GH,nuisance,5103,18,6,5,6,log_lag,"",TRUE,2.62484e-16,0,0.657384,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,GH,full,5103,18,42,41,42,log_lag,"",TRUE,3.70138e-16,0,0.960604,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,GD,null,5103,18,0,0,1,"","",TRUE,3.89886e-16,0,0.255626,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,GD,nuisance,5103,18,6,5,6,log_lag,"",TRUE,2.34965e-16,0,0.867774,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S833,GD,full,5103,18,42,41,42,log_lag,"",TRUE,2.71555e-16,0,0.856049,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5103,18,0
+S846,LH,null,6013,22,0,0,1,"","",TRUE,1.32775e-16,0,0.0893191,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,LH,nuisance,6013,22,6,5,6,log_lag,"",TRUE,3.71161e-16,0,0.258729,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,LH,full,6013,22,42,41,42,log_lag,"",TRUE,3.01505e-16,0,0.322618,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,LD,null,6013,22,0,0,1,"","",TRUE,9.46187e-16,0,0.0973065,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,LD,nuisance,6013,22,6,5,6,log_lag,"",TRUE,3.03857e-16,0,0.359908,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,LD,full,6013,22,42,41,42,log_lag,"",TRUE,3.48182e-16,0,0.406834,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,GH,null,6013,22,0,0,1,"","",TRUE,3.90781e-15,0,0.14146,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,GH,nuisance,6013,22,6,5,6,log_lag,"",TRUE,2.4402e-16,0,1.63782,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,GH,full,6013,22,42,41,42,log_lag,"",TRUE,2.39611e-16,0,1.77983,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,GD,null,6013,22,0,0,1,"","",TRUE,1.3829e-17,0,0.114661,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,GD,nuisance,6013,22,6,5,6,log_lag,"",TRUE,2.42512e-16,0,1.58373,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S846,GD,full,6013,22,42,41,42,log_lag,"",TRUE,4.2814e-16,0,1.67764,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6013,22,0
+S847,LH,null,76,9,0,0,1,"","",TRUE,5.26955e-17,0,0.236097,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,LH,nuisance,76,9,6,5,6,log_lag,"",TRUE,1.12276e-16,0,0.584121,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,LH,full,76,9,42,41,42,log_lag,"",TRUE,2.03888e-15,0,0.976958,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,LD,null,76,9,0,0,1,"","",TRUE,2.06923e-16,0,0.0990293,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,LD,nuisance,76,9,6,5,6,log_lag,"",TRUE,2.95373e-16,0,1.51435,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,LD,full,76,9,42,41,42,log_lag,"",TRUE,8.15539e-12,0,1,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,GH,null,76,9,0,0,1,"","",TRUE,1.17112e-16,0,0.169287,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,GH,nuisance,76,9,6,5,6,log_lag,"",TRUE,1.59564e-16,0,1.83799,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,GH,full,76,9,42,41,42,log_lag,"",TRUE,4.12172e-15,0,1.46206,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,GD,null,76,9,0,0,1,"","",TRUE,1.80096e-16,0,0.227561,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,GD,nuisance,76,9,6,5,6,log_lag,"",TRUE,1.8224e-16,0,1.21369,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S847,GD,full,76,9,42,41,42,log_lag,"",TRUE,6.8405e-15,0,1.01825,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,76,9,0
+S848,LH,null,6012,22,0,0,1,"","",TRUE,7.78369e-16,0,0.0759136,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,LH,nuisance,6012,22,6,5,6,log_lag,"",TRUE,4.10406e-16,0,0.157365,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,LH,full,6012,22,42,41,42,log_lag,"",TRUE,3.26172e-16,0,0.244554,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,LD,null,6012,22,0,0,1,"","",TRUE,7.7897e-16,0,0.100203,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,LD,nuisance,6012,22,6,5,6,log_lag,"",TRUE,4.50131e-16,0,0.329398,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,LD,full,6012,22,42,41,42,log_lag,"",TRUE,3.19887e-16,0,0.487586,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,GH,null,6012,22,0,0,1,"","",TRUE,1.15986e-14,0,0.125299,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,GH,nuisance,6012,22,6,5,6,log_lag,"",TRUE,1.38172e-16,0,0.744033,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,GH,full,6012,22,42,41,42,log_lag,"",TRUE,1.2324e-16,0,1.25363,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,GD,null,6012,22,0,0,1,"","",TRUE,1.91006e-16,0,0.104495,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,GD,nuisance,6012,22,6,5,6,log_lag,"",TRUE,5.2099e-16,0,0.999336,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S848,GD,full,6012,22,42,41,42,log_lag,"",TRUE,5.37403e-16,0,1.61676,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,6012,22,0
+S849,LH,null,1718,14,0,0,1,"","",TRUE,4.50368e-16,0,0.130319,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,LH,nuisance,1718,14,6,5,6,log_lag,"",TRUE,2.23243e-16,0,0.422042,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,LH,full,1718,14,42,41,42,log_lag,"",TRUE,2.50677e-16,0,0.46266,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,LD,null,1718,14,0,0,1,"","",TRUE,1.8944e-15,0,0.166237,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,LD,nuisance,1718,14,6,5,6,log_lag,"",TRUE,1.76596e-16,0,0.467882,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,LD,full,1718,14,42,41,42,log_lag,"",TRUE,4.49518e-16,0,0.482715,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,GH,null,1718,14,0,0,1,"","",TRUE,5.46659e-16,0,0.128081,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,GH,nuisance,1718,14,6,5,6,log_lag,"",TRUE,3.54639e-16,0,0.966614,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,GH,full,1718,14,42,41,42,log_lag,"",TRUE,3.40826e-16,0,0.910265,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,GD,null,1718,14,0,0,1,"","",TRUE,3.6792e-16,0,0.120673,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,GD,nuisance,1718,14,6,5,6,log_lag,"",TRUE,2.91154e-16,0,0.42241,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S849,GD,full,1718,14,42,41,42,log_lag,"",TRUE,2.56194e-16,0,0.695245,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,1718,14,0
+S857,LH,null,56,4,0,0,1,"","",TRUE,7.92853e-17,0,0.32768,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,LH,nuisance,56,4,6,5,6,log_lag,"",TRUE,1.12324e-16,0,1.02997,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,LH,full,56,4,42,41,42,log_lag,"",TRUE,1.89599e-14,0,0.997372,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,LD,null,56,4,0,0,1,"","",TRUE,1.24742e-16,0,0.129412,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,LD,nuisance,56,4,6,5,6,log_lag,"",TRUE,1.21645e-16,0,0.730756,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,LD,full,56,4,42,41,42,log_lag,"",TRUE,8.4373e-09,0,1.05382,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,GH,null,56,4,0,0,1,"","",TRUE,9.18273e-17,0,0.338109,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,GH,nuisance,56,4,6,5,6,log_lag,"",TRUE,3.15886e-16,0,0.748959,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,GH,full,56,4,42,41,42,log_lag,"",TRUE,9.99161e-15,0,0.910466,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,GD,null,56,4,0,0,1,"","",TRUE,8.61943e-17,0,0.459622,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,GD,nuisance,56,4,6,5,6,log_lag,"",TRUE,1.27805e-16,0,0.637878,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S857,GD,full,56,4,42,41,42,log_lag,"",TRUE,8.30152e-15,0,0.883315,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,56,4,0
+S859,LH,null,157,12,0,0,1,"","",TRUE,5.40769e-16,0,0.291115,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,LH,nuisance,157,12,6,5,6,log_lag,"",TRUE,2.21224e-16,0,1.36661,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,LH,full,157,12,42,41,42,log_lag,"",TRUE,3.44848e-16,0,0.973061,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,LD,null,157,12,0,0,1,"","",TRUE,1.0696e-16,0,0.223003,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,LD,nuisance,157,12,6,5,6,log_lag,"",TRUE,3.92188e-16,0,0.574088,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,LD,full,157,12,42,41,42,log_lag,"",TRUE,3.13565e-16,0,0.904648,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,GH,null,157,12,0,0,1,"","",TRUE,2.02942e-16,0,0.250922,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,GH,nuisance,157,12,6,5,6,log_lag,"",TRUE,1.50255e-16,0,0.945502,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,GH,full,157,12,42,41,42,log_lag,"",TRUE,3.39537e-16,0,0.829288,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,GD,null,157,12,0,0,1,"","",TRUE,6.51835e-17,0,0.268347,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,GD,nuisance,157,12,6,5,6,log_lag,"",TRUE,7.7035e-17,0,0.766645,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S859,GD,full,157,12,42,41,42,log_lag,"",TRUE,4.298e-16,0,1.10363,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,157,12,0
+S860,LH,null,300,19,0,0,1,"","",TRUE,2.20623e-16,0,0.177514,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,LH,nuisance,300,19,6,5,6,log_lag,"",TRUE,8.09334e-17,0,0.323607,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,LH,full,300,19,42,41,42,log_lag,"",TRUE,1.91643e-16,0,0.518407,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,LD,null,300,19,0,0,1,"","",TRUE,1.85535e-16,0,0.142351,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,LD,nuisance,300,19,6,5,6,log_lag,"",TRUE,3.15318e-16,0,0.362465,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,LD,full,300,19,42,41,42,log_lag,"",TRUE,3.09606e-16,0,0.80415,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,GH,null,300,19,0,0,1,"","",TRUE,1.47699e-17,0,0.128461,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,GH,nuisance,300,19,6,5,6,log_lag,"",TRUE,7.42082e-17,0,0.567653,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,GH,full,300,19,42,41,42,log_lag,"",TRUE,1.51392e-16,0,0.60823,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,GD,null,300,19,0,0,1,"","",TRUE,1.04983e-16,0,0.185893,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,GD,nuisance,300,19,6,5,6,log_lag,"",TRUE,6.57593e-17,0,0.621606,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S860,GD,full,300,19,42,41,42,log_lag,"",TRUE,2.10445e-16,0,0.696174,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,300,19,0
+S861,LH,null,191,10,0,0,1,"","",TRUE,4.49978e-17,0,0.197107,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,LH,nuisance,191,10,6,5,6,log_lag,"",TRUE,1.74185e-16,0,0.468315,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,LH,full,191,10,42,41,42,log_lag,"",TRUE,2.6888e-16,0,0.538449,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,LD,null,191,10,0,0,1,"","",TRUE,4.9909e-17,0,0.133349,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,LD,nuisance,191,10,6,5,6,log_lag,"",TRUE,9.71443e-17,0,0.448058,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,LD,full,191,10,42,41,42,log_lag,"",TRUE,4.05501e-16,0,0.973689,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,GH,null,191,10,0,0,1,"","",TRUE,1.41982e-16,0,0.217526,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,GH,nuisance,191,10,6,5,6,log_lag,"",TRUE,1.36043e-16,0,1.1321,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,GH,full,191,10,42,41,42,log_lag,"",TRUE,3.04983e-16,0,1.25152,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,GD,null,191,10,0,0,1,"","",TRUE,2.12493e-17,0,0.2211,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,GD,nuisance,191,10,6,5,6,log_lag,"",TRUE,1.43841e-16,0,0.444415,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S861,GD,full,191,10,42,41,42,log_lag,"",TRUE,3.61238e-16,0,0.746133,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,191,10,0
+S864,LH,null,565,11,0,0,1,"","",TRUE,7.62144e-17,0,0.301178,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,LH,nuisance,565,11,6,5,6,log_lag,"",TRUE,6.98632e-17,0,0.578505,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,LH,full,565,11,42,41,42,log_lag,"",TRUE,2.07428e-16,0,0.843043,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,LD,null,565,11,0,0,1,"","",TRUE,5.74585e-18,0,0.1952,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,LD,nuisance,565,11,6,5,6,log_lag,"",TRUE,2.47072e-16,0,0.611654,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,LD,full,565,11,42,41,42,log_lag,"",TRUE,5.20337e-16,0,0.855649,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,GH,null,565,11,0,0,1,"","",TRUE,2.57665e-16,0,0.226925,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,GH,nuisance,565,11,6,5,6,log_lag,"",TRUE,1.84646e-16,0,0.759013,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,GH,full,565,11,42,41,42,log_lag,"",TRUE,1.79201e-16,0,1.21222,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,GD,null,565,11,0,0,1,"","",TRUE,1.13161e-17,0,0.234137,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,GD,nuisance,565,11,6,5,6,log_lag,"",TRUE,2.20082e-16,0,0.77705,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S864,GD,full,565,11,42,41,42,log_lag,"",TRUE,2.70406e-16,0,0.807824,FALSE,fitted,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,565,11,0
+S918,LH,null,5100,17,0,0,1,"","",TRUE,1.38235e-18,0,0.0900743,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,LH,nuisance,5100,17,6,5,6,log_lag,"",TRUE,2.86527e-16,0,0.256529,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,LH,full,5100,17,42,41,42,log_lag,"",TRUE,1.40288e-16,0,0.315971,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,LD,null,5100,17,0,0,1,"","",TRUE,1.59637e-15,0,0.102911,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,LD,nuisance,5100,17,6,5,6,log_lag,"",TRUE,7.86183e-17,0,0.490321,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,LD,full,5100,17,42,41,42,log_lag,"",TRUE,2.77792e-16,0,0.577842,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,GH,null,5100,17,0,0,1,"","",TRUE,6.48333e-16,0,0.0867004,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,GH,nuisance,5100,17,6,5,6,log_lag,"",TRUE,1.91126e-16,0,0.275452,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,GH,full,5100,17,42,41,42,log_lag,"",TRUE,3.80192e-16,0,0.500882,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,GD,null,5100,17,0,0,1,"","",TRUE,2.10859e-16,0,0.0782157,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,GD,nuisance,5100,17,6,5,6,log_lag,"",TRUE,1.64897e-16,0,0.406408,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S918,GD,full,5100,17,42,41,42,log_lag,"",TRUE,1.3798e-16,0,0.415629,FALSE,fitted,Freshwater,Fish,French river fish database (ASPE),2,5100,17,0
+S356,,,,,,,,,,,,,,,not fitted: no matched annual contrasts with two cells at both endpoints,Terrestrial,Plants,Long-term stem inventory data from tropical rain forest plots in Australia,2,,,
+S571,,,,,,,,,,,,,,,not fitted: no matched annual contrasts with two cells at both endpoints,Terrestrial,Plants,MIREN survey of plant species in mountains,2,,,
+S629,,,,,,,,,,,,,,,not fitted: no matched annual contrasts with two cells at both endpoints,Terrestrial,Plants,Swiss LWF forest monitoring,2,,,
+S630,,,,,,,,,,,,,,,not fitted: no matched annual contrasts with two cells at both endpoints,Terrestrial,Plants,Swiss LWF forest monitoring,2,,,
+S697,,,,,,,,,,,,,,,not fitted: only 2 valid matched combinations,Terrestrial,Birds,Disentangling the latitudinal and altitudinal shifts in in community composition induced by climate change: The case of riparian birds,2,,,
+S782,,,,,,,,,,,,,,,not fitted: only 3 valid matched combinations,Freshwater,Fish,Italian freshwater fish database,2,,,
+S858,,,,,,,,,,,,,,,not fitted: only 2 valid matched combinations,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,,,

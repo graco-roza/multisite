@@ -1,0 +1,465 @@
+study,realm,taxon,source_database,k,response_type,response,D2_full,D2_nuisance,D2_env,dD2_env,dev_null,dev_nuisance,dev_full,nested_ok,R2_full,R2_nuisance,dR2_env
+S195,Terrestrial,Birds,Breeding birds survey North America,2,component (Poisson deviance),LH,0.278799,0.255954,0.0307039,0.0228451,0.00802821,0.00597336,0.00578996,TRUE,,,
+S195,Terrestrial,Birds,Breeding birds survey North America,2,component (Poisson deviance),LD,0.119393,0.0848655,0.0377289,0.034527,0.0172616,0.0157967,0.0152007,TRUE,,,
+S195,Terrestrial,Birds,Breeding birds survey North America,2,component (Poisson deviance),GH,0.116015,0.0840666,0.0348807,0.0319484,0.0172119,0.015765,0.0152151,TRUE,,,
+S195,Terrestrial,Birds,Breeding birds survey North America,2,component (Poisson deviance),GD,0.504695,0.460879,0.0812738,0.0438165,0.00790365,0.00426103,0.00391472,TRUE,,,
+S214,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,component (Poisson deviance),LH,0.784623,0.125847,0.753617,0.658776,0.0747943,0.0653817,0.0161089,TRUE,,,
+S214,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,component (Poisson deviance),LD,0.861046,0.198592,0.826612,0.662454,0.110177,0.0882965,0.0153095,TRUE,,,
+S214,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,component (Poisson deviance),GH,0.871738,0.187011,0.842234,0.684727,0.164698,0.133898,0.0211245,TRUE,,,
+S214,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,component (Poisson deviance),GD,0.856107,0.517357,0.701865,0.33875,0.0873975,0.0421817,0.0125759,TRUE,,,
+S217,Terrestrial,Birds,Landbird Monitoring Program,2,component (Poisson deviance),LH,0.474477,0.324643,0.221859,0.149834,0.0552268,0.0372978,0.029023,TRUE,,,
+S217,Terrestrial,Birds,Landbird Monitoring Program,2,component (Poisson deviance),LD,0.391403,0.305991,0.12307,0.0854114,0.0776683,0.0539025,0.0472687,TRUE,,,
+S217,Terrestrial,Birds,Landbird Monitoring Program,2,component (Poisson deviance),GH,0.250465,0.0774587,0.187532,0.173006,0.0508399,0.0469019,0.0381063,TRUE,,,
+S217,Terrestrial,Birds,Landbird Monitoring Program,2,component (Poisson deviance),GD,0.614687,0.538078,0.165848,0.076609,0.0332614,0.0153642,0.012816,TRUE,,,
+S229,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,component (Poisson deviance),LH,0.949344,0.479284,0.902719,0.47006,0.0687827,0.0358162,0.00348423,TRUE,,,
+S229,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,component (Poisson deviance),LD,0.908168,0.387614,0.850043,0.520554,0.122289,0.0748878,0.01123,TRUE,,,
+S229,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,component (Poisson deviance),GH,0.805504,0.314277,0.716364,0.491227,0.0486949,0.0333912,0.00947095,TRUE,,,
+S229,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,component (Poisson deviance),GD,0.787094,0.254343,0.714472,0.532751,0.0291422,0.0217301,0.00620454,TRUE,,,
+S372,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),LH,0.536327,0.414212,0.208462,0.122115,0.0538328,0.0315346,0.0249608,TRUE,,,
+S372,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),LD,0.503953,0.378738,0.201548,0.125214,0.0919976,0.0571545,0.0456351,TRUE,,,
+S372,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),GH,0.304912,0.037248,0.278019,0.267664,0.127489,0.122741,0.0886164,TRUE,,,
+S372,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),GD,0.762001,0.664858,0.289855,0.0971424,0.0690303,0.0231349,0.0164292,TRUE,,,
+S373,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,component (Poisson deviance),LH,0.293738,0.114735,0.202202,0.179003,0.0447854,0.039647,0.0316303,TRUE,,,
+S373,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,component (Poisson deviance),LD,0.406806,0.148132,0.303655,0.258674,0.122135,0.104043,0.07245,TRUE,,,
+S373,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,component (Poisson deviance),GH,0.5213,0.31172,0.304497,0.209579,0.140506,0.0967074,0.0672602,TRUE,,,
+S373,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,component (Poisson deviance),GD,0.313488,0.199798,0.142077,0.11369,0.0509789,0.0407934,0.0349976,TRUE,,,
+S375,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,component (Poisson deviance),LH,0.592083,0.477979,0.218582,0.114105,0.0505159,0.0263704,0.0206063,TRUE,,,
+S375,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,component (Poisson deviance),LD,0.428233,0.2951,0.188868,0.133133,0.086248,0.0607962,0.0493138,TRUE,,,
+S375,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,component (Poisson deviance),GH,0.243908,0.068113,0.188644,0.175795,0.0865524,0.080657,0.0654416,TRUE,,,
+S375,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,component (Poisson deviance),GD,0.713854,0.628877,0.228972,0.0849769,0.0478153,0.0177453,0.0136822,TRUE,,,
+S376,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),LH,0.682993,0.57137,0.260418,0.111623,0.123556,0.0529598,0.0391681,TRUE,,,
+S376,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),LD,0.695915,0.575814,0.283133,0.120101,0.189054,0.080194,0.0574884,TRUE,,,
+S376,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),GH,0.581512,0.474537,0.203582,0.106975,0.10441,0.0548634,0.0436942,TRUE,,,
+S376,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),GD,0.526836,0.40827,0.200372,0.118566,0.0324053,0.0191752,0.015333,TRUE,,,
+S377,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),LH,0.305797,0.190178,0.142772,0.11562,0.0848678,0.0687278,0.0589154,TRUE,,,
+S377,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),LD,0.375516,0.271231,0.143097,0.104285,0.132278,0.0964003,0.0826057,TRUE,,,
+S377,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),GH,0.20733,0.117495,0.101796,0.0898358,0.0617068,0.0544566,0.0489131,TRUE,,,
+S377,Terrestrial,Birds,Japan Monitoring Sites 1000,2,component (Poisson deviance),GD,0.357921,0.271399,0.118751,0.086522,0.0322363,0.0234874,0.0206983,TRUE,,,
+S430,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),LH,0.372421,0.318461,0.0791741,0.0539602,0.162535,0.110774,0.102004,TRUE,,,
+S430,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),LD,0.386537,0.335569,0.0767099,0.0509684,0.285997,0.190026,0.175449,TRUE,,,
+S430,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),GH,0.147449,0.0999051,0.0528213,0.0475442,0.243285,0.21898,0.207413,TRUE,,,
+S430,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),GD,0.497025,0.47595,0.0402161,0.0210752,0.120143,0.0629609,0.0604288,TRUE,,,
+S431,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),LH,0.566472,0.380685,0.299989,0.185788,0.190474,0.117963,0.0825756,TRUE,,,
+S431,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),LD,0.568321,0.422764,0.252163,0.145557,0.257243,0.14849,0.111046,TRUE,,,
+S431,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),GH,0.280732,0.107044,0.194509,0.173688,0.235399,0.210201,0.169315,TRUE,,,
+S431,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),GD,0.517023,0.364136,0.240441,0.152888,0.131413,0.0835608,0.0634693,TRUE,,,
+S432,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),LH,0.643497,0.336799,0.462451,0.306698,0.154271,0.102313,0.0549981,TRUE,,,
+S432,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),LD,0.658487,0.385595,0.444156,0.272891,0.340718,0.209339,0.11636,TRUE,,,
+S432,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),GH,0.400267,0.10312,0.331312,0.297147,0.228919,0.205312,0.13729,TRUE,,,
+S432,Freshwater,Fish,NIWA freshwater fish database,2,component (Poisson deviance),GD,0.59187,0.338765,0.382776,0.253105,0.111696,0.0738575,0.0455866,TRUE,,,
+S558,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,component (Poisson deviance),LH,0.544166,0.155953,0.459942,0.388212,0.0762645,0.0643708,0.034764,TRUE,,,
+S558,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,component (Poisson deviance),LD,0.371697,0.126636,0.280595,0.245062,0.170202,0.148648,0.106938,TRUE,,,
+S558,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,component (Poisson deviance),GH,0.495685,0.248981,0.328492,0.246704,0.168071,0.126224,0.0847605,TRUE,,,
+S558,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,component (Poisson deviance),GD,0.539459,0.248228,0.387393,0.291231,0.0851695,0.0640281,0.0392241,TRUE,,,
+S561,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,component (Poisson deviance),LH,0.667682,0.299333,0.525713,0.36835,0.104333,0.0731025,0.0346716,TRUE,,,
+S561,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,component (Poisson deviance),LD,0.623193,0.274969,0.480289,0.348224,0.189891,0.137677,0.0715523,TRUE,,,
+S561,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,component (Poisson deviance),GH,0.600328,0.308703,0.421852,0.291626,0.190255,0.131523,0.0760395,TRUE,,,
+S561,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,component (Poisson deviance),GD,0.611678,0.287987,0.454614,0.323691,0.118049,0.0840528,0.0458412,TRUE,,,
+S569,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,component (Poisson deviance),LH,0.66747,0.334124,0.500614,0.333347,0.0166867,0.0111113,0.00554881,TRUE,,,
+S569,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,component (Poisson deviance),LD,0.720334,0.284854,0.608938,0.43548,0.0343983,0.0245998,0.00962004,TRUE,,,
+S569,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,component (Poisson deviance),GH,0.596804,0.325698,0.402055,0.271106,0.0401857,0.0270973,0.0162027,TRUE,,,
+S569,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,component (Poisson deviance),GD,0.735051,0.368638,0.580354,0.366413,0.0185509,0.0117123,0.00491504,TRUE,,,
+S570,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),LH,0.520435,0.380512,0.225868,0.139923,0.0490436,0.0303819,0.0235196,TRUE,,,
+S570,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),LD,0.35469,0.148384,0.242252,0.206306,0.113501,0.0966592,0.0732433,TRUE,,,
+S570,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),GH,0.220133,0.0438782,0.184343,0.176254,0.113411,0.108434,0.0884453,TRUE,,,
+S570,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),GD,0.519726,0.468921,0.0956629,0.0508045,0.0426336,0.0226418,0.0204758,TRUE,,,
+S593,Terrestrial,Birds,Christmas Bird Count - Bogota,2,component (Poisson deviance),LH,0.921664,0.581843,0.812663,0.339821,0.00644871,0.00269657,0.000505169,TRUE,,,
+S593,Terrestrial,Birds,Christmas Bird Count - Bogota,2,component (Poisson deviance),LD,0.836329,0.439578,0.707949,0.39675,0.0318727,0.0178622,0.00521666,TRUE,,,
+S593,Terrestrial,Birds,Christmas Bird Count - Bogota,2,component (Poisson deviance),GH,0.945324,0.26261,0.925852,0.682714,0.02616,0.0192901,0.00143032,TRUE,,,
+S593,Terrestrial,Birds,Christmas Bird Count - Bogota,2,component (Poisson deviance),GD,0.9114,0.660933,0.738695,0.250467,0.00747717,0.00253527,0.000662479,TRUE,,,
+S596,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),LH,0.192814,0.0170197,0.178838,0.175795,0.0339676,0.0333894,0.0274181,TRUE,,,
+S596,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),LD,0.296533,0.056618,0.254314,0.239915,0.0738194,0.0696399,0.0519295,TRUE,,,
+S596,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),GH,0.480604,0.285109,0.273461,0.195494,0.0852945,0.0609762,0.0443016,TRUE,,,
+S596,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),GD,0.36685,0.225645,0.182351,0.141205,0.0358365,0.0277502,0.0226899,TRUE,,,
+S597,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),LH,0.514391,0.168799,0.415775,0.345593,0.0268192,0.0222922,0.0130236,TRUE,,,
+S597,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),LD,0.38114,0.118083,0.298279,0.263058,0.0503369,0.044393,0.0311515,TRUE,,,
+S597,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),GH,0.613802,0.329631,0.423902,0.284171,0.0288319,0.019328,0.0111348,TRUE,,,
+S597,Terrestrial,Invertebrates,UK Environmental Change Network,2,component (Poisson deviance),GD,0.746921,0.616823,0.339525,0.130098,0.0085414,0.00327287,0.00216165,TRUE,,,
+S604,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,component (Poisson deviance),LH,0.583005,0.438674,0.257125,0.144331,0.0172814,0.00970047,0.00720623,TRUE,,,
+S604,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,component (Poisson deviance),LD,0.531962,0.209565,0.407873,0.322397,0.0248967,0.0196792,0.0116526,TRUE,,,
+S604,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,component (Poisson deviance),GH,0.608441,0.335978,0.410323,0.272463,0.0210572,0.0139825,0.00824514,TRUE,,,
+S604,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,component (Poisson deviance),GD,0.85078,0.766794,0.360137,0.0839862,0.0115647,0.00269697,0.00172569,TRUE,,,
+S634,Terrestrial,Birds,Swedish Bird Survey,2,component (Poisson deviance),LH,0.235062,0.196613,0.0478576,0.0384481,0.0173173,0.0139125,0.0132467,TRUE,,,
+S634,Terrestrial,Birds,Swedish Bird Survey,2,component (Poisson deviance),LD,0.174825,0.132553,0.048731,0.0422715,0.0302275,0.0262208,0.024943,TRUE,,,
+S634,Terrestrial,Birds,Swedish Bird Survey,2,component (Poisson deviance),GH,0.178598,0.0391901,0.145094,0.139408,0.0286753,0.0275515,0.023554,TRUE,,,
+S634,Terrestrial,Birds,Swedish Bird Survey,2,component (Poisson deviance),GD,0.524997,0.489061,0.0703321,0.0359354,0.014038,0.00717256,0.0066681,TRUE,,,
+S635,Terrestrial,Mammals,Swedish Bird Survey,2,component (Poisson deviance),LH,0.261337,0.223961,0.0481636,0.0373768,0.177483,0.137734,0.1311,TRUE,,,
+S635,Terrestrial,Mammals,Swedish Bird Survey,2,component (Poisson deviance),LD,0.202561,0.155687,0.0555169,0.0468737,0.287077,0.242383,0.228926,TRUE,,,
+S635,Terrestrial,Mammals,Swedish Bird Survey,2,component (Poisson deviance),GH,0.357592,0.320329,0.054824,0.0372623,0.328159,0.22304,0.210812,TRUE,,,
+S635,Terrestrial,Mammals,Swedish Bird Survey,2,component (Poisson deviance),GD,0.435223,0.399482,0.059518,0.0357417,0.183618,0.110266,0.103703,TRUE,,,
+S642,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,component (Poisson deviance),LH,0.686761,0.499136,0.374602,0.187625,0.0299884,0.0150201,0.00939356,TRUE,,,
+S642,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,component (Poisson deviance),LD,0.323522,0.0895717,0.256967,0.23395,0.0548812,0.0499654,0.037126,TRUE,,,
+S642,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,component (Poisson deviance),GH,0.530867,0.0886077,0.485257,0.442259,0.0582819,0.0531177,0.027342,TRUE,,,
+S642,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,component (Poisson deviance),GD,0.734182,0.647941,0.244962,0.0862413,0.0293808,0.0103438,0.00780995,TRUE,,,
+S644,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,component (Poisson deviance),LH,0.735356,0.268304,0.638315,0.467052,0.0277761,0.0203237,0.00735077,TRUE,,,
+S644,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,component (Poisson deviance),LD,0.624459,0.146986,0.559748,0.477473,0.0387672,0.033069,0.0145587,TRUE,,,
+S644,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,component (Poisson deviance),GH,0.733482,0.559835,0.394505,0.173647,0.0497374,0.0218927,0.0132559,TRUE,,,
+S644,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,component (Poisson deviance),GD,0.726174,0.409631,0.536178,0.316543,0.0186794,0.0110277,0.0051149,TRUE,,,
+S67,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,component (Poisson deviance),LH,0.240303,0.187399,0.0651041,0.0529036,0.110665,0.0899266,0.084072,TRUE,,,
+S67,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,component (Poisson deviance),LD,0.302136,0.25201,0.0670141,0.0501259,0.228427,0.170861,0.159411,TRUE,,,
+S67,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,component (Poisson deviance),GH,0.184175,0.117921,0.0751115,0.0662543,0.222009,0.19583,0.181121,TRUE,,,
+S67,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,component (Poisson deviance),GD,0.492615,0.418225,0.127868,0.0743903,0.11126,0.0647286,0.0564519,TRUE,,,
+S671,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,component (Poisson deviance),LH,0.830646,0.410176,0.712873,0.42047,0.00418694,0.00246956,0.000709076,TRUE,,,
+S671,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,component (Poisson deviance),LD,0.876894,0.306568,0.822469,0.570326,0.00975719,0.00676595,0.00120117,TRUE,,,
+S671,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,component (Poisson deviance),GH,0.920776,0.638193,0.781034,0.282583,0.0105616,0.00382128,0.000836731,TRUE,,,
+S671,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,component (Poisson deviance),GD,0.888224,0.617979,0.707409,0.270245,0.00251602,0.000961173,0.000281231,TRUE,,,
+S693,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,component (Poisson deviance),LH,0.0645758,0.0466151,0.0188389,0.0179607,0.0743862,0.0709187,0.0695827,TRUE,,,
+S693,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,component (Poisson deviance),LD,0.0978561,0.0700867,0.0298624,0.0277695,0.157623,0.146575,0.142198,TRUE,,,
+S693,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,component (Poisson deviance),GH,0.222003,0.178399,0.0530718,0.0436039,0.150842,0.123932,0.117354,TRUE,,,
+S693,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,component (Poisson deviance),GD,0.287278,0.252917,0.0459939,0.0343613,0.0614632,0.0459181,0.0438062,TRUE,,,
+S702,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,component (Poisson deviance),LH,0.263167,0.0336869,0.23748,0.22948,0.0238643,0.0230604,0.017584,TRUE,,,
+S702,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,component (Poisson deviance),LD,0.20833,0.0528945,0.164116,0.155435,0.0370803,0.0351189,0.0293553,TRUE,,,
+S702,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,component (Poisson deviance),GH,0.257783,0.191316,0.0821923,0.0664676,0.0213079,0.0172313,0.0158151,TRUE,,,
+S702,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,component (Poisson deviance),GD,0.355623,0.263436,0.125158,0.0921871,0.0115041,0.00847349,0.00741296,TRUE,,,
+S731,Terrestrial,Mammals,UK Environmental Change Network,2,component (Poisson deviance),LH,0.884834,0.365924,0.818372,0.51891,0.0765876,0.0485623,0.00882029,TRUE,,,
+S731,Terrestrial,Mammals,UK Environmental Change Network,2,component (Poisson deviance),LD,1,0.487212,1,0.512788,0.224757,0.115253,2.10269e-08,TRUE,,,
+S731,Terrestrial,Mammals,UK Environmental Change Network,2,component (Poisson deviance),GH,1,0.440602,1,0.559398,0.204585,0.114444,1.09045e-10,TRUE,,,
+S731,Terrestrial,Mammals,UK Environmental Change Network,2,component (Poisson deviance),GD,0.684813,0.398197,0.476262,0.286616,0.0614955,0.0370082,0.0193826,TRUE,,,
+S733,Terrestrial,Plants,Three Parks Savanna plots,2,component (Poisson deviance),LH,0.942295,0.726861,0.788734,0.215434,0.1545,0.0422,0.00891544,TRUE,,,
+S733,Terrestrial,Plants,Three Parks Savanna plots,2,component (Poisson deviance),LD,0.919005,0.718148,0.712633,0.200857,0.194168,0.0547268,0.0157267,TRUE,,,
+S733,Terrestrial,Plants,Three Parks Savanna plots,2,component (Poisson deviance),GH,0.761473,0.372343,0.619973,0.38913,0.0702452,0.0440899,0.0167554,TRUE,,,
+S733,Terrestrial,Plants,Three Parks Savanna plots,2,component (Poisson deviance),GD,0.917124,0.853006,0.436194,0.0641178,0.0654407,0.00961937,0.00542346,TRUE,,,
+S734,Terrestrial,Plants,Three Parks Savanna plots,2,component (Poisson deviance),LH,0.942299,0.836077,0.648001,0.106222,0.247821,0.0406236,0.0142995,TRUE,,,
+S734,Terrestrial,Plants,Three Parks Savanna plots,2,component (Poisson deviance),LD,0.937644,0.842105,0.605077,0.0955383,0.293451,0.0463342,0.0182985,TRUE,,,
+S734,Terrestrial,Plants,Three Parks Savanna plots,2,component (Poisson deviance),GH,0.824211,0.705749,0.402588,0.118462,0.223124,0.0656543,0.0392227,TRUE,,,
+S734,Terrestrial,Plants,Three Parks Savanna plots,2,component (Poisson deviance),GD,0.905159,0.771368,0.585182,0.133791,0.115232,0.0263456,0.0109286,TRUE,,,
+S775,Terrestrial,Invertebrates,Jari Dung Beetles,2,component (Poisson deviance),LH,0.943282,0.589831,0.861721,0.353451,0.0503918,0.0206692,0.00285811,TRUE,,,
+S775,Terrestrial,Invertebrates,Jari Dung Beetles,2,component (Poisson deviance),LD,0.959774,0.522235,0.915804,0.437539,0.101428,0.0484586,0.00408003,TRUE,,,
+S775,Terrestrial,Invertebrates,Jari Dung Beetles,2,component (Poisson deviance),GH,0.861926,0.37516,0.779025,0.486766,0.0908177,0.0567466,0.0125396,TRUE,,,
+S775,Terrestrial,Invertebrates,Jari Dung Beetles,2,component (Poisson deviance),GD,0.846673,0.551645,0.658024,0.295028,0.0240998,0.0108052,0.00369513,TRUE,,,
+S781,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,component (Poisson deviance),LH,0.488516,0.103408,0.429525,0.385108,0.0633115,0.0567646,0.0323828,TRUE,,,
+S781,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,component (Poisson deviance),LD,0.593722,0.081908,0.557476,0.511814,0.0854386,0.0784405,0.0347118,TRUE,,,
+S781,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,component (Poisson deviance),GH,0.508555,0.0479908,0.483782,0.460565,0.0722192,0.0687533,0.0354917,TRUE,,,
+S781,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,component (Poisson deviance),GD,0.50466,0.33102,0.259558,0.173639,0.0385043,0.0257586,0.0190727,TRUE,,,
+S784,Freshwater,Fish,Finnish electrofishing register Hertta,2,component (Poisson deviance),LH,0.164502,0.0963184,0.0754514,0.068184,0.100253,0.0905972,0.0837615,TRUE,,,
+S784,Freshwater,Fish,Finnish electrofishing register Hertta,2,component (Poisson deviance),LD,0.243903,0.208916,0.044227,0.0349872,0.194839,0.154134,0.147317,TRUE,,,
+S784,Freshwater,Fish,Finnish electrofishing register Hertta,2,component (Poisson deviance),GH,0.16714,0.119914,0.0536598,0.0472252,0.174532,0.153603,0.145361,TRUE,,,
+S784,Freshwater,Fish,Finnish electrofishing register Hertta,2,component (Poisson deviance),GD,0.330152,0.2761,0.0746683,0.0540525,0.0726506,0.0525918,0.0486649,TRUE,,,
+S785,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,component (Poisson deviance),LH,0.246639,0.106942,0.156425,0.139697,0.108553,0.0969446,0.08178,TRUE,,,
+S785,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,component (Poisson deviance),LD,0.353172,0.207798,0.183506,0.145374,0.173124,0.137149,0.111981,TRUE,,,
+S785,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,component (Poisson deviance),GH,0.280953,0.183052,0.119838,0.0979012,0.15454,0.126251,0.111122,TRUE,,,
+S785,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,component (Poisson deviance),GD,0.313037,0.258867,0.0730912,0.0541703,0.102657,0.0760823,0.0705214,TRUE,,,
+S816,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),LH,0.633444,0.512239,0.248494,0.121206,0.106706,0.052047,0.0391136,TRUE,,,
+S816,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),LD,0.652717,0.495484,0.311651,0.157233,0.204418,0.103132,0.0709908,TRUE,,,
+S816,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),GH,0.332176,0.0671507,0.284103,0.265026,0.165052,0.153969,0.110226,TRUE,,,
+S816,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),GD,0.702246,0.639995,0.172917,0.062251,0.0973277,0.0350385,0.0289797,TRUE,,,
+S817,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),LH,0.930783,0.50805,0.859301,0.422733,0.0698955,0.0343851,0.00483795,TRUE,,,
+S817,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),LD,0.876506,0.419078,0.787417,0.457428,0.122503,0.071165,0.0151285,TRUE,,,
+S817,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),GH,0.770881,0.16949,0.724122,0.601391,0.0528971,0.0439316,0.0121198,TRUE,,,
+S817,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),GD,0.78168,0.433761,0.614438,0.347919,0.0269002,0.015232,0.00587286,TRUE,,,
+S818,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),LH,0.459282,0.379216,0.128976,0.0800663,0.0678594,0.0421261,0.0366928,TRUE,,,
+S818,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),LD,0.330311,0.248479,0.108889,0.0818324,0.120671,0.090687,0.0808122,TRUE,,,
+S818,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),GH,0.390297,0.202057,0.235906,0.18824,0.120384,0.0960597,0.0733986,TRUE,,,
+S818,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),GD,0.617034,0.535575,0.175398,0.0814592,0.0757671,0.0351882,0.0290162,TRUE,,,
+S820,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),LH,0.838914,0.453371,0.70531,0.385543,0.0830953,0.0454223,0.0133855,TRUE,,,
+S820,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),LD,0.858002,0.490231,0.721447,0.367771,0.205943,0.104983,0.0292434,TRUE,,,
+S820,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),GH,0.739902,0.173801,0.685187,0.566101,0.109943,0.090835,0.028596,TRUE,,,
+S820,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,component (Poisson deviance),GD,0.707763,0.284014,0.59184,0.42375,0.0606478,0.043423,0.0177235,TRUE,,,
+S821,Freshwater,Fish,BioNet Biological Assessment Database,2,component (Poisson deviance),LH,0.480124,0.30203,0.255161,0.178095,0.105481,0.0736229,0.0548372,TRUE,,,
+S821,Freshwater,Fish,BioNet Biological Assessment Database,2,component (Poisson deviance),LD,0.413675,0.242407,0.226069,0.171269,0.171677,0.130062,0.100659,TRUE,,,
+S821,Freshwater,Fish,BioNet Biological Assessment Database,2,component (Poisson deviance),GH,0.304559,0.179109,0.152822,0.125451,0.119548,0.0981362,0.0831388,TRUE,,,
+S821,Freshwater,Fish,BioNet Biological Assessment Database,2,component (Poisson deviance),GD,0.517025,0.449437,0.122762,0.067588,0.0575822,0.0317026,0.0278108,TRUE,,,
+S824,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.245555,0.0676963,0.190774,0.177859,0.0267183,0.0249095,0.0201575,TRUE,,,
+S824,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.252989,0.0678722,0.198596,0.185117,0.063302,0.0590056,0.0472873,TRUE,,,
+S824,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.334762,0.154247,0.213436,0.180514,0.0638014,0.0539602,0.0424432,TRUE,,,
+S824,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.31611,0.205503,0.139216,0.110607,0.0248604,0.0197515,0.0170018,TRUE,,,
+S825,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.215727,0.104643,0.124067,0.111084,0.0414585,0.0371202,0.0325148,TRUE,,,
+S825,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.321389,0.109851,0.237643,0.211538,0.0847808,0.0754676,0.0575332,TRUE,,,
+S825,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.279116,0.0487422,0.242178,0.230374,0.0838775,0.0797891,0.060466,TRUE,,,
+S825,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.382728,0.28784,0.133241,0.0948888,0.0344368,0.0245245,0.0212569,TRUE,,,
+S826,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.238362,0.0926585,0.160582,0.145703,0.0253523,0.0230032,0.0193093,TRUE,,,
+S826,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.290437,0.104408,0.207717,0.186029,0.0591512,0.0529753,0.0419714,TRUE,,,
+S826,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.230238,0.0975266,0.147053,0.132712,0.0549262,0.0495695,0.0422801,TRUE,,,
+S826,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.416076,0.301863,0.163597,0.114213,0.0241653,0.0168707,0.0141107,TRUE,,,
+S827,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.134031,0.0629059,0.0759001,0.0711255,0.0284576,0.0266675,0.0246434,TRUE,,,
+S827,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.182986,0.0934205,0.0987947,0.0895652,0.0652528,0.0591569,0.0533125,TRUE,,,
+S827,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.299684,0.210847,0.112571,0.088836,0.06843,0.0540017,0.0479226,TRUE,,,
+S827,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.331057,0.282222,0.0680363,0.0488349,0.0250549,0.0179838,0.0167603,TRUE,,,
+S828,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.544053,0.302783,0.346047,0.24127,0.0357339,0.0249143,0.0162928,TRUE,,,
+S828,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.447177,0.0858381,0.395268,0.361339,0.0580075,0.0530283,0.0320679,TRUE,,,
+S828,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.290605,0.121546,0.19245,0.169059,0.0620751,0.0545301,0.0440358,TRUE,,,
+S828,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.64392,0.347913,0.453937,0.296007,0.0430322,0.0280608,0.0153229,TRUE,,,
+S831,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.179246,0.141896,0.0435271,0.0373508,0.114057,0.0978726,0.0936125,TRUE,,,
+S831,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.264343,0.245016,0.0255993,0.0193271,0.191984,0.144945,0.141234,TRUE,,,
+S831,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.136831,0.084603,0.0570547,0.0522277,0.142809,0.130727,0.123268,TRUE,,,
+S831,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.287929,0.241352,0.0613947,0.046577,0.0771775,0.0585505,0.0549558,TRUE,,,
+S832,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.111906,0.0563182,0.0589052,0.0555877,0.029061,0.0274243,0.0258089,TRUE,,,
+S832,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.127611,0.0750637,0.0568123,0.0525477,0.0728876,0.0674164,0.0635863,TRUE,,,
+S832,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.361789,0.284624,0.107866,0.0771644,0.0714332,0.0511016,0.0455895,TRUE,,,
+S832,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.375053,0.319513,0.0816183,0.0555402,0.0234704,0.0159713,0.0146678,TRUE,,,
+S833,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.125835,0.0602749,0.0697656,0.0655605,0.0340293,0.0319782,0.0297472,TRUE,,,
+S833,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.166657,0.100788,0.0732521,0.0658692,0.076472,0.0687646,0.0637274,TRUE,,,
+S833,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.282879,0.219657,0.0810177,0.0632216,0.075427,0.0588589,0.0540903,TRUE,,,
+S833,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.296984,0.275389,0.0298023,0.0215951,0.0243191,0.0176219,0.0170967,TRUE,,,
+S846,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.222922,0.13012,0.106683,0.0928017,0.101483,0.0882781,0.0788603,TRUE,,,
+S846,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,0.261606,0.200578,0.0763401,0.061028,0.215819,0.172531,0.15936,TRUE,,,
+S846,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.345362,0.295492,0.0707867,0.0498698,0.160655,0.113182,0.105171,TRUE,,,
+S846,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.409645,0.377684,0.0513575,0.0319606,0.0647174,0.0402747,0.0382063,TRUE,,,
+S847,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.866598,0.17634,0.838037,0.690258,0.0862212,0.0710169,0.0115021,TRUE,,,
+S847,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,1,0.466464,1,0.533536,0.150438,0.0802638,8.55371e-12,TRUE,,,
+S847,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.947531,0.555713,0.881903,0.391819,0.150463,0.0668488,0.00789463,TRUE,,,
+S847,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.877163,0.497367,0.755613,0.379796,0.115926,0.0582682,0.01424,TRUE,,,
+S848,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.0839105,0.0513235,0.0343499,0.032587,0.0926568,0.0879013,0.0848819,TRUE,,,
+S848,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,0.154708,0.114173,0.0457604,0.0405359,0.180971,0.160309,0.152973,TRUE,,,
+S848,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.257446,0.221027,0.0467524,0.0364188,0.162377,0.126487,0.120574,TRUE,,,
+S848,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.275897,0.226204,0.0642207,0.0496937,0.0698739,0.0540682,0.0505959,TRUE,,,
+S849,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.437558,0.304922,0.190821,0.132636,0.0670103,0.0465773,0.0376894,TRUE,,,
+S849,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,0.308138,0.149582,0.186445,0.158556,0.130534,0.111009,0.0903117,TRUE,,,
+S849,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.354652,0.262704,0.12471,0.0919479,0.113504,0.0836857,0.0732493,TRUE,,,
+S849,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.352677,0.187684,0.203115,0.164994,0.0574415,0.0466607,0.0371832,TRUE,,,
+S857,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.938597,0.411645,0.895637,0.526952,0.0389952,0.022943,0.0023944,TRUE,,,
+S857,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,0.949081,0.449604,0.907486,0.499477,0.0747473,0.0411406,0.00380608,TRUE,,,
+S857,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.91633,0.225439,0.891978,0.690891,0.05449,0.0422058,0.00455915,TRUE,,,
+S857,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.904816,0.207548,0.879887,0.697268,0.0276661,0.0219241,0.00263337,TRUE,,,
+S859,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.641419,0.218241,0.541315,0.423178,0.0683378,0.0534237,0.0245046,TRUE,,,
+S859,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,0.609976,0.213281,0.50424,0.396695,0.103714,0.0815939,0.040451,TRUE,,,
+S859,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.532871,0.257761,0.370648,0.275109,0.0863939,0.0641249,0.0403571,TRUE,,,
+S859,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.555329,0.170025,0.464236,0.385304,0.0628958,0.0522019,0.0279679,TRUE,,,
+S860,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.406313,0.104237,0.337228,0.302077,0.0490013,0.0438936,0.0290914,TRUE,,,
+S860,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,0.574444,0.229228,0.447883,0.345216,0.138548,0.106789,0.0589599,TRUE,,,
+S860,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.482475,0.30407,0.256355,0.178405,0.119796,0.0833699,0.0619976,TRUE,,,
+S860,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.441165,0.222905,0.280867,0.21826,0.0501143,0.0389436,0.0280056,TRUE,,,
+S861,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.441891,0.205541,0.297497,0.236349,0.04375,0.0347575,0.0244173,TRUE,,,
+S861,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,0.533064,0.165218,0.440648,0.367845,0.119403,0.0996757,0.0557538,TRUE,,,
+S861,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.639682,0.411229,0.388017,0.228453,0.086098,0.050692,0.0310227,TRUE,,,
+S861,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.429861,0.114819,0.355907,0.315042,0.0422469,0.0373961,0.0240866,TRUE,,,
+S864,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LH,0.449945,0.11903,0.375626,0.330915,0.0525648,0.046308,0.0289135,TRUE,,,
+S864,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),LD,0.473477,0.168452,0.366816,0.305025,0.104274,0.0867086,0.0549025,TRUE,,,
+S864,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GH,0.588847,0.359768,0.357807,0.229079,0.108857,0.0696935,0.0447567,TRUE,,,
+S864,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,component (Poisson deviance),GD,0.508786,0.250656,0.344474,0.258129,0.0471292,0.0353159,0.0231505,TRUE,,,
+S918,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LH,0.211391,0.166075,0.0543406,0.045316,0.0569657,0.0475052,0.0449237,TRUE,,,
+S918,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),LD,0.2023,0.162744,0.0472443,0.0395556,0.124161,0.103955,0.0990435,TRUE,,,
+S918,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GH,0.169629,0.0575135,0.118957,0.112115,0.114934,0.108324,0.0954378,TRUE,,,
+S918,Freshwater,Fish,French river fish database (ASPE),2,component (Poisson deviance),GD,0.281921,0.237026,0.0588418,0.0448948,0.0517555,0.0394881,0.0371646,TRUE,,,
+S195,Terrestrial,Birds,Breeding birds survey North America,2,derived (R2),H,,,,,,,,,0.235834,0.202387,0.0334473
+S195,Terrestrial,Birds,Breeding birds survey North America,2,derived (R2),F,,,,,,,,,0.317916,0.270955,0.0469601
+S195,Terrestrial,Birds,Breeding birds survey North America,2,derived (R2),A,,,,,,,,,0.391365,0.351897,0.039468
+S195,Terrestrial,Birds,Breeding birds survey North America,2,derived (R2),N,,,,,,,,,0.0744273,0.0315774,0.0428499
+S214,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,derived (R2),H,,,,,,,,,0.902503,0.223723,0.678779
+S214,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,derived (R2),F,,,,,,,,,0.927313,0.293809,0.633505
+S214,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,derived (R2),A,,,,,,,,,0.914439,0.243742,0.670697
+S214,Terrestrial,Plants,Long-term growth mortality and regeneration of trees in permanent vegetation plots in the Pacific Northwest 1910 to present,2,derived (R2),N,,,,,,,,,0.907254,0.252711,0.654543
+S217,Terrestrial,Birds,Landbird Monitoring Program,2,derived (R2),H,,,,,,,,,0.381707,0.124431,0.257276
+S217,Terrestrial,Birds,Landbird Monitoring Program,2,derived (R2),F,,,,,,,,,0.435581,0.331917,0.103664
+S217,Terrestrial,Birds,Landbird Monitoring Program,2,derived (R2),A,,,,,,,,,0.433054,0.263072,0.169981
+S217,Terrestrial,Birds,Landbird Monitoring Program,2,derived (R2),N,,,,,,,,,0.357933,0.198601,0.159332
+S229,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,derived (R2),H,,,,,,,,,0.954406,0.209235,0.74517
+S229,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,derived (R2),F,,,,,,,,,0.898667,0.379814,0.518853
+S229,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,derived (R2),A,,,,,,,,,0.944187,0.332551,0.611635
+S229,Freshwater,Fish,Upper Little Tennessee River Biomonitoring Program Database - LTWA Biomonitoring Database,2,derived (R2),N,,,,,,,,,0.854419,0.307064,0.547355
+S372,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),H,,,,,,,,,0.307603,-0.0107251,0.318329
+S372,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),F,,,,,,,,,0.529913,0.428157,0.101755
+S372,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),A,,,,,,,,,0.364849,0.143123,0.221727
+S372,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),N,,,,,,,,,0.491254,0.292084,0.19917
+S373,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,derived (R2),H,,,,,,,,,0.574704,0.358866,0.215838
+S373,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,derived (R2),F,,,,,,,,,0.368608,0.142586,0.226022
+S373,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,derived (R2),A,,,,,,,,,0.387611,0.12474,0.262871
+S373,Terrestrial,Mammals,Japan Monitoring Sites 1000,2,derived (R2),N,,,,,,,,,0.575836,0.3934,0.182435
+S375,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,derived (R2),H,,,,,,,,,0.412535,0.243641,0.168893
+S375,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,derived (R2),F,,,,,,,,,0.541005,0.393482,0.147523
+S375,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,derived (R2),A,,,,,,,,,0.55724,0.394297,0.162943
+S375,Terrestrial,Invertebrates,Japan Monitoring Sites 1000,2,derived (R2),N,,,,,,,,,0.289038,0.150752,0.138286
+S376,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),H,,,,,,,,,0.300098,0.0814755,0.218622
+S376,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),F,,,,,,,,,0.636387,0.468719,0.167667
+S376,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),A,,,,,,,,,0.481669,0.284867,0.196803
+S376,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),N,,,,,,,,,0.669197,0.52031,0.148887
+S377,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),H,,,,,,,,,0.209847,0.0920019,0.117846
+S377,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),F,,,,,,,,,0.328156,0.239146,0.08901
+S377,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),A,,,,,,,,,0.285682,0.183626,0.102057
+S377,Terrestrial,Birds,Japan Monitoring Sites 1000,2,derived (R2),N,,,,,,,,,0.309563,0.228207,0.0813559
+S430,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),H,,,,,,,,,0.0526362,-0.00295266,0.0555889
+S430,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),F,,,,,,,,,0.279779,0.239604,0.0401748
+S430,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),A,,,,,,,,,0.122335,0.0747784,0.0475562
+S430,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),N,,,,,,,,,0.31894,0.275429,0.0435111
+S431,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),H,,,,,,,,,0.319103,0.151509,0.167594
+S431,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),F,,,,,,,,,0.466114,0.312415,0.153699
+S431,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),A,,,,,,,,,0.427281,0.250555,0.176725
+S431,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),N,,,,,,,,,0.35011,0.216105,0.134005
+S432,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),H,,,,,,,,,0.51579,-0.0342813,0.550072
+S432,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),F,,,,,,,,,0.665584,0.31897,0.346614
+S432,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),A,,,,,,,,,0.617133,0.141823,0.47531
+S432,Freshwater,Fish,NIWA freshwater fish database,2,derived (R2),N,,,,,,,,,0.622052,0.331547,0.290505
+S558,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,derived (R2),H,,,,,,,,,0.623129,0.29609,0.327039
+S558,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,derived (R2),F,,,,,,,,,0.447208,0.211046,0.236162
+S558,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,derived (R2),A,,,,,,,,,0.465795,0.149066,0.316729
+S558,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,derived (R2),N,,,,,,,,,0.595815,0.347493,0.248322
+S561,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,derived (R2),H,,,,,,,,,0.753845,0.387132,0.366712
+S561,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,derived (R2),F,,,,,,,,,0.556701,0.225192,0.331509
+S561,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,derived (R2),A,,,,,,,,,0.649413,0.215809,0.433604
+S561,Freshwater,Invertebrates,Upper San Francisco Estuary zooplankton,2,derived (R2),N,,,,,,,,,0.671205,0.408667,0.262538
+S569,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,derived (R2),H,,,,,,,,,0.632232,0.296775,0.335457
+S569,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,derived (R2),F,,,,,,,,,0.723418,0.251218,0.472201
+S569,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,derived (R2),A,,,,,,,,,0.639594,0.0897241,0.54987
+S569,Terrestrial,Plants,Cover and density of southwestern ponderosa pine understory plants in permanent chart quadrats,2,derived (R2),N,,,,,,,,,0.703663,0.38966,0.314002
+S570,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),H,,,,,,,,,0.295408,0.110756,0.184652
+S570,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),F,,,,,,,,,0.43744,0.261185,0.176254
+S570,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),A,,,,,,,,,0.425185,0.248285,0.176901
+S570,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),N,,,,,,,,,0.287966,0.102736,0.18523
+S593,Terrestrial,Birds,Christmas Bird Count - Bogota,2,derived (R2),H,,,,,,,,,0.961291,0.342762,0.61853
+S593,Terrestrial,Birds,Christmas Bird Count - Bogota,2,derived (R2),F,,,,,,,,,0.891265,0.605339,0.285926
+S593,Terrestrial,Birds,Christmas Bird Count - Bogota,2,derived (R2),A,,,,,,,,,0.975534,0.583326,0.392208
+S593,Terrestrial,Birds,Christmas Bird Count - Bogota,2,derived (R2),N,,,,,,,,,0.855814,0.35715,0.498664
+S596,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),H,,,,,,,,,0.540984,0.290901,0.250083
+S596,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),F,,,,,,,,,0.453142,0.152343,0.300799
+S596,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),A,,,,,,,,,0.527437,0.284424,0.243013
+S596,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),N,,,,,,,,,0.471583,0.169194,0.302389
+S597,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),H,,,,,,,,,0.526534,0.289815,0.236719
+S597,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),F,,,,,,,,,0.327655,0.164253,0.163402
+S597,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),A,,,,,,,,,0.362263,0.161862,0.200401
+S597,Terrestrial,Invertebrates,UK Environmental Change Network,2,derived (R2),N,,,,,,,,,0.4147,0.261431,0.153269
+S604,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,derived (R2),H,,,,,,,,,0.704589,0.44528,0.259309
+S604,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,derived (R2),F,,,,,,,,,0.662889,0.395458,0.267431
+S604,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,derived (R2),A,,,,,,,,,0.786894,0.507302,0.279591
+S604,Terrestrial,Invertebrates,LTER Finland Moths 1993-2016,2,derived (R2),N,,,,,,,,,0.311432,0.102735,0.208697
+S634,Terrestrial,Birds,Swedish Bird Survey,2,derived (R2),H,,,,,,,,,0.233622,0.0594301,0.174192
+S634,Terrestrial,Birds,Swedish Bird Survey,2,derived (R2),F,,,,,,,,,0.32362,0.284751,0.038869
+S634,Terrestrial,Birds,Swedish Bird Survey,2,derived (R2),A,,,,,,,,,0.338354,0.233931,0.104424
+S634,Terrestrial,Birds,Swedish Bird Survey,2,derived (R2),N,,,,,,,,,0.199105,0.109539,0.0895655
+S635,Terrestrial,Mammals,Swedish Bird Survey,2,derived (R2),H,,,,,,,,,0.197776,0.136285,0.0614912
+S635,Terrestrial,Mammals,Swedish Bird Survey,2,derived (R2),F,,,,,,,,,0.278073,0.233595,0.0444782
+S635,Terrestrial,Mammals,Swedish Bird Survey,2,derived (R2),A,,,,,,,,,-0.0284636,-0.0881953,0.0597317
+S635,Terrestrial,Mammals,Swedish Bird Survey,2,derived (R2),N,,,,,,,,,0.459039,0.413744,0.0452949
+S642,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,derived (R2),H,,,,,,,,,0.583694,0.273621,0.310074
+S642,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,derived (R2),F,,,,,,,,,0.530924,0.405433,0.125491
+S642,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,derived (R2),A,,,,,,,,,0.606079,0.463747,0.142332
+S642,Freshwater,Invertebrates,"Regional Watershed Monitoring Program Benthic Macroinvertebrate Data, 2013-2021",2,derived (R2),N,,,,,,,,,0.4727,0.145795,0.326905
+S644,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,derived (R2),H,,,,,,,,,0.793113,0.534603,0.25851
+S644,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,derived (R2),F,,,,,,,,,0.60934,0.217765,0.391575
+S644,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,derived (R2),A,,,,,,,,,0.743687,0.296491,0.447195
+S644,Freshwater,Fish,TRCA Waterfront Fish Data 2000 - 2018,2,derived (R2),N,,,,,,,,,0.664298,0.478096,0.186201
+S67,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,derived (R2),H,,,,,,,,,0.223522,0.130225,0.0932969
+S67,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,derived (R2),F,,,,,,,,,0.389371,0.335463,0.0539082
+S67,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,derived (R2),A,,,,,,,,,0.275923,0.197235,0.0786884
+S67,Terrestrial,Birds,Animal Demography Unit - Coordinated Waterbird Counts (CWAC),2,derived (R2),N,,,,,,,,,0.369026,0.307828,0.0611982
+S671,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,derived (R2),H,,,,,,,,,0.908004,0.623087,0.284916
+S671,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,derived (R2),F,,,,,,,,,0.809805,0.13445,0.675355
+S671,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,derived (R2),A,,,,,,,,,0.794936,0.212795,0.582141
+S671,Terrestrial,Invertebrates,Long-term species loss and homogenization of moth communities in Central Europe,2,derived (R2),N,,,,,,,,,0.888497,0.438429,0.450068
+S693,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,derived (R2),H,,,,,,,,,0.188865,0.120937,0.0679274
+S693,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,derived (R2),F,,,,,,,,,0.136688,0.114346,0.022342
+S693,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,derived (R2),A,,,,,,,,,0.0583325,0.0236542,0.0346783
+S693,Terrestrial,Amphibians,North American Amphibian Monitoring Program (NAAMP) anuran detection data from the eastern and central United States,2,derived (R2),N,,,,,,,,,0.288098,0.235084,0.0530147
+S702,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,derived (R2),H,,,,,,,,,0.160084,0.0445976,0.115487
+S702,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,derived (R2),F,,,,,,,,,0.205753,0.0822185,0.123534
+S702,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,derived (R2),A,,,,,,,,,0.190938,0.0426883,0.148249
+S702,Terrestrial,Birds,"Point-count bird censusing: long-term monitoring of bird abundance and diversity in central Arizona-Phoenix, ongoing since 2000",2,derived (R2),N,,,,,,,,,0.178645,0.116276,0.0623693
+S731,Terrestrial,Mammals,UK Environmental Change Network,2,derived (R2),H,,,,,,,,,0.973026,0.413548,0.559478
+S731,Terrestrial,Mammals,UK Environmental Change Network,2,derived (R2),F,,,,,,,,,0.975141,0.484953,0.490187
+S731,Terrestrial,Mammals,UK Environmental Change Network,2,derived (R2),A,,,,,,,,,0.975791,0.49678,0.479011
+S731,Terrestrial,Mammals,UK Environmental Change Network,2,derived (R2),N,,,,,,,,,0.972682,0.412231,0.560451
+S733,Terrestrial,Plants,Three Parks Savanna plots,2,derived (R2),H,,,,,,,,,0.880362,0.416988,0.463374
+S733,Terrestrial,Plants,Three Parks Savanna plots,2,derived (R2),F,,,,,,,,,0.932213,0.747891,0.184321
+S733,Terrestrial,Plants,Three Parks Savanna plots,2,derived (R2),A,,,,,,,,,0.93805,0.66632,0.27173
+S733,Terrestrial,Plants,Three Parks Savanna plots,2,derived (R2),N,,,,,,,,,0.861963,0.676758,0.185205
+S734,Terrestrial,Plants,Three Parks Savanna plots,2,derived (R2),H,,,,,,,,,0.850675,0.539882,0.310793
+S734,Terrestrial,Plants,Three Parks Savanna plots,2,derived (R2),F,,,,,,,,,0.938051,0.788094,0.149957
+S734,Terrestrial,Plants,Three Parks Savanna plots,2,derived (R2),A,,,,,,,,,0.907535,0.641582,0.265953
+S734,Terrestrial,Plants,Three Parks Savanna plots,2,derived (R2),N,,,,,,,,,0.934553,0.866408,0.0681448
+S775,Terrestrial,Invertebrates,Jari Dung Beetles,2,derived (R2),H,,,,,,,,,0.912168,0.174106,0.738062
+S775,Terrestrial,Invertebrates,Jari Dung Beetles,2,derived (R2),F,,,,,,,,,0.979104,0.618519,0.360585
+S775,Terrestrial,Invertebrates,Jari Dung Beetles,2,derived (R2),A,,,,,,,,,0.958284,0.522438,0.435845
+S775,Terrestrial,Invertebrates,Jari Dung Beetles,2,derived (R2),N,,,,,,,,,0.957348,0.445721,0.511628
+S781,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,derived (R2),H,,,,,,,,,0.504534,0.100554,0.403979
+S781,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,derived (R2),F,,,,,,,,,0.539151,0.122016,0.417135
+S781,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,derived (R2),A,,,,,,,,,0.560582,0.118373,0.442209
+S781,Freshwater,Multiple,Structure of small tropical islands freshwater fish and crustacean communities: a niche- or dispersal-based process?,2,derived (R2),N,,,,,,,,,0.492165,0.105775,0.386391
+S784,Freshwater,Fish,Finnish electrofishing register Hertta,2,derived (R2),H,,,,,,,,,0.0864801,0.0511069,0.0353732
+S784,Freshwater,Fish,Finnish electrofishing register Hertta,2,derived (R2),F,,,,,,,,,0.238165,0.204421,0.0337445
+S784,Freshwater,Fish,Finnish electrofishing register Hertta,2,derived (R2),A,,,,,,,,,0.0843467,0.0504484,0.0338982
+S784,Freshwater,Fish,Finnish electrofishing register Hertta,2,derived (R2),N,,,,,,,,,0.302187,0.267127,0.0350605
+S785,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,derived (R2),H,,,,,,,,,0.283854,0.157663,0.12619
+S785,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,derived (R2),F,,,,,,,,,0.256197,0.15835,0.097847
+S785,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,derived (R2),A,,,,,,,,,0.145998,-0.0291176,0.175115
+S785,Freshwater,Fish,"Stream fish monitoring data in protected watersheds in Hokkaido, Japan",2,derived (R2),N,,,,,,,,,0.383726,0.333906,0.0498202
+S816,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),H,,,,,,,,,0.304842,0.14229,0.162552
+S816,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),F,,,,,,,,,0.683561,0.534485,0.149075
+S816,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),A,,,,,,,,,0.562677,0.44695,0.115727
+S816,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),N,,,,,,,,,0.578863,0.361879,0.216984
+S817,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),H,,,,,,,,,0.871089,0.327309,0.54378
+S817,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),F,,,,,,,,,0.873081,0.476624,0.396456
+S817,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),A,,,,,,,,,0.913541,0.440021,0.473519
+S817,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),N,,,,,,,,,0.764752,0.346277,0.418475
+S818,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),H,,,,,,,,,0.342501,0.0824918,0.260009
+S818,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),F,,,,,,,,,0.443337,0.351471,0.0918665
+S818,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),A,,,,,,,,,0.29681,0.150961,0.145849
+S818,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),N,,,,,,,,,0.512872,0.354145,0.158726
+S820,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),H,,,,,,,,,0.72743,0.165894,0.561535
+S820,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),F,,,,,,,,,0.832265,0.481518,0.350747
+S820,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),A,,,,,,,,,0.816111,0.377434,0.438677
+S820,Freshwater,Invertebrates,BioNet Biological Assessment Database,2,derived (R2),N,,,,,,,,,0.783299,0.425269,0.35803
+S821,Freshwater,Fish,BioNet Biological Assessment Database,2,derived (R2),H,,,,,,,,,0.250307,0.0292732,0.221034
+S821,Freshwater,Fish,BioNet Biological Assessment Database,2,derived (R2),F,,,,,,,,,0.449744,0.239599,0.210145
+S821,Freshwater,Fish,BioNet Biological Assessment Database,2,derived (R2),A,,,,,,,,,0.356277,0.102622,0.253655
+S821,Freshwater,Fish,BioNet Biological Assessment Database,2,derived (R2),N,,,,,,,,,0.420249,0.28324,0.137009
+S824,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.373853,0.125152,0.248701
+S824,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.302712,0.113694,0.189018
+S824,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.326958,0.0391682,0.28779
+S824,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.343907,0.209362,0.134545
+S825,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.280252,0.0365232,0.243729
+S825,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.392385,0.207834,0.184551
+S825,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.354278,0.103051,0.251227
+S825,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.321047,0.147982,0.173066
+S826,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.271238,0.0630998,0.208138
+S826,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.402008,0.182789,0.21922
+S826,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.364915,0.0427637,0.322151
+S826,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.326835,0.197885,0.12895
+S827,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.219475,0.115369,0.104106
+S827,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.266685,0.162246,0.104439
+S827,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.119962,-0.0193051,0.139267
+S827,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.354035,0.279682,0.0743529
+S828,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.442854,0.27787,0.164984
+S828,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.590909,0.18879,0.402118
+S828,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.438918,0.103956,0.334962
+S828,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.593653,0.327285,0.266368
+S831,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.0955446,0.0580028,0.0375419
+S831,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.220277,0.197011,0.0232657
+S831,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.14357,0.112657,0.0309125
+S831,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.221564,0.196048,0.0255159
+S832,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.390233,0.25848,0.131753
+S832,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.15568,0.10425,0.0514304
+S832,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.156495,0.0418418,0.114653
+S832,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.357917,0.303652,0.0542651
+S833,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.208194,0.146729,0.0614648
+S833,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.165642,0.0983752,0.0672664
+S833,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.035454,-0.0366934,0.0721474
+S833,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.331968,0.274224,0.0577435
+S846,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.315146,0.207389,0.107757
+S846,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.286623,0.172124,0.1145
+S846,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.240882,0.0972514,0.143631
+S846,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.389765,0.329911,0.0598546
+S847,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.932888,0.409201,0.523687
+S847,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.970182,0.409927,0.560255
+S847,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.95163,0.0954828,0.856147
+S847,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.958579,0.637788,0.32079
+S848,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.126027,0.0821874,0.0438392
+S848,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.166114,0.121705,0.0444091
+S848,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.0145898,-0.0383633,0.052953
+S848,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.306441,0.272511,0.0339299
+S849,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.392689,0.200787,0.191903
+S849,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.349936,0.163578,0.186358
+S849,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.363689,0.142361,0.221328
+S849,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.375106,0.228178,0.146928
+S857,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.942827,0.162643,0.780184
+S857,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.972898,0.512285,0.460613
+S857,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.980832,0.546877,0.433954
+S857,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.944084,0.226375,0.71771
+S859,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.636505,0.287061,0.349444
+S859,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.647167,0.177834,0.469333
+S859,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.567155,-0.0186221,0.585777
+S859,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.708861,0.442104,0.266757
+S860,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.520906,0.155123,0.365783
+S860,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.622023,0.25394,0.368083
+S860,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.524348,0.120547,0.403801
+S860,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.641317,0.315259,0.326058
+S861,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.666197,0.393399,0.272798
+S861,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.624853,0.114266,0.510587
+S861,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.53764,0.0602806,0.47736
+S861,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.723649,0.345896,0.377753
+S864,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),H,,,,,,,,,0.6049,0.400986,0.203914
+S864,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),F,,,,,,,,,0.508778,0.129075,0.379702
+S864,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),A,,,,,,,,,0.374925,-0.0223234,0.397249
+S864,Freshwater,Fish,NFPD freshwater fish (Environment Agency),2,derived (R2),N,,,,,,,,,0.653261,0.4059,0.247361
+S918,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),H,,,,,,,,,0.154612,0.047579,0.107033
+S918,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),F,,,,,,,,,0.243177,0.205897,0.0372801
+S918,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),A,,,,,,,,,0.213198,0.130366,0.0828321
+S918,Freshwater,Fish,French river fish database (ASPE),2,derived (R2),N,,,,,,,,,0.19459,0.148362,0.046228

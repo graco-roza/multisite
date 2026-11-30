@@ -2,7 +2,11 @@
 
 Branch `experimental/spatiotemporal-gdum`. Read this first, then the report of the latest phase. Updated 2026-11-30.
 
-## Latest: Phase XVII (environmental drivers of compensating biodiversity change)
+## Latest: Phase XVII extension (diagnostic response functions at k = 2)
+
+[Report](phase17_compensation/PHASE17_RESPONSE_REPORT.md). Unpenalised, in-sample coefficient-based diagnostics of the frozen four-component dynamic model, 58 of 65 non-marine studies fitted (all converged), annual transitions, spatial order k = 2 only; no validation, importance, resampling or testing. Response functions are rebuilt from altered two-cell environmental configurations; contrasts are 25th to 75th percentile. Median associations are small (mostly under 0.005; largest: woody cover position +0.023 on gross homogenisation, human cover position -0.017 on gross differentiation; initial spread of all four variables lowers homogenisation), signs differ across studies and realms, 12.5% of contrasts are extreme fitted responses. In-sample deviance explained 0.38 to 0.52 (environment adds 0.11 to 0.19), unlike the held-out result. Higher orders deferred.
+
+## Previous: Phase XVII (environmental drivers of compensating biodiversity change)
 
 [Report](phase17_compensation/PHASE17_COMPENSATION_REPORT.md), [methods](phase17_compensation/PHASE17_METHODS.md), [predeclared protocol](phase17_compensation/PREDECLARED.md). 65 non-marine BioTIME studies (29 terrestrial, 36 freshwater; the Phase XVI split of 33 and 32 was a miscount, erratum added), frozen Phase VIII dynamic decomposition and regression. Gross homogenisation (0.176) and differentiation (0.164) per annual transition nearly cancel (|net| 0.0055, q = 2); 74% of studies keep mean within-combination compensation above 0.5 and the rest of the cancellation happens among configurations. No sampling-noise null yet. Environmental information is not validated: median held-out skill is negative for the four components, H, F, A and N (about -0.06 to -0.14), importance at or below zero for every variable; fitted contributions to H and F share a sign 58-64% of the time (C_env 0.33) but carry no held-out information. Robust to 1500 combinations, effort adjustment, no geography, held-site validation and all lags. H2, H3 and H4 not supported. Targeted rarefaction of eight studies leaves gross change at 92%.
 
