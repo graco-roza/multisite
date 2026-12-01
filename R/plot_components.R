@@ -22,9 +22,10 @@
 #'
 #' @param fit A fitted `ugdm_component_fit` with model `"additive"` or
 #'   `"spread_only"` (`"spread_only"` has no position terms).
-#' @param draws Optional list of fits of the same design, for example Bayesian
-#'   bootstrap refits made with `sampling_weights`. When supplied, effects are
-#'   returned for each draw as well as for `fit`.
+#' @param draws Refits of the same design, normally the Bayesian-bootstrap draws
+#'   kept by `ugdm_fit_components(..., bootstrap = B)`. `NULL` (default) uses
+#'   `fit$draws` when the fit has them; `FALSE` ignores them; a list of fits
+#'   supplies your own. Effects are returned for each draw as well as for `fit`.
 #' @param component Which fitted part to extract. For the default coherent
 #'   architecture these are `"total"` (default) and `"share"`, the heterogeneity
 #'   share of the total; for the independent architecture they are `"total"`,
@@ -45,6 +46,8 @@
 ugdm_component_effects <- function(fit, draws = NULL, component = "total",
     predictors = NULL, n = 100L, contrast = 1, distance = FALSE) {
   .effect_check_fit(fit)
+  if (isFALSE(draws)) draws <- NULL else if (is.null(draws)) draws <- fit$draws
+  if (!length(draws)) draws <- NULL
   if (!is.null(draws)) {
     if (!is.list(draws) || inherits(draws, "ugdm_component_fit") || !length(draws)) {
       stop("`draws` must be a list of fitted component models.")
@@ -196,10 +199,10 @@ print.ugdm_component_effects <- function(x, ...) {
 #' **position** as a forest plot of point estimates with intervals (right).
 #' Either panel can be drawn alone.
 #'
-#' With `draws` (for example Bayesian-bootstrap refits made with
-#' `sampling_weights`), curves and points show the median over the draws and the
-#' forest plot adds the intervals in `width`. Without `draws` the full-data fit
-#' is shown with no intervals. The plot is in base graphics; the data used are
+#' When the fit has Bayesian-bootstrap draws (`ugdm_fit_components(...,
+#' bootstrap = B)`, or `draws` supplied), curves and points show the median over
+#' the draws and the forest plot adds the intervals in `width`. Without draws the
+#' full-data fit is shown with no intervals. The plot is in base graphics; the data used are
 #' returned invisibly so that other graphics packages can redraw them.
 #'
 #' @inheritParams ugdm_component_effects

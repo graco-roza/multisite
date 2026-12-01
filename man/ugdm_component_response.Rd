@@ -20,3 +20,14 @@ Occupancy sums mean site proportions for taxa absent from any member of
 the set. Heterogeneity sums mean minus minimum proportions among taxa
 present throughout. Both use the original site total as denominator.
 }
+\examples{
+set.seed(1)
+n <- 40
+env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+community <- cbind(1, matrix(rpois(n * 9, 1), n))
+sets <- sample_sets(n, 3, 300)
+y <- ugdm_component_response(community, sets)
+head(y)
+# occupancy + heterogeneity = total
+all.equal(y[, "occupancy"] + y[, "heterogeneity"], y[, "total"])
+}

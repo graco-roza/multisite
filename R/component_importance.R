@@ -14,6 +14,19 @@
 #' @param permutations,exact_max,seed,min_D2 As in [ugdm_within_order_importance()].
 #' @return Predictor allocations, a predictor-term hierarchy and failed coalition
 #'   identifiers. Standard errors describe permutation sampling only.
+#' @examples
+#' set.seed(1)
+#' n <- 40
+#' env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+#' community <- cbind(1, matrix(rpois(n * 9, 1), n))
+#' sets <- sample_sets(n, 3, 300)
+#' design <- ugdm_component_design(env, sets)
+#' y <- ugdm_component_response(community, sets)
+#' fit <- ugdm_fit_components(design, y)
+#' # in-sample Shapley (across predictors) and Owen (spread/position within a predictor)
+#' imp <- ugdm_component_importance(fit, design, y, evaluation = design,
+#'   evaluation_response = y, seed = 1)
+#' imp$hierarchy
 #' @export
 ugdm_component_importance <- function(fit, design, response, evaluation = NULL,
     evaluation_response = NULL, resolution = c("hierarchy", "predictor"),

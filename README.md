@@ -61,6 +61,7 @@ Main functions
 | `ugdm_position_design()`, `ugdm_fit_position()`, `ugdm_position_diagnostics()` | additive MS-GDUM with linear or nonlinear environmental position (spread-only comparator under identical bases, links, constraints and penalties) |
 | `ugdm_component_response()`, `ugdm_component_design()`, `ugdm_fit_components()`, `ugdm_predict_components()` | coherent and independent modelling of total dissimilarity and its occupancy-associated and abundance-heterogeneity components (`spread_only` or `additive`) |
 | `ugdm_within_order_importance()`, `ugdm_component_importance()` | within-order Shapley/Owen predictor attribution |
+| `summary()`, `ugdm_component_effects()`, `ugdm_plot_components()` | effect sizes of a component fit: GDM-style spread curves and a position forest plot, with Bayesian-bootstrap intervals (`ugdm_fit_components(bootstrap = B)`) |
 | `zeta_order_information()`, `ugdm_order_limits()` | order-selection and retention diagnostics |
 
 The package presents an additive framework: environmental spread (I-spline) terms, optional environmental position terms and optional geographic distance. Explicit spread-by-position interaction models were evaluated and are not part of this interface (identifiability and recovery are documented in the analysis repository; the experimental implementation is kept on the `experimental/interactions` branch).
@@ -70,6 +71,23 @@ The package presents an additive framework: environmental spread (I-spline) term
 Relative-abundance zeta requires non-empty sites. Raw-count abundance responses also depend on
 total abundance and therefore require comparable sampling effort across sites. The GDUM fits
 nonlinear set responses; similarity weights do not partition its fitted coefficients.
+
+### Spread and position effects of a component model
+
+```r
+sets <- sample_sets(100, k = 3, M = 1000, seed = 1)
+y <- ugdm_component_response(sim$comm, sets)
+design <- ugdm_component_design(sim$env, sets, coordinates = sim$coords)
+
+# weights go to the sites (Dirichlet), a set gets the product of its sites' weights
+fit <- ugdm_fit_components(design, y, bootstrap = 100, seed = 1)
+summary(fit)                      # deviance explained and one row of effects per predictor
+plot(fit)                         # spread (GDM-style curves) and position (forest), side by side
+ugdm_plot_components(fit, which = "spread")
+ugdm_plot_components(fit, which = "position", predictors = "env1")
+```
+
+See `vignette("components")` for the full workflow.
 
 ### Species-informed site-set sampling
 

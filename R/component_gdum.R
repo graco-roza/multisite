@@ -7,6 +7,16 @@
 #' @param sets Integer matrix of distinct site indices, one set per row.
 #' @return A response matrix with `total`, `occupancy` and `heterogeneity`
 #'   columns and the original set indices.
+#' @examples
+#' set.seed(1)
+#' n <- 40
+#' env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+#' community <- cbind(1, matrix(rpois(n * 9, 1), n))
+#' sets <- sample_sets(n, 3, 300)
+#' y <- ugdm_component_response(community, sets)
+#' head(y)
+#' # occupancy + heterogeneity = total
+#' all.equal(y[, "occupancy"] + y[, "heterogeneity"], y[, "total"])
 #' @export
 ugdm_component_response <- function(community, sets) {
   if (anyNA(community)) stop("Supply complete community observations.")
@@ -33,6 +43,17 @@ ugdm_component_response <- function(community, sets) {
 #' @param reference Optional training design or component fit. Reuses its basis.
 #' @param lonlat Use great-circle distance for longitude and latitude.
 #' @return A component design containing training coordinates and set geometry.
+#' @examples
+#' set.seed(1)
+#' n <- 40
+#' env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+#' community <- cbind(1, matrix(rpois(n * 9, 1), n))
+#' sets <- sample_sets(n, 3, 300)
+#' design <- ugdm_component_design(env, sets)               # additive: spread + position
+#' spread_only <- ugdm_component_design(env, sets, "spread_only")  # GDM-like comparator
+#' # add geographic distance with coordinates (and lonlat = TRUE for degrees)
+#' xy <- cbind(runif(n), runif(n))
+#' with_distance <- ugdm_component_design(env, sets, coordinates = xy)
 #' @export
 ugdm_component_design <- function(environment, sets,
     model = c("additive", "spread_only"), coordinates = NULL,
@@ -149,10 +170,43 @@ ugdm_component_design <- function(environment, sets,
 #' @param ridge Nonnegative main-effect ridge penalty.
 #' @param monotone_total Constrain the total model's directional coefficients.
 #' @param sampling_weights Optional uniform-target importance weights.
+#' @param bootstrap Number of Bayesian-bootstrap draws (default 0, none). Each
+#'   draw gives every site a Dirichlet(1, ..., 1) weight with mean one, gives a
+#'   set the product of the weights of its sites ([site_weights()],
+#'   [set_weights()]) and refits the model, so uncertainty comes from the
+#'   sites, which are the sampling units, and not from the many overlapping
+#'   sets. The draws are kept in `fit$draws` and used automatically by
+#'   [summary()], [ugdm_component_effects()] and [ugdm_plot_components()].
+#'   Combined with `sampling_weights` by multiplication.
+#' @param wsite Optional `n x bootstrap` matrix of site weights to use instead
+#'   of new draws, for example the same [site_weights()] matrix at every order
+#'   so that draws are paired across orders.
+#' @param seed Optional random seed for the draws.
+#' @param cores Number of cores for the draws (forked processes, not on
+#'   Windows).
 #' @return A fit for [ugdm_predict_components()] and [ugdm_component_importance()].
+#'   With `bootstrap > 0` it also holds `draws` (a list of refits that share the
+#'   design of the fit) and `bootstrap`, a list with the site weights, the
+#'   effective number of sets of each draw (`ess`) and whether each draw
+#'   `converged`.
+#' @examples
+#' set.seed(1)
+#' n <- 40
+#' env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+#' community <- cbind(1, matrix(rpois(n * 9, 1), n))
+#' sets <- sample_sets(n, 3, 300)
+#' design <- ugdm_component_design(env, sets)
+#' y <- ugdm_component_response(community, sets)
+#' fit <- ugdm_fit_components(design, y)
+#' fit
+#' summary(fit)
+#' # Bayesian bootstrap over sites: weights go to the sites, a set gets the product
+#' boot <- ugdm_fit_components(design, y, bootstrap = 20, seed = 1)
+#' summary(boot)
 #' @export
 ugdm_fit_components <- function(design, response, architecture = c("coherent", "independent"),
-    ridge = .001, monotone_total = TRUE, sampling_weights = NULL) {
+    ridge = .001, monotone_total = TRUE, sampling_weights = NULL, bootstrap = 0L,
+    wsite = NULL, seed = NULL, cores = 1L) {
   architecture <- match.arg(architecture)
   .component_match_response(design, response)
   if (!is.logical(monotone_total) || length(monotone_total) != 1L || is.na(monotone_total) ||
@@ -167,7 +221,7 @@ ugdm_fit_components <- function(design, response, architecture = c("coherent", "
                      use.names = FALSE)
   bounds <- if (monotone_total) which(keep %in% direction) else integer()
   fits <- .component_fits(X, crossprod(A, problem$P %*% A), response, w, architecture, bounds)
-  structure(list(model = design$model, architecture = architecture, fits = fits,
+  fit <- structure(list(model = design$model, architecture = architecture, fits = fits,
     keep = keep, transform = A, ridge = ridge,
     direction = if (monotone_total) direction else integer(), weights = w,
     reference = design$reference, order = design$order, vars = design$vars,
@@ -175,6 +229,42 @@ ugdm_fit_components <- function(design, response, architecture = c("coherent", "
     converged = all(vapply(fits, function(f) f$converged, logical(1L))),
     share_identified = attr(fits, "share_identified"), support = .component_support_reference(design, w)),
     class = "ugdm_component_fit")
+  if (!is.null(wsite)) bootstrap <- ncol(as.matrix(wsite))
+  if (!is.numeric(bootstrap) || length(bootstrap) != 1L || !is.finite(bootstrap) || bootstrap < 0) stop("`bootstrap` must be a non-negative number of draws.")
+  if (bootstrap > 0) {
+    fit <- .component_bootstrap(fit, design, X, crossprod(A, problem$P %*% A), response, bounds,
+                                sampling_weights, as.integer(bootstrap), wsite, seed, cores)
+  }
+  fit
+}
+
+.component_bootstrap <- function(fit, design, X, P, response, bounds, sampling_weights, B, wsite, seed, cores) {
+  nsite <- design$n
+  if (is.null(wsite)) wsite <- site_weights(nsite, B, seed)
+  wsite <- as.matrix(wsite)
+  if (!is.numeric(wsite) || ncol(wsite) != B || nrow(wsite) != nsite || any(!is.finite(wsite) | wsite < 0)) {
+    stop("`wsite` must be a finite non-negative matrix with one row per site and one column per draw.")
+  }
+  if (cores > 1L && .Platform$OS.type != "unix") { warning("Forked draws are not available on this system; using one core."); cores <- 1L }
+  one <- function(b) {
+    sw <- set_weights(wsite[, b], design$idx)
+    ess <- sum(sw)^2 / sum(sw^2)
+    w <- .model_weights(nrow(response), sampling_weights = sw * (if (is.null(sampling_weights)) 1 else sampling_weights))
+    w <- w / max(w)
+    r <- tryCatch(.component_fits(X, P, response, w, fit$architecture, bounds), error = function(e) NULL)
+    if (is.null(r)) return(NULL)
+    d <- fit; d$fits <- r; d$weights <- w; d$converged <- all(vapply(r, function(f) f$converged, logical(1L)))
+    d$share_identified <- attr(r, "share_identified"); d$draws <- NULL; d$bootstrap <- NULL
+    list(fit = d, ess = ess)
+  }
+  res <- if (cores > 1L) parallel::mclapply(seq_len(B), one, mc.cores = cores, mc.preschedule = FALSE) else lapply(seq_len(B), one)
+  ok <- !vapply(res, function(z) is.null(z) || inherits(z, "try-error"), logical(1L))
+  if (!all(ok)) warning(sum(!ok), " of ", B, " bootstrap draws failed and were dropped.")
+  res <- res[ok]
+  fit$draws <- lapply(res, `[[`, "fit")
+  fit$bootstrap <- list(draws = length(res), requested = B, site_weights = wsite[, ok, drop = FALSE],
+    ess = vapply(res, `[[`, 0, "ess"), converged = vapply(fit$draws, function(d) isTRUE(d$converged), logical(1L)))
+  fit
 }
 
 .component_match_response <- function(design, response) {
@@ -205,6 +295,19 @@ ugdm_fit_components <- function(design, response, architecture = c("coherent", "
 #' @param ... Support settings for [ugdm_component_support()].
 #' @return A data frame with predicted shared composition, total dissimilarity,
 #'   occupancy, heterogeneity and the signed component closure error.
+#' @examples
+#' set.seed(1)
+#' n <- 40
+#' env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+#' community <- cbind(1, matrix(rpois(n * 9, 1), n))
+#' sets <- sample_sets(n, 3, 300)
+#' design <- ugdm_component_design(env, sets)
+#' fit <- ugdm_fit_components(design, ugdm_component_response(community, sets))
+#' head(ugdm_predict_components(fit, design))
+#' # new sets: build the design with the training reference
+#' new_sets <- sample_sets(n, 3, 50)
+#' new_design <- ugdm_component_design(env, new_sets, reference = fit)
+#' head(ugdm_predict_components(fit, new_design))
 #' @export
 ugdm_predict_components <- function(fit, design, mask = FALSE, ...) {
   out <- .component_values(fit$fits, .component_prediction_matrix(fit, design), fit$architecture)

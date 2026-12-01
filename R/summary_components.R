@@ -29,12 +29,13 @@ print.ugdm_component_fit <- function(x, ...) {
 #' reference mean). Effects are on the link scale; see
 #' [ugdm_component_effects()].
 #'
-#' With `draws` (refits made with `sampling_weights`, for example Bayesian
-#' bootstrap draws) the effect table also reports the median and the lower and
-#' upper limits over the draws.
+#' When the fit has Bayesian-bootstrap draws (`ugdm_fit_components(...,
+#' bootstrap = B)`, or `draws` supplied) the effect table also reports the
+#' median and the lower and upper limits over the draws, and the header reports
+#' the effective number of sets and convergence of the draws.
 #'
 #' @param object A `ugdm_component_fit` from [ugdm_fit_components()].
-#' @param draws Optional list of refits of the same design.
+#' @param draws Refits of the same design; `NULL` uses `object$draws` when present, `FALSE` ignores them.
 #' @param component Fitted part to summarise; see [ugdm_component_effects()].
 #' @param contrast Distance of the high and low position from the reference
 #'   mean, in standard deviations.
@@ -65,7 +66,10 @@ summary.ugdm_component_fit <- function(object, draws = NULL, component = "total"
   setup <- list(model = object$model, architecture = object$architecture, order = object$order,
     n_sets = nrow(object$sets), effective_sets = if (length(w)) sum(w)^2 / sum(w^2) else nrow(object$sets),
     predictors = object$vars, geography = !is.null(object$reference$dist_basis),
-    converged = isTRUE(object$converged), n_draws = length(draws), component = component)
+    converged = isTRUE(object$converged), n_draws = eff$n_draws, component = component,
+    boot = if (eff$n_draws > 0L && !is.null(object$bootstrap) && identical(length(object$draws), eff$n_draws)) {
+      list(converged = sum(object$bootstrap$converged), ess_fraction = stats::median(object$bootstrap$ess) / nrow(object$sets))
+    })
   parts <- names(object$fits)
   dev <- do.call(rbind, lapply(parts, function(p) {
     f <- object$fits[[p]]
@@ -94,8 +98,8 @@ summary.ugdm_component_fit <- function(object, draws = NULL, component = "total"
       if (!length(z)) return(c(est = if (length(z0)) z0 else NA_real_, lower = NA_real_, upper = NA_real_))
       c(est = stats::median(z), lower = stats::quantile(z, a, names = FALSE), upper = stats::quantile(z, 1 - a, names = FALSE))
     })
-    out <- as.data.frame(do.call(rbind, res)); names(out) <- if (length(draws)) c(nm, paste0(nm, "_lower"), paste0(nm, "_upper")) else c(nm, "l", "u")
-    if (!length(draws)) out <- out[nm]
+    out <- as.data.frame(do.call(rbind, res)); names(out) <- if (eff$n_draws > 0L) c(nm, paste0(nm, "_lower"), paste0(nm, "_upper")) else c(nm, "l", "u")
+    if (eff$n_draws == 0L) out <- out[nm]
     out
   }
   effects <- data.frame(predictor = vars, stringsAsFactors = FALSE)
@@ -128,6 +132,7 @@ print.summary.ugdm_component_fit <- function(x, digits = 3L, ...) {
     cat("  position: change for sites ", x$contrast, " SD below / above the reference mean\n", sep = "")
   }
   if (s$n_draws > 0L) cat("  median and ", format(100 * x$level), "% interval over ", s$n_draws, " draws\n", sep = "")
+  if (!is.null(s$boot)) cat(sprintf("  draws: %d of %d converged; median effective sets %.0f%% of the sets\n", s$boot$converged, s$n_draws, 100 * s$boot$ess_fraction))
   e <- x$effects
   if (s$n_draws > 0L) {
     show <- data.frame(predictor = e$predictor, stringsAsFactors = FALSE)

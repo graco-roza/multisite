@@ -23,3 +23,17 @@ A data frame with predicted shared composition, total dissimilarity,
 \description{
 Predict the component dissimilarities
 }
+\examples{
+set.seed(1)
+n <- 40
+env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+community <- cbind(1, matrix(rpois(n * 9, 1), n))
+sets <- sample_sets(n, 3, 300)
+design <- ugdm_component_design(env, sets)
+fit <- ugdm_fit_components(design, ugdm_component_response(community, sets))
+head(ugdm_predict_components(fit, design))
+# new sets: build the design with the training reference
+new_sets <- sample_sets(n, 3, 50)
+new_design <- ugdm_component_design(env, new_sets, reference = fit)
+head(ugdm_predict_components(fit, new_design))
+}

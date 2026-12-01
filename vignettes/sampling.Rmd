@@ -1,0 +1,147 @@
+---
+title: "Choosing how site sets are sampled"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Choosing how site sets are sampled}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(zetaGDUM)
+```
+
+A multi-site model describes the dissimilarity of *sets* of `k` sites. The number
+of possible sets grows very quickly with `k` (80 sites already give about 3 000
+pairs and 24 million sets of five), so the model is fitted to a sample of sets.
+Plain random sampling, `sample_sets()`, is a sound default. The other samplers
+exist for specific problems; each one below says which problem, what it keeps
+unchanged, and what it does **not** do. This vignette covers sampling for a
+single order. Samplers that share sets across orders
+(`sample_sets_coupled()`, `sample_sets_conditioned()`, `sample_sets_matched()`)
+serve cross-order variance and covariance estimation and are documented in their
+help pages.
+
+| Sampler | Ecological problem it addresses | Target distribution |
+|---|---|---|
+| `sample_sets()` | none: every set of `k` sites is equally likely | uniform |
+| `sample_sets_species()` | at higher orders most random sets share no species at all, so many rows carry no information about what the sites have in common | uniform, restored by `sampling_weights` |
+| `sample_sets_balanced(design = "site")` | some sites are drawn more often than others by chance | uniform |
+| `sample_sets_balanced(design = "environment")` | the same, but kept even *within* environmental strata, so no part of a gradient is over- or under-used by chance | uniform |
+| `sample_sets_weighted()` | sets for a Bayesian-bootstrap draw of the sites, without the weight collapsing onto a few sets | product of the site weights |
+
+All of them except the last keep the uniform law, so they change the *variance*
+of the estimates and the cost of getting them, not what is being estimated.
+
+## A sparse community
+
+Random sets of many sites rarely share a species when species are patchy. The
+simulated community below has species occupying 3--25% of 80 sites.
+
+```{r data}
+set.seed(1)
+n <- 80; S <- 120
+occupancy <- runif(S, .03, .25)
+comm <- sapply(occupancy, function(p) rbinom(n, 1, p) * rpois(n, 4))
+comm[rowSums(comm) == 0, sample(S, 1)] <- 1          # relative abundance needs non-empty sites
+env <- data.frame(gradient = rnorm(n), other = rnorm(n))
+dim(comm)
+```
+
+## Species-sharing sets: `sample_sets_species()`
+
+A set whose sites share no species has total dissimilarity exactly 1, whatever the
+predictors do. Such sets say little about turnover along gradients. The mixture
+sampler draws a share `alpha` of its sets conditional on sharing at least one
+species, and returns `sampling_weights` that undo the oversampling.
+
+```{r species}
+zero_share <- function(idx) mean(ugdm_component_response(comm, idx)[, "total"] > 1 - 1e-9)
+res <- do.call(rbind, lapply(c(2, 5, 10), function(k) {
+  random <- sample_sets(n, k, 3000, seed = 1)
+  mixed  <- sample_sets_species(comm, k, 3000, alpha = .5, seed = 1)
+  data.frame(order = k,
+             random = zero_share(random),
+             mixture = zero_share(mixed$idx),
+             mixture_reweighted = weighted.mean(
+               ugdm_component_response(comm, mixed$idx)[, "total"] > 1 - 1e-9, mixed$sampling_weights))
+}))
+round(res, 3)
+```
+
+With `alpha = .5` half of the draws are conditioned to share a species, so the
+mixture has about half as many zero-sharing sets as random sampling, and the
+reweighted estimate returns to the random value: the target is unchanged. When you fit with this sampler, pass
+the weights:
+
+```{r species-fit}
+mixed  <- sample_sets_species(comm, 5, 1500, alpha = .5, seed = 2)
+y      <- ugdm_component_response(comm, mixed$idx)
+design <- ugdm_component_design(env, mixed$idx)
+fit    <- ugdm_fit_components(design, y, sampling_weights = mixed$sampling_weights)
+fit
+```
+
+Use it when random sets at your order are mostly zero-sharing. It does not select
+sets by environment.
+
+## Balanced sets: `sample_sets_balanced()`
+
+With random sampling some sites appear more often than others purely by chance. The
+balanced designs equalise that. `design = "site"` equalises how often each site is
+used. `design = "environment"` does it within strata that you supply, one label per
+site, for example bins of a predictor. Each set still has the uniform law, so the
+sample is unbiased for the same target; only the chance imbalance is reduced.
+
+```{r balanced}
+k <- 5; M <- 2000
+strata <- cut(env$gradient, quantile(env$gradient, 0:4 / 4), include.lowest = TRUE, labels = FALSE)
+random <- sample_sets(n, k, M, seed = 1)
+by_site <- sample_sets_balanced(n, k, M, "site", seed = 1)
+by_env <- sample_sets_balanced(n, k, M, "environment", strata = strata, seed = 1)
+
+usage <- function(idx) tabulate(idx, n)
+data.frame(sampler = c("random", "balanced: site", "balanced: environment"),
+           times_a_site_is_used_sd = round(c(sd(usage(random)), sd(usage(by_site)), sd(usage(by_env))), 1))
+
+spread <- function(idx) mean(apply(matrix(env$gradient[idx], nrow(idx)), 1, function(v) diff(range(v))))
+round(c(random = spread(random), environmental = spread(by_env)), 3)
+```
+
+The balanced samplers use the sites more evenly. The last line shows what they
+do **not** do: the average span of the gradient inside a set is the same as with
+random sets, because the target is still uniform. They do not oversample large
+contrasts or focus on one predictor. Choose strata from the gradient whose
+coverage you want to guarantee (the strata above come from `gradient`), and use
+them when a gradient has sparse regions that a random sample might visit unevenly.
+To choose between samplers for a contrast you care about, compare their precision
+with `ugdm_contrast_budget()` or `ugdm_sampling_pilot()`.
+
+## Weighted sets for the Bayesian bootstrap: `sample_sets_weighted()`
+
+The bootstrap in `ugdm_fit_components(bootstrap = B)` gives each site a weight and a
+set the product of its sites' weights. With sets sampled uniformly, that product
+concentrates on a few sets as the order grows, and the effective number of sets
+falls:
+
+```{r weighted}
+w <- site_weights(n, 1, seed = 1)[, 1]
+ess <- function(x) sum(x)^2 / sum(x^2)
+sapply(c(2, 5, 10), function(k) round(ess(set_weights(w, sample_sets(n, k, 3000, seed = 1)))))
+```
+
+`sample_sets_weighted(w, k, M)` draws the sets *from* the distribution that those
+weights define, so every set has the same weight and the effective number of sets
+is `M`. Use it, with one design per draw, when the effective number of sets of the
+built-in bootstrap becomes too small at the order you need (the header of
+`summary()` reports it).
+
+## Which one
+
+* Start with `sample_sets()`. Check the share of zero-sharing sets at your order.
+* If it is large, use `sample_sets_species()` and pass its `sampling_weights`.
+* If a gradient has sparse regions, or you want sites used evenly, use
+  `sample_sets_balanced()`, with `"environment"` and strata from that gradient.
+* If the effective number of sets of the bootstrap is small, use
+  `sample_sets_weighted()` per draw.

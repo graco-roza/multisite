@@ -19,7 +19,7 @@
 \arguments{
 \item{object}{A `ugdm_component_fit` from [ugdm_fit_components()].}
 
-\item{draws}{Optional list of refits of the same design.}
+\item{draws}{Refits of the same design; `NULL` uses `object$draws` when present, `FALSE` ignores them.}
 
 \item{component}{Fitted part to summarise; see [ugdm_component_effects()].}
 
@@ -52,9 +52,10 @@ reference mean). Effects are on the link scale; see
 [ugdm_component_effects()].
 }
 \details{
-With `draws` (refits made with `sampling_weights`, for example Bayesian
-bootstrap draws) the effect table also reports the median and the lower and
-upper limits over the draws.
+When the fit has Bayesian-bootstrap draws (`ugdm_fit_components(...,
+bootstrap = B)`, or `draws` supplied) the effect table also reports the
+median and the lower and upper limits over the draws, and the header reports
+the effective number of sets and convergence of the draws.
 }
 \examples{
 set.seed(1)

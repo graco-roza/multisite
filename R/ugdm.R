@@ -457,5 +457,8 @@ site_weights <- function(n, ndraw, seed = NULL) {
 #' @return Numeric vector with one weight per set.
 #' @export
 set_weights <- function(wsite, idx) {
-  apply(matrix(wsite[idx], nrow(idx)), 1, prod)
+  idx <- as.matrix(idx)
+  out <- wsite[idx[, 1L]]
+  for (j in seq_len(ncol(idx))[-1L]) out <- out * wsite[idx[, j]]
+  out
 }

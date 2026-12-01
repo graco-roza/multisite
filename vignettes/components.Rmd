@@ -1,0 +1,131 @@
+---
+title: "Component MS-GDUM: from data to spread and position effects"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Component MS-GDUM: from data to spread and position effects}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 8, fig.height = 3.8, dpi = 100)
+library(zetaGDUM)
+```
+
+This vignette follows one analysis from a community table to the figure that
+shows what each predictor does. The model describes the dissimilarity of *sets*
+of sites (zeta order `k`) and splits it into an occupancy-associated part and a
+heterogeneity part. For every predictor it separates
+
+* **spread**, the difference between the sites of a set along the gradient. It
+  can only increase dissimilarity and is drawn exactly like a GDM
+  partial-ecological-distance (I-spline) curve, and
+* **position**, where the set sits along the gradient. It has no sign
+  constraint and is drawn as a forest plot.
+
+## Data
+
+```{r data}
+sim <- simulate_metacommunity(n_sites = 60, n_species = 60, seed = 1)
+comm <- sim$comm      # sites x species
+env  <- sim$env       # one row per site
+xy   <- sim$coords    # site coordinates
+dim(comm)
+```
+
+## Sets, response and design
+
+Random sets of `k` sites give the observations. The response is the total
+relative-abundance dissimilarity of each set and its two components. Relative
+abundance needs non-empty sites.
+
+```{r design}
+sets <- sample_sets(60, k = 3, M = 1000, seed = 1)
+y <- ugdm_component_response(comm, sets)
+head(y, 3)
+
+design <- ugdm_component_design(env, sets, coordinates = xy)
+```
+
+`model = "spread_only"` gives the GDM-like comparator without position terms.
+
+## Fit, with uncertainty from the sites
+
+`ugdm_fit_components()` fits the model. With `bootstrap = B` it also refits it
+under Bayesian-bootstrap weights. Each *site* receives a Dirichlet weight, and a
+set receives the product of the weights of its sites, so uncertainty reflects
+the sampling units and not the many overlapping sets.
+
+```{r fit}
+fit <- ugdm_fit_components(design, y, bootstrap = 30, seed = 1)
+fit
+```
+
+```{r summary}
+summary(fit)
+```
+
+The summary gives the deviance explained by each fitted part, then one row per
+predictor: the spread effect (the maximum of its curve) and the position effects
+for sites one standard deviation below and above the reference mean, as medians
+with intervals over the draws. The header reports how many draws converged and
+the effective number of sets under the weights.
+
+## The plot
+
+By default the two panels are drawn side by side. Because the fit has bootstrap
+draws, the curves and points are medians over the draws and the forest plot adds
+66% and 95% intervals. A fit made without `bootstrap` is drawn from the full data
+with no intervals.
+
+```{r plot}
+plot(fit)
+```
+
+Either panel can be drawn alone, and predictors can be selected:
+
+```{r single, fig.width = 4.2}
+ugdm_plot_components(fit, which = "spread")
+ugdm_plot_components(fit, which = "position", predictors = "env1")
+```
+
+`distance = TRUE` adds the geographic-distance curve as a third panel, and
+`labels` renames the predictors. The data behind the plot are returned and can be
+redrawn with any graphics package:
+
+```{r data-out}
+eff <- ugdm_component_effects(fit)
+head(eff$spread[eff$spread$draw == 0, ], 3)
+head(eff$position[eff$position$draw == 0, ], 3)
+```
+
+## Importance and prediction
+
+`ugdm_component_importance()` attributes the explained deviance to the
+predictors (Shapley) and, within a predictor, to spread and position (Owen).
+
+```{r importance}
+imp <- ugdm_component_importance(fit, design, y, evaluation = design,
+                                 evaluation_response = y, seed = 1)
+imp$hierarchy
+```
+
+New sets are predicted from a design built with the training reference:
+
+```{r predict}
+new_sets <- sample_sets(60, k = 3, M = 5, seed = 2)
+new_design <- ugdm_component_design(env, new_sets, coordinates = xy, reference = fit)
+ugdm_predict_components(fit, new_design)
+```
+
+## Reading the effects
+
+* Effects are on the link (logit) scale. The spread maximum is the largest value
+  of the curve and is never negative for the total dissimilarity.
+* Position effects compare identical sites located above or below the reference
+  mean with identical sites at the mean; a position effect of zero means
+  location along the gradient does not matter by itself.
+* The heterogeneity share is a separate fitted part. Its curves can go in either
+  direction (`component = "share"`).
+* Uncertainty comes from the Bayesian bootstrap over sites; imputation of
+  missing predictors, if any, is outside the model.

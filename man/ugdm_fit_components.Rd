@@ -10,7 +10,11 @@ ugdm_fit_components(
   architecture = c("coherent", "independent"),
   ridge = 0.001,
   monotone_total = TRUE,
-  sampling_weights = NULL
+  sampling_weights = NULL,
+  bootstrap = 0L,
+  wsite = NULL,
+  seed = NULL,
+  cores = 1L
 )
 }
 \arguments{
@@ -25,9 +29,31 @@ ugdm_fit_components(
 \item{monotone_total}{Constrain the total model's directional coefficients.}
 
 \item{sampling_weights}{Optional uniform-target importance weights.}
+
+\item{bootstrap}{Number of Bayesian-bootstrap draws (default 0, none). Each
+draw gives every site a Dirichlet(1, ..., 1) weight with mean one, gives a
+set the product of the weights of its sites ([site_weights()],
+[set_weights()]) and refits the model, so uncertainty comes from the
+sites, which are the sampling units, and not from the many overlapping
+sets. The draws are kept in `fit$draws` and used automatically by
+[summary()], [ugdm_component_effects()] and [ugdm_plot_components()].
+Combined with `sampling_weights` by multiplication.}
+
+\item{wsite}{Optional `n x bootstrap` matrix of site weights to use instead
+of new draws, for example the same [site_weights()] matrix at every order
+so that draws are paired across orders.}
+
+\item{seed}{Optional random seed for the draws.}
+
+\item{cores}{Number of cores for the draws (forked processes, not on
+Windows).}
 }
 \value{
 A fit for [ugdm_predict_components()] and [ugdm_component_importance()].
+  With `bootstrap > 0` it also holds `draws` (a list of refits that share the
+  design of the fit) and `bootstrap`, a list with the site weights, the
+  effective number of sets of each draw (`ess`) and whether each draw
+  `converged`.
 }
 \description{
 The coherent model fits total dissimilarity and its heterogeneity share.
@@ -38,4 +64,19 @@ The independent architecture fits all three marginals separately.
 Spread monotonicity is optional for total and unrestricted for the
 components or conditional share. The same ridge penalty applies to the
 spread-only and additive models, so they are comparable.
+}
+\examples{
+set.seed(1)
+n <- 40
+env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+community <- cbind(1, matrix(rpois(n * 9, 1), n))
+sets <- sample_sets(n, 3, 300)
+design <- ugdm_component_design(env, sets)
+y <- ugdm_component_response(community, sets)
+fit <- ugdm_fit_components(design, y)
+fit
+summary(fit)
+# Bayesian bootstrap over sites: weights go to the sites, a set gets the product
+boot <- ugdm_fit_components(design, y, bootstrap = 20, seed = 1)
+summary(boot)
 }

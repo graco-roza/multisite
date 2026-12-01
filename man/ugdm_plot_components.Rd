@@ -30,9 +30,10 @@ ugdm_plot_components(
 `"spread"` or `"position"` for one of them. A model without position terms
 (`"spread_only"`) always draws the spread panel only.}
 
-\item{draws}{Optional list of fits of the same design, for example Bayesian
-bootstrap refits made with `sampling_weights`. When supplied, effects are
-returned for each draw as well as for `fit`.}
+\item{draws}{Refits of the same design, normally the Bayesian-bootstrap draws
+kept by `ugdm_fit_components(..., bootstrap = B)`. `NULL` (default) uses
+`fit$draws` when the fit has them; `FALSE` ignores them; a list of fits
+supplies your own. Effects are returned for each draw as well as for `fit`.}
 
 \item{component}{Which fitted part to extract. For the default coherent
 architecture these are `"total"` (default) and `"share"`, the heterogeneity
@@ -74,10 +75,10 @@ Draws the two effect types of [ugdm_component_effects()] side by side:
 Either panel can be drawn alone.
 }
 \details{
-With `draws` (for example Bayesian-bootstrap refits made with
-`sampling_weights`), curves and points show the median over the draws and the
-forest plot adds the intervals in `width`. Without `draws` the full-data fit
-is shown with no intervals. The plot is in base graphics; the data used are
+When the fit has Bayesian-bootstrap draws (`ugdm_fit_components(...,
+bootstrap = B)`, or `draws` supplied), curves and points show the median over
+the draws and the forest plot adds the intervals in `width`. Without draws the
+full-data fit is shown with no intervals. The plot is in base graphics; the data used are
 returned invisibly so that other graphics packages can redraw them.
 }
 \examples{

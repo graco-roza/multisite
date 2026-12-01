@@ -18,9 +18,10 @@ ugdm_component_effects(
 \item{fit}{A fitted `ugdm_component_fit` with model `"additive"` or
 `"spread_only"` (`"spread_only"` has no position terms).}
 
-\item{draws}{Optional list of fits of the same design, for example Bayesian
-bootstrap refits made with `sampling_weights`. When supplied, effects are
-returned for each draw as well as for `fit`.}
+\item{draws}{Refits of the same design, normally the Bayesian-bootstrap draws
+kept by `ugdm_fit_components(..., bootstrap = B)`. `NULL` (default) uses
+`fit$draws` when the fit has them; `FALSE` ignores them; a list of fits
+supplies your own. Effects are returned for each draw as well as for `fit`.}
 
 \item{component}{Which fitted part to extract. For the default coherent
 architecture these are `"total"` (default) and `"share"`, the heterogeneity

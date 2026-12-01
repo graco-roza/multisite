@@ -36,3 +36,15 @@ I-splines can already produce different effects for the same raw spread
 at different positions; position terms are an addition to, not a
 replacement of, the spread curves.
 }
+\examples{
+set.seed(1)
+n <- 40
+env <- data.frame(phosphorus = rnorm(n), water = rnorm(n))
+community <- cbind(1, matrix(rpois(n * 9, 1), n))
+sets <- sample_sets(n, 3, 300)
+design <- ugdm_component_design(env, sets)               # additive: spread + position
+spread_only <- ugdm_component_design(env, sets, "spread_only")  # GDM-like comparator
+# add geographic distance with coordinates (and lonlat = TRUE for degrees)
+xy <- cbind(runif(n), runif(n))
+with_distance <- ugdm_component_design(env, sets, coordinates = xy)
+}
