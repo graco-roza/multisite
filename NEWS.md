@@ -1,5 +1,6 @@
 # zetaGDUM 0.2.0
 
+* `st_partition()` splits the in-sample R2 of the joint model among predictors and space within the spatial, temporal and mixed comparison classes (Shapley values).
 * New spatiotemporal models for monitoring data given as three tables (community, predictors, space): `st_combinations()`, `st_model()`, `st_tune_lambda()`,
   `st_bootstrap()`, `st_effects()` and `st_plot()`.
 * `st_combinations(response = )` accepts the multi-site GDUM responses: `"total"`, `"turnover"`, `"nestedness"` (presence/absence) and `"relative"`, `"bray_curtis"`, `"balanced"`, `"gradient"` (abundance).

@@ -2,7 +2,7 @@ url: https://graco-roza.github.io/zetaGDUM
 reference:
   - title: Spatiotemporal models
     desc: What drives differences in community composition across space and through time
-    contents: [st_combinations, st_model, st_tune_lambda, st_bootstrap, st_effects, st_plot, st_example]
+    contents: [st_combinations, st_model, st_tune_lambda, st_bootstrap, st_effects, st_plot, st_partition, st_example]
   - title: Homogenisation and differentiation through time
     desc: Compare the same sites at two dates and explain the change
     contents: [st_transitions, st_decompose, st_change_model, st_response, st_contributions, st_null, plot.st_decomposition, plot.st_response, plot.st_contributions, plot.st_change_model]

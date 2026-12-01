@@ -39,7 +39,8 @@ st_null(
 }
 \value{
 An object of class \code{st_null} with \code{observed} (one row), \code{draws} (one row per draw) and \code{envelope} (null mean, 2.5\% and 97.5\% quantiles and the observed value for every quantity).
-The quantities are \code{H}, \code{F}, \code{N}, \code{A}, \code{K}, \code{C} (overall), the slopes of \code{N}, \code{A} and \code{C} on the time lag across pairs of dates, and, with a formula, \code{D2_env}, \code{G_env} and \code{prop_cancel}.
+The quantities are \code{H}, \code{F}, \code{N}, \code{A}, \code{K}, \code{C} (overall), the slopes of \code{N}, \code{A} and \code{C} on the time lag across pairs of dates, \verb{N[<name>]}, \verb{A[<name>]} and \verb{C[<name>]} for each metacommunity when there are 2 to 12,
+and, with a formula, \code{D2_env}, \code{G_env}, \code{prop_cancel} and \code{G_env_share_of_A}.
 }
 \description{
 Puts the observed homogenisation and differentiation next to what two null models give, so that the net change, the gross change and the cancellation can be read against a reference. Both nulls redraw the
