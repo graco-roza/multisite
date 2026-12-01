@@ -1,0 +1,4 @@
+level,n,cor,mean_abs_diff,mean_diff
+taxon_id,411,0.892,0.029,0.029
+genus,411,0.925,0.02,0.02
+family,411,0.962,0.009,0.003
