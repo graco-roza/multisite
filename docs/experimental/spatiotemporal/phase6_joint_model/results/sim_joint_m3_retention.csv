@@ -1,5 +1,0 @@
-scenario,min_overall_share,min_class_gain,retained
-"joint",0.39,-0.00269774863687132,FALSE
-"null",0.08,-0.00884692097682579,FALSE
-"spatial",0.11,-0.00737663791422345,FALSE
-"temporal",0.36,-0.00291781704077857,FALSE

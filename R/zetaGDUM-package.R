@@ -4,11 +4,14 @@
 #' presence-absence, abundance and dominance data, (ii) locate the breakpoint of
 #' the zeta retention rate, (iii) partition set-wise similarity into turnover and
 #' nestedness components, and (iv) fit a multi-site extension of generalised
-#' dissimilarity uniqueness models (GDUM) with paired bootstrap importance.
+#' dissimilarity uniqueness models (GDUM) with paired bootstrap importance, and
+#' (v) fit the spatiotemporal joint model (`st_combinations()`, `st_model()`,
+#' `st_cv()`, `st_bootstrap()`, `st_effects()`, `st_plot()`).
 #'
 #' @useDynLib zetaGDUM, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
-#' @importFrom stats rnorm rpois runif rgamma sd var cov cor median quantile plogis qlogis rlnorm
-#' @importFrom utils combn
+#' @importFrom stats rnorm rpois runif rgamma rexp sd var cov cor median quantile plogis qlogis rlnorm ave aggregate kmeans terms setNames as.dist dist predict optim
+#' @importFrom utils combn head
+#' @importFrom graphics par layout plot lines points segments axis abline mtext legend text
 #' @importFrom parallel mclapply
 "_PACKAGE"

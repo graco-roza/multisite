@@ -1,5 +1,0 @@
-component,share_depth_first,n
-gain_dif,0.8,10
-gain_hom,0.5,10
-loss_dif,0.6,10
-loss_hom,0.8,10

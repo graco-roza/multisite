@@ -1,4 +1,0 @@
-class,n,insample_median,heldout_median,frac_heldout_positive,heldout_q25,heldout_q75
-mixed,59,0.1065,0.06152,0.8305,0.01721,0.144
-spatial,59,0.1144,0.06252,0.8136,0.0265,0.1763
-temporal,59,0.08065,0.004729,0.5593,-0.04536,0.04559

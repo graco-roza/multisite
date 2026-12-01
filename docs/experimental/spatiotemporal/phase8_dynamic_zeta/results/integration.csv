@@ -1,6 +1,0 @@
-check,passed
-"dynamic additivity and predictions",TRUE
-"weighted nonnegative projection",TRUE
-"relative local equality",TRUE
-"static simplex numerical support",TRUE
-"conditional continuation",TRUE

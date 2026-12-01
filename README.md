@@ -1,86 +1,110 @@
 # zetaGDUM
 
-Zeta diversity with relative abundance, exact species contributions to shared composition and
-total dissimilarity, the retention-rate breakpoint, a shared-species partition for sets of sites,
-and a multi-site extension of generalised
-dissimilarity uniqueness models (GDUM) with paired-bootstrap importance and Shapley decomposition of deviance explained.
+**What drives differences in community composition across space and through time?**
 
-For sets of more than two sites, the partition uses species shared by every site; it does not
-capture all replacement among subsets. The simulator includes environmental niches, optional
-geographic range windows and site-level thinning, but no dispersal dynamics or competition.
+zetaGDUM fits spatiotemporal dissimilarity models to monitoring data. You give it three tables you already have (the community, the environmental predictors, and the
+location of the sites) and it tells you which predictors explain compositional differences between sites and between years, how strongly, and with what uncertainty.
+It builds on zeta diversity (the composition shared by any number of communities), so the same questions can be asked of two communities or of many at once.
 
 ```r
 # install.packages("remotes"); remotes::install_github("graco-roza/zetaGDUM")
 library(zetaGDUM)
+```
 
+## Quick start
+
+```r
+data(st_example)          # 40 lakes x 12 years x 90 species (simulated)
+lapply(st_example, dim)   # community, predictors, space
+
+cb  <- st_combinations(st_example$community, st_example$predictors, space = st_example$space,
+                       time = "year", q = 2)          # 1. draw combinations of communities
+lam <- st_tune_lambda(~ ., cb)                        # 2. (optional) choose a penalty for this dataset
+m   <- st_model(~ ., cb, lambda = lam)                # 3. fit
+m                                                     #    R2 by comparison type
+
+boot <- st_bootstrap(m, 100)                          # 4. uncertainty (Bayesian bootstrap over sites)
+st_plot(m, boot = boot)                               # 5. effects: spread, position and space
+```
+
+### The three tables
+
+| Table | One row per | Columns |
+|---|---|---|
+| `community` | site and date | `site`, `time`, then one column per species (presence/absence or abundances; values above 0 count as present) |
+| `predictors` | site and date | `site`, `time`, then one column per environmental variable |
+| `space` | site | longitude and latitude (`lon`, `lat`), projected coordinates, a distance matrix, or spatial eigenvectors (dbMEM, AEM, ...). Say which with `space.type`; the default is `"lonlat"` |
+
+Predictors and community rows are matched by site and date, so they do not have to be in the same order. If your time column is not called `time`, use `time = "year"`.
+
+### How to read the results
+
+For any combination of communities the model asks how different they are, and what explains it.
+
+* **Spread** is how far apart the communities are along a gradient. A steep curve means that sites or years that differ in that variable also differ in composition.
+* **Position** is where the communities sit along the gradient, regardless of how far apart they are. It captures, for example, that communities in the warm end of the range
+  differ from those in the cold end in a way that is not just distance.
+* **Space and time** are the baseline: communities further apart in space or in time differ more even without an environmental effect, through dispersal limitation and drift.
+  Predictor effects are what remains **after** this baseline, so they are conservative for variables that are themselves spatially or temporally structured.
+* **R2** is reported separately for pairs of communities from different sites at the same date (*spatial*), the same site at different dates (*temporal*), and different sites at different dates (*mixed*).
+
+### Choosing what to explain
+
+By default the model explains how different communities are in composition (`response = "total"`, Sorensen-type). The same responses as in the multi-site GDUM are available, including abundance:
+
+```r
+st_combinations(comm, pred, space, response = "turnover")      # replacement only
+st_combinations(comm, pred, space, response = "relative")      # relative abundance (effort drops out)
+st_combinations(comm, pred, space, response = "bray_curtis")   # raw counts: needs comparable sampling effort
+```
+
+`"total"`, `"turnover"` and `"nestedness"` use presence/absence; `"relative"`, `"bray_curtis"`, `"balanced"` and `"gradient"` use abundances.
+
+### Choosing what goes in the model
+
+```r
+st_model(~ ., cb)                                          # all predictors, position and spread
+st_model(~ temperature + spread(nutrients), cb)            # nutrients: spread only
+st_model(~ . + space(dbmem, k = 5), cb)                    # use your own spatial eigenvectors instead of distance
+st_cv_blocks(m); st_cv_years(m); st_cv_predictor(m)        # validation, when you want it
+```
+
+Spatial eigenvectors (dbMEM, AEM, Moran maps) are computed by you with the package of your choice and passed in as a table; zetaGDUM treats them as spatial
+structure, never as coordinates or predictors. The vignette shows how.
+
+## Zeta diversity and multi-site dissimilarity models
+
+The package also computes zeta diversity for presence-absence and abundance data at any order, with exact species weights, the retention-rate breakpoint, turnover and
+nestedness components for sets of sites, and multi-site generalised dissimilarity uniqueness models (GDUM) with paired Bayesian-bootstrap importance.
+
+```r
 sim <- simulate_metacommunity(100, 100, seed = 1)
-
-# 1. zeta curve, retention rate and breakpoint (presence, abundance, dominance)
-cur <- zeta_curve(sim$comm); zeta_break(cur)
-zeta_curve(sim$comm, type = "abundance")
-zeta_curve(sim$comm, type = "dominance", p = 0.8)
-
-# 2. species weights at order k (who is represented)
-zeta_weights(sim$comm, k = 5)
-zeta_weights(sim$comm, k = 5, abundance = TRUE)
-
-# 3. components for sets of sites
-idx <- sample_sets(100, 4, M = 2000, seed = 1)
-head(zeta_sets(sim$comm, idx))
-head(pair_partition(sim$comm))          # Baselga and Podani-Legendre partitions for pairs
-
-# Species contributions sum exactly to total set dissimilarity.
-inc <- species_contributions(sim$comm, idx, "presence")
-rel <- species_contributions(sim$comm, idx, "relative")
-head(inc$response)
-head(rel$response)
-
-# Raw-count and relative-abundance responses address different questions.
-head(ugdm_response(sim$comm, idx, "bray_curtis")$y)
-head(ugdm_response(sim$comm, idx, "relative")$y)
-
-# 4. multi-site GDUM across orders, paired bootstrap, Shapley groups
+cur <- zeta_curve(sim$comm); zeta_break(cur)               # zeta curve, retention rate and breakpoint
+zeta_weights(sim$comm, k = 5)                              # which species an order represents
 res <- zeta_orders(sim$comm, sim$env, sim$coords, M = 5000, ndraw = 50,
                    groups = list(env1 = "env1", env2 = "env2", distance = "distance"))
 compare_orders(res, "importance")
-compare_orders(res, "shapley")
 ```
 
-Main functions
+## Main functions
 
 | Function | Purpose |
 |---|---|
-| `zeta_curve()`, `zeta_break()` | exact zeta curve, retention rate, 97% breakpoint |
-| `zeta_weights()` | exact share of each species at order `k` (presence or abundance) |
-| `species_contributions()` | exact species contributions to total incidence, relative-abundance or raw-count dissimilarity |
-| `dominance_matrix()` | locally dominant species (cumulative abundance share `p`) |
-| `sample_sets()`, `zeta_sets()` | sets of sites and their turnover, total, nestedness (and abundance) components |
-| `pair_partition()` | Baselga and Podani-Legendre partitions for pairs |
-| `ugdm_design()`, `ugdm_fit()` | multi-site GDUM (spread = directional, position = non-directional, optional distance) |
-| `ugdm_importance()`, `ugdm_shapley()` | variance-partition importance and Shapley contributions to D2 |
-| `site_weights()`, `zeta_orders()`, `compare_orders()` | paired Bayesian bootstrap across orders |
-| `simulate_metacommunity()` | niche-based simulation of a metacommunity |
+| `st_combinations()` | draw combinations of communities from your three tables |
+| `st_model()`, `st_tune_lambda()` | fit the spatiotemporal model; choose its penalty for a dataset |
+| `st_bootstrap()`, `st_effects()`, `st_plot()` | uncertainty and the spread, position and space effects |
+| `st_cv()`, `st_cv_blocks()`, `st_cv_years()`, `st_cv_predictor()`, `st_split_*()` | cross-validation by site blocks, years, or leaving a predictor out |
+| `zeta_curve()`, `zeta_break()`, `zeta_weights()` | zeta curve, retention rate and breakpoint, species weights |
+| `zeta_sets()`, `pair_partition()`, `species_contributions()` | components of dissimilarity for sets of sites |
+| `ugdm_design()`, `ugdm_fit()`, `ugdm_importance()`, `ugdm_shapley()` | multi-site GDUM and its importance |
+| `zeta_orders()`, `compare_orders()` | the multi-site GDUM across orders with paired bootstrap |
+| `simulate_metacommunity()`, `st_example` | simulation and an example dataset |
 
-Relative-abundance zeta requires non-empty sites. Raw-count abundance responses also depend on
-total abundance and therefore require comparable sampling effort across sites. The GDUM fits
-nonlinear set responses; similarity weights do not partition its fitted coefficients.
+## Things to keep in mind
 
-### Species-informed site-set sampling
+* Raw-count abundance responses (`"bray_curtis"`, `"balanced"`, `"gradient"`) depend on total abundance, so they need comparable sampling effort among communities; `"relative"` does not.
+* Predictor effects are net of the space and time baseline; a variable that changes steadily with time will partly be absorbed by the time term.
+* A penalty (`lambda`) is not applied by default. When there are many or highly correlated predictors, or few sites, tune one with `st_tune_lambda()`.
+* For sets of more than two communities the shared-composition partition uses species shared by every community; it does not capture all replacement among subsets.
 
-Set `sampling = "species"` in `zeta_orders()` or `ugdm_validate()` to draw
-more sets with shared species. The default mixture uses the targeted branch
-half the time. Sampling weights correct the fit and summaries back to the
-conventional target, including zero-sharing sets. The default
-`sampling = "conventional"` retains conventional sampling. For unit working
-weights on incidence or relative-abundance dissimilarity, set
-`working_weights = "constant"`.
-
-```r
-fit <- zeta_orders(sim$comm, sim$env, orders = c(2, 4, 8), M = 2000,
-                   sampling = "species", alpha = 0.5, working_weights = "constant")
-fit$point_diagnostics
-expected_species_contributions(sim$comm, k = 4, type = "relative")
-```
-
-See the [methods specification](docs/METHODS_SPEC.md) and
-[validation report](docs/VALIDATION_REPORT.md).
+Background on the multi-site models and their validation is in `dev/validation/`.

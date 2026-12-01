@@ -1,3 +1,0 @@
-# Preserve the exact publisher bytes, including CRLF and empty final fields.
-*.tsv -text
-Metadata.txt -text

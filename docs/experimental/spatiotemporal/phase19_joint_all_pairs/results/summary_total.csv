@@ -1,6 +1,0 @@
-statistic,median,q25,q75,mean,n
-between_class_share,0.284,0.1827,0.3829,0.3147,65
-within_class_share,0.716,0.6171,0.8173,0.6853,65
-explained_nuis,0.4357,0.2773,0.53,0.4342,65
-explained_full,0.5049,0.3482,0.6559,0.5213,65
-explained_env,0.06004,0.03823,0.09451,0.0871,65

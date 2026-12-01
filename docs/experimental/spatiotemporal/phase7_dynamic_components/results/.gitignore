@@ -1,7 +1,0 @@
-# Replicate-level tables (1-3 MB each). Regenerate with scripts 02, 03 and 05, then 06_summarise.R.
-hard_importance.csv
-lake_joint.csv
-recovery_capture.csv
-recovery_importance.csv
-dev_hard_importance.csv
-dev_importance.csv

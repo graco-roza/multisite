@@ -10,6 +10,32 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// zst_sort_rows
+IntegerMatrix zst_sort_rows(IntegerMatrix x);
+RcppExport SEXP _zetaGDUM_zst_sort_rows(SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< IntegerMatrix >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(zst_sort_rows(x));
+    return rcpp_result_gen;
+END_RCPP
+}
+// zst_configuration_cpp
+NumericMatrix zst_configuration_cpp(IntegerMatrix idx, IntegerVector site, NumericVector time, NumericMatrix xy, bool sphere);
+RcppExport SEXP _zetaGDUM_zst_configuration_cpp(SEXP idxSEXP, SEXP siteSEXP, SEXP timeSEXP, SEXP xySEXP, SEXP sphereSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< IntegerMatrix >::type idx(idxSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type site(siteSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type time(timeSEXP);
+    Rcpp::traits::input_parameter< NumericMatrix >::type xy(xySEXP);
+    Rcpp::traits::input_parameter< bool >::type sphere(sphereSEXP);
+    rcpp_result_gen = Rcpp::wrap(zst_configuration_cpp(idx, site, time, xy, sphere));
+    return rcpp_result_gen;
+END_RCPP
+}
 // shared_species_cpp
 NumericVector shared_species_cpp(IntegerMatrix PA, IntegerMatrix idx);
 RcppExport SEXP _zetaGDUM_shared_species_cpp(SEXP PASEXP, SEXP idxSEXP) {
@@ -86,6 +112,8 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_zetaGDUM_zst_sort_rows", (DL_FUNC) &_zetaGDUM_zst_sort_rows, 1},
+    {"_zetaGDUM_zst_configuration_cpp", (DL_FUNC) &_zetaGDUM_zst_configuration_cpp, 5},
     {"_zetaGDUM_shared_species_cpp", (DL_FUNC) &_zetaGDUM_shared_species_cpp, 2},
     {"_zetaGDUM_min_abundance_cpp", (DL_FUNC) &_zetaGDUM_min_abundance_cpp, 2},
     {"_zetaGDUM_meanpair_dist_cpp", (DL_FUNC) &_zetaGDUM_meanpair_dist_cpp, 2},

@@ -1,7 +1,0 @@
-# Phase VIII validation rules
-
-1. Gate model fitting on the four pairwise components individually agreeing with Phase VII and ecopart over defined cases, exact quotient and crossed identities, valid signs, and permutation checks. Preserve analytically defined limiting cases when ecopart's unsimplified divisions are undefined. If the abundance components disagree substantively, diagnose the discrepancy before modelling.
-2. Use q = 2, 3, 4, 6 for validation. Include q = 8 and 10 in mathematical tests. Use fresh seeds in the 830000+ family for screening and the 850000+ family for confirmation. Use matched chronological observations for dynamics; use all observed keys for the unchanged joint model.
-3. Distinguish positive held-out improvement from first-place ranking. Require both for evidence of recovery. Compare true predictors with inert predictors and correlated proxies. Report conditional-truth performance separately, with slopes and correlation unavailable for constant quantities.
-4. Keep both unreconciled and reconciled dynamic predictions. Count incompatible endpoints on their original scale, report overflow separately, and compare component losses. Treat reconciliation as a prediction constraint whose practical value is tested.
-5. Compare environmental predictor sets with and without geographical nuisance features on the same fold rows. Use random held-site groups and temporal blocks for primary validation, with geographic blocks as a sensitivity. Quantities are diagnostic and prediction-based.

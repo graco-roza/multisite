@@ -2,3 +2,8 @@
 ^\.Rproj\.user$
 ^vignettes/.*\.html$
 ^docs$
+^dev$
+^data-raw$
+^_pkgdown\.yml$
+^pkgdown$
+^\.github$

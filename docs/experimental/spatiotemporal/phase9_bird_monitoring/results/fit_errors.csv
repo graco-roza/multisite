@@ -1,3 +1,0 @@
-task,q,metric,validation,scheme,seed,lag,reorganisation,id,message
-"dynamic",6,"incidence","geographic","predictor",1,1,FALSE,4,"length of 'dimnames' [2] not equal to array extent"
-"dynamic",6,"relative","geographic","predictor",1,1,FALSE,8,"length of 'dimnames' [2] not equal to array extent"

@@ -1,0 +1,13 @@
+url: https://graco-roza.github.io/zetaGDUM
+reference:
+  - title: Spatiotemporal models
+    desc: What drives differences in community composition across space and through time
+    contents: [st_combinations, st_model, st_tune_lambda, st_bootstrap, st_effects, st_plot, st_example]
+  - title: Cross-validation
+    contents: [st_cv, st_split_blocks]
+  - title: Zeta diversity
+    contents: [zeta_curve, zeta_break, zeta_weights, zeta_decompose, zeta_sets, pair_partition, species_contributions, expected_species_contributions, dominance_matrix, rarity_species_pool, sample_sets, sample_sets_species, sample_sets_weighted]
+  - title: Multi-site dissimilarity models (GDUM)
+    contents: [ugdm_design, ugdm_response, ugdm_fit, ugdm_importance, ugdm_shapley, ugdm_predict, ugdm_validate, ugdm_sampling_pilot, ugdm_site_uncertainty, site_weights, set_weights, zeta_orders, compare_orders, zeta_order_precision, coords_dist]
+  - title: Simulation
+    contents: [simulate_metacommunity]

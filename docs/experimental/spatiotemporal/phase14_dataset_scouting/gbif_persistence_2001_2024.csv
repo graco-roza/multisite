@@ -1,7 +1,0 @@
-dataset,gbif_key,licence,records_span,localities_ever,median_localities_per_year,max_localities_per_year,localities_ge20_of_24_years,ge15,ge10
-"SeBMS (butterflies, Sweden)",be77e203-486c-4651-91b9-8347968b728c,CC0,2006-2025,1235,352,503,0,49,227
-Swedish Bird Survey fixed routes,91fa1a0d-a208-40aa-8a6e-f2c0beb9b253,CC0,1996-2025,716,482,585,201,361,615
-Swedish Bird Survey summer points,7059595f-0e00-4bd6-bfa9-8869dd6b6096,CC0,1975-2024,701,267,325,78,150,266
-Swedish Bird Survey winter points,78d97723-3ac0-460f-9d9e-b8e603489883,CC0,2001-2024 checked,832,290,372,77,176,303
-Finnish line transect censuses (Luomus),961d16be-525e-47b8-bc96-077df8224ae0,CC BY 4.0,1915-2026,3071,349,529,15,56,199
-Finnish Winter Bird Census,a4d53b24-d61b-4ee5-addd-8b42d54a913f,CC BY 4.0,2001-2026 checked,1988,732,796,255,446,686

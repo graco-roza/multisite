@@ -1,15 +1,16 @@
 Package: zetaGDUM
 Type: Package
-Title: Zeta Diversity with Abundance, Component Partitioning and Multi-Site Generalised Dissimilarity Uniqueness Models
-Version: 0.1.0
+Title: Zeta Diversity and Spatiotemporal Dissimilarity Models for Ecological Communities
+Version: 0.2.0
 Authors@R: person("Caio", "Graco-Roza", email = "caio.roza@helsinki.fi", role = c("aut", "cre"))
-Description: Tools to compute zeta diversity from presence-absence and abundance data, including exact species weights at any zeta order, the zeta retention rate and its breakpoint, abundance- and dominance-based zeta, the partition of shared-species similarity into turnover (Simpson-type) and nestedness-resultant components for sets of sites, and a multi-site extension of generalised dissimilarity uniqueness models (GDUM) that separates directional (spread) from non-directional (position) effects at any order, with paired Bayesian-bootstrap importance and Shapley decomposition of deviance explained.
+Description: Tools to ask what drives differences in community composition across space and through time. Fits spatiotemporal dissimilarity models to monitoring data given as three tables (communities, environmental predictors, site coordinates or spatial eigenvectors), separating how far apart two or more communities are along a gradient (spread) from where they sit on it (position), with distance decay in space and time, user-supplied spatial structure (dbMEM, AEM and similar), Bayesian-bootstrap uncertainty, tuned penalties, cross-validation by site blocks or years, and effect plots. Also computes zeta diversity from presence-absence and abundance data at any order (exact species weights, the zeta retention rate and its breakpoint, abundance- and dominance-based zeta, turnover and nestedness-resultant components for sets of sites) and the multi-site generalised dissimilarity uniqueness models (GDUM) on which the spatiotemporal models build.
 License: MIT + file LICENSE
 URL: https://github.com/graco-roza/zetaGDUM
 BugReports: https://github.com/graco-roza/zetaGDUM/issues
 Encoding: UTF-8
+LazyData: true
 Depends: R (>= 4.0.0)
-Imports: Rcpp (>= 1.0.0), nnls, splines2, stats, utils, parallel
+Imports: Rcpp (>= 1.0.0), nnls, splines2, graphics, stats, utils, parallel
 LinkingTo: Rcpp
 Suggests: testthat (>= 3.0.0), knitr, rmarkdown, gdmmTMB
 VignetteBuilder: knitr
