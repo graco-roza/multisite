@@ -1,0 +1,8 @@
+dataset,source,community_matrix_available,repeated_sites,predictors_with_values,status,note
+1 Finnish birds butterflies moths,Dryad 10.5061/dryad.905qfttsh (Ecography),no (pairwise Bray-Curtis tables only),yes (site ids and years in the pair tables),no (differences only),not estimable for the decomposition,archive could not be opened (Dryad API requires login); based on the README
+2 Finnish lake macrophytes,Dryad 10.5061/dryad.t1g1jwsxv,not yet checked,not yet checked,not yet checked,pending: needs the files to be downloaded by the user,
+3 Finnish forest vegetation,Dryad 10.5061/dryad.44j0zpcck,not yet checked,not yet checked,not yet checked,pending: needs the files to be downloaded by the user,
+4 Estuarine fish,Dryad 10.5061/dryad.t4b8gthxc,not yet checked,not yet checked,not yet checked,pending: needs the files to be downloaded by the user,
+5 Marine fish,Dryad 10.5061/dryad.x69p8czsj,not yet checked,not yet checked,not yet checked,pending: needs the files to be downloaded by the user,
+6 European river invertebrates,figshare 10.6084/m9.figshare.29820404 plus TREAM,no in figshare; yes in TREAM for 34 of 48 basins,yes,yes (land cover and temperature slope; EQR derived from the community),estimable for 34 basins (14 basins lack community data),see dataset6_european_rivers
+7 TREAM,KNB 10.5063/F1NG4P4R,yes,yes,yes,estimable,overlaps Dataset 6 on 331 sites (independent subset reported)
