@@ -24,7 +24,7 @@ plot.st_decomposition <- function(x, level = c("contrasts", "combinations"), par
   if (!is.null(metacommunity)) { if (!all(metacommunity %in% d$metacommunity)) stop("Unknown metacommunity."); d <- d[d$metacommunity %in% metacommunity, ]; cb <- cb[cb$metacommunity %in% metacommunity, ] }
   tt <- switch(time, initial = d$initial, final = d$final, middle = (d$initial + d$final) / 2); d$time <- tt
   if (length(unique(d$metacommunity)) > 1L) { cols <- c("LH", "LD", "GH", "GD", "D0", "D1"); d <- stats::aggregate(d[cols], list(time = d$time), mean); d$H <- -(d$LH + d$GH); d$F <- d$LD + d$GD; d$N <- d$F - d$H; tt <- d$time }
-  ylim <- range(c(-d$H, d$F, d$N, 0, if (!is.null(reference)) reference$value)); ylim <- ylim + c(-.08, .08) * diff(ylim)
+  ylim <- range(c(-d$H, d$F, d$N, 0, if (!is.null(reference)) reference$value)); ylim <- ylim + c(-.08, .26) * diff(ylim)
   op <- graphics::par(mar = c(4, 4.6, 2, 1), mgp = c(2.4, .7, 0), las = 1); on.exit(graphics::par(op))
   ord <- order(tt); xr <- range(tt); pad <- if (diff(xr) > 0) .04 * diff(xr) else 1
   plot(NA, xlim = xr + c(-pad, pad) * (if (parts) 3 else 1), ylim = ylim, xlab = "Date", ylab = "Change in dissimilarity", bty = "l")
@@ -105,21 +105,21 @@ plot.st_contributions <- function(x, which = c("both", "contributions", "compens
   if (which != "compensation") {
     nv <- nrow(R); lab <- c(.st_lab(R$predictor, labels), "Net (all predictors)"); EH <- c(R$E_H, sum(R$E_H)); EF <- c(R$E_F, sum(R$E_F)); EN <- EF - EH; y <- rev(seq_along(lab))
     xr <- range(c(-EH, EF, EN, R$observed_N[1], 0)); xr <- xr + c(-.08, .08) * diff(xr)
-    graphics::par(mar = c(4, max(8, .6 * max(nchar(lab)) + 2), 4.2, 1), mgp = c(2.4, .7, 0), las = 1)
-    plot(NA, xlim = xr, ylim = c(.4, length(lab) + .6), yaxt = "n", xlab = "Contribution to the change in dissimilarity", ylab = "", bty = "l")
+    graphics::par(mar = c(4, max(8, .6 * max(nchar(lab)) + 2), 2, 1), mgp = c(2.4, .7, 0), las = 1)
+    plot(NA, xlim = xr, ylim = c(.4, length(lab) + 1.9), yaxt = "n", xlab = "Contribution to the change in dissimilarity", ylab = "", bty = "l")
     graphics::axis(2, at = y, labels = lab, tick = FALSE); graphics::abline(v = 0, lwd = .8); graphics::abline(h = 1.5, lty = 3, col = "grey70")
     graphics::rect(-EH, y - .28, 0, y + .28, col = .st_palette[["hom"]], border = NA); graphics::rect(0, y - .28, EF, y + .28, col = .st_palette[["dif"]], border = NA)
     graphics::points(EN, y, pch = 18, cex = 1.5, col = .st_palette[["net"]]); graphics::points(R$observed_N[1], 1, pch = 4, cex = 1.3, lwd = 2, col = .st_palette[["grey"]])
-    graphics::legend("top", c("homogenisation (E_H)", "differentiation (E_F)", "net (E_N)", "observed net"), fill = c(.st_palette[["hom"]], .st_palette[["dif"]], NA, NA), border = NA, pch = c(NA, NA, 18, 4), col = c(NA, NA, .st_palette[["net"]], .st_palette[["grey"]]), bty = "n", cex = .65, ncol = 2, inset = c(0, -.2), xpd = NA)
-    graphics::mtext("Environmental contributions", 3, 3.1, adj = 0, font = 2, cex = .85)
+    graphics::legend("top", c("homogenisation (E_H)", "differentiation (E_F)", "net (E_N)", "observed net"), fill = c(.st_palette[["hom"]], .st_palette[["dif"]], NA, NA), border = NA, pch = c(NA, NA, 18, 4), col = c(NA, NA, .st_palette[["net"]], .st_palette[["grey"]]), bty = "n", cex = .65, ncol = 2)
+    graphics::mtext("Environmental contributions", 3, .3, adj = 0, font = 2, cex = .85)
   }
   if (which != "contributions") {
     cp$label <- ifelse(cp$level == "overall", "Overall", ifelse(cp$level == "metacommunity", if (multi) cp$metacommunity else "Whole set", paste("Pair", cp$period))); cp <- cp[order(cp$level == "contrast", cp$level != "overall", cp$period), ]
     resid <- pmax(cp$G_env - cp$K_total, 0); M <- rbind(Within = cp$K_within_predictors, Between = cp$K_between_predictors, Net = resid); colnames(M) <- cp$label
-    graphics::par(mar = c(4, 6, 4.2, 1), mgp = c(2.4, .7, 0), las = 1)
-    graphics::barplot(M, horiz = TRUE, col = c(.st_palette[["light_hom"]], .st_palette[["light_dif"]], .st_palette[["net"]]), border = NA, xlab = "Gross environmental contribution (G_env)", names.arg = cp$label, cex.names = .8, legend.text = FALSE)
-    graphics::legend("top", c("cancels within predictors", "cancels between predictors", "net contribution"), fill = c(.st_palette[["light_hom"]], .st_palette[["light_dif"]], .st_palette[["net"]]), border = NA, bty = "n", cex = .65, ncol = 2, inset = c(0, -.2), xpd = NA)
-    graphics::mtext("Compensation", 3, 3.1, adj = 0, font = 2, cex = .85)
+    graphics::par(mar = c(4, 6, 2, 1), mgp = c(2.4, .7, 0), las = 1)
+    graphics::barplot(M, horiz = TRUE, ylim = c(0, 1.2 * ncol(M) + 2.6), col = c(.st_palette[["light_hom"]], .st_palette[["light_dif"]], .st_palette[["net"]]), border = NA, xlab = "Gross environmental contribution (G_env)", names.arg = cp$label, cex.names = .8, legend.text = FALSE)
+    graphics::legend("top", c("cancels within predictors", "cancels between predictors", "net contribution"), fill = c(.st_palette[["light_hom"]], .st_palette[["light_dif"]], .st_palette[["net"]]), border = NA, bty = "n", cex = .65, ncol = 2)
+    graphics::mtext("Compensation", 3, .3, adj = 0, font = 2, cex = .85)
   }
   invisible(list(contributions = R, compensation = cp))
 }
