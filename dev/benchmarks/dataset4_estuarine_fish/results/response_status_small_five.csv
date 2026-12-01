@@ -1,0 +1,17 @@
+variable,feature,status
+temperature,init_position,supported
+temperature,init_spread,supported
+temperature,change_position,supported
+temperature,change_spread,supported (gradient shortened)
+salinity,init_position,supported
+salinity,init_spread,supported
+salinity,change_position,supported
+salinity,change_spread,supported (gradient shortened)
+DO,init_position,supported
+DO,init_spread,supported
+DO,change_position,supported
+DO,change_spread,supported (gradient shortened)
+pH,init_position,supported
+pH,init_spread,supported
+pH,change_position,supported
+pH,change_spread,supported (gradient shortened)

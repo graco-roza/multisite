@@ -1,0 +1,23 @@
+predictor,importance,seine,variant,R2_overall,rank
+temperature,-0.153200385537949,small,without_conductivity,0.120673693069016,3
+salinity,-0.405215762619198,small,without_conductivity,0.120673693069016,5
+DO,-0.0226852247516416,small,without_conductivity,0.120673693069016,2
+pH,-0.230767407919922,small,without_conductivity,0.120673693069016,4
+geographic distance,1.05440137223677,small,without_conductivity,0.120673693069016,1
+temperature,-0.182691181423119,small,with_conductivity,0.124175812001111,4
+salinity,-1.85575409392756,small,with_conductivity,0.124175812001111,6
+DO,-0.0108739062152308,small,with_conductivity,0.124175812001111,3
+pH,-0.247520575547477,small,with_conductivity,0.124175812001111,5
+conductivity,1.5635181839701,small,with_conductivity,0.124175812001111,1
+geographic distance,1.0635475295305,small,with_conductivity,0.124175812001111,2
+temperature,-0.0688643999392354,large,without_conductivity,0.0730655272918048,4
+salinity,0.0983316519842452,large,without_conductivity,0.0730655272918048,3
+DO,0.286769243318196,large,without_conductivity,0.0730655272918048,2
+pH,-0.390234480033212,large,without_conductivity,0.0730655272918048,5
+geographic distance,0.566878584454235,large,without_conductivity,0.0730655272918048,1
+temperature,-0.0467843156894466,large,with_conductivity,0.073807351267051,4
+salinity,0.366808199299008,large,with_conductivity,0.073807351267051,2
+DO,0.289225731259726,large,with_conductivity,0.073807351267051,3
+pH,-0.389805556097428,large,with_conductivity,0.073807351267051,6
+conductivity,-0.278216895734956,large,with_conductivity,0.073807351267051,5
+geographic distance,0.565842105563815,large,with_conductivity,0.073807351267051,1
