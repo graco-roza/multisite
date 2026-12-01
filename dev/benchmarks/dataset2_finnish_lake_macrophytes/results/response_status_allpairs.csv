@@ -1,0 +1,25 @@
+variable,feature,status
+pH,init_position,supported
+pH,init_spread,supported
+pH,change_position,supported
+pH,change_spread,supported (gradient shortened)
+Agriculture,init_position,supported (gradient shortened)
+Agriculture,init_spread,unsupported: too few common reference observations
+Agriculture,change_position,supported (gradient shortened)
+Agriculture,change_spread,supported (gradient shortened)
+Built_area,init_position,supported (gradient shortened)
+Built_area,init_spread,unsupported: too few common reference observations
+Built_area,change_position,supported
+Built_area,change_spread,supported (gradient shortened)
+Secchi,init_position,supported
+Secchi,init_spread,supported (gradient shortened)
+Secchi,change_position,supported
+Secchi,change_spread,supported (gradient shortened)
+Ditches,init_position,supported (gradient shortened)
+Ditches,init_spread,unsupported: too few common reference observations
+Ditches,change_position,supported
+Ditches,change_spread,supported (gradient shortened)
+Elevation,init_position,supported (gradient shortened)
+Elevation,init_spread,supported
+Elevation,change_position,unsupported: no gradient variation
+Elevation,change_spread,unsupported: no gradient variation

@@ -2,7 +2,7 @@
 # and the observed values against the date-permutation and stationary-sampling nulls.
 suppressMessages({library(data.table); pkgload::load_all(".", quiet = TRUE)})
 all_lags <- function(comm, time = "time", metacommunity = NULL) {
-  g <- if (is.null(metacommunity)) rep("all", nrow(comm)) else metacommunity[as.character(comm$site)]
+  g <- if (is.null(metacommunity)) rep("all", nrow(comm)) else if (is.character(metacommunity) && length(metacommunity) == 1L && metacommunity %in% names(comm)) comm[[metacommunity]] else metacommunity[as.character(comm$site)]
   sort(unique(round(unlist(lapply(split(comm[[time]], g), function(t) { u <- sort(unique(t)); if (length(u) < 2) numeric() else as.vector(stats::dist(u)) })), 8)))
 }
 run_all_pairs <- function(tag, comm, pred, space, space.type = "lonlat", time = "year", formula = ~ ., metacommunity = NULL, budget = Inf, B = 100L, Bmodel = 0L, cores = 4L, out, seed = 1L, metric = "incidence", curves = TRUE) {

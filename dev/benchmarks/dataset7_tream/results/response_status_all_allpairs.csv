@@ -1,0 +1,29 @@
+variable,feature,status
+temperature,init_position,supported
+temperature,init_spread,supported
+temperature,change_position,supported
+temperature,change_spread,supported
+precipitation,init_position,supported
+precipitation,init_spread,supported
+precipitation,change_position,supported
+precipitation,change_spread,supported
+crop,init_position,supported (gradient shortened)
+crop,init_spread,unsupported: too few common reference observations
+crop,change_position,supported
+crop,change_spread,supported
+urban,init_position,supported (gradient shortened)
+urban,init_spread,unsupported: too few common reference observations
+urban,change_position,supported
+urban,change_spread,supported (gradient shortened)
+dam,init_position,supported
+dam,init_spread,unsupported: too few common reference observations
+dam,change_position,unsupported: no gradient variation
+dam,change_spread,unsupported: no gradient variation
+elevation,init_position,supported (gradient shortened)
+elevation,init_spread,supported (gradient shortened)
+elevation,change_position,unsupported: no gradient variation
+elevation,change_spread,unsupported: no gradient variation
+stream_order,init_position,supported
+stream_order,init_spread,supported
+stream_order,change_position,unsupported: no gradient variation
+stream_order,change_spread,unsupported: no gradient variation
