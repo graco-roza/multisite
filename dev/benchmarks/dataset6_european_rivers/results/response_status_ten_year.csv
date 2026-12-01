@@ -1,0 +1,17 @@
+variable,feature,status
+urb.full,init_position,unsupported: too few common reference observations
+urb.full,init_spread,unsupported: too few common reference observations
+urb.full,change_position,supported
+urb.full,change_spread,unsupported: too few common reference observations
+crop.full,init_position,unsupported: too few common reference observations
+crop.full,init_spread,unsupported: too few common reference observations
+crop.full,change_position,supported
+crop.full,change_spread,supported
+tree.full,init_position,unsupported: too few common reference observations
+tree.full,init_spread,supported (gradient shortened)
+tree.full,change_position,supported
+tree.full,change_spread,supported
+temp.change,init_position,unsupported: too few common reference observations
+temp.change,init_spread,unsupported: no gradient variation
+temp.change,change_position,unsupported: no gradient variation
+temp.change,change_spread,unsupported: no gradient variation

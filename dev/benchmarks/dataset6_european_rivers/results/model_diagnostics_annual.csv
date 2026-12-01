@@ -1,0 +1,13 @@
+component,model,n_rows,n_contrasts,n_columns_fitted,rank,dropped_constant,dropped_redundant,converged,max_score,nonfinite_predictions,max_prediction_ratio,saturated,low_df
+LH,null,19967,361,0,1,"","",TRUE,3.87954644985742e-16,0,0.17296744351426,FALSE,FALSE
+LH,nuisance,19967,361,5,6,log_lag,"",TRUE,1.74385036816282e-16,0,0.267604599342112,FALSE,FALSE
+LH,full,19967,361,34,35,log_lag;temp.change:S1;temp.change:S2;temp.change:S3;temp.change:dP;temp.change:dS1;temp.change:dS2;temp.change:dS3,"",TRUE,2.21633952063576e-16,0,0.286500689485103,FALSE,FALSE
+LD,null,19967,361,0,1,"","",TRUE,1.71377776566557e-17,0,0.150795369962623,FALSE,FALSE
+LD,nuisance,19967,361,5,6,log_lag,"",TRUE,1.5732567834382e-16,0,0.235039691226115,FALSE,FALSE
+LD,full,19967,361,34,35,log_lag;temp.change:S1;temp.change:S2;temp.change:S3;temp.change:dP;temp.change:dS1;temp.change:dS2;temp.change:dS3,"",TRUE,3.52259689414682e-16,0,0.314476642040562,FALSE,FALSE
+GH,null,19967,361,0,1,"","",TRUE,3.63451715724063e-16,0,0.181438758556348,FALSE,FALSE
+GH,nuisance,19967,361,5,6,log_lag,"",TRUE,2.14920491500826e-16,0,0.503111987602518,FALSE,FALSE
+GH,full,19967,361,34,35,log_lag;temp.change:S1;temp.change:S2;temp.change:S3;temp.change:dP;temp.change:dS1;temp.change:dS2;temp.change:dS3,"",TRUE,1.2224222146928e-16,0,0.573347328810772,FALSE,FALSE
+GD,null,19967,361,0,1,"","",TRUE,1.25960118598302e-16,0,0.19827761835035,FALSE,FALSE
+GD,nuisance,19967,361,5,6,log_lag,"",TRUE,3.40190711632188e-16,0,1.03787336132187,FALSE,FALSE
+GD,full,19967,361,34,35,log_lag;temp.change:S1;temp.change:S2;temp.change:S3;temp.change:dP;temp.change:dS1;temp.change:dS2;temp.change:dS3,"",TRUE,2.29111100750138e-16,0,1.08851911244929,FALSE,FALSE

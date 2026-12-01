@@ -1,0 +1,3 @@
+# Combination-level and cached files are large and regenerate with 04_pooled_model.R
+dynamic_components_*.csv
+*.rds

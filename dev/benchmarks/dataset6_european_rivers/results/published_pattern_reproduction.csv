@@ -1,0 +1,49 @@
+interval,comparison,expected_direction,rho,share_same_sign,basins,agrees
+annual,net change per year vs published taxonomic beta trend,positive,0.0447669977081742,0.588235294117647,34,TRUE
+annual,N_per_year vs temp_change,negative,-0.238502673796791,,34,TRUE
+annual,H_per_year vs temp_change,positive,0.00290297937356761,,34,TRUE
+annual,F_per_year vs temp_change,negative,-0.182582123758594,,34,TRUE
+annual,N_per_year vs urban,negative,-0.341698946346986,,34,TRUE
+annual,H_per_year vs urban,positive,0.320275814914573,,34,TRUE
+annual,F_per_year vs urban,negative,0.305585667646633,,34,FALSE
+annual,N_per_year vs crop,negative,0.166386554621849,,34,FALSE
+annual,H_per_year vs crop,positive,0.156302521008403,,34,TRUE
+annual,F_per_year vs crop,negative,0.316424751718869,,34,FALSE
+annual,N_per_year vs forest,positive,-0.151413292589763,,34,FALSE
+annual,H_per_year vs forest,negative,-0.276088617265088,,34,TRUE
+annual,F_per_year vs forest,positive,-0.432849503437739,,34,FALSE
+annual,N_per_year vs eqr,positive,0.464935064935065,,34,TRUE
+annual,H_per_year vs eqr,negative,-0.706646294881589,,34,TRUE
+annual,F_per_year vs eqr,positive,-0.667532467532468,,34,FALSE
+adjacent,net change per year vs published taxonomic beta trend,positive,0.173414820473644,0.617647058823529,34,TRUE
+adjacent,N_per_year vs temp_change,negative,-0.269365928189458,,34,TRUE
+adjacent,H_per_year vs temp_change,positive,0.134606569900688,,34,TRUE
+adjacent,F_per_year vs temp_change,negative,0.0227654698242934,,34,FALSE
+adjacent,N_per_year vs urban,negative,-0.318133501771332,,34,TRUE
+adjacent,H_per_year vs urban,positive,0.324866485935805,,34,TRUE
+adjacent,F_per_year vs urban,negative,0.316603278097588,,34,FALSE
+adjacent,N_per_year vs crop,negative,0.191138273491215,,34,FALSE
+adjacent,H_per_year vs crop,positive,0.0365164247517189,,34,TRUE
+adjacent,F_per_year vs crop,negative,0.131550802139037,,34,FALSE
+adjacent,N_per_year vs forest,positive,-0.192360580595875,,34,FALSE
+adjacent,H_per_year vs forest,negative,-0.155691367456073,,34,TRUE
+adjacent,F_per_year vs forest,positive,-0.265393430099312,,34,FALSE
+adjacent,N_per_year vs eqr,positive,0.547135217723453,,34,TRUE
+adjacent,H_per_year vs eqr,negative,-0.650725744843392,,34,TRUE
+adjacent,F_per_year vs eqr,positive,-0.605805958747135,,34,FALSE
+five_year,net change per year vs published taxonomic beta trend,positive,0.42741935483871,0.67741935483871,31,TRUE
+five_year,N_per_year vs temp_change,negative,-0.232258064516129,,31,TRUE
+five_year,H_per_year vs temp_change,positive,0.109274193548387,,31,TRUE
+five_year,F_per_year vs temp_change,negative,-0.168145161290323,,31,TRUE
+five_year,N_per_year vs urban,negative,-0.510304071634716,,31,TRUE
+five_year,H_per_year vs urban,positive,0.472324196152797,,31,TRUE
+five_year,F_per_year vs urban,negative,0.187071088809876,,31,FALSE
+five_year,N_per_year vs crop,negative,0.11491935483871,,31,FALSE
+five_year,H_per_year vs crop,positive,0.0625,,31,TRUE
+five_year,F_per_year vs crop,negative,0.378225806451613,,31,FALSE
+five_year,N_per_year vs forest,positive,-0.0879032258064516,,31,FALSE
+five_year,H_per_year vs forest,negative,-0.196370967741936,,31,TRUE
+five_year,F_per_year vs forest,positive,-0.437903225806452,,31,FALSE
+five_year,N_per_year vs eqr,positive,0.633467741935484,,31,TRUE
+five_year,H_per_year vs eqr,negative,-0.762903225806452,,31,TRUE
+five_year,F_per_year vs eqr,positive,-0.309274193548387,,31,FALSE

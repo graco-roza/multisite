@@ -1,0 +1,17 @@
+variable,parameter,value
+urb.full,env_center,0.0193258571406893
+urb.full,env_scale,0.0450982515236219
+urb.full,boundary_knot_low,-0.428527858348713
+urb.full,boundary_knot_high,9.07453300367871
+crop.full,env_center,0.383811185722221
+crop.full,env_scale,0.372417223151625
+crop.full,boundary_knot_low,-1.03059461770907
+crop.full,boundary_knot_high,1.65456583630373
+tree.full,env_center,0.401886133256685
+tree.full,env_scale,0.359155895861399
+tree.full,boundary_knot_low,-1.11897406638084
+tree.full,boundary_knot_high,1.66533216810711
+temp.change,env_center,0.0425545597340537
+temp.change,env_scale,0.0247637648168306
+temp.change,boundary_knot_low,-1.83101963976158
+temp.change,boundary_knot_high,1.99499093257296
