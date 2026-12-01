@@ -86,6 +86,7 @@ st_response(m)                           # fitted response along each gradient, 
 ct <- st_contributions(m)                # exact contribution of each predictor's observed change
 ct$compensation                          # within-predictor and between-predictor cancellation
 
+st_null(tr, "permute_dates")            # observed change against what random date order gives (also "stationary": the sampling-noise floor)
 plot(st_decompose(tr))                   # net, gross homogenising and gross differentiating change through time
 plot(m)                                  # in-sample deviance explained: baseline versus baseline + environment
 plot(st_response(m))                     # response curves for each predictor and each quantity
