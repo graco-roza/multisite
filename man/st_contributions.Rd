@@ -17,8 +17,8 @@ st_contributions(model)
 \item{...}{Unused.}
 }
 \value{
-A list: \code{by_combination} (contributions of each predictor to every combination), \code{by_contrast} and \code{by_metacommunity} (signed contributions \verb{E_*} and the observed \verb{observed_*} change),
-\code{compensation} (levels \code{contrast} and \code{metacommunity}), \code{pairs} (for each pair of predictors, whether their net contributions oppose and the cancellation \code{K_pair}) and \code{diagnostics}
+A list: \code{by_combination} (contributions of each predictor to every combination), \code{by_contrast}, \code{by_metacommunity} and, with several metacommunities, \code{by_overall} (signed contributions \verb{E_*} and the observed \verb{observed_*} change),
+\code{compensation} (levels \code{contrast}, \code{metacommunity} and \code{overall}), \code{pairs} (for each pair of predictors, whether their net contributions oppose and the cancellation \code{K_pair}) and \code{diagnostics}
 (the exactness checks, rows flagged extreme because a fitted mean overflowed, and whether zero change lies inside the observed range of every change feature).
 }
 \description{
@@ -32,8 +32,9 @@ predictor changes by \code{d_jv} (the sum over the change features of \code{v} o
 \details{
 Compensation is described at three levels. \strong{Within a predictor} a predictor can push homogenisation and differentiation at once: \verb{K_within = |e_H| + |e_F| - |e_N|}.
 \strong{Between predictors} predictors can push in opposite directions: \verb{K_between = sum |e_N| - |sum e_N|}. The total, \verb{K_total = sum(|e_H| + |e_F|) - |sum e_N|}, is the sum of the two,
-\verb{K_total = sum K_within + K_between} (checked). They are reported per combination, per pair of dates (from the mean over combinations) and for the whole set of sites (the equal-weight mean over pairs of dates),
-as absolute amounts and as proportions of the gross environmental contribution \verb{G_env = sum(|e_H| + |e_F|)}. The difference between levels separates cancellation among combinations and among pairs of dates.
+\verb{K_total = sum K_within + K_between} (checked). They are reported per combination, per pair of dates (from the mean over combinations), per metacommunity (the equal-weight mean over its pairs of dates) and overall (the equal-weight mean over metacommunities),
+as absolute amounts and as proportions of the gross environmental contribution \verb{G_env = sum(|e_H| + |e_F|)}. The difference between levels separates cancellation among combinations, among pairs of dates and, with several
+metacommunities, among metacommunities (\code{K_among_metacommunities}).
 A case is \code{negligible} when \code{G_env} is under 5\% of the observed gross change \code{A} of the same contrast.
 
 Predictors that do not change through time have no change features and contribute exactly zero: they explain context (see \code{\link[=st_response]{st_response()}}), not change. These are fitted contributions along

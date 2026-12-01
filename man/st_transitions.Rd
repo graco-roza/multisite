@@ -10,6 +10,7 @@ st_transitions(
   predictors = NULL,
   space = NULL,
   space.type = "lonlat",
+  metacommunity = NULL,
   interval = "adjacent",
   q = 2L,
   budget = 300L,
@@ -43,6 +44,10 @@ vector among the combined sites (spread only), so the model never treats them as
 }
 
 Space never enters as position. A single unnamed table is called \code{space}; in \code{st_model()} formulas tables are referred to as \code{space(name, k)}.}
+
+\item{metacommunity}{Optional: the metacommunity each site belongs to, as the name of a column of \code{community} (constant within a site) or a vector named by site. Combinations of sites are then formed
+\strong{only within a metacommunity}, and the dates compared are those recorded within it (for \code{interval = "adjacent"}, its own consecutive survey dates). Use it for original region or basin boundaries.
+The model then weights every metacommunity equally, every pair of dates within it equally, and every combination within a pair of dates equally.}
 
 \item{interval}{Which pairs of dates to compare.
 \itemize{

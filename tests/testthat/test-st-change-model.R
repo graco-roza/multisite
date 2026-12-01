@@ -74,3 +74,17 @@ test_that("with one changing predictor its contribution is the whole fitted chan
   expect_equal(ct$by_combination$eN, unname(ct$by_combination$eF - ct$by_combination$eH)); expect_equal(ct$compensation$K_between_predictors, rep(0, nrow(ct$compensation)), tolerance = 1e-12)
   expect_true(is.null(ct$pairs) || all(ct$pairs$K_pair >= -1e-12))
 })
+
+test_that("one model across metacommunities weights them equally and contributions add up at every level", {
+  s <- st_sim(7, scenario = "temporal", n = 36, times = 8); mc <- setNames(rep(c("A", "B", "C"), each = 12), unique(s$comm$site)); s$comm$region <- mc[s$comm$site]
+  tr <- st_transitions(s$comm, s$pred, s$xy, metacommunity = "region", interval = 1, budget = 50, seed = 2); m <- st_change_model(~ ., tr)
+  w <- m$weights; expect_equal(as.vector(tapply(w, tr$metacommunity[m$valid], sum)), rep(1 / 3, 3), tolerance = 1e-12)
+  ct <- st_contributions(m); expect_true(!is.null(ct$by_overall)); expect_setequal(ct$compensation$level, c("contrast", "metacommunity", "overall"))
+  cp <- ct$compensation; expect_equal(cp$K_total, cp$K_within_predictors + cp$K_between_predictors, tolerance = 1e-10)
+  expect_lt(ct$diagnostics$identity_response, 1e-10); expect_lt(ct$diagnostics$identity_regional, 1e-10)
+  ov <- ct$by_overall; mm <- ct$by_metacommunity; expect_equal(ov$E_N[ov$predictor == "T1"], mean(mm$E_N[mm$predictor == "T1"]), tolerance = 1e-12)
+  expect_equal(cp$K_among_metacommunities[cp$level == "overall"], cp$K_total[cp$level == "overall"] - mean(cp$K_total[cp$level == "metacommunity"]), tolerance = 1e-12)
+  expect_output(print(ct), "overall, 3 metacommunities")
+  f <- function(code) { p <- tempfile(fileext = ".png"); grDevices::png(p); on.exit({ grDevices::dev.off(); unlink(p) }); force(code) }
+  d <- st_decompose(tr); expect_silent(f(plot(d))); expect_silent(f(plot(d, metacommunity = "B"))); expect_silent(f(plot(ct))); expect_silent(f(plot(ct, metacommunity = "A"))); expect_error(f(plot(ct, metacommunity = "Z")), "existing")
+})

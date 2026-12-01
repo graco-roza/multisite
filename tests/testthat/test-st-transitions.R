@@ -64,3 +64,22 @@ test_that("decomposition quantities satisfy their definitions at every level", {
   expect_equal(d$contrasts$LH[1], mean(d$combinations$LH[d$combinations$period == 1]))
   z <- tr; z$phi[] <- 0; expect_true(all(is.na(st_decompose(z)$combinations$C)))                  # C is NA when the gross change is zero
 })
+
+test_that("metacommunities keep combinations within their boundaries and use their own dates", {
+  s <- st_sim(6, n = 24, times = 6); mc <- setNames(rep(c("A", "B", "C"), each = 8), unique(s$comm$site)); s$comm$region <- mc[s$comm$site]
+  # region C is only sampled in the last four years, so its adjacent dates differ from the others
+  keep <- !(s$comm$region == "C" & s$comm$time < 2003); comm <- s$comm[keep, ]
+  tr <- st_transitions(comm, s$pred, s$xy, metacommunity = "region", interval = "adjacent", budget = 60); d <- tr$p$records
+  g <- function(m) d$meta[m[, 1]]; expect_true(all(g(tr$a) == tr$rows$metacommunity)); expect_true(all(d$meta[tr$a[, 2]] == tr$rows$metacommunity))       # both sites of a combination share the metacommunity
+  expect_setequal(unique(tr$rows$metacommunity), c("A", "B", "C")); expect_equal(sum(tr$rows$metacommunity == "C" & tr$rows$initial < 2003), 0L)
+  expect_equal(length(unique(tr$rows$period[tr$rows$metacommunity == "A"])), 5L); expect_equal(length(unique(tr$rows$period[tr$rows$metacommunity == "C"])), 3L)
+  expect_equal(tr$metacommunity, tr$rows$metacommunity)
+  d2 <- st_decompose(tr); expect_equal(nrow(d2$metacommunity), 3L); expect_true(!is.null(d2$overall)); expect_equal(d2$overall$LH, mean(d2$metacommunity$LH))
+  expect_equal(d2$metacommunity$LH[d2$metacommunity$metacommunity == "A"], mean(d2$contrasts$LH[d2$contrasts$metacommunity == "A"]))
+  w <- zetaGDUM:::.st_weights(tr$weight_group, tr$rows$metacommunity); expect_equal(sum(w), 1)
+  expect_equal(as.vector(tapply(w, tr$rows$metacommunity, sum)), rep(1 / 3, 3), tolerance = 1e-12)                                    # equal weight per metacommunity
+  one <- tr$rows$metacommunity == "A"; expect_equal(as.vector(tapply(w[one], tr$rows$period[one], sum)), rep(1 / 15, 5), tolerance = 1e-12)   # and per contrast within it
+  ns <- setNames(rep("X", 24), unique(s$comm$site)); expect_error(st_transitions(s$comm, s$pred, s$xy, metacommunity = ns[-1]), "metacommunity")
+  s2 <- s; s2$comm$region[1] <- "B"; expect_error(st_transitions(s2$comm, s$pred, s$xy, metacommunity = "region"), "more than one")
+  expect_error(st_transitions(s$comm, s$pred, s$xy, metacommunity = "nope"), "metacommunity")
+})

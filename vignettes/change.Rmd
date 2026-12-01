@@ -99,6 +99,13 @@ plot(ct)                   # contributions of each predictor's change, and the c
 
 A published or external trajectory can be overlaid on the first plot with `plot(dec, reference = data.frame(time = ..., value = ...))`. `plot(resp)` draws the response curves, one panel per predictor and quantity.
 
+## Several regions or basins
+
+If your sites belong to separate regions or basins, give each site its metacommunity with `metacommunity = "basin"` (a column of the community table, constant within a site, or a vector named by site).
+Combinations are then formed only **within** a metacommunity, the dates compared are the ones recorded there, and a single model weights every metacommunity, every pair of dates within it and every
+combination within a pair of dates equally. `st_decompose()` and `st_contributions()` report each metacommunity and the equal-weight overall, and predictors that only vary among metacommunities (a basin-level trend, say) can then
+be used through their initial position.
+
 ## Things to keep in mind
 
 * Everything here is in sample and unpenalised. Use few predictors relative to the number of combinations and check the diagnostics.

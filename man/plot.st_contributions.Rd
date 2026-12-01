@@ -4,7 +4,13 @@
 \alias{plot.st_contributions}
 \title{Plot the environmental contributions to change, and the compensation among them}
 \usage{
-\method{plot}{st_contributions}(x, which = c("both", "contributions", "compensation"), labels = NULL, ...)
+\method{plot}{st_contributions}(
+  x,
+  which = c("both", "contributions", "compensation"),
+  labels = NULL,
+  metacommunity = NULL,
+  ...
+)
 }
 \arguments{
 \item{x}{An \code{st_contributions} object.}
@@ -12,6 +18,8 @@
 \item{which}{\code{"both"} (default), \code{"contributions"} or \code{"compensation"}.}
 
 \item{labels}{Optional named character vector of display names for the predictors.}
+
+\item{metacommunity}{Optional name of one metacommunity to draw. By default, with several metacommunities, the overall contributions and one compensation bar per metacommunity are drawn.}
 
 \item{...}{Unused.}
 }

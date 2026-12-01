@@ -10,7 +10,7 @@ st_decompose(transitions)
 \item{transitions}{An \code{st_transitions} object.}
 }
 \value{
-An object of class \code{st_decomposition}: a list of data frames \code{combinations}, \code{contrasts} (one row per pair of dates) and \code{metacommunity} (one row). \code{plot()} draws the trajectories (see \code{\link[=plot.st_decomposition]{plot.st_decomposition()}}).
+An object of class \code{st_decomposition}: a list of data frames \code{combinations}, \code{contrasts} (one row per pair of dates), \code{metacommunity} (one row per metacommunity) and, when there are several, \code{overall}. \code{plot()} draws the trajectories (see \code{\link[=plot.st_decomposition]{plot.st_decomposition()}}).
 }
 \description{
 Turns the four components of an \code{\link[=st_transitions]{st_transitions()}} object into the quantities used to describe regional change.
@@ -18,8 +18,8 @@ With \verb{H = |LH| + |GH|} (homogenisation) and \code{F = LD + GD} (differentia
 \code{A = F + H} the \strong{gross} change, \verb{K = A - |N|} the part of the gross change that cancels out, and \code{C = K / A} the proportion that cancels (\code{NA} when \code{A = 0}).
 }
 \details{
-They are reported for every combination, for every pair of dates (the mean over its combinations; \code{K} and \code{C} are recomputed from the means), and for the whole set of sites
-(the equal-weight mean over pairs of dates). Differences between the levels separate cancellation within combinations from cancellation among combinations and among pairs of dates.
+They are reported for every combination, for every pair of dates (the mean over its combinations; \code{K} and \code{C} are recomputed from the means), for each metacommunity
+(the equal-weight mean over its pairs of dates), and, with several metacommunities, overall (the equal-weight mean over metacommunities). Differences between the levels separate cancellation within combinations from cancellation among combinations and among pairs of dates.
 }
 \seealso{
 \code{\link[=st_transitions]{st_transitions()}}

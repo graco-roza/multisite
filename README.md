@@ -94,6 +94,7 @@ plot(ct)                                 # signed contributions and how much can
 
 * `interval` can be `"adjacent"` (the original survey intervals, nothing interpolated), a number of years (`1`, `5`, `10`), or `"longest"`.
 * A site that was not sampled at a date must be left out of the table, not recorded as zeros.
+* With several regions or basins, pass `metacommunity = "basin"` (a column of the community table, or a vector named by site): combinations are formed only within a metacommunity, its own survey dates are used, and one model weights every metacommunity, every pair of dates and every combination equally. Results are reported per metacommunity and overall.
 * A predictor that does not change through time (land use measured once, say) explains context but not change, and is handled automatically.
 * Contributions are fitted associations along observed changes, not causal effects.
 

@@ -13,20 +13,23 @@
 #' @param parts If `TRUE`, draw stacked bars of the four parts instead of lines.
 #' @param reference Optional data frame with columns `time` and `value` (and optionally `label`), drawn as grey points and a line, for example a published trend in net change.
 #' @param time Which date of a pair to place it at: `"initial"`, `"final"` or `"middle"` (default).
+#' @param metacommunity Optional name(s) of the metacommunity(ies) to draw. With several metacommunities and no choice, the equal-weight mean over metacommunities at each date is drawn.
 #' @param ... Unused.
 #' @return The plotted data (one row per pair of dates), invisibly.
 #' @seealso [st_decompose()]
 #' @md
 #' @export
-plot.st_decomposition <- function(x, level = c("contrasts", "combinations"), parts = FALSE, reference = NULL, time = c("middle", "initial", "final"), ...) {
-  level <- match.arg(level); time <- match.arg(time); d <- x$contrasts
+plot.st_decomposition <- function(x, level = c("contrasts", "combinations"), parts = FALSE, reference = NULL, time = c("middle", "initial", "final"), metacommunity = NULL, ...) {
+  level <- match.arg(level); time <- match.arg(time); d <- x$contrasts; cb <- x$combinations
+  if (!is.null(metacommunity)) { if (!all(metacommunity %in% d$metacommunity)) stop("Unknown metacommunity."); d <- d[d$metacommunity %in% metacommunity, ]; cb <- cb[cb$metacommunity %in% metacommunity, ] }
   tt <- switch(time, initial = d$initial, final = d$final, middle = (d$initial + d$final) / 2); d$time <- tt
+  if (length(unique(d$metacommunity)) > 1L) { cols <- c("LH", "LD", "GH", "GD", "D0", "D1"); d <- stats::aggregate(d[cols], list(time = d$time), mean); d$H <- -(d$LH + d$GH); d$F <- d$LD + d$GD; d$N <- d$F - d$H; tt <- d$time }
   ylim <- range(c(-d$H, d$F, d$N, 0, if (!is.null(reference)) reference$value)); ylim <- ylim + c(-.08, .08) * diff(ylim)
   op <- graphics::par(mar = c(4, 4.6, 2, 1), mgp = c(2.4, .7, 0), las = 1); on.exit(graphics::par(op))
   ord <- order(tt); xr <- range(tt); pad <- if (diff(xr) > 0) .04 * diff(xr) else 1
   plot(NA, xlim = xr + c(-pad, pad) * (if (parts) 3 else 1), ylim = ylim, xlab = "Date", ylab = "Change in dissimilarity", bty = "l")
   graphics::abline(h = 0, lwd = .8)
-  if (level == "combinations") { cb <- x$combinations; ct <- switch(time, initial = cb$initial, final = cb$final, middle = (cb$initial + cb$final) / 2)
+  if (level == "combinations") { ct <- switch(time, initial = cb$initial, final = cb$final, middle = (cb$initial + cb$final) / 2)
     graphics::points(ct, cb$N, pch = 16, cex = .35, col = grDevices::adjustcolor(.st_palette[["net"]], .12)) }
   if (parts) {
     w <- if (nrow(d) > 1) min(diff(sort(unique(tt)))) * .6 else 1; w <- w / 2
@@ -87,13 +90,17 @@ plot.st_response <- function(x, responses = c("H", "F", "N"), labels = NULL, ...
 #' @param x An `st_contributions` object.
 #' @param which `"both"` (default), `"contributions"` or `"compensation"`.
 #' @param labels Optional named character vector of display names for the predictors.
+#' @param metacommunity Optional name of one metacommunity to draw. By default, with several metacommunities, the overall contributions and one compensation bar per metacommunity are drawn.
 #' @param ... Unused.
 #' @return A list with the plotted `contributions` and `compensation` data, invisibly.
 #' @seealso [st_contributions()]
 #' @md
 #' @export
-plot.st_contributions <- function(x, which = c("both", "contributions", "compensation"), labels = NULL, ...) {
-  which <- match.arg(which); R <- x$by_metacommunity; cp <- x$compensation
+plot.st_contributions <- function(x, which = c("both", "contributions", "compensation"), labels = NULL, metacommunity = NULL, ...) {
+  which <- match.arg(which); multi <- !is.null(x$by_overall)
+  if (!is.null(metacommunity)) { if (length(metacommunity) != 1L || !metacommunity %in% x$by_metacommunity$metacommunity) stop("Choose one existing metacommunity."); R <- x$by_metacommunity[x$by_metacommunity$metacommunity == metacommunity, ]; cp <- x$compensation[x$compensation$metacommunity == metacommunity, ]; multi <- FALSE }
+  else if (multi) { R <- x$by_overall; cp <- x$compensation[x$compensation$level %in% c("overall", "metacommunity"), ] }
+  else { R <- x$by_metacommunity; cp <- x$compensation }
   if (which == "both") { op <- graphics::par(mfrow = c(1, 2)); on.exit(graphics::par(op)) }
   if (which != "compensation") {
     nv <- nrow(R); lab <- c(.st_lab(R$predictor, labels), "Net (all predictors)"); EH <- c(R$E_H, sum(R$E_H)); EF <- c(R$E_F, sum(R$E_F)); EN <- EF - EH; y <- rev(seq_along(lab))
@@ -107,7 +114,7 @@ plot.st_contributions <- function(x, which = c("both", "contributions", "compens
     graphics::mtext("Environmental contributions", 3, 3.1, adj = 0, font = 2, cex = .85)
   }
   if (which != "contributions") {
-    cp$label <- ifelse(cp$level == "metacommunity", "Whole set", paste("Pair", cp$period)); cp <- cp[order(cp$level != "metacommunity", cp$period), ]
+    cp$label <- ifelse(cp$level == "overall", "Overall", ifelse(cp$level == "metacommunity", if (multi) cp$metacommunity else "Whole set", paste("Pair", cp$period))); cp <- cp[order(cp$level == "contrast", cp$level != "overall", cp$period), ]
     resid <- pmax(cp$G_env - cp$K_total, 0); M <- rbind(Within = cp$K_within_predictors, Between = cp$K_between_predictors, Net = resid); colnames(M) <- cp$label
     graphics::par(mar = c(4, 6, 4.2, 1), mgp = c(2.4, .7, 0), las = 1)
     graphics::barplot(M, horiz = TRUE, col = c(.st_palette[["light_hom"]], .st_palette[["light_dif"]], .st_palette[["net"]]), border = NA, xlab = "Gross environmental contribution (G_env)", names.arg = cp$label, cex.names = .8, legend.text = FALSE)

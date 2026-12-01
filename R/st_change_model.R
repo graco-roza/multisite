@@ -35,7 +35,7 @@ st_change_model <- function(formula = ~ ., transitions) {
   d <- .st_change_design(tr, basis)
   valid <- which(!d$missing & stats::complete.cases(tr$phi) & is.finite(tr$endpoints[, "D1"]))
   if (length(valid) < 10L) stop("Only ", length(valid), " combinations have complete data; at least 10 are needed.")
-  w <- .st_weights(tr$weight_group[valid]); X <- d$x[valid, , drop = FALSE]; Y <- abs(tr$phi[valid, , drop = FALSE]); cc <- d$columns
+  w <- .st_weights(tr$weight_group[valid], tr$rows$metacommunity[valid]); X <- d$x[valid, , drop = FALSE]; Y <- abs(tr$phi[valid, , drop = FALSE]); cc <- d$columns
   nuis <- cc$name[cc$group %in% c("nuisance", "geography")]
   env_ok <- vapply(seq_len(nrow(cc)), function(i) cc$predictor[i] != "" && cc$group[i] %in% spec$use[[cc$predictor[i]]], TRUE); envc <- cc$name[env_ok]
   pn <- .st_prep(X[, nuis, drop = FALSE], w); pf <- .st_prep(X[, c(nuis, envc), drop = FALSE], w); n <- length(valid)
@@ -82,8 +82,12 @@ print.st_change_model <- function(x, ...) {
 }
 
 # ---- internals ----
-# Equal total weight for every contrast (pair of dates), equal weight within a contrast.
-.st_weights <- function(group) { w <- 1 / stats::ave(rep(1, length(group)), group, FUN = sum); w / sum(w) }
+# Equal total weight for every metacommunity, within it for every contrast (pair of dates), and within a contrast for every combination.
+.st_weights <- function(group, meta = NULL) {
+  if (is.null(meta)) meta <- rep("all", length(group))
+  n_comb <- stats::ave(rep(1, length(group)), group, FUN = sum); n_per <- tapply(group, meta, function(g) length(unique(g)))[as.character(meta)]
+  w <- 1 / n_comb / as.vector(n_per) / length(unique(meta)); w / sum(w)
+}
 .st_dev <- function(y, mu, w) { mu <- pmax(mu, 1e-300); 2 * sum(w * (ifelse(y > 0, y * log(y / mu), 0) - (y - mu))) }
 # Standardise with the weighted rule, drop constant columns, then exactly redundant columns (QR).
 .st_prep <- function(X, w) {

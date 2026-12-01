@@ -10,6 +10,7 @@
   parts = FALSE,
   reference = NULL,
   time = c("middle", "initial", "final"),
+  metacommunity = NULL,
   ...
 )
 }
@@ -23,6 +24,8 @@
 \item{reference}{Optional data frame with columns \code{time} and \code{value} (and optionally \code{label}), drawn as grey points and a line, for example a published trend in net change.}
 
 \item{time}{Which date of a pair to place it at: \code{"initial"}, \code{"final"} or \code{"middle"} (default).}
+
+\item{metacommunity}{Optional name(s) of the metacommunity(ies) to draw. With several metacommunities and no choice, the equal-weight mean over metacommunities at each date is drawn.}
 
 \item{...}{Unused.}
 }
