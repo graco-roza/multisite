@@ -1,0 +1,90 @@
+---
+title: "Homogenisation and differentiation through time"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Homogenisation and differentiation through time}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(zetaGDUM)
+set.seed(1)
+```
+
+## The question
+
+Two sites can become more alike over time (homogenisation) or more different (differentiation). Looking only at the net change hides a lot: the same net change can come from species lost or
+gained, and from many small changes that push in opposite directions. This workflow compares the **same sites at two dates**, splits the change exactly into its parts, and asks which environmental
+changes are associated with each.
+
+## Step 1: compare the same sites at two dates
+
+```{r transitions}
+tr <- st_transitions(st_example$community, st_example$predictors, st_example$space,
+                     time = "year", interval = 5, budget = 150)
+tr
+```
+
+For every pair of dates five years apart, sites sampled at both dates are combined in pairs (`q = 2`), and the same two sites are compared at the two dates. `interval = "adjacent"` uses the original
+survey intervals instead; nothing is ever interpolated. A site that was not sampled at a date must be missing from the table, not a row of zeros.
+
+## Step 2: the four parts of the change
+
+```{r decompose}
+dec <- st_decompose(tr)
+dec$metacommunity
+```
+
+The change in dissimilarity between the two dates is split **exactly** into four parts: `LH` (species lost that were making the sites different: homogenisation), `LD` (shared species lost:
+differentiation), `GH` (species gained that make the sites more alike) and `GD` (gained species that make them different). Then `H` is the total homogenisation, `F` the total differentiation,
+`N = F - H` the **net** change (equal to the change in dissimilarity), `A = F + H` the **gross** change, and `K = A - |N|` the part that cancels. `C = K / A` is the proportion of the gross change that
+cancels. A net change near zero can hide a large gross change: that is what `C` measures. Gains and losses are changes in what was sampled, not confirmed colonisations or extinctions.
+
+## Step 3: what explains it
+
+```{r model}
+m <- st_change_model(~ ., tr)
+m
+```
+
+One regression for each of the four parts (log link, no penalty, in sample). For each predictor the model can use its **initial position** and **initial spread** (the environmental context at the first date) and the
+**change in position** and **change in spread** (what actually changed between the dates). Initial conditions and changes are different things: a high initial temperature is not warming. A predictor that does not change through
+time is automatically restricted to its initial position and spread. The initial dissimilarity, initial richness, elapsed time and geography are always in the model as the baseline. `D2_env` is the deviance explained by
+the environment beyond that baseline.
+
+```{r diagnostics}
+m$diagnostics[m$diagnostics$model == "full", c("component", "n_columns_fitted", "converged", "saturated", "low_df")]
+```
+
+Models with few combinations or many correlated columns can be unstable; the diagnostics flag this and the package never hides a failed or saturated fit.
+
+## Step 4: response along each gradient
+
+```{r response}
+resp <- st_response(m)
+head(resp$contrasts[, c("variable", "feature", "contrast_size", "dH", "dF", "dN")])
+```
+
+For pairs of sites, each gradient is varied one quantity at a time (initial position, initial spread, change in position, change in spread) with everything else held at what was observed, and the features are
+rebuilt from site values, not edited. Only configurations inside the observed range and inside occupied cells of the observed joint environment are used. The contrasts compare the 25th and 75th percentiles of the gradient,
+in the original units, on the same reference combinations.
+
+## Step 5: how much each predictor's observed change contributed, and how much cancels
+
+```{r contributions}
+ct <- st_contributions(m)
+ct
+ct$compensation[, c("level", "K_within_predictors", "K_between_predictors", "K_total", "G_env", "prop_total")]
+```
+
+The observed change of each predictor is allocated **exactly** to the change in each fitted part (the contributions add up to the difference between the model evaluated with and without the observed environmental changes).
+Cancellation is reported within a predictor (it pushes homogenisation and differentiation at once), between predictors (they push in opposite directions) and in total, per pair of dates and for the whole set of sites.
+These are fitted associations along observed changes, not causal effects.
+
+## Things to keep in mind
+
+* Everything here is in sample and unpenalised. Use few predictors relative to the number of combinations and check the diagnostics.
+* Fit one interval per model (annual, five-year, ten-year separately), so that each pair of dates is weighted equally and the elapsed time is not a free covariate.
+* The response curves are defined for pairs of sites; the decomposition and contributions work for any number of sites per combination (`q`).

@@ -10,6 +10,20 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// zst_account_cpp
+List zst_account_cpp(const NumericMatrix& x, const IntegerMatrix& before, const IntegerMatrix& after, bool layers);
+RcppExport SEXP _zetaGDUM_zst_account_cpp(SEXP xSEXP, SEXP beforeSEXP, SEXP afterSEXP, SEXP layersSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< const IntegerMatrix& >::type before(beforeSEXP);
+    Rcpp::traits::input_parameter< const IntegerMatrix& >::type after(afterSEXP);
+    Rcpp::traits::input_parameter< bool >::type layers(layersSEXP);
+    rcpp_result_gen = Rcpp::wrap(zst_account_cpp(x, before, after, layers));
+    return rcpp_result_gen;
+END_RCPP
+}
 // zst_sort_rows
 IntegerMatrix zst_sort_rows(IntegerMatrix x);
 RcppExport SEXP _zetaGDUM_zst_sort_rows(SEXP xSEXP) {
@@ -112,6 +126,7 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_zetaGDUM_zst_account_cpp", (DL_FUNC) &_zetaGDUM_zst_account_cpp, 4},
     {"_zetaGDUM_zst_sort_rows", (DL_FUNC) &_zetaGDUM_zst_sort_rows, 1},
     {"_zetaGDUM_zst_configuration_cpp", (DL_FUNC) &_zetaGDUM_zst_configuration_cpp, 5},
     {"_zetaGDUM_shared_species_cpp", (DL_FUNC) &_zetaGDUM_shared_species_cpp, 2},

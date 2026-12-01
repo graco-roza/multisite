@@ -1,5 +1,5 @@
 # Parse the formula. Terms: predictor, spread(predictor), position(predictor), space(name, k), where `name` is "none" or a name in combinations$space; with no space() term all supplied space tables are used.
-.st_spec <- function(formula, env, available = character()) {
+.st_spec <- function(formula, env, available = character(), groups = c("position", "spread"), allowed = c("position", "spread")) {
   vars <- colnames(env)
   tt <- stats::terms(formula, data = as.data.frame(matrix(0, 1L, length(vars), dimnames = list(NULL, vars))))
   if (any(attr(tt, "order") > 1L)) stop("Interactions are not supported.")
@@ -7,9 +7,9 @@
   space_fn <- function(name = "space", k = NULL) list(name = if (is.character(substitute(name))) name else deparse(substitute(name)), k = k)
   for (lab in attr(tt, "term.labels")) {
     e <- str2lang(lab)
-    if (is.name(e)) { v <- as.character(e); use[[v]] <- union(use[[v]], c("position", "spread")); next }
+    if (is.name(e)) { v <- as.character(e); use[[v]] <- union(use[[v]], groups); next }
     f <- as.character(e[[1]])
-    if (f %in% c("position", "spread")) { v <- as.character(e[[2]]); use[[v]] <- union(use[[v]], f) }
+    if (f %in% allowed) { v <- as.character(e[[2]]); use[[v]] <- union(use[[v]], f) }
     else if (f == "space") { s <- eval(e, list(space = space_fn)); space[[length(space) + 1L]] <- s }
     else stop("Unknown term: ", lab)
   }

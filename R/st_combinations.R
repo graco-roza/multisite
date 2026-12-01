@@ -51,23 +51,10 @@
 st_combinations <- function(community, predictors = NULL, space = NULL, space.type = "lonlat", response = c("total", "turnover", "nestedness", "relative", "bray_curtis", "balanced", "gradient"), q = 2L, budget = 300L, lag = NULL,
                             site = "site", time = "time", seed = 8L) {
   response <- match.arg(response)
-  stopifnot(is.data.frame(community), all(c(site, time) %in% names(community)))
-  rec <- data.frame(site = as.character(community[[site]]), time = community[[time]], available = 1L)
-  X <- as.matrix(community[, setdiff(names(community), c(site, time)), drop = FALSE]); if (!is.numeric(X)) stop("Species columns must be numeric.")
-  if (anyNA(X) || any(X < 0)) stop("Species columns must be non-negative with no missing values.")
-  keep <- rowSums(X) > 0; if (!all(keep)) { warning(sum(!keep), " empty communities dropped."); rec <- rec[keep, ]; X <- X[keep, , drop = FALSE] }
   abund <- response %in% c("relative", "bray_curtis", "balanced", "gradient")
-  if (abund && all(X %in% 0:1)) warning("The community table holds only 0/1 values; abundance responses are computed as if each present species had abundance 1.")
-  A <- if (abund) X; X <- (X > 0) * 1L
-  E <- NULL
-  if (!is.null(predictors)) {
-    stopifnot(is.data.frame(predictors), all(c(site, time) %in% names(predictors)))
-    m <- match(paste(rec$site, rec$time), paste(predictors[[site]], predictors[[time]]))
-    if (all(is.na(m))) stop("No site-dates of `community` found in `predictors`.")
-    E <- as.matrix(predictors[m, setdiff(names(predictors), c(site, time)), drop = FALSE]); rownames(E) <- NULL
-  }
-  p <- .zst_input(rec, incidence = X, abundance = A, env = E); if (is.null(E)) p$env <- matrix(numeric(), nrow(p$x), 0L)
-  p$effort <- rep(1, nrow(p$x)); p$richness <- rowSums(X)
+  inp <- .st_input(community, predictors, site, time, abund); p <- inp$p
+  if (abund && inp$binary) warning("The community table holds only 0/1 values; abundance responses are computed as if each present species had abundance 1.")
+  A <- p$a; X <- p$x + 0
   comb <- .zst_combinations(p, q, budget, obs = seq_len(nrow(p$x)), lag = lag, seed = seed)
   r <- ugdm_response(if (abund) A else X, comb$idx, response); y <- ifelse(r$keep, r$y, NA_real_)
   structure(list(p = p, idx = comb$idx, class = comb$class, y = y, natural = setNames(comb$counts$natural_weight, comb$counts$class), response = response,

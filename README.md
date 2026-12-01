@@ -72,6 +72,26 @@ st_cv_blocks(m); st_cv_years(m); st_cv_predictor(m)        # validation, when yo
 Spatial eigenvectors (dbMEM, AEM, Moran maps) are computed by you with the package of your choice and passed in as a table; zetaGDUM treats them as spatial
 structure, never as coordinates or predictors. The vignette shows how.
 
+## Homogenisation and differentiation through time
+
+Compare the **same** sites at two dates and ask whether they became more alike (homogenisation) or more different (differentiation), what drove it, and whether it cancels out.
+The change in dissimilarity is split exactly into four parts: species **lost** or **gained**, in ways that **homogenise** or **differentiate**.
+
+```r
+tr <- st_transitions(st_example$community, st_example$predictors, st_example$space, time = "year", interval = 5)
+st_decompose(tr)$metacommunity           # net change N, gross change A, and the share that cancels (C)
+
+m  <- st_change_model(~ ., tr)           # which predictors explain each part (unpenalised, in sample)
+st_response(m)                           # fitted response along each gradient, in original units
+ct <- st_contributions(m)                # exact contribution of each predictor's observed change
+ct$compensation                          # within-predictor and between-predictor cancellation
+```
+
+* `interval` can be `"adjacent"` (the original survey intervals, nothing interpolated), a number of years (`1`, `5`, `10`), or `"longest"`.
+* A site that was not sampled at a date must be left out of the table, not recorded as zeros.
+* A predictor that does not change through time (land use measured once, say) explains context but not change, and is handled automatically.
+* Contributions are fitted associations along observed changes, not causal effects.
+
 ## Zeta diversity and multi-site dissimilarity models
 
 The package also computes zeta diversity for presence-absence and abundance data at any order, with exact species weights, the retention-rate breakpoint, turnover and
@@ -94,6 +114,8 @@ compare_orders(res, "importance")
 | `st_model()`, `st_tune_lambda()` | fit the spatiotemporal model; choose its penalty for a dataset |
 | `st_bootstrap()`, `st_effects()`, `st_plot()` | uncertainty and the spread, position and space effects |
 | `st_cv()`, `st_cv_blocks()`, `st_cv_years()`, `st_cv_predictor()`, `st_split_*()` | cross-validation by site blocks, years, or leaving a predictor out |
+| `st_transitions()`, `st_decompose()` | compare the same sites at two dates; the four-part accounting of homogenisation and differentiation |
+| `st_change_model()`, `st_response()`, `st_contributions()` | environmental model of the four parts, response curves, exact predictor contributions and compensation |
 | `zeta_curve()`, `zeta_break()`, `zeta_weights()` | zeta curve, retention rate and breakpoint, species weights |
 | `zeta_sets()`, `pair_partition()`, `species_contributions()` | components of dissimilarity for sets of sites |
 | `ugdm_design()`, `ugdm_fit()`, `ugdm_importance()`, `ugdm_shapley()` | multi-site GDUM and its importance |
@@ -103,6 +125,7 @@ compare_orders(res, "importance")
 ## Things to keep in mind
 
 * Raw-count abundance responses (`"bray_curtis"`, `"balanced"`, `"gradient"`) depend on total abundance, so they need comparable sampling effort among communities; `"relative"` does not.
+* The change workflow (`st_transitions()` onwards) uses sets of `q` sites compared at two dates; response curves are for pairs of sites (`q = 2`). Predictors must be numeric.
 * Predictor effects are net of the space and time baseline; a variable that changes steadily with time will partly be absorbed by the time term.
 * A penalty (`lambda`) is not applied by default. When there are many or highly correlated predictors, or few sites, tune one with `st_tune_lambda()`.
 * For sets of more than two communities the shared-composition partition uses species shared by every community; it does not capture all replacement among subsets.

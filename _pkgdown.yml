@@ -3,6 +3,9 @@ reference:
   - title: Spatiotemporal models
     desc: What drives differences in community composition across space and through time
     contents: [st_combinations, st_model, st_tune_lambda, st_bootstrap, st_effects, st_plot, st_example]
+  - title: Homogenisation and differentiation through time
+    desc: Compare the same sites at two dates and explain the change
+    contents: [st_transitions, st_decompose, st_change_model, st_response, st_contributions]
   - title: Cross-validation
     contents: [st_cv, st_split_blocks]
   - title: Zeta diversity
