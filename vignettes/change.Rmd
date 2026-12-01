@@ -83,6 +83,22 @@ The observed change of each predictor is allocated **exactly** to the change in 
 Cancellation is reported within a predictor (it pushes homogenisation and differentiation at once), between predictors (they push in opposite directions) and in total, per pair of dates and for the whole set of sites.
 These are fitted associations along observed changes, not causal effects.
 
+## Plots
+
+Each step has a plot method that returns the plotted data invisibly:
+
+```{r plots, fig.width = 8, fig.height = 3.2}
+plot(dec)                  # net, gross homogenising and gross differentiating change through time
+plot(dec, parts = TRUE)    # the same, split into the four parts
+```
+
+```{r plots2, fig.width = 8, fig.height = 3.2}
+plot(m)                    # deviance explained: baseline versus baseline + environment
+plot(ct)                   # contributions of each predictor's change, and the compensation
+```
+
+A published or external trajectory can be overlaid on the first plot with `plot(dec, reference = data.frame(time = ..., value = ...))`. `plot(resp)` draws the response curves, one panel per predictor and quantity.
+
 ## Things to keep in mind
 
 * Everything here is in sample and unpenalised. Use few predictors relative to the number of combinations and check the diagnostics.

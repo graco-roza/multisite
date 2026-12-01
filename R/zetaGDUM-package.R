@@ -12,6 +12,6 @@
 #' @importFrom Rcpp sourceCpp
 #' @importFrom stats rnorm rpois runif rgamma rexp sd var cov cor median quantile plogis qlogis rlnorm ave aggregate kmeans terms setNames as.dist dist predict optim
 #' @importFrom utils combn head
-#' @importFrom graphics par layout plot lines points segments axis abline mtext legend text
+#' @importFrom graphics par layout plot lines points segments axis abline mtext legend text rect barplot plot.new
 #' @importFrom parallel mclapply
 "_PACKAGE"

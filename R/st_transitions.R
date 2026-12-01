@@ -107,7 +107,7 @@ print.st_transitions <- function(x, ...) {
 #' (the equal-weight mean over pairs of dates). Differences between the levels separate cancellation within combinations from cancellation among combinations and among pairs of dates.
 #'
 #' @param transitions An `st_transitions` object.
-#' @return A list of data frames: `combinations`, `contrasts` (one row per pair of dates) and `metacommunity` (one row).
+#' @return An object of class `st_decomposition`: a list of data frames `combinations`, `contrasts` (one row per pair of dates) and `metacommunity` (one row). `plot()` draws the trajectories (see [plot.st_decomposition()]).
 #' @seealso [st_transitions()]
 #' @md
 #' @export
@@ -119,5 +119,5 @@ st_decompose <- function(transitions) {
   con <- stats::aggregate(comb[comps], comb[c("period", "initial", "final", "lag")], mean, na.rm = TRUE); con$combinations <- as.vector(table(comb$period)[as.character(con$period)])
   con$zero_sharing <- as.vector(tapply(comb$shared0 == 0, comb$period, mean, na.rm = TRUE)[as.character(con$period)]); con <- derive(con)
   meta <- derive(as.data.frame(as.list(colMeans(con[comps], na.rm = TRUE)))); meta$contrasts <- nrow(con); meta$combinations <- sum(con$combinations); meta$lag <- mean(con$lag)
-  list(combinations = comb, contrasts = con, metacommunity = meta)
+  structure(list(combinations = comb, contrasts = con, metacommunity = meta), class = "st_decomposition")
 }

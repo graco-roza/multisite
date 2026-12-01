@@ -10,7 +10,7 @@ st_decompose(transitions)
 \item{transitions}{An \code{st_transitions} object.}
 }
 \value{
-A list of data frames: \code{combinations}, \code{contrasts} (one row per pair of dates) and \code{metacommunity} (one row).
+An object of class \code{st_decomposition}: a list of data frames \code{combinations}, \code{contrasts} (one row per pair of dates) and \code{metacommunity} (one row). \code{plot()} draws the trajectories (see \code{\link[=plot.st_decomposition]{plot.st_decomposition()}}).
 }
 \description{
 Turns the four components of an \code{\link[=st_transitions]{st_transitions()}} object into the quantities used to describe regional change.

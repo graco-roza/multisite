@@ -85,6 +85,11 @@ m  <- st_change_model(~ ., tr)           # which predictors explain each part (u
 st_response(m)                           # fitted response along each gradient, in original units
 ct <- st_contributions(m)                # exact contribution of each predictor's observed change
 ct$compensation                          # within-predictor and between-predictor cancellation
+
+plot(st_decompose(tr))                   # net, gross homogenising and gross differentiating change through time
+plot(m)                                  # in-sample deviance explained: baseline versus baseline + environment
+plot(st_response(m))                     # response curves for each predictor and each quantity
+plot(ct)                                 # signed contributions and how much cancels within and between predictors
 ```
 
 * `interval` can be `"adjacent"` (the original survey intervals, nothing interpolated), a number of years (`1`, `5`, `10`), or `"longest"`.
