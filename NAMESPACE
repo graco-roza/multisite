@@ -2,9 +2,12 @@
 
 S3method(plot,zeta_order_information)
 S3method(plot,ugdm_component_fit)
+S3method(print,summary.ugdm_component_fit)
 S3method(print,ugdm_component_effects)
+S3method(print,ugdm_component_fit)
 S3method(print,ugdm_fit)
 S3method(print,zeta_orders)
+S3method(summary,ugdm_component_fit)
 export(compare_orders)
 export(conditional_zeta)
 export(conditional_zeta_dissimilarity)
