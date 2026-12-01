@@ -12,7 +12,9 @@ st_response(
   rows = 500L,
   min_common = 20L,
   min_share = 0.25,
-  seed = 19L
+  seed = 19L,
+  support = c("mahalanobis", "bins"),
+  level = 0.995
 )
 
 \method{print}{st_response}(x, ...)
@@ -31,6 +33,14 @@ st_response(
 \item{min_share}{Minimum share of the candidate combinations that must remain.}
 
 \item{seed}{Random seed for the reference rows.}
+
+\item{support}{How the joint environment is checked, on top of every value staying inside the observed range of its predictor.
+\code{"mahalanobis"} (default): a modified configuration is supported if the Mahalanobis distance of each of its site-date environments (all predictors together) from the centre of the observed site-date environments is
+no larger than the \code{level} quantile of the observed distances. This is the usual univariate-plus-combinational extrapolation check; it respects correlations among predictors and, unlike the bin rule, does not
+reject predictors that vary only among sites or metacommunities. \code{"bins"}: the stricter rule that every site-date environment falls in an occupied cell of a grid of 0.75 standard deviations over all predictors,
+which becomes very sparse with several predictors.}
+
+\item{level}{Quantile of the observed Mahalanobis distances used as the limit (default 0.995).}
 
 \item{x}{An `st_response` object.}
 
@@ -54,7 +64,7 @@ target value, and everything else is held at what was observed:
 \details{
 Initial conditions and changes are different things: a high initial forest cover is not an increase in forest cover. The model features are \strong{rebuilt} from the modified site values
 (never by editing spline columns), and a modified configuration is used only if it is supported: every one of its site values stays inside the observed range of the predictor and
-inside an occupied cell of the observed joint environment (bins of 0.75 standard deviations over all predictors). The same reference combinations are used at every point of a curve and
+inside the observed joint environment (see \code{support}). The same reference combinations are used at every point of a curve and
 for the interquartile contrast (25th to 75th percentile of the gradient); if too few combinations remain, the gradient is shortened symmetrically (down to 5 points) and flagged, otherwise the curve is reported as unsupported.
 A response is flagged \code{extreme_flag} if a fitted mean exceeds twice the largest observed value or is not finite. The curves are fitted associations, not causal effects.
 }

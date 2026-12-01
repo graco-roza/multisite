@@ -10,7 +10,7 @@
 #'
 #' Initial conditions and changes are different things: a high initial forest cover is not an increase in forest cover. The model features are **rebuilt** from the modified site values
 #' (never by editing spline columns), and a modified configuration is used only if it is supported: every one of its site values stays inside the observed range of the predictor and
-#' inside an occupied cell of the observed joint environment (bins of 0.75 standard deviations over all predictors). The same reference combinations are used at every point of a curve and
+#' inside the observed joint environment (see `support`). The same reference combinations are used at every point of a curve and
 #' for the interquartile contrast (25th to 75th percentile of the gradient); if too few combinations remain, the gradient is shortened symmetrically (down to 5 points) and flagged, otherwise the curve is reported as unsupported.
 #' A response is flagged `extreme_flag` if a fitted mean exceeds twice the largest observed value or is not finite. The curves are fitted associations, not causal effects.
 #'
@@ -21,19 +21,26 @@
 #' @param min_common Minimum number of common reference combinations; also at least `min_share` of the candidates.
 #' @param min_share Minimum share of the candidate combinations that must remain.
 #' @param seed Random seed for the reference rows.
+#' @param support How the joint environment is checked, on top of every value staying inside the observed range of its predictor.
+#'   `"mahalanobis"` (default): a modified configuration is supported if the Mahalanobis distance of each of its site-date environments (all predictors together) from the centre of the observed site-date environments is
+#'   no larger than the `level` quantile of the observed distances. This is the usual univariate-plus-combinational extrapolation check; it respects correlations among predictors and, unlike the bin rule, does not
+#'   reject predictors that vary only among sites or metacommunities. `"bins"`: the stricter rule that every site-date environment falls in an occupied cell of a grid of 0.75 standard deviations over all predictors,
+#'   which becomes very sparse with several predictors.
+#' @param level Quantile of the observed Mahalanobis distances used as the limit (default 0.995).
 #' @return A list of data frames: `curves` (one row per variable, quantity and gradient value, with the fitted `LH`, `LD`, `GH`, `GD`, `H`, `F`, `N`, `A`),
 #'   `contrasts` (interquartile contrasts of the same responses) and `status` (whether each curve is supported).
 #' @seealso [st_change_model()], [st_contributions()]
 #' @md
 #' @export
-st_response <- function(model, predictors = NULL, n = 15L, rows = 500L, min_common = 20L, min_share = .25, seed = 19L) {
+st_response <- function(model, predictors = NULL, n = 15L, rows = 500L, min_common = 20L, min_share = .25, seed = 19L, support = c("mahalanobis", "bins"), level = .995) {
+  support <- match.arg(support)
   stopifnot(inherits(model, "st_change_model")); tr <- model$transitions; if (tr$q != 2L) stop("Response curves are defined for pairs of sites (q = 2).")
   p <- tr$p; basis <- model$basis; vars <- basis$vars; if (!is.null(predictors)) { if (!all(predictors %in% vars)) stop("Unknown predictor: ", paste(setdiff(predictors, vars), collapse = ", ")); vars <- predictors }
   if (!all(model$estimable)) stop("A component is not estimable; response functions need all four.")
   valid <- model$valid; N <- length(valid); take <- .zst_seeded(seed, if (N > rows) sort(sample.int(N, rows)) else seq_len(N)); ro <- valid[take]
   Xrows <- model$X[take, , drop = FALSE]; Ymax <- apply(model$Y, 2, max); B <- model$B; n_rows <- length(ro)
   gE <- function(k, t) p$env[t[ro, k], basis$vars, drop = FALSE]; Ea0 <- gE(1, tr$a); Eb0 <- gE(2, tr$a); Ea1 <- gE(1, tr$b); Eb1 <- gE(2, tr$b)
-  sup <- .st_support_fn(p, basis$vars); curves <- contr <- status <- list(); cn <- colnames(Xrows)
+  sup <- .st_support_fn(p, basis$vars, support, level); curves <- contr <- status <- list(); cn <- colnames(Xrows)
   for (v in vars) {
     j <- match(v, basis$vars); a0 <- Ea0[, j]; b0 <- Eb0[, j]; a1 <- Ea1[, j]; b1 <- Eb1[, j]; lo <- min(p$env[, v], na.rm = TRUE); hi <- max(p$env[, v], na.rm = TRUE)
     P0 <- (a0 + b0) / 2; S0 <- abs(a0 - b0); P1 <- (a1 + b1) / 2; S1 <- abs(a1 - b1); dP <- P1 - P0; dS <- S1 - S0; o0 <- ifelse(a0 >= b0, 1, -1); o1 <- ifelse(a1 >= b1, 1, -1)
@@ -87,10 +94,13 @@ print.st_response <- function(x, ...) { cat("st_response: ", nrow(x$curves), " c
   knot <- attr(basis$native$splines[[j]], "Boundary.knots"); zq <- function(x) pmin(pmax(.zst_spline(basis, v, x)$z, knot[1]), knot[2])
   cbind(P = u$Xpos[, j], S1 = u$Xdir[, 3 * (j - 1) + 1], S2 = u$Xdir[, 3 * (j - 1) + 2], S3 = u$Xdir[, 3 * (j - 1) + 3], Q = zq(a)^2 + zq(b)^2)
 }
-# Joint environmental support: occupied bins (0.75 SD) of the standardised environment of all cells.
-.st_support_fn <- function(p, vars, width = .75) {
-  E <- p$env[, vars, drop = FALSE]; mu <- colMeans(E); sdv <- apply(E, 2, stats::sd) + 1e-12
-  key <- function(M) do.call(paste, c(lapply(seq_along(vars), function(j) floor((M[, j] - mu[j]) / sdv[j] / width)), sep = ",")); occ <- unique(key(E)); function(M) key(M) %in% occ
+# Joint environmental support of site-date environments (cells x predictors). "mahalanobis": distance from the centre of the observed cells no larger than the `level` quantile of the observed distances
+# (covariance lightly regularised so collinear predictors stay usable). "bins": occupied cells of a grid of 0.75 standard deviations.
+.st_support_fn <- function(p, vars, type = "mahalanobis", level = .995, width = .75) {
+  E <- p$env[, vars, drop = FALSE]; E <- E[stats::complete.cases(E), , drop = FALSE]; mu <- colMeans(E); sdv <- apply(E, 2, stats::sd) + 1e-12
+  if (type == "bins") { key <- function(M) do.call(paste, c(lapply(seq_along(vars), function(j) floor((M[, j] - mu[j]) / sdv[j] / width)), sep = ",")); occ <- unique(key(E)); return(function(M) key(M) %in% occ) }
+  Z <- sweep(sweep(E, 2, mu), 2, sdv, "/"); S <- stats::cov(Z) + diag(1e-6, ncol(Z)); Si <- solve(S); md <- function(M) rowSums((sweep(sweep(M, 2, mu), 2, sdv, "/") %*% Si) * sweep(sweep(M, 2, mu), 2, sdv, "/"))
+  thr <- stats::quantile(md(E), level, names = FALSE); function(M) md(M) <= thr
 }
 # Largest difference between the model's observed features and the features rebuilt from the raw predictor values (should be zero).
 .st_reconstruction_error <- function(model, rows = 200L) {

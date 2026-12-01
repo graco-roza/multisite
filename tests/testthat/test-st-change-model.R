@@ -88,3 +88,15 @@ test_that("one model across metacommunities weights them equally and contributio
   f <- function(code) { p <- tempfile(fileext = ".png"); grDevices::png(p); on.exit({ grDevices::dev.off(); unlink(p) }); force(code) }
   d <- st_decompose(tr); expect_silent(f(plot(d))); expect_silent(f(plot(d, metacommunity = "B"))); expect_silent(f(plot(ct))); expect_silent(f(plot(ct, metacommunity = "A"))); expect_error(f(plot(ct, metacommunity = "Z")), "existing")
 })
+
+test_that("the support rule does not reject predictors that vary only among metacommunities", {
+  s <- st_sim(8, scenario = "temporal", n = 36, times = 8); reg <- rep(LETTERS[1:6], each = 6); mc <- setNames(reg, unique(s$comm$site)); s$comm$region <- mc[s$comm$site]
+  lvl <- setNames(seq(-1, 1, length.out = 6), LETTERS[1:6])[reg]; names(lvl) <- unique(s$comm$site); s$pred$R1 <- lvl[s$pred$site]                         # a region-level predictor, constant within a region
+  tr <- st_transitions(s$comm, s$pred, s$xy, metacommunity = "region", interval = 1, budget = 60, seed = 2); m <- st_change_model(~ ., tr)
+  mah <- st_response(m); bin <- st_response(m, support = "bins")
+  sup <- function(r) sum(grepl("^supported", r$status$status)); expect_gte(sup(mah), sup(bin))
+  expect_true("supported" %in% mah$status$status[mah$status$variable == "R1" & mah$status$feature == "init_position"] || "supported (gradient shortened)" %in% mah$status$status[mah$status$variable == "R1" & mah$status$feature == "init_position"])
+  expect_false(any(mah$status$status[mah$status$variable == "R1" & mah$status$feature %in% c("change_position", "change_spread", "init_spread")] == "supported"))   # nothing to vary
+  expect_error(st_response(m, support = "none"), "arg")
+  r1 <- st_response(m, level = .9); expect_lte(max(r1$curves$n_reference), max(mah$curves$n_reference))                      # a tighter limit keeps fewer reference combinations
+})

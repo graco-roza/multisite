@@ -17,6 +17,6 @@ differentiating. The picture is the same without Dataset 6 and without Denmark (
 **Environmental compensation.** Unlike Dataset 6, TREAM has predictors that change within a site (temperature about 0.6 °C and precipitation about 114 mm in a typical site; upstream land cover hardly changes). The fitted environmental
 contributions are small against the observed gross change (0.2% annual, 1.5% five-year; flagged negligible), but they cancel strongly: 35% annually and 97% over five years, mostly between predictors. Over five years urban change pushes towards
 homogenisation while temperature and cropland change push towards differentiation. They explain only about 5% of the observed net change, so this is a descriptive pattern of fitted associations, not a cause. Context effects are clearer than change effects:
-warmer sites are more differentiating (interquartile contrast in initial temperature, 4.4 °C: net +0.018 annual), and more environmentally different sites differentiate more.
+warmer sites are more differentiating (interquartile contrast in initial temperature, 4.4 °C: net +0.015 annual), higher-elevation and higher-order stream sites less so (-0.009, -0.005), and sites in studies with more environmentally different sites differentiate more. Land cover and dams act only as context: they have no supported change curves, and the dam score has a zero interquartile range.
 
 See `results/benchmark_agreement.csv` for each published finding with its classification.

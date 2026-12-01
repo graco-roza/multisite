@@ -1,5 +1,5 @@
 variable,feature,status
-temperature,init_position,supported (gradient shortened)
+temperature,init_position,supported
 temperature,init_spread,supported
 temperature,change_position,supported
 temperature,change_spread,supported
@@ -15,12 +15,12 @@ urban,init_position,supported (gradient shortened)
 urban,init_spread,unsupported: too few common reference observations
 urban,change_position,supported
 urban,change_spread,supported
-dam,init_position,unsupported: too few common reference observations
+dam,init_position,supported
 dam,init_spread,unsupported: too few common reference observations
 dam,change_position,unsupported: no gradient variation
 dam,change_spread,unsupported: no gradient variation
-elevation,init_position,unsupported: too few common reference observations
-elevation,init_spread,unsupported: too few common reference observations
+elevation,init_position,supported
+elevation,init_spread,supported (gradient shortened)
 elevation,change_position,unsupported: no gradient variation
 elevation,change_spread,unsupported: no gradient variation
 stream_order,init_position,supported
