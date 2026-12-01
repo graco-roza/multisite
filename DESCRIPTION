@@ -9,7 +9,7 @@ URL: https://github.com/graco-roza/zetaGDUM
 BugReports: https://github.com/graco-roza/zetaGDUM/issues
 Encoding: UTF-8
 Depends: R (>= 4.0.0)
-Imports: Rcpp (>= 1.0.0), nnls, splines2, stats, utils, parallel
+Imports: Rcpp (>= 1.0.0), nnls, splines2, graphics, stats, utils, parallel
 LinkingTo: Rcpp
 Suggests: testthat (>= 3.0.0), knitr, rmarkdown, gdmmTMB
 VignetteBuilder: knitr
