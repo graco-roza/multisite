@@ -1,0 +1,17 @@
+variable,feature,status
+GDD5,init_position,supported (gradient shortened)
+GDD5,init_spread,supported
+GDD5,change_position,supported
+GDD5,change_spread,supported
+TSD,init_position,supported
+TSD,init_spread,supported (gradient shortened)
+TSD,change_position,supported
+TSD,change_spread,supported (gradient shortened)
+CN,init_position,supported
+CN,init_spread,supported
+CN,change_position,unsupported: no gradient variation
+CN,change_spread,unsupported: no gradient variation
+zone,init_position,supported (gradient shortened)
+zone,init_spread,supported
+zone,change_position,unsupported: no gradient variation
+zone,change_spread,unsupported: no gradient variation
