@@ -1,0 +1,7 @@
+predictor,zero_inside_observed_range
+pH,TRUE
+Agriculture,TRUE
+Built_area,TRUE
+Secchi,TRUE
+Ditches,TRUE
+Elevation,

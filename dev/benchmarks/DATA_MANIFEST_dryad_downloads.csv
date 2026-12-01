@@ -1,0 +1,17 @@
+"file (relative to BENCH_DATA, kept outside the repository)",source (downloaded in a browser by the user on 2026-12-01),bytes,sha256
+dataset2_finnish_lake_macrophytes/doi_10_5061_dryad_t1g1jwsxv__v20210202.zip,https://doi.org/10.5061/dryad.t1g1jwsxv,37806,40ce45fbfe01b6bcbb9e83d217d8a8788a71ad6b8ac8cb3d525dfff5ccfe90cf
+dataset2_finnish_lake_macrophytes/raw/Lindholm_et_al_2019_Ecography_Environmental_variables_1940_2010.csv,https://doi.org/10.5061/dryad.t1g1jwsxv,12195,6641053105abbd3c083566509557f5b4f4d55836d636499b3c7ad1c3ad9ea4db
+dataset2_finnish_lake_macrophytes/raw/Lindholm_et_al_2019_Ecography_Macrophytes_1940_2010.csv,https://doi.org/10.5061/dryad.t1g1jwsxv,19494,2b0008ae8c475d5862a623a46d8db0094d7e043a17275d78654f8ed3744ebd97
+dataset2_finnish_lake_macrophytes/raw/Lindholm_et_al_2019_readme.txt,https://doi.org/10.5061/dryad.t1g1jwsxv,5515,0273e454be63b569f9e76bd6a4f474f29460e6201d0bb44e8240f33094c3b41f
+dataset3_finnish_forest_vegetation/doi_10_5061_dryad_44j0zpcck__v20211004.zip,https://doi.org/10.5061/dryad.44j0zpcck,862362,45085c0b9675b0eb665c244c89e09cb2f23ed45bcfec709d57cea115407e5560
+dataset3_finnish_forest_vegetation/raw/Metadata_subsets_A_B.docx,https://doi.org/10.5061/dryad.44j0zpcck,18251,d121d87650f7397385d87739603e9bd0b13e85a982f9da21827f5be2abbefe57
+dataset3_finnish_forest_vegetation/raw/subsetA.csv,https://doi.org/10.5061/dryad.44j0zpcck,694543,69b774a2252cc968892a892af8445db2ea2463f78e94dbcf8e2d6c046ae29cf5
+dataset3_finnish_forest_vegetation/raw/subsetB.csv,https://doi.org/10.5061/dryad.44j0zpcck,149176,e77c89cbfa0b31062101ddc845af50c2ac6cceb5960942cb3d2de04a304bcc5f
+dataset4_estuarine_fish/doi_10_5061_dryad_t4b8gthxc__v20191115.zip,https://doi.org/10.5061/dryad.t4b8gthxc,17215411,0dd7fca64e83f38fddb41ffd0ecad026c932fbb74939387a727780f93cd48e9e
+dataset4_estuarine_fish/raw/Fish_Community_Data.csv,https://doi.org/10.5061/dryad.t4b8gthxc,17213968,f5a9ca86ff778b961147e820e34409b1318d1775fa84eec12a2de2491475efd8
+dataset4_estuarine_fish/raw/Fish_Community_Metadata.csv,https://doi.org/10.5061/dryad.t4b8gthxc,1137,f7aadb226808f62f249385105cf26218650c04aa462a88d5fbcc45415a192591
+dataset5_marine_fish/doi_10_5061_dryad_x69p8czsj__v20240521.zip,https://doi.org/10.5061/dryad.x69p8czsj,9867577,8c4b343a3828e4248c7fd3f51f468ca3c14544cd9cf2f0d41d0b799907bb27bd
+dataset5_marine_fish/raw/README.md,https://doi.org/10.5061/dryad.x69p8czsj,9098,c2f9a8d47b3a65e87d125328930c418d572f967e5f028faf218f77446bed86ab
+dataset5_marine_fish/raw/df_MFA.csv,https://doi.org/10.5061/dryad.x69p8czsj,1455716,42a566c50260c645a448d33f5144a73612343cb50cdfae9d7aae682f660dd7c4
+dataset5_marine_fish/raw/df_PCA.csv,https://doi.org/10.5061/dryad.x69p8czsj,1461297,1c65bc9778ce756d6eaf7d93e52b7b5abfcfb014defa5849fb6211c63df844d1
+dataset5_marine_fish/raw/df_env.csv,https://doi.org/10.5061/dryad.x69p8czsj,6940998,0a1fb1bc0fe21ed84afaa08de2556bb1e5886b0346a4ebb1fd5cafd8c57754d9
