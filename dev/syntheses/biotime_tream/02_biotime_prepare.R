@@ -2,8 +2,7 @@
 #  * marine studies excluded (REALM == "Marine"); all taxa groups of terrestrial and freshwater studies are kept;
 #  * site = study + original coordinates (rounded to 4 decimals, about 10 m, only to give each location one identifier); no gridding, thinning or aggregation; sites sampled in a single year are not persistent and are set aside;
 #  * within-site replicates pooled per site-year (abundances summed, presence as the union; events = distinct sample, day and month; month_ref = median sampling month, NA if unknown);
-#  * finest consistent taxonomic resolution per study: BioTIME carries no lineage table, so only genus and species can be harmonised (a species is merged into its genus when the study also records that genus at genus level);
-#    records identified only above genus level cannot be assigned to a lineage and are dropped (their share is reported per study);
+#  * taxa are used as given by BioTIME (valid_name at whatever resolution it was recorded); no taxonomic harmonisation (decision of 2 December 2026). The share of records above species level is reported per study.
 #  * duplicates are removed: the same place (<= 100 m), overlapping years and the same taxonomic group, against TREAM (freshwater invertebrates; TREAM kept) and between BioTIME studies (the longer record is kept).
 #    Sites shared with a different taxonomic group (for example fish surveys at TREAM invertebrate sites) are listed but kept: they are different communities, not duplicated records.
 INVERT <- c("Terrestrial/freshwater invertebrates", "Invertebrates", "Freshwater invertebrates", "Marine/freshwater invertebrates")
@@ -19,14 +18,9 @@ b[, site := paste(STUDY_ID, sprintf("%.4f", round(LATITUDE, 4)), sprintf("%.4f",
 # --- persistence of site identity: a site must be sampled in at least two different years
 sy0 <- b[, .(years = uniqueN(YEAR)), by = .(STUDY_ID, site)]; note("check", "sites before the persistence filter", nrow(sy0)); note("exclude", "sites sampled in a single year (not persistent)", sum(sy0$years < 2L))
 persist <- sy0[years >= 2L, site]; b <- b[site %in% persist]; note("keep", "persistent sites", length(persist)); note("keep", "records at persistent sites", nrow(b))
-# --- taxonomic harmonisation: genus and species only (see header)
-b[, rank := fifelse(resolution == "species" | resolution == "genus/sp", "species", fifelse(resolution == "genus", "genus", "above_genus"))]
-above <- b[, .(share_above_genus_records = mean(rank == "above_genus"), share_above_genus_abundance = sum(abund[rank == "above_genus"]) / sum(abund)), by = STUDY_ID]
-note("drop", "records identified only above genus level", sum(b$rank == "above_genus")); b <- b[rank != "above_genus"]
-b[, genus := sub(" .*$", "", valid_name)]
-gen_study <- unique(b[rank == "genus", .(STUDY_ID, genus)])[, merge_into_genus := TRUE]
-b <- merge(b, gen_study, by = c("STUDY_ID", "genus"), all.x = TRUE); b[, taxon_final := fifelse(rank == "species" & merge_into_genus %in% TRUE, genus, valid_name)]
-note("harmonise", "records merged from species into their genus", sum(b$rank == "species" & b$merge_into_genus %in% TRUE))
+# --- taxa as given (no harmonisation); report the resolution mix per study
+above <- b[, .(share_records_species = mean(resolution %in% c("species", "genus/sp")), share_records_genus = mean(resolution == "genus"), share_records_above_genus = mean(!resolution %in% c("species", "genus/sp", "genus"))), by = STUDY_ID]
+b[, taxon_final := valid_name]
 # --- site-year table with replicates pooled
 ev <- b[, .(events = uniqueN(paste(SAMPLE_DESC, DAY, MONTH)), month_ref = if (all(is.na(MONTH))) NA_integer_ else as.integer(round(median(MONTH, na.rm = TRUE))), months_missing = mean(is.na(MONTH))), by = .(site, STUDY_ID, YEAR)]
 cm <- b[, .(abundance = sum(abund), abundance_available = any(abund > 0)), by = .(site, STUDY_ID, YEAR, taxon = taxon_final)]
@@ -57,7 +51,7 @@ fwrite(pairs_b, file.path(RES, "biotime_within_biotime_shared_site_pairs.csv"));
 dropB <- if (nrow(pairs_b)) unique(pairs_b[, .(drop = if (years_a >= years_b) site_b else site_a), by = .(site_a, site_b)]$drop) else character(); note("exclude", "BioTIME sites that duplicate a site of another BioTIME study (the longer record is kept)", length(dropB))
 excl <- unique(c(dupB, dropB)); sy <- sy[!site %in% excl]; cm <- cm[!site %in% excl]; note("keep", "site-years after removing overlaps", nrow(sy)); note("keep", "sites after removing overlaps", uniqueN(sy$site)); note("keep", "studies after removing overlaps", uniqueN(sy$programme))
 fwrite(sy[, .(site, programme, year, events, month_ref, months_missing, taxa, abundance, abundance_available, lon, lat, taxon_group)], file.path(PREP, "biotime_site_years.csv")); fwrite(cm[, .(site, programme, year, taxon, abundance)], file.path(PREP, "biotime_community_finest_long.csv.gz"))
-fwrite(unique(sy[, .(site, programme, lon, lat, taxon_group)]), file.path(PREP, "biotime_sites.csv")); fwrite(rbindlist(log), file.path(RES, "biotime_preparation_log.csv")); fwrite(above, file.path(RES, "biotime_share_above_genus_by_study.csv"))
+fwrite(unique(sy[, .(site, programme, lon, lat, taxon_group)]), file.path(PREP, "biotime_sites.csv")); fwrite(rbindlist(log), file.path(RES, "biotime_preparation_log.csv")); fwrite(above, file.path(RES, "biotime_taxonomic_resolution_by_study.csv"))
 cat("BioTIME prepared:", uniqueN(sy$programme), "studies,", uniqueN(sy$site), "sites,", nrow(sy), "site-years\n"); print(rbindlist(log))
 # --- extraction scope: site-years inside the years of the land-cover maps, in studies with at least one pair of sites sampled in two common years inside those years (the rest cannot give order-2 transitions)
 w <- sy[year >= RULES$esacci_first & year <= RULES$esacci_last]

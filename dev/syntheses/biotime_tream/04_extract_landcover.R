@@ -24,8 +24,8 @@ circle_stats <- function(r, lon, lat) {                                      # p
   c(n = length(x), agri = 100 * mean(x %in% RULES$esacci_agriculture), urban = 100 * mean(x %in% RULES$esacci_urban)) }
 res <- vector("list", nrow(tasks)); t0 <- Sys.time()
 for (k in seq_len(nrow(tasks))) {
-  ck <- file.path(CK, sprintf("%d_%d_%d.rds", tasks$year[k], tasks$bx[k], tasks$by[k])); if (file.exists(ck)) { res[[k]] <- readRDS(ck); next }
-  s <- sy[year == tasks$year[k] & bx == tasks$bx[k] & by == tasks$by[k]]; out <- NULL
+  ck <- file.path(CK, sprintf("%d_%d_%d.rds", tasks$year[k], tasks$bx[k], tasks$by[k])); s <- sy[year == tasks$year[k] & bx == tasks$bx[k] & by == tasks$by[k]]; out <- NULL
+  if (file.exists(ck)) { r0 <- readRDS(ck); if (all(s$site %in% r0$site)) { res[[k]] <- r0[site %in% s$site]; next } }
   for (attempt in 1:3) { out <- tryCatch({ h <- href(tasks$year[k], mean(s$lon), mean(s$lat)); if (is.na(h)) stop("no tile")
       r <- rast(paste0("/vsicurl/", h, "?", get_token())); pad <- 0.1; tf <- tempfile(fileext = ".tif"); w <- crop(r, ext(min(s$lon) - pad, max(s$lon) + pad, min(s$lat) - pad, max(s$lat) + pad), filename = tf); w <- rast(tf)
       st <- t(vapply(seq_len(nrow(s)), function(i) circle_stats(w, s$lon[i], s$lat[i]), c(n = 0, agri = 0, urban = 0))); unlink(tf)

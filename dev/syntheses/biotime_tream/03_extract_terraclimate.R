@@ -21,7 +21,7 @@ for (v in c("tmax", "ppt")) {
   ser <- vector("list", nrow(sites)); names(ser) <- sites$site
   for (bi in seq_len(nrow(blocks))) {
     ck <- file.path(CK, sprintf("%s_%d_%d.rds", v, blocks$bx[bi], blocks$by[bi])); ids <- which(sites$bx == blocks$bx[bi] & sites$by == blocks$by[bi])
-    if (file.exists(ck)) { r <- readRDS(ck); ser[names(r)] <- r; next }
+    if (file.exists(ck)) { r <- readRDS(ck); if (all(sites$site[ids] %in% names(r))) { ser[names(r)] <- r; next } }
     i1 <- which(lonv >= blocks$bx[bi] - 0.1 & lonv <= blocks$bx[bi] + 1.1); j1 <- which(latv >= blocks$by[bi] - 0.1 & latv <= blocks$by[bi] + 1.1)
     arr <- NULL; for (att in 1:4) { arr <- tryCatch(ncvar_get(nc, v, start = c(min(i1), min(j1), 1), count = c(length(i1), length(j1), nt)), error = function(e) NULL); if (!is.null(arr)) break; Sys.sleep(10 * att); nc_close(nc); nc <- open_var(v) }
     r <- list()

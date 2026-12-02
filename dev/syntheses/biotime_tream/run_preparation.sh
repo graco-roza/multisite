@@ -11,4 +11,5 @@ Rscript $S/03_extract_terraclimate.R biotime > $L/03b.log 2>&1 &
 Rscript $S/04_extract_landcover.R biotime > $L/04b.log 2>&1 &
 wait
 Rscript $S/05_summary.R > $L/05.log 2>&1
+Rscript $S/06_finalise.R > $L/06.log 2>&1
 echo "preparation done"
