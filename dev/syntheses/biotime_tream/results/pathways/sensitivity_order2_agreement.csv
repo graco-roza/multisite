@@ -1,0 +1,33 @@
+dataset,metric,predictor,pathway,sign_agreement,rank_correlation
+biotime,incidence,Climate (T + P),E_LH,0.962962962962963,0.991511617937066
+biotime,incidence,Climate (T + P),E_GH,0.944444444444444,0.980593900940296
+biotime,incidence,Climate (T + P),E_LD,0.944444444444444,0.98043194527804
+biotime,incidence,Climate (T + P),E_GD,0.944444444444444,0.935932245372355
+biotime,incidence,Land use (A + U),E_LH,0.846153846153846,0.728769828629675
+biotime,incidence,Land use (A + U),E_GH,0.78021978021978,0.641205325858444
+biotime,incidence,Land use (A + U),E_LD,0.835164835164835,0.750684844237753
+biotime,incidence,Land use (A + U),E_GD,0.802197802197802,0.615356437535835
+biotime,relative,Climate (T + P),E_LH,0.94392523364486,0.969258802092518
+biotime,relative,Climate (T + P),E_GH,0.94392523364486,0.93333529261937
+biotime,relative,Climate (T + P),E_LD,0.962616822429906,0.93788083622328
+biotime,relative,Climate (T + P),E_GD,0.953271028037383,0.930758831481808
+biotime,relative,Land use (A + U),E_LH,0.74468085106383,0.525705408432386
+biotime,relative,Land use (A + U),E_GH,0.712765957446809,0.555995520069367
+biotime,relative,Land use (A + U),E_LD,0.819148936170213,0.711911557498465
+biotime,relative,Land use (A + U),E_GD,0.787234042553192,0.636735431193324
+tream,incidence,Climate (T + P),E_LH,1,0.952822580645161
+tream,incidence,Climate (T + P),E_GH,0.935483870967742,0.950806451612903
+tream,incidence,Climate (T + P),E_LD,1,0.983467741935484
+tream,incidence,Climate (T + P),E_GD,0.967741935483871,0.98991935483871
+tream,incidence,Land use (A + U),E_LH,0.935483870967742,0.815667421979967
+tream,incidence,Land use (A + U),E_GH,0.741935483870968,0.400363489551058
+tream,incidence,Land use (A + U),E_LD,0.903225806451613,0.813244647459234
+tream,incidence,Land use (A + U),E_GD,0.838709677419355,0.615586626142802
+tream,relative,Climate (T + P),E_LH,0.851851851851852,0.893162393162393
+tream,relative,Climate (T + P),E_GH,0.962962962962963,0.993284493284493
+tream,relative,Climate (T + P),E_LD,1,0.960927960927961
+tream,relative,Climate (T + P),E_GD,1,0.983516483516483
+tream,relative,Land use (A + U),E_LH,0.740740740740741,0.66442365084869
+tream,relative,Land use (A + U),E_GH,0.888888888888889,0.720098192494391
+tream,relative,Land use (A + U),E_LD,0.740740740740741,0.581829550605069
+tream,relative,Land use (A + U),E_GD,0.666666666666667,0.374426587771085
