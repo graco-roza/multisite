@@ -1,0 +1,166 @@
+programme,window_years,set,metric,sites,status,lags,n_lags,site_pairs_fixed,site_pairs_common_per_lag
+Austria_1,2,core,incidence,2,no lag with sampled site pairs in both windows,,,,
+Austria_1,2,core,relative,2,no lag with sampled site pairs in both windows,,,,
+Austria_1,2,consistent,incidence,1,fewer than 2 sites,,,,
+Austria_1,2,consistent,relative,1,fewer than 2 sites,,,,
+Belgium_1_1,10,core,incidence,55,ok,"1,2,3,5,6",5,1485,5.6
+Belgium_1_1,10,core,relative,55,ok,"1,2,3,5,6",5,1485,5.6
+Belgium_1_1,10,consistent,incidence,0,fewer than 2 sites,,,,
+Belgium_1_1,10,consistent,relative,0,fewer than 2 sites,,,,
+Belgium_1_2,10,core,incidence,8,ok,"2,3",2,28,4
+Belgium_1_2,10,core,relative,8,ok,"2,3",2,28,4
+Belgium_1_2,10,consistent,incidence,0,fewer than 2 sites,,,,
+Belgium_1_2,10,consistent,relative,0,fewer than 2 sites,,,,
+Bulgaria_1,0,,,,not sampled on both sides of 2010,,,,
+Bulgaria_2,-18,,,,not sampled on both sides of 2010,,,,
+Bulgaria_3,2,core,incidence,2,fewer than 2 sampled years in a window,,,,
+Bulgaria_3,2,core,relative,2,fewer than 2 sampled years in a window,,,,
+Bulgaria_3,2,consistent,incidence,2,fewer than 2 sampled years in a window,,,,
+Bulgaria_3,2,consistent,relative,2,fewer than 2 sampled years in a window,,,,
+Cyprus_1,4,core,incidence,2,ok,1,1,1,1
+Cyprus_1,4,core,relative,2,ok,1,1,1,1
+Cyprus_1,4,consistent,incidence,2,ok,1,1,1,1
+Cyprus_1,4,consistent,relative,2,ok,1,1,1,1
+Czech Republic_1,7,core,incidence,1,fewer than 2 sites,,,,
+Czech Republic_1,7,core,relative,1,fewer than 2 sites,,,,
+Czech Republic_1,7,consistent,incidence,1,fewer than 2 sites,,,,
+Czech Republic_1,7,consistent,relative,1,fewer than 2 sites,,,,
+Denmark_1,10,core,incidence,248,ok,"1,2,3,4,5,6,7,8,9",9,5000,3880.77777777778
+Denmark_1,10,core,relative,248,ok,"1,2,3,4,5,6,7,8,9",9,5000,3880.77777777778
+Denmark_1,10,consistent,incidence,165,ok,"1,2,3,4,5,6,7,8,9",9,5000,4290.11111111111
+Denmark_1,10,consistent,relative,165,ok,"1,2,3,4,5,6,7,8,9",9,5000,4290.11111111111
+Estonia_1,7,core,incidence,2,no lag with sampled site pairs in both windows,,,,
+Estonia_1,7,core,relative,2,no lag with sampled site pairs in both windows,,,,
+Estonia_1,7,consistent,incidence,0,fewer than 2 sites,,,,
+Estonia_1,7,consistent,relative,0,fewer than 2 sites,,,,
+Finland_1,5,core,incidence,10,ok,"1,2,3,4",4,45,45
+Finland_1,5,core,relative,10,ok,"1,2,3,4",4,45,45
+Finland_1,5,consistent,incidence,10,ok,"1,2,3,4",4,45,45
+Finland_1,5,consistent,relative,10,ok,"1,2,3,4",4,45,45
+France_1,5,core,incidence,2,ok,"1,2,3,4",4,1,1
+France_1,5,core,relative,2,ok,"1,2,3,4",4,1,1
+France_1,5,consistent,incidence,2,ok,"1,2,3,4",4,1,1
+France_1,5,consistent,relative,2,ok,"1,2,3,4",4,1,1
+France_2,8,core,incidence,294,ok,"1,2,3,4,5,6,7",7,5000,558
+France_2,8,core,relative,294,ok,"1,2,3,4,5,6,7",7,5000,558
+France_2,8,consistent,incidence,14,ok,"1,2,3,4,5,6",6,91,82.3333333333333
+France_2,8,consistent,relative,14,ok,"1,2,3,4,5,6",6,91,82.3333333333333
+France_3,10,core,incidence,4,ok,"1,2,3,4,5,6,7,8,9",9,6,5.66666666666667
+France_3,10,core,relative,4,ok,"1,2,3,4,5,6,7,8,9",9,6,5.66666666666667
+France_3,10,consistent,incidence,4,ok,"1,2,3,4,5,6,7,8,9",9,6,5.66666666666667
+France_3,10,consistent,relative,4,ok,"1,2,3,4,5,6,7,8,9",9,6,5.66666666666667
+Germany_1,2,core,incidence,2,no lag with sampled site pairs in both windows,,,,
+Germany_1,2,core,relative,2,no lag with sampled site pairs in both windows,,,,
+Germany_1,2,consistent,incidence,1,fewer than 2 sites,,,,
+Germany_1,2,consistent,relative,1,fewer than 2 sites,,,,
+Germany_2_1,4,core,incidence,4,no lag with sampled site pairs in both windows,,,,
+Germany_2_1,4,core,relative,4,no lag with sampled site pairs in both windows,,,,
+Germany_2_1,4,consistent,incidence,0,fewer than 2 sites,,,,
+Germany_2_1,4,consistent,relative,0,fewer than 2 sites,,,,
+Germany_2_2,4,core,incidence,4,ok,"1,2,3",3,6,4.66666666666667
+Germany_2_2,4,core,relative,4,ok,"1,2,3",3,6,4.66666666666667
+Germany_2_2,4,consistent,incidence,4,ok,"1,2,3",3,6,4.66666666666667
+Germany_2_2,4,consistent,relative,4,ok,"1,2,3",3,6,4.66666666666667
+Germany_3,7,core,incidence,3,ok,"1,2,3,4,5",5,3,2.2
+Germany_3,7,core,relative,3,ok,"1,2,3,4,5",5,3,2.2
+Germany_3,7,consistent,incidence,2,ok,"1,2,3,4,5",5,1,1
+Germany_3,7,consistent,relative,2,ok,"1,2,3,4,5",5,1,1
+Germany_4,-8,,,,not sampled on both sides of 2010,,,,
+Germany_5,8,core,incidence,1,fewer than 2 sites,,,,
+Germany_5,8,core,relative,1,fewer than 2 sites,,,,
+Germany_5,8,consistent,incidence,1,fewer than 2 sites,,,,
+Germany_5,8,consistent,relative,1,fewer than 2 sites,,,,
+Hungary_1,5,core,incidence,87,ok,"1,2,3,4",4,3741,1647.25
+Hungary_1,5,core,relative,87,ok,"1,2,3,4",4,3741,1647.25
+Hungary_1,5,consistent,incidence,44,ok,"1,2,3,4",4,946,772.5
+Hungary_1,5,consistent,relative,44,ok,"1,2,3,4",4,946,772.5
+Ireland_1,7,core,incidence,16,ok,"1,2,3,4,5,6",6,120,120
+Ireland_1,7,core,relative,16,ok,"1,2,3,4,5,6",6,120,120
+Ireland_1,7,consistent,incidence,16,ok,"1,2,3,4,5,6",6,120,120
+Ireland_1,7,consistent,relative,16,ok,"1,2,3,4,5,6",6,120,120
+Italy_1,0,,,,not sampled on both sides of 2010,,,,
+Italy_2,-1,,,,not sampled on both sides of 2010,,,,
+Latvia_1,6,core,incidence,3,ok,"1,2,3,4,5",5,3,3
+Latvia_1,6,core,relative,3,ok,"1,2,3,4,5",5,3,3
+Latvia_1,6,consistent,incidence,3,ok,"1,2,3,4,5",5,3,3
+Latvia_1,6,consistent,relative,3,ok,"1,2,3,4,5",5,3,3
+Luxembourg_1,3,core,incidence,20,ok,1,1,190,190
+Luxembourg_1,3,core,relative,20,ok,1,1,190,190
+Luxembourg_1,3,consistent,incidence,20,ok,1,1,190,190
+Luxembourg_1,3,consistent,relative,20,ok,1,1,190,190
+Netherlands_1,10,core,incidence,49,ok,"1,2,3,4,5,6,7,8,9",9,1176,120.888888888889
+Netherlands_1,10,core,relative,49,ok,"1,2,3,4,5,6,7,8,9",9,1176,120.888888888889
+Netherlands_1,10,consistent,incidence,0,fewer than 2 sites,,,,
+Netherlands_1,10,consistent,relative,0,fewer than 2 sites,,,,
+Norway_1,10,,,,no sampled year in a window,,,,
+Norway_2,7,core,incidence,4,ok,"1,2,3,4,5,6",6,6,5.5
+Norway_2,7,core,relative,4,ok,"1,2,3,4,5,6",6,6,5.5
+Norway_2,7,consistent,incidence,4,ok,"1,2,3,4,5,6",6,6,5.5
+Norway_2,7,consistent,relative,4,ok,"1,2,3,4,5,6",6,6,5.5
+Norway_3_1,6,core,incidence,1,fewer than 2 sites,,,,
+Norway_3_1,6,core,relative,1,fewer than 2 sites,,,,
+Norway_3_1,6,consistent,incidence,1,fewer than 2 sites,,,,
+Norway_3_1,6,consistent,relative,1,fewer than 2 sites,,,,
+Norway_3_2,7,core,incidence,58,ok,"1,2,3,4,5,6",6,1653,385.166666666667
+Norway_3_2,7,core,relative,58,ok,"1,2,3,4,5,6",6,1653,385.166666666667
+Norway_3_2,7,consistent,incidence,6,ok,"1,2,3,4,5,6",6,15,15
+Norway_3_2,7,consistent,relative,6,ok,"1,2,3,4,5,6",6,15,15
+Portugal_1,10,core,incidence,2,ok,"1,2,3,4,5,6,7,8,9",9,1,1
+Portugal_1,10,core,relative,2,ok,"1,2,3,4,5,6,7,8,9",9,1,1
+Portugal_1,10,consistent,incidence,2,ok,"1,2,3,4,5,6,7,8,9",9,1,1
+Portugal_1,10,consistent,relative,2,ok,"1,2,3,4,5,6,7,8,9",9,1,1
+Spain_1,4,core,incidence,38,ok,"1,2,3",3,703,310.333333333333
+Spain_1,4,core,relative,38,ok,"1,2,3",3,703,310.333333333333
+Spain_1,4,consistent,incidence,30,ok,"1,2,3",3,435,227
+Spain_1,4,consistent,relative,30,ok,"1,2,3",3,435,227
+Spain_3_1,10,core,incidence,121,ok,"1,2,3,4,5,6,7,8,9",9,5000,1731.11111111111
+Spain_3_1,10,core,relative,121,ok,"1,2,3,4,5,6,7,8,9",9,5000,1731.11111111111
+Spain_3_1,10,consistent,incidence,50,ok,"1,2,3,4,5,6,7,8,9",9,1225,1092.55555555556
+Spain_3_1,10,consistent,relative,50,ok,"1,2,3,4,5,6,7,8,9",9,1225,1092.55555555556
+Spain_3_2,8,core,incidence,73,ok,"1,2,3,4,5,6,7",7,2628,2284.42857142857
+Spain_3_2,8,core,relative,73,ok,"1,2,3,4,5,6,7",7,2628,2284.42857142857
+Spain_3_2,8,consistent,incidence,68,ok,"1,2,3,4,5,6,7",7,2278,2187.42857142857
+Spain_3_2,8,consistent,relative,68,ok,"1,2,3,4,5,6,7",7,2278,2187.42857142857
+Spain_4,-2,,,,not sampled on both sides of 2010,,,,
+Sweden_1,10,core,incidence,37,ok,"1,2,3,4,5,6,7,8",8,666,172.25
+Sweden_1,10,core,relative,37,ok,"1,2,3,4,5,6,7,8",8,666,172.25
+Sweden_1,10,consistent,incidence,3,ok,"1,2,3,4,5,6,7,8",8,3,3
+Sweden_1,10,consistent,relative,3,ok,"1,2,3,4,5,6,7,8",8,3,3
+Sweden_2_1,10,core,incidence,41,ok,"1,2,3,4,5,6,7,8,9",9,820,395.777777777778
+Sweden_2_1,10,core,relative,41,ok,"1,2,3,4,5,6,7,8,9",9,820,395.777777777778
+Sweden_2_1,10,consistent,incidence,9,ok,"1,2,3,4,5,6,7,8,9",9,36,36
+Sweden_2_1,10,consistent,relative,9,ok,"1,2,3,4,5,6,7,8,9",9,36,36
+Sweden_2_2,10,core,incidence,5,ok,"1,2,3,7",4,10,5
+Sweden_2_2,10,core,relative,5,ok,"1,2,3,7",4,10,5
+Sweden_2_2,10,consistent,incidence,1,fewer than 2 sites,,,,
+Sweden_2_2,10,consistent,relative,1,fewer than 2 sites,,,,
+Sweden_2_3,4,core,incidence,2,ok,"1,2",2,1,1
+Sweden_2_3,4,core,relative,2,ok,"1,2",2,1,1
+Sweden_2_3,4,consistent,incidence,2,ok,"1,2",2,1,1
+Sweden_2_3,4,consistent,relative,2,ok,"1,2",2,1,1
+Sweden_2_4,-3,,,,not sampled on both sides of 2010,,,,
+Switzerland_1,9,core,incidence,1,fewer than 2 sites,,,,
+Switzerland_1,9,core,relative,1,fewer than 2 sites,,,,
+Switzerland_1,9,consistent,incidence,1,fewer than 2 sites,,,,
+Switzerland_1,9,consistent,relative,1,fewer than 2 sites,,,,
+UK_1_1,10,core,incidence,97,ok,"1,2,3,4,5,6,7,8,9",9,4656,1196.33333333333
+UK_1_1,10,core,relative,97,ok,"1,2,3,4,5,6,7,8,9",9,4656,1196.33333333333
+UK_1_1,10,consistent,incidence,16,ok,"1,2,3,4,5,6,7,8,9",9,120,105.222222222222
+UK_1_1,10,consistent,relative,16,ok,"1,2,3,4,5,6,7,8,9",9,120,105.222222222222
+UK_1_2,10,core,incidence,238,ok,"1,2,3,4,5,6,7,8,9",9,5000,764.555555555556
+UK_1_2,10,core,relative,238,ok,"1,2,3,4,5,6,7,8,9",9,5000,764.555555555556
+UK_1_2,10,consistent,incidence,2,ok,"1,2,3,4,5,6,7,9",8,1,1
+UK_1_2,10,consistent,relative,2,ok,"1,2,3,4,5,6,7,9",8,1,1
+UK_2,9,core,incidence,25,ok,"1,2,3,4,5,6,7",7,300,95.4285714285714
+UK_2,9,core,relative,25,ok,"1,2,3,4,5,6,7",7,300,95.4285714285714
+UK_2,9,consistent,incidence,7,ok,"1,2,3,4,5,6,7",7,21,19.4285714285714
+UK_2,9,consistent,relative,7,ok,"1,2,3,4,5,6,7",7,21,19.4285714285714
+UK_3,3,core,incidence,2,no lag with sampled site pairs in both windows,,,,
+UK_3,3,core,relative,2,no lag with sampled site pairs in both windows,,,,
+UK_3,3,consistent,incidence,1,fewer than 2 sites,,,,
+UK_3,3,consistent,relative,1,fewer than 2 sites,,,,
+UK_4,4,core,incidence,12,ok,"1,2,3",3,66,25
+UK_4,4,core,relative,12,ok,"1,2,3",3,66,25
+UK_4,4,consistent,incidence,7,ok,"1,2,3",3,21,18.6666666666667
+UK_4,4,consistent,relative,7,ok,"1,2,3",3,21,18.6666666666667
+unassigned,-Inf,,,,not sampled on both sides of 2010,,,,
