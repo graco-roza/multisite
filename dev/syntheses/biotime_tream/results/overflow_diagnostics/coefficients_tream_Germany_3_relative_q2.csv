@@ -1,0 +1,153 @@
+feature,part,b_standardised,scale,b_original_scale,group,predictor,kind
+agriculture_cover:S2,GD,5263.21931959828,0.49448421443489,10643.8571059609,spread,agriculture_cover,initial environment
+agriculture_cover:P,GD,-2774.95724616424,1.09384060900363,-2536.89360526844,position,agriculture_cover,initial environment
+urban_cover:S3,GD,2680.26279326196,0.494908052987396,5415.67828020414,spread,urban_cover,initial environment
+agriculture_cover:Q,GD,-1774.74823928109,0.978476462489938,-1813.78735954963,position,agriculture_cover,initial environment
+agriculture_cover:S3,GD,-1360.36527106783,0.495956242311742,-2742.91390048227,spread,agriculture_cover,initial environment
+latitude,GD,-1004.96371089259,0.0326490670586229,-30780.7787918757,geography,"",geography
+urban_cover:S2,GD,-810.511511038936,0.482096698519296,-1681.22186592094,spread,urban_cover,initial environment
+space,GD,-723.046421095924,0.214073674566609,-3377.55878932675,geography,"",geography
+agriculture_cover:S1,GD,-244.121427568636,0.413890265641574,-589.821621415092,spread,agriculture_cover,initial environment
+urban_cover:P,GD,97.215598968869,1.14623082897455,84.8132823785946,position,urban_cover,initial environment
+agriculture_cover:dS3,GD,-55.5950946553168,0.00127267273074466,-43683.7321271019,change,agriculture_cover,change
+urban_cover:S1,GD,51.0867113271986,0.341432086579223,149.624810717211,spread,urban_cover,initial environment
+agriculture_cover:dS1,GD,7.78874513861562,0.01708745914846,455.816459951425,change,agriculture_cover,change
+agriculture_cover:dS2,GD,-5.8755752950169,0.00097975522261108,-5996.98287839517,change,agriculture_cover,change
+intercept,GD,-2.48517358535319,,-2.48517358535319,intercept,,intercept
+temperature_max:S3,GD,2.16701825680733,0.224201878721883,9.66547768984337,spread,temperature_max,initial environment
+urban_cover:dP,GD,-1.52825538904864,0.132778125359924,-11.5098430927984,change,urban_cover,change
+agriculture_cover:dP,GD,0.978682692054127,0.00888468087539785,110.153949903159,change,agriculture_cover,change
+temperature_max:S2,GD,-0.954175646204129,0.176448080894317,-5.40768503328541,spread,temperature_max,initial environment
+initial_dissimilarity,GD,-0.875218793805366,0.18756610538502,-4.6661884459817,nuisance,"",nuisance
+temperature_max:dS3,GD,-0.541937465775478,0.234014351682095,-2.31583004153392,change,temperature_max,change
+temperature_max:Q,GD,-0.356185282746728,2.73647742910145,-0.13016196624128,position,temperature_max,initial environment
+precipitation:dS2,GD,0.3352937735744,0.207511976673413,1.61578034651028,change,precipitation,change
+precipitation:dS3,GD,-0.330231932352309,0.187460968232692,-1.76160368457288,change,precipitation,change
+temperature_max:S1,GD,0.327566094387893,0.209284993583965,1.56516761559626,spread,temperature_max,initial environment
+temperature_max:dS2,GD,0.323489326262205,0.170454144818607,1.89780850800932,change,temperature_max,change
+precipitation:S2,GD,0.31754999686174,0.20035599165455,1.58492887704229,spread,precipitation,initial environment
+precipitation:S1,GD,-0.287290358171223,0.16955423777437,-1.69438618546077,spread,precipitation,initial environment
+temperature_max:dS1,GD,-0.186272941192409,0.223480115973146,-0.833510133021371,change,temperature_max,change
+precipitation:dS1,GD,-0.155498840274737,0.173923789131823,-0.894063089649451,change,precipitation,change
+precipitation:S3,GD,-0.145483386850124,0.170587838053434,-0.852835633010097,spread,precipitation,initial environment
+precipitation:P,GD,-0.12750616661814,2.11322615706402,-0.0603372082026888,position,precipitation,initial environment
+precipitation:dP,GD,0.109603869637167,2.5337876382505,0.0432569280797521,change,precipitation,change
+log_lag,GD,0.0832276422794117,0.567196500778167,0.146735112373273,nuisance,"",nuisance
+temperature_max:P,GD,-0.0805823887249199,1.6454424889064,-0.0489730812642846,position,temperature_max,initial environment
+temperature_max:dP,GD,-0.0665628447973547,2.22422787245683,-0.0299262704247254,change,temperature_max,change
+precipitation:Q,GD,-0.0401708984336003,2.11619305311107,-0.0189826246591935,position,precipitation,initial environment
+initial_mean_richness,GD,-0.0394393492263855,0.151636325045158,-0.260091697781783,nuisance,"",nuisance
+agriculture_cover:S2,GH,19268.2988603679,0.49448421443489,38966.4589847186,spread,agriculture_cover,initial environment
+agriculture_cover:P,GH,-8608.01528535463,1.09384060900363,-7869.53347178763,position,agriculture_cover,initial environment
+agriculture_cover:Q,GH,-5761.82513858879,0.978476462489938,-5888.56795177947,position,agriculture_cover,initial environment
+urban_cover:S3,GH,4475.40747786524,0.494908052987396,9042.90696191038,spread,urban_cover,initial environment
+agriculture_cover:S3,GH,-3650.27241276748,0.495956242311742,-7360.06950079486,spread,agriculture_cover,initial environment
+latitude,GH,-3392.37588137674,0.0326490670586229,-103904.221069643,geography,"",geography
+space,GH,-2404.40657748191,0.214073674566609,-11231.6779835242,geography,"",geography
+urban_cover:S2,GH,-1169.32334716305,0.482096698519296,-2425.49544677342,spread,urban_cover,initial environment
+agriculture_cover:S1,GH,-989.245822782384,0.413890265641574,-2390.11618514136,spread,agriculture_cover,initial environment
+urban_cover:P,GH,191.761414258899,1.14623082897455,167.297379734982,position,urban_cover,initial environment
+agriculture_cover:dS3,GH,-107.81295234147,0.00127267273074466,-84713.8072003689,change,agriculture_cover,change
+urban_cover:S1,GH,52.0267258092217,0.341432086579223,152.377962863633,spread,urban_cover,initial environment
+agriculture_cover:dS1,GH,-12.1329195796616,0.01708745914846,-710.048198169657,change,agriculture_cover,change
+agriculture_cover:dS2,GH,11.2166771046744,0.00097975522261108,11448.4483938566,change,agriculture_cover,change
+temperature_max:S3,GH,4.75042343198644,0.224201878721883,21.1881517633455,spread,temperature_max,initial environment
+temperature_max:S2,GH,-2.87516561001352,0.176448080894317,-16.2946833733805,spread,temperature_max,initial environment
+urban_cover:dP,GH,2.6777835801441,0.132778125359924,20.1673549229995,change,urban_cover,change
+intercept,GH,-2.35162976447415,,-2.35162976447415,intercept,,intercept
+temperature_max:S1,GH,0.98552647273892,0.209284993583965,4.70901642713112,spread,temperature_max,initial environment
+temperature_max:dS2,GH,-0.626404372715475,0.170454144818607,-3.6749142907735,change,temperature_max,change
+precipitation:dS1,GH,0.593980271638782,0.173923789131823,3.41517554673665,change,precipitation,change
+initial_dissimilarity,GH,0.537196057806079,0.18756610538502,2.86403589125747,nuisance,"",nuisance
+precipitation:S1,GH,0.500636343808033,0.16955423777437,2.95266193508088,spread,precipitation,initial environment
+precipitation:S2,GH,-0.414698369451728,0.20035599165455,-2.06980767596281,spread,precipitation,initial environment
+temperature_max:dS3,GH,0.397568015764183,0.234014351682095,1.69890441721401,change,temperature_max,change
+precipitation:dS3,GH,0.382792544199609,0.187460968232692,2.04198531464137,change,precipitation,change
+agriculture_cover:dP,GH,-0.325886330807078,0.00888468087539785,-36.6795763829261,change,agriculture_cover,change
+temperature_max:Q,GH,-0.314754963740542,2.73647742910145,-0.115021947702998,position,temperature_max,initial environment
+precipitation:dS2,GH,-0.282919783783461,0.207511976673413,-1.36339014412034,change,precipitation,change
+precipitation:S3,GH,0.260291350984139,0.170587838053434,1.52584940376938,spread,precipitation,initial environment
+temperature_max:dP,GH,0.22698177061694,2.22422787245683,0.102049692582182,change,temperature_max,change
+temperature_max:P,GH,0.19206413643478,1.6454424889064,0.116724916081649,position,temperature_max,initial environment
+temperature_max:dS1,GH,-0.151913916644298,0.223480115973146,-0.679764801368512,change,temperature_max,change
+precipitation:P,GH,-0.0867171770110147,2.11322615706402,-0.0410354456010964,position,precipitation,initial environment
+log_lag,GH,0.078632372745229,0.567196500778167,0.13863338831842,nuisance,"",nuisance
+precipitation:dP,GH,-0.0585592018031984,2.5337876382505,-0.0231113298206915,change,precipitation,change
+initial_mean_richness,GH,0.039094306097382,0.151636325045158,0.257816232922681,nuisance,"",nuisance
+precipitation:Q,GH,0.0123933603055753,2.11619305311107,0.00585644125773662,position,precipitation,initial environment
+agriculture_cover:S2,LD,-9156.02429154794,0.49448421443489,-18516.3126026413,spread,agriculture_cover,initial environment
+agriculture_cover:P,LD,4213.33653911292,1.09384060900363,3851.87430822377,position,agriculture_cover,initial environment
+agriculture_cover:Q,LD,2475.51444738178,0.978476462489938,2529.96831531575,position,agriculture_cover,initial environment
+urban_cover:S3,LD,-2197.10105525038,0.494908052987396,-4439.41261813806,spread,urban_cover,initial environment
+agriculture_cover:S3,LD,1671.85262940927,0.495956242311742,3370.96801446931,spread,agriculture_cover,initial environment
+latitude,LD,1539.64022720961,0.0326490670586229,47157.2502958543,geography,"",geography
+space,LD,1117.48000784359,0.214073674566609,5220.07206213434,geography,"",geography
+urban_cover:S2,LD,1088.53619554299,0.482096698519296,2257.92086709223,spread,urban_cover,initial environment
+agriculture_cover:S1,LD,386.821843315718,0.413890265641574,934.600002529903,spread,agriculture_cover,initial environment
+urban_cover:P,LD,-131.194754732972,1.14623082897455,-114.457534570364,position,urban_cover,initial environment
+urban_cover:S1,LD,-92.1293153996522,0.341432086579223,-269.832036943825,spread,urban_cover,initial environment
+agriculture_cover:dS3,LD,52.0383168163696,0.00127267273074466,40889.0012013704,change,agriculture_cover,change
+temperature_max:S3,LD,-3.53942336292204,0.224201878721883,-15.7867694200395,spread,temperature_max,initial environment
+intercept,LD,-2.40680450138753,,-2.40680450138753,intercept,,intercept
+agriculture_cover:dS1,LD,-2.14473381091105,0.01708745914846,-125.515080520579,change,agriculture_cover,change
+temperature_max:S2,LD,2.00730648854732,0.176448080894317,11.3761877056039,spread,temperature_max,initial environment
+precipitation:S1,LD,-1.744489123922,0.16955423777437,-10.2886789903974,spread,precipitation,initial environment
+urban_cover:dP,LD,1.13134406305121,0.132778125359924,8.52056059674332,change,urban_cover,change
+initial_dissimilarity,LD,-0.878068571646988,0.18756610538502,-4.68138190450008,nuisance,"",nuisance
+precipitation:P,LD,-0.827948238277432,2.11322615706402,-0.391793483868158,position,precipitation,initial environment
+precipitation:S2,LD,0.641378853167376,0.20035599165455,3.2011962700533,spread,precipitation,initial environment
+agriculture_cover:dP,LD,0.545650743134487,0.00888468087539785,61.4147824538553,change,agriculture_cover,change
+agriculture_cover:dS2,LD,0.45140507708259,0.00097975522261108,460.732504063189,change,agriculture_cover,change
+precipitation:dP,LD,-0.390561897974634,2.5337876382505,-0.154141527916011,change,precipitation,change
+temperature_max:dS3,LD,-0.327294447282475,0.234014351682095,-1.39860843973835,change,temperature_max,change
+temperature_max:S1,LD,-0.32458811899703,0.209284993583965,-1.55093833264642,spread,temperature_max,initial environment
+precipitation:S3,LD,-0.257523159994806,0.170587838053434,-1.50962203949229,spread,precipitation,initial environment
+precipitation:dS3,LD,0.192313020626511,0.187460968232692,1.02588300081645,change,precipitation,change
+temperature_max:dS2,LD,0.189239462508542,0.170454144818607,1.11020745614561,change,temperature_max,change
+temperature_max:P,LD,0.171921045305572,1.6454424889064,0.104483168791779,position,temperature_max,initial environment
+precipitation:Q,LD,0.15577347723798,2.11619305311107,0.0736102393914264,position,precipitation,initial environment
+temperature_max:Q,LD,0.126052011514855,2.73647742910145,0.0460636035855211,position,temperature_max,initial environment
+precipitation:dS2,LD,-0.121508713505862,0.207511976673413,-0.585550364146428,change,precipitation,change
+initial_mean_richness,LD,-0.1031122780365,0.151636325045158,-0.679997210469141,nuisance,"",nuisance
+temperature_max:dP,LD,0.0732800850126545,2.22422787245683,0.0329463028137091,change,temperature_max,change
+precipitation:dS1,LD,0.0695212309098767,0.173923789131823,0.399722379882054,change,precipitation,change
+temperature_max:dS1,LD,-0.0118546002709775,0.223480115973146,-0.053045436366258,change,temperature_max,change
+log_lag,LD,0.0105313532834865,0.567196500778167,0.0185673805621826,nuisance,"",nuisance
+agriculture_cover:S2,LH,5948.0780312782,0.49448421443489,12028.8532123838,spread,agriculture_cover,initial environment
+agriculture_cover:P,LH,-2901.51844083811,1.09384060900363,-2652.59711237187,position,agriculture_cover,initial environment
+urban_cover:S3,LH,2035.02965588772,0.494908052987396,4111.93482022316,spread,urban_cover,initial environment
+agriculture_cover:Q,LH,-1818.38634518042,0.978476462489938,-1858.38537245256,position,agriculture_cover,initial environment
+agriculture_cover:S3,LH,-1297.24123489683,0.495956242311742,-2615.63646996386,spread,agriculture_cover,initial environment
+latitude,LH,-1084.14124610655,0.0326490670586229,-33205.887450319,geography,"",geography
+space,LH,-780.493019696686,0.214073674566609,-3645.90845313788,geography,"",geography
+urban_cover:S2,LH,-583.646880260796,0.482096698519296,-1210.64276534853,spread,urban_cover,initial environment
+agriculture_cover:S1,LH,-266.870966781183,0.413890265641574,-644.786768221051,spread,agriculture_cover,initial environment
+urban_cover:P,LH,76.9422657474433,1.14623082897455,67.1263272654061,position,urban_cover,initial environment
+agriculture_cover:dS3,LH,-45.0082016278149,0.00127267273074466,-35365.102544061,change,agriculture_cover,change
+urban_cover:S1,LH,27.9293105627827,0.341432086579223,81.8004858377661,spread,urban_cover,initial environment
+intercept,LH,-2.51468440867462,,-2.51468440867462,intercept,,intercept
+temperature_max:S3,LH,2.29758065071465,0.224201878721883,10.2478206864838,spread,temperature_max,initial environment
+agriculture_cover:dS2,LH,1.01429171879756,0.00097975522261108,1035.25012716385,change,agriculture_cover,change
+temperature_max:S2,LH,-0.956195234814104,0.176448080894317,-5.41913082855697,spread,temperature_max,initial environment
+initial_dissimilarity,LH,-0.535886697725517,0.18756610538502,-2.85705509865705,nuisance,"",nuisance
+temperature_max:Q,LH,-0.427822031529906,2.73647742910145,-0.156340420344847,position,temperature_max,initial environment
+precipitation:S1,LH,-0.396507500801763,0.16955423777437,-2.33852899229453,spread,precipitation,initial environment
+precipitation:S2,LH,0.394834804363985,0.20035599165455,1.97066631800436,spread,precipitation,initial environment
+agriculture_cover:dP,LH,-0.377934388508782,0.00888468087539785,-42.5377561455587,change,agriculture_cover,change
+precipitation:dS2,LH,0.258386875215929,0.207511976673413,1.24516608322123,change,precipitation,change
+temperature_max:S1,LH,0.251225138893748,0.209284993583965,1.20039728884315,spread,temperature_max,initial environment
+temperature_max:dS1,LH,-0.234860252721958,0.223480115973146,-1.05092236819037,change,temperature_max,change
+precipitation:dS3,LH,-0.222387846939634,0.187460968232692,-1.18631547162174,change,precipitation,change
+precipitation:S3,LH,-0.169284428675555,0.170587838053434,-0.992359306544053,spread,precipitation,initial environment
+precipitation:dP,LH,0.148233646807218,2.5337876382505,0.0585027902770763,change,precipitation,change
+temperature_max:P,LH,-0.141620131278967,1.6454424889064,-0.0860681137346166,position,temperature_max,initial environment
+precipitation:P,LH,-0.130822775493032,2.11322615706402,-0.0619066610810785,position,precipitation,initial environment
+urban_cover:dP,LH,0.07350219221118,0.132778125359924,0.553571546607819,change,urban_cover,change
+temperature_max:dS3,LH,-0.0543881380226312,0.234014351682095,-0.232413685877338,change,temperature_max,change
+temperature_max:dP,LH,-0.0540089952368226,2.22422787245683,-0.0242821321977076,change,temperature_max,change
+initial_mean_richness,LH,0.0448763406166364,0.151636325045158,0.295947165715549,nuisance,"",nuisance
+log_lag,LH,-0.0238437822241283,0.567196500778167,-0.0420379572007509,nuisance,"",nuisance
+precipitation:dS1,LH,0.0180699752560307,0.173923789131823,0.103895938251063,change,precipitation,change
+precipitation:Q,LH,0.0158047675610501,2.11619305311107,0.00746849042804251,position,precipitation,initial environment
+agriculture_cover:dS1,LH,-0.00952278469347958,0.01708745914846,-0.55729670577371,change,agriculture_cover,change
+temperature_max:dS2,LH,0.00536973798613754,0.170454144818607,0.031502536895491,change,temperature_max,change

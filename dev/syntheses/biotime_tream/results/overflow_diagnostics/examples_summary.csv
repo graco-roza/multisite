@@ -1,0 +1,4 @@
+example,sites,years,combinations,extreme_share,G_env,observed_A,change_features,change_features_zero_outside,change_features_one_value
+biotime_421_incidence_q2,65,2,100,1,1.47376364250737e+159,0.488021804143458,16,2,0
+biotime_459_incidence_q2,42,3,300,1,1.41544584724255e+113,0.657978568231268,8,1,0
+tream_Germany_3_relative_q2,3,16,178,0.106741573033708,2.06189515617589e+81,0.413468686893761,16,0,0

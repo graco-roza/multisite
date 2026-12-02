@@ -1,0 +1,101 @@
+feature,part,b_standardised,scale,b_original_scale,group,predictor,kind
+temperature_max:dS1,GD,-83.3964328522369,0.124421916954884,-670.27124234452,change,temperature_max,change
+temperature_max:S1,GD,-74.2487966262561,0.140764913551565,-527.466644584393,spread,temperature_max,initial environment
+temperature_max:S2,GD,31.0694102725928,0.0590930002489637,525.771413563279,spread,temperature_max,initial environment
+temperature_max:dS3,GD,-26.8460502504464,0.11523649860491,-232.964820828933,change,temperature_max,change
+temperature_max:S3,GD,-18.9836160673943,0.0368551831065344,-515.086738614752,spread,temperature_max,initial environment
+temperature_max:dS2,GD,2.11799344137743,0.0718472467112428,29.4791176882495,change,temperature_max,change
+intercept,GD,-2.07513250188509,,-2.07513250188509,intercept,,intercept
+precipitation:S2,GD,1.88399998794175,0.275643076080459,6.83492585676929,spread,precipitation,initial environment
+precipitation:dS1,GD,1.67846813919602,0.222466078542759,7.54482728418935,change,precipitation,change
+precipitation:S1,GD,-1.66236346561715,0.275082586870796,-6.04314320483671,spread,precipitation,initial environment
+precipitation:dS2,GD,-1.00498848497645,0.112290719880116,-8.94988015082098,change,precipitation,change
+initial_dissimilarity,GD,-0.605875396683009,0.2014744143158,-3.00720763348805,nuisance,"",nuisance
+precipitation:dS3,GD,-0.274073660117441,0.279222559095144,-0.98155987469498,change,precipitation,change
+precipitation:dP,GD,-0.195904038084285,1.74113042198123,-0.112515429982187,change,precipitation,change
+precipitation:S3,GD,-0.170237153203163,0.224483880062048,-0.758349121353875,spread,precipitation,initial environment
+precipitation:P,GD,-0.1627690418653,1.50211735870956,-0.108359736954995,position,precipitation,initial environment
+space,GD,0.0999041122742381,0.654157581888863,0.152721783007953,geography,"",geography
+temperature_max:dP,GD,0.0894372218599152,1.13844845516303,0.0785606247294769,change,temperature_max,change
+latitude,GD,-0.085693026271976,0.0131357872747481,-6.52363078661527,geography,"",geography
+log_lag,GD,-0.0809552333612873,0.240805508379187,-0.336185139227839,nuisance,"",nuisance
+initial_mean_richness,GD,-0.0559628746449951,0.22271540761487,-0.251275272080721,nuisance,"",nuisance
+longitude,GD,0.0363296960460301,0.0143147009516686,2.53792909601757,geography,"",geography
+precipitation:Q,GD,0.0131113629250863,1.53142087069907,0.00856156734960861,position,precipitation,initial environment
+temperature_max:P,GD,-0.00462296517327116,1.22795623934938,-0.00376476377995409,position,temperature_max,initial environment
+temperature_max:Q,GD,-0.000995561268243404,1.50296738361067,-0.000662397121254691,position,temperature_max,initial environment
+temperature_max:dS1,GH,114.934791437021,0.124421916954884,923.750366896348,change,temperature_max,change
+temperature_max:S1,GH,102.403144042519,0.140764913551565,727.476339514154,spread,temperature_max,initial environment
+temperature_max:S2,GH,-42.8234465844439,0.0590930002489637,-724.678835124721,spread,temperature_max,initial environment
+temperature_max:dS3,GH,36.7254493646959,0.11523649860491,318.696331538237,change,temperature_max,change
+temperature_max:S3,GH,26.2197623104679,0.0368551831065344,711.426727542675,spread,temperature_max,initial environment
+temperature_max:dS2,GH,-2.96911484369463,0.0718472467112428,-41.325380993758,change,temperature_max,change
+precipitation:S2,GH,-2.89432435507624,0.275643076080459,-10.5002614113601,spread,precipitation,initial environment
+precipitation:S1,GH,2.54313795058676,0.275082586870796,9.24499794594869,spread,precipitation,initial environment
+precipitation:dS1,GH,-2.30490690442772,0.222466078542759,-10.3607117072669,change,precipitation,change
+temperature_max:dP,GH,-1.79345894491876,1.13844845516303,-1.57535366382656,change,temperature_max,change
+intercept,GH,-1.60014656303532,,-1.60014656303532,intercept,,intercept
+log_lag,GH,1.27976831451071,0.240805508379187,5.31453089725637,nuisance,"",nuisance
+precipitation:dS2,GH,1.20598788865522,0.112290719880116,10.7398713797788,change,precipitation,change
+temperature_max:P,GH,-0.627186801002931,1.22795623934938,-0.51075663847373,position,temperature_max,initial environment
+precipitation:dP,GH,-0.620855812251739,1.74113042198123,-0.356582025340334,change,precipitation,change
+precipitation:dS3,GH,0.472352073912078,0.279222559095144,1.691668737092,change,precipitation,change
+precipitation:S3,GH,0.318320979131373,0.224483880062048,1.41801263878452,spread,precipitation,initial environment
+initial_dissimilarity,GH,0.313471212907806,0.2014744143158,1.55588596185944,nuisance,"",nuisance
+precipitation:P,GH,-0.173523738319474,1.50211735870956,-0.115519428168079,position,precipitation,initial environment
+latitude,GH,-0.169189003160206,0.0131357872747481,-12.8800048007362,geography,"",geography
+temperature_max:Q,GH,0.147272055996914,1.50296738361067,0.097987526278257,position,temperature_max,initial environment
+precipitation:Q,GH,-0.0454739030176273,1.53142087069907,-0.0296939292703182,position,precipitation,initial environment
+space,GH,-0.0347874630590068,0.654157581888863,-0.0531790260055672,geography,"",geography
+initial_mean_richness,GH,-0.0332978455779916,0.22271540761487,-0.149508495773098,nuisance,"",nuisance
+longitude,GH,0.0137831689238552,0.0143147009516686,0.962868101149437,geography,"",geography
+temperature_max:dS1,LD,102.372810912939,0.124421916954884,822.787603811468,change,temperature_max,change
+temperature_max:S1,LD,91.5269839683152,0.140764913551565,650.211630576444,spread,temperature_max,initial environment
+temperature_max:S2,LD,-39.1292903140002,0.0590930002489637,-662.164556701221,spread,temperature_max,initial environment
+temperature_max:dS3,LD,32.8533029201849,0.11523649860491,285.09459518397,change,temperature_max,change
+temperature_max:S3,LD,24.244246014128,0.0368551831065344,657.824598077483,spread,temperature_max,initial environment
+temperature_max:dP,LD,-4.18602786230603,1.13844845516303,-3.67695862146573,change,temperature_max,change
+precipitation:S2,LD,-3.55147467694325,0.275643076080459,-12.8843239142585,spread,precipitation,initial environment
+precipitation:S1,LD,2.91551285078263,0.275082586870796,10.5986819592911,spread,precipitation,initial environment
+temperature_max:dS2,LD,-2.76279774761054,0.0718472467112428,-38.4537734440171,change,temperature_max,change
+log_lag,LD,2.71460151298145,0.240805508379187,11.2730042234203,nuisance,"",nuisance
+precipitation:dS1,LD,-2.621761651408,0.222466078542759,-11.7849951263652,change,precipitation,change
+temperature_max:P,LD,-2.40222031806356,1.22795623934938,-1.95627518398893,position,temperature_max,initial environment
+intercept,LD,-2.14724314374206,,-2.14724314374206,intercept,,intercept
+precipitation:dP,LD,-1.41254284999239,1.74113042198123,-0.811279173667561,change,precipitation,change
+precipitation:S3,LD,0.921534407756168,0.224483880062048,4.10512508738467,spread,precipitation,initial environment
+precipitation:dS2,LD,0.638714051177427,0.112290719880116,5.68803950904696,change,precipitation,change
+precipitation:P,LD,-0.628920054446364,1.50211735870956,-0.418689026393154,position,precipitation,initial environment
+precipitation:Q,LD,-0.491993578325108,1.53142087069907,-0.321266078932645,position,precipitation,initial environment
+temperature_max:Q,LD,-0.481799055689902,1.50296738361067,-0.320565210492091,position,temperature_max,initial environment
+initial_dissimilarity,LD,-0.421682816011407,0.2014744143158,-2.09298444888611,nuisance,"",nuisance
+precipitation:dS3,LD,0.418383851304635,0.279222559095144,1.49838842771322,change,precipitation,change
+initial_mean_richness,LD,0.377545951284477,0.22271540761487,1.69519457736551,nuisance,"",nuisance
+latitude,LD,-0.356512513410121,0.0131357872747481,-27.1405516817002,geography,"",geography
+longitude,LD,-0.31044878128572,0.0143147009516686,-21.6874094913965,geography,"",geography
+space,LD,0.163909738663663,0.654157581888863,0.250566137581679,geography,"",geography
+temperature_max:dS1,LH,57.1412710407273,0.124421916954884,459.25406422927,change,temperature_max,change
+temperature_max:S1,LH,51.763623925057,0.140764913551565,367.731010654832,spread,temperature_max,initial environment
+temperature_max:S2,LH,-21.6323152965438,0.0590930002489637,-366.072380914914,spread,temperature_max,initial environment
+temperature_max:dS3,LH,17.6760685162307,0.11523649860491,153.389496645793,change,temperature_max,change
+temperature_max:S3,LH,13.2883101118302,0.0368551831065344,360.554716915086,spread,temperature_max,initial environment
+temperature_max:dP,LH,-2.58643021681121,1.13844845516303,-2.27189048839355,change,temperature_max,change
+temperature_max:dS2,LH,-2.34740266130509,0.0718472467112428,-32.6721310663358,change,temperature_max,change
+intercept,LH,-2.31181206729849,,-2.31181206729849,intercept,,intercept
+log_lag,LH,2.22793974151281,0.240805508379187,9.25202980824078,nuisance,"",nuisance
+precipitation:dS1,LH,-1.9755248910921,0.222466078542759,-8.88011738253567,change,precipitation,change
+precipitation:S2,LH,-1.81805728314992,0.275643076080459,-6.59569363759108,spread,precipitation,initial environment
+precipitation:S1,LH,1.35099256767295,0.275082586870796,4.91122532705968,spread,precipitation,initial environment
+precipitation:S3,LH,0.459919632844064,0.224483880062048,2.04878690049789,spread,precipitation,initial environment
+temperature_max:P,LH,-0.428481502756734,1.22795623934938,-0.348938739855878,position,temperature_max,initial environment
+initial_mean_richness,LH,0.418211293049894,0.22271540761487,1.87778338970192,nuisance,"",nuisance
+longitude,LH,-0.347345811426896,0.0143147009516686,-24.2649715561405,geography,"",geography
+initial_dissimilarity,LH,-0.259178489141944,0.2014744143158,-1.2864089468735,nuisance,"",nuisance
+precipitation:Q,LH,-0.178564519104118,1.53142087069907,-0.116600552154292,position,precipitation,initial environment
+space,LH,0.166009169703214,0.654157581888863,0.25377550348628,geography,"",geography
+temperature_max:Q,LH,0.142986482890489,1.50296738361067,0.0951361183547336,position,temperature_max,initial environment
+precipitation:dS2,LH,0.129360139233417,0.112290719880116,1.15201095310035,change,precipitation,change
+latitude,LH,-0.127406917109833,0.0131357872747481,-9.69922201425695,geography,"",geography
+precipitation:dP,LH,-0.0849542475688528,1.74113042198123,-0.0487925812428131,change,precipitation,change
+precipitation:dS3,LH,-0.0185238208954637,0.279222559095144,-0.066340703113289,change,precipitation,change
+precipitation:P,LH,0.00149673076881558,1.50211735870956,0.000996414001966786,position,precipitation,initial environment
