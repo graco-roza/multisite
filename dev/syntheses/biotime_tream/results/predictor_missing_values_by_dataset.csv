@@ -1,0 +1,3 @@
+dataset,site_years,site_years_outside_map_years,missing_temperature_max_inside,missing_precipitation_inside,missing_agriculture_inside,missing_urban_inside,complete_inside,share_complete_inside
+tream,26578,1333,0,0,0,0,25245,1
+biotime,259257,24670,1915,1915,1892,1892,232672,0.99183671729465

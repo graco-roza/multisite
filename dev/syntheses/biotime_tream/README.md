@@ -2,12 +2,14 @@
 
 **Question for the later analysis**: do opposing environmental drivers compensate for one another, masking regional homogenisation or differentiation across occupancy gradients and numerical dominance? **This directory holds data preparation only.** No models, null models or biodiversity analyses are run here, and the existing analyses (`dev/benchmarks`, `dev/case_studies/tream_haase2023`) are untouched.
 
-## Scripts
-* `00_common.R`: paths and the rules shared by both datasets (5 km radius, 12-month climate window, dataset coverage windows, ESA CCI classes).
-* `01_tream_prepare.R`: TREAM sites, site-years and communities; exclusions; site identity checks; duplicates between programmes. Run with `Rscript dev/syntheses/biotime_tream/01_tream_prepare.R`. Outputs to `prepared/` (git-ignored, regenerable) and `results/`.
-* `02_tream_summary.R`: coverage, sampling consistency, projected predictor availability, eligible metacommunities (`results/`).
-* `results/predictor_specification.csv`: the four predictors and the identical extraction rules for both datasets.
-* **Not yet written / not yet run**: `02_biotime_prepare.R` (needs BioTIME on disk) and `03_extract_predictors.R` (needs the TerraClimate and ESA CCI sources below). See `PREPARATION_SUMMARY.md`.
+## Scripts (run all with `bash dev/syntheses/biotime_tream/run_preparation.sh`)
+* `00_common.R`: paths and the rules shared by both datasets.
+* `01_tream_prepare.R`, `02_tream_summary.R`: TREAM sites, site-years and communities, exclusions, overlap checks, coverage.
+* `02_biotime_prepare.R`: the same for BioTIME v2, plus overlaps with TREAM and within BioTIME, and the extraction scope.
+* `03_extract_terraclimate.R <tag>`: TerraClimate temperature and precipitation (remote OPeNDAP block reads, checkpointed).
+* `04_extract_landcover.R <tag>`: ESA CCI cropland and urban percentage within 5 km (remote COG windows, checkpointed).
+* `05_summary.R`: coverage, sampling consistency, predictor availability and missing values, eligible metacommunities, and a check against TREAM's published climate values.
+* `PREPARATION_SUMMARY.md`: the numbers. `results/`: all summary tables. `prepared/` (git-ignored): site-years, communities, predictors.
 
 ## Rules (identical for both datasets)
 * Original sampling coordinates are kept as given; no grid thinning or spatial aggregation. Site identity is the dataset's persistent site identifier with fixed coordinates; a site with changing coordinates would be reported and set aside.

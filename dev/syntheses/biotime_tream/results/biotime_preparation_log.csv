@@ -1,0 +1,23 @@
+step,what,n
+start,records in BioTIME v2,11989233
+start,studies,708
+exclude,marine studies,229
+exclude,records of marine studies,5197833
+keep,records with valid coordinates,6791400
+drop,records with neither abundance nor biomass above zero,0
+check,sites before the persistence filter,75560
+exclude,sites sampled in a single year (not persistent),30793
+keep,persistent sites,44767
+keep,records at persistent sites,6550492
+drop,records identified only above genus level,297396
+harmonise,records merged from species into their genus,1119137
+keep,site-years,270097
+keep,sites,44711
+keep,studies,474
+check,"BioTIME sites within 100 m of a TREAM site, overlapping years, different taxonomic group (kept)",266
+exclude,BioTIME invertebrate sites within 100 m of a TREAM site with overlapping years (TREAM kept),14
+check,pairs of sites with identical coordinates and taxonomic group in different BioTIME studies and overlapping years,2002
+exclude,BioTIME sites that duplicate a site of another BioTIME study (the longer record is kept),1840
+keep,site-years after removing overlaps,259257
+keep,sites after removing overlaps,42858
+keep,studies after removing overlaps,439

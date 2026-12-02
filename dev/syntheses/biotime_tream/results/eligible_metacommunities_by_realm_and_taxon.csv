@@ -1,0 +1,16 @@
+dataset,realm,taxa_group,metacommunities,sites
+biotime,Freshwater,Fish,46,15250
+biotime,Terrestrial,Plants,42,1408
+biotime,Terrestrial,Invertebrates,33,739
+biotime,Freshwater,Invertebrates,28,1083
+biotime,Terrestrial,Birds,22,11386
+biotime,Terrestrial,Mammals,14,1325
+biotime,Freshwater,Plants,6,185
+biotime,Terrestrial,Amphibians,6,10303
+biotime,Freshwater,Multiple,3,69
+biotime,Terrestrial,Reptiles,3,21
+biotime,Freshwater,Amphibians,3,44
+biotime,Terrestrial,Fungi,2,38
+biotime,Terrestrial,Multiple,2,24
+biotime,Freshwater,Birds,1,3
+tream,Freshwater,Invertebrates,41,1797
