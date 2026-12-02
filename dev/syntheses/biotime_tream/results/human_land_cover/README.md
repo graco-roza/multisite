@@ -1,0 +1,14 @@
+# Three-predictor models with human_land_cover (order 2) versus the original four-predictor models
+
+`human_land_cover` = agricultural cover + urban cover (percentage of the 5 km circle, ESA CCI), per site-year. The order-2 unpenalised models were refitted with temperature, precipitation and `human_land_cover` (`07_models.R` with `MODEL_SET=hlc MODEL_ORDERS=2 MODEL_LAMBDA=0`). Everything else is identical, including the transitions (same seeds and budget), so the observed change is the same. The original four-predictor results are untouched (`prepared/models`, `results/models`). No higher orders, tests or meta-analysis; in sample, descriptive.
+
+**Fits**: successful fits are the same in both (BioTIME 180 incidence, 168 relative abundance; TREAM 41 and 41). Fits without material overflow increase slightly with three predictors (BioTIME 110 to 118 and 108 to 116; TREAM 31 to 32 and 28 to 30). **Matched** (stable in both): BioTIME 81 and 84, TREAM 25 and 22.
+
+Files: `fits_order2_four_and_three_predictors.csv` (every fit of both models), `matched_fits_wide.csv`, `comparison_four_vs_three_predictors.csv` (median and IQR under each model, median paired difference, number higher and lower with three predictors, rank correlation, sign agreement for contributions), `four_vs_three_predictors_order2.png`.
+
+## Results (medians, four predictors -> three predictors)
+* **Gross environmental contribution falls by about 40-50%**: G_env / A from 0.111 to 0.063 (BioTIME incidence), 0.102 to 0.056 (BioTIME relative), 0.070 to 0.040 (TREAM incidence), 0.062 to 0.029 (TREAM relative); lower with three predictors in 73 of 81, 74 of 84, 25 of 25 and 18 of 22 metacommunities.
+* **Between-predictor compensation drops sharply**: K_between falls by 60-75% in BioTIME and 40-70% in TREAM, and its share of G_env from 0.27 to 0.15, 0.32 to 0.21, 0.26 to 0.15 and 0.41 to 0.21. Total compensation falls from 0.77 to 0.63, 0.70 to 0.61, 0.73 to 0.62 and 0.72 to 0.51. Much of the between-predictor compensation of the four-predictor models was agriculture and urban cover cancelling each other; merging them removes it.
+* **Signed land-use contribution**: the net contribution of human land cover agrees in sign with the summed agriculture + urban contribution in 77-85% of metacommunities (rank correlation 0.60-0.75); medians are about 0 in both, because land cover changes little in many metacommunities.
+* **Climate contributions are nearly unchanged**: temperature + precipitation agree in sign in 93-100% of metacommunities (rank correlation 0.88-0.98), and each driver separately in 93-100%.
+* **Explained deviance falls only slightly**: mean D2 of the four parts 0.428 to 0.423 (BioTIME incidence), 0.482 to 0.466, 0.418 to 0.379 and 0.435 to 0.420; the environmental share D2_env 0.149 to 0.138, 0.169 to 0.144, 0.157 to 0.140, 0.098 to 0.075; lower in nearly every metacommunity, as expected when two predictors are merged into one.
