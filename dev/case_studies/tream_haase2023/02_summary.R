@@ -7,10 +7,10 @@ tag <- function(d) { d <- merge(d, cv, by = "programme"); d[, window := fifelse(
 wide <- function(d, keys, vals) { m <- d[, lapply(.SD, mean, na.rm = TRUE), by = c(keys, "window"), .SDcols = vals]; n <- d[, .(years = .N), by = c(keys, "window")]; m <- merge(m, n, by = c(keys, "window"))
   out <- dcast(m, as.formula(paste(paste(keys, collapse = "+"), "~ window")), value.var = c(vals, "years")); out }
 # local richness and abundance, and spatial dissimilarity (order 2): mean of the annual means in each window
-a <- tag(merge(loc, sp[, .(programme, set, year, zeta_norm_incidence, dissim_incidence, dissim_relative, lczd_relative, lczd_relative_sd)], by = c("programme", "set", "year"), all.x = TRUE))
-vals <- c("richness", "abundance", "log_abundance", "zeta_norm_incidence", "dissim_incidence", "dissim_relative", "lczd_relative", "lczd_relative_sd")
+a <- tag(merge(loc, sp[, .(programme, set, year, zeta_norm_incidence, dissim_incidence, dissim_relative, lczd_max, lczd_cv)], by = c("programme", "set", "year"), all.x = TRUE))
+vals <- c("richness", "abundance", "log_abundance", "zeta_norm_incidence", "dissim_incidence", "dissim_relative", "lczd_max", "lczd_cv")
 lp <- tag(loc)[, lapply(.SD, mean, na.rm = TRUE), by = .(programme, set, window), .SDcols = c("richness", "abundance", "log_abundance")]
-sp2 <- tag(sp)[, lapply(.SD, mean, na.rm = TRUE), by = .(programme, set, window), .SDcols = c("zeta_norm_incidence", "dissim_incidence", "dissim_relative", "lczd_relative", "lczd_relative_sd")]
+sp2 <- tag(sp)[, lapply(.SD, mean, na.rm = TRUE), by = .(programme, set, window), .SDcols = c("zeta_norm_incidence", "dissim_incidence", "dissim_relative", "lczd_max", "lczd_cv")]
 yl <- tag(loc)[, .(years_sampled = .N / uniqueN(set) * 0 + uniqueN(year), mean_sites_per_year = mean(n_sites)), by = .(programme, set, window)]
 ys <- tag(sp)[, .(years_with_pairs = uniqueN(year), mean_pairs_per_year = mean(pairs)), by = .(programme, set, window)]
 m <- Reduce(function(x, y) merge(x, y, by = c("programme", "set", "window"), all = TRUE), list(lp, sp2, yl, ys))

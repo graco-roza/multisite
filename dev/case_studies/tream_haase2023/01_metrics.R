@@ -27,11 +27,10 @@ spatial_by_year <- function(p, sites, set) {                            # mean s
   rows <- lapply(seq_along(p$times), function(t) {
     i1 <- p$index[si[pr[, 1]], t]; i2 <- p$index[si[pr[, 2]], t]; ok <- !is.na(i1) & !is.na(i2); if (!any(ok)) return(NULL)
     A <- cbind(i1[ok], i2[ok]); s <- pr[ok, , drop = FALSE]
-    inc <- .zst_account(p$x + 0, A, A, "incidence")$endpoint; rel <- .zst_account(p$a, A, A, "relative")$endpoint
-    zn <- inc[, "Z0"] / inc[, "alpha0"]; dr <- rel[, "D0"]
-    lcz <- tapply(c(dr, dr), c(s[, 1], s[, 2]), mean)                    # local contribution of each site: its mean relative-abundance dissimilarity to the other sampled sites
-    data.frame(set = set, year = p$times[t], pairs = sum(ok), sites_in_pairs = length(lcz), zeta_norm_incidence = mean(zn), dissim_incidence = mean(1 - zn),
-               dissim_relative = mean(dr), lczd_relative = mean(lcz), lczd_relative_sd = stats::sd(lcz))
+    inc <- .zst_account(p$x + 0, A, A, "incidence")$endpoint; zn <- inc[, "Z0"] / inc[, "alpha0"]
+    here <- unique(c(s[, 1], s[, 2])); lz <- zeta_lczd(p$a[p$index[si[here], t], , drop = FALSE], 2L, "relative")     # package function: exact order-2 relative-abundance dissimilarity and local contributions
+    data.frame(set = set, year = p$times[t], pairs = sum(ok), sites_in_pairs = length(here), zeta_norm_incidence = mean(zn), dissim_incidence = mean(1 - zn),
+               dissim_relative = mean(lz$expected_dissimilarity), lczd_max = max(lz$LCZD), lczd_cv = stats::sd(lz$relative_distinctiveness))
   })
   do.call(rbind, rows)
 }
