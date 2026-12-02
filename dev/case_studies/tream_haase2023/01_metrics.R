@@ -1,43 +1,7 @@
 # TREAM case study (extends Haase et al. 2023, Nature 620:582): does stagnation in local richness and abundance coexist with regional compositional reorganisation?
 # Strictly descriptive. Every monitoring programme (study_id) is analysed on its own, with no minimum number of sites beyond the 2 sites that an order-2 combination needs.
 # Usage: Rscript dev/case_studies/tream_haase2023/01_metrics.R [programme ...]   (no arguments: all programmes)
-suppressMessages({library(data.table); pkgload::load_all(".", quiet = TRUE)})
-D <- "/Users/graco-roza/Library/CloudStorage/OneDrive-UniversityofHelsinki/Admin/Academic-History/Post-graduation-UERJ/Doutorado/Capitulo IV/benchmark_data/dataset7_tream_bagit/data"
-OUT <- "dev/case_studies/tream_haase2023/results"; dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
-BREAK <- 2010L; WMAX <- 10L; PAIRMAX <- 50000L; BUDGET <- 2000L
-args <- commandArgs(TRUE)
-
-# ---- data: same family-level community as the benchmark (family, or group when the family is blank; abundances summed per site and year) -------------------------------------
-sl <- fread(file.path(D, "TREAM_siteLevel.csv"), encoding = "Latin-1"); sl[, site := as.character(site_id)]
-sl[, programme := fifelse(is.na(study_id) | study_id == "", "unassigned", study_id)]
-dup <- c("100000309", "100000308")                                   # duplicated locations named in the data descriptor
-tx <- fread(file.path(D, "TREAM_allTaxa.csv"), encoding = "Latin-1"); setnames(tx, "site_id", "site"); tx[, site := as.character(site)]
-tx <- tx[abundance > 0 & !site %in% dup & site %in% sl$site]; tx[, fam := fifelse(Family %in% c("", NA), Group, Family)]
-cm <- tx[, .(abundance = sum(abundance)), by = .(site, year, fam)]; cm <- merge(cm, sl[, .(site, programme)], by = "site")
-progs <- sort(unique(sl$programme)); if (length(args)) progs <- intersect(progs, args)
-
-# ---- helpers --------------------------------------------------------------------------------------------------------------------------------------------------------------
-pair_list <- function(n) {                                             # fixed list of site pairs (all, or a reproducible subset when very many)
-  if (n < 2L) return(matrix(integer(), 0, 2)); tot <- choose(n, 2)
-  if (tot <= PAIRMAX) return(t(combn(n, 2)))
-  set.seed(1); z <- unique(t(replicate(PAIRMAX * 1.2, sort(sample.int(n, 2L))))); z[seq_len(PAIRMAX), , drop = FALSE]
-}
-spatial_by_year <- function(p, sites, set) {                            # mean spatial dissimilarity per year over the SAME fixed list of pairs (those with both sites sampled that year)
-  si <- match(sites, p$sites); pr <- pair_list(length(si)); if (!nrow(pr)) return(NULL)
-  rows <- lapply(seq_along(p$times), function(t) {
-    i1 <- p$index[si[pr[, 1]], t]; i2 <- p$index[si[pr[, 2]], t]; ok <- !is.na(i1) & !is.na(i2); if (!any(ok)) return(NULL)
-    A <- cbind(i1[ok], i2[ok]); s <- pr[ok, , drop = FALSE]
-    inc <- .zst_account(p$x + 0, A, A, "incidence")$endpoint; zn <- inc[, "Z0"] / inc[, "alpha0"]
-    here <- unique(c(s[, 1], s[, 2])); lz <- zeta_lczd(p$a[p$index[si[here], t], , drop = FALSE], 2L, "relative")     # package function: exact order-2 relative-abundance dissimilarity and local contributions
-    data.frame(set = set, year = p$times[t], pairs = sum(ok), sites_in_pairs = length(here), zeta_norm_incidence = mean(zn), dissim_incidence = mean(1 - zn),
-               dissim_relative = mean(lz$expected_dissimilarity), lczd_max = max(lz$LCZD), lczd_cv = stats::sd(lz$relative_distinctiveness))
-  })
-  do.call(rbind, rows)
-}
-decompose <- function(comm, interval, metric) {                         # existing framework: exact accounting of the change in dissimilarity between pairs of dates
-  tr <- st_transitions(comm, time = "year", interval = interval, q = 2L, budget = BUDGET, metric = metric, seed = 1L)
-  dc <- st_decompose(tr); list(contrasts = dc$contrasts, overall = dc$metacommunity)
-}
+source("dev/case_studies/tream_haase2023/00_common.R")
 
 # ---- one programme ---------------------------------------------------------------------------------------------------------------------------------------------------------
 run <- function(g) {
