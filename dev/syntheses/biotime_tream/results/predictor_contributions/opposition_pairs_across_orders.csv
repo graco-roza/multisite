@@ -1,0 +1,25 @@
+dataset,metric,pair,mean_share_opposing,times_ranked_first,median_rel_K
+biotime,incidence,Agriculture x Urban,0.628930817610063,2,0.0324540879289865
+biotime,incidence,Temperature x Urban,0.561728395061729,1,0.0208440885967063
+biotime,incidence,Temperature x Precipitation,0.51010101010101,0,0.012254385579152
+biotime,incidence,Temperature x Agriculture,0.508474576271186,0,0.0102429250277761
+biotime,incidence,Precipitation x Urban,0.475308641975309,0,0.0108078500878491
+biotime,incidence,Precipitation x Agriculture,0.435028248587571,0,0.00641614891777734
+biotime,relative,Agriculture x Urban,0.633333333333333,3,0.0331223105370047
+biotime,relative,Precipitation x Agriculture,0.547619047619048,0,0.00770983793738618
+biotime,relative,Temperature x Urban,0.529411764705882,0,0.0267441477140175
+biotime,relative,Temperature x Agriculture,0.494047619047619,0,0.013739726639564
+biotime,relative,Temperature x Precipitation,0.483870967741936,0,0.0133276127687824
+biotime,relative,Precipitation x Urban,0.411764705882353,0,0.019578419136894
+tream,incidence,Agriculture x Urban,0.590909090909091,1,0.0322110946841515
+tream,incidence,Precipitation x Agriculture,0.583333333333333,2,0.00794054445289348
+tream,incidence,Precipitation x Urban,0.478260869565217,0,0.00932259217798999
+tream,incidence,Temperature x Agriculture,0.458333333333333,0,0.0072314080895135
+tream,incidence,Temperature x Precipitation,0.453333333333333,0,0.00954229469698235
+tream,incidence,Temperature x Urban,0.449275362318841,0,0.0165255210935338
+tream,relative,Agriculture x Urban,0.714285714285714,2,0.0133409313458474
+tream,relative,Temperature x Urban,0.666666666666667,0,0.00813247481917082
+tream,relative,Temperature x Precipitation,0.588235294117647,1,0.00783943792745203
+tream,relative,Precipitation x Agriculture,0.583333333333333,0,0.00656097929394217
+tream,relative,Precipitation x Urban,0.4,0,0.00259533196737525
+tream,relative,Temperature x Agriculture,0.291666666666667,0,0.0261986254014901
