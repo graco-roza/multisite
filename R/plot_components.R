@@ -158,7 +158,8 @@ ugdm_component_effects <- function(fit, draws = NULL, component = "total",
     # identical coordinates within a set; sets are placed apart so the distance matrix is well formed
     cbind(rep(seq_len(m), each = fit$order) * 1e-3, 0)
   }
-  design <- ugdm_component_design(env, sets, fit$model, coordinates = coords, reference = fit, lonlat = FALSE)
+  design <- ugdm_component_design(env, sets, fit$model, coordinates = coords, reference = fit, lonlat = FALSE,
+                                  coordinate_position = FALSE)
   list(design = design, scen = data.frame(
     predictor = vapply(scen, function(s) if (s$j > 0L) vars[s$j] else NA_character_, ""),
     position = vapply(scen, `[[`, "", "pos"), stringsAsFactors = FALSE))

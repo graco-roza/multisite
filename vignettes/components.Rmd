@@ -1,8 +1,8 @@
 ---
-title: "Component MS-GDUM: from data to spread and position effects"
+title: "What drives compositional change? Spread, position and importance of predictors"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Component MS-GDUM: from data to spread and position effects}
+  %\VignetteIndexEntry{What drives compositional change? Spread, position and importance of predictors}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -12,86 +12,277 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 8, fig.height
 library(zetaGDUM)
 ```
 
-This vignette follows one analysis from a community table to the figure that
-shows what each predictor does. The model describes the dissimilarity of *sets*
-of sites (zeta order `k`) and splits it into an occupancy-associated part and a
-heterogeneity part. For every predictor it separates
+## The question this vignette answers
 
-* **spread**, the difference between the sites of a set along the gradient. It
-  can only increase dissimilarity and is drawn exactly like a GDM
-  partial-ecological-distance (I-spline) curve, and
-* **position**, where the set sits along the gradient. It has no sign
-  constraint and is drawn as a forest plot.
+Imagine you sampled phytoplankton in 120 lakes and measured total phosphorus
+(TP), conductivity and a few other variables. You want to know:
 
-## Data
+1. Which of these variables is associated with how different lake communities
+   are?
+2. Does it matter *how far apart* two lakes are along a gradient, *where on the
+   gradient* they are, or both?
+3. Are the differences driven by taxa being replaced (taxa present in one lake
+   and absent in another), or by the same taxa changing in abundance?
+4. How sure are we?
+
+Generalised dissimilarity modelling (GDM; Ferrier et al. 2007; Mokany et al.
+2022) answers the first question for pairs of sites. This package extends it to
+**sets of several sites** (multi-site GDM; Latombe et al. 2017), splits
+dissimilarity into two ecologically distinct components, separates the two
+meanings of an environmental gradient (distance and location), and attaches
+uncertainty and a fair allocation of credit among predictors. The sections below
+explain each piece in ecological terms and then show the code. The example data
+are simulated, so the figures show how to read the output and not a result.
+
+## 1. From pairs of sites to sets of sites
+
+Zeta diversity, $\zeta_k$, is the average number of taxa shared by *every* site
+in a set of $k$ sites (Hui & McGeoch 2014). Order 2 is the familiar comparison of
+two lakes. Order 5 asks which taxa are found in all five lakes at once, which
+only widespread taxa can do. Because the taxa that are shared change with $k$, the
+order is an ecological choice: low orders describe the whole community, high
+orders describe its widespread core (McGeoch et al. 2019; Latombe et al. 2017).
+
+For a set $S$ of $k$ sites, let $q_{is}$ be the relative abundance of taxon $s$
+at site $i$ (its share of the site total). The abundance shared by all sites of
+the set, and the **total dissimilarity**, are
+
+$$C(S)=\sum_s \min_{i\in S} q_{is}, \qquad D(S)=1-C(S).$$
+
+For example, a taxon making up 20%, 5% and 30% of three lakes contributes 5% to
+$C(S)$. At order 2, $D$ is the Bray--Curtis dissimilarity of relative abundances
+(Bray & Curtis 1957).
+
+### Two kinds of difference: occupancy and heterogeneity
+
+Not all dissimilarity means the same thing. Let $I_s(S)=1$ if taxon $s$ is
+present at every site of the set, and $\bar q_{s,S}$ its mean abundance across
+the set. Then
+
+$$O(S)=\sum_s \bar q_{s,S}\,\bigl[1-I_s(S)\bigr], \qquad
+H(S)=\sum_s \bigl[\bar q_{s,S}-C_s(S)\bigr]\,I_s(S),$$
+
+and $C(S)+O(S)+H(S)=1$ for every set.
+
+* **Occupancy-associated component $O$**: abundance of taxa that are *missing*
+  from at least one lake of the set. Think of taxa being gained, lost or replaced
+  along the gradient, for example a cyanobacterium that only occurs in the most
+  nutrient-rich lakes.
+* **Heterogeneity component $H$**: unshared abundance of taxa that are present in
+  *all* lakes. The same taxa are everywhere, but their proportions differ, for
+  example a diatom that dominates in clear lakes and is a minor component in turbid
+  ones.
+
+These are related in spirit to the balanced-variation and abundance-gradient
+components of Baselga (2013, 2017), and to the replacement and richness
+partitions of Baselga (2010) and Legendre (2014), but they are defined on
+relative abundance and on complete sharing in a set. Keeping them apart matters
+for interpretation: a predictor can reshuffle *which* taxa are present without
+changing dominance, or the opposite.
 
 ```{r data}
 sim <- simulate_metacommunity(n_sites = 60, n_species = 60, seed = 1)
-comm <- sim$comm      # sites x species
-env  <- sim$env       # one row per site
-xy   <- sim$coords    # site coordinates
-dim(comm)
+comm <- sim$comm                       # sites x taxa, non-empty sites
+env  <- sim$env                        # one row per site
+names(env) <- c("TP", "Conductivity")  # simulated predictors, named for the story
+xy   <- sim$coords                     # site coordinates
 ```
 
-## Sets, response and design
+The response is computed for sampled sets of sites:
 
-Random sets of `k` sites give the observations. The response is the total
-relative-abundance dissimilarity of each set and its two components. Relative
-abundance needs non-empty sites.
-
-```{r design}
-sets <- sample_sets(60, k = 3, M = 1000, seed = 1)
+```{r response}
+sets <- sample_sets(60, k = 3, M = 1000, seed = 1)   # 1000 random sets of 3 lakes
 y <- ugdm_component_response(comm, sets)
 head(y, 3)
-
-design <- ugdm_component_design(env, sets, coordinates = xy)
+all.equal(y[, "occupancy"] + y[, "heterogeneity"], y[, "total"])
 ```
 
-`model = "spread_only"` gives the GDM-like comparator without position terms.
+Each row is one set of three lakes: its total dissimilarity and how much of it is
+occupancy-associated and heterogeneity. Which sets to draw, and why not always at
+random, is covered in `vignette("sampling")`.
 
-## Fit, with uncertainty from the sites
+## 2. The model: spread and position
 
-`ugdm_fit_components()` fits the model. With `bootstrap = B` it also refits it
-under Bayesian-bootstrap weights. Each *site* receives a Dirichlet weight, and a
-set receives the product of the weights of its sites, so uncertainty reflects
-the sampling units and not the many overlapping sets.
+A gradient has two ecological meanings that GDM mixes together.
 
-```{r fit}
-fit <- ugdm_fit_components(design, y, bootstrap = 30, seed = 1)
+* **Spread** is how different the lakes of a set are *along the gradient*: two
+  lakes with TP of 10 and 100 µg/L are more spread than two with 10 and 15.
+  Ecologically: the environmental distance across which taxa must cope.
+* **Position** is *where on the gradient* the set sits, whatever its spread. Two
+  pairs of lakes may both differ in TP by 20 µg/L, but one pair lies at the
+  clear-water end and the other at the eutrophic end, where the same difference
+  can have a very different ecological meaning. Sets with comparable separation
+  may differ in dissimilarity because they occupy different parts of the
+  gradient, even when their separation is zero.
+
+For a standardised predictor $v$ with monotone I-splines $B_{vb}$ (Ramsay 1988;
+Wang & Yan 2021), the spread of a set is the mean pairwise transformed
+separation,
+
+$$d_{vb}(S)=\binom{k}{2}^{-1}\sum_{i<j\in S}\bigl|B_{vb}(z_{iv})-B_{vb}(z_{jv})\bigr|,$$
+
+and the model for the expected total dissimilarity is
+
+$$\operatorname{logit}\mathbb{E}[D_S]=\alpha+\sum_{v,b}\beta_{vb}\,d_{vb}(S)+g(\bar d_S)+\sum_v P_v(S).$$
+
+Here $g(\bar d_S)$ is a spline of mean geographic distance between the sites
+(distance decay; Nekola & White 1999; Soininen et al. 2007) and $P_v(S)$ is the
+position term, built from the linear, quadratic and cubic terms of the standardised
+site values averaged over the set. Three consequences matter for interpretation:
+
+* The spread coefficients $\beta_{vb}$ of the total are constrained to be
+  **non-negative**: more environmental separation cannot, by assumption, make
+  communities more similar. The spread effect of a predictor,
+  $f_v(z)=\sum_b\beta_{vb}B_{vb}(z)$, is therefore a monotone curve starting at 0.
+  It is drawn exactly like the partial-ecological-distance curves of GDM.
+* The position coefficients are **unrestricted**: dissimilarity may rise or fall
+  along a gradient (for example, communities of eutrophic lakes may be more
+  homogeneous than those of oligotrophic lakes).
+* Dropping the position term (`model = "spread_only"`) gives the multi-site GDM
+  (and GDM at order 2). The extra position term is the contribution of this
+  model; comparing the two answers whether *location* on a gradient matters
+  beyond *separation* (Hernández-Carrasco et al. 2026 develop the same idea for
+  pairwise community uniqueness).
+
+### Splitting the total into occupancy and heterogeneity
+
+The package fits the total $\mu(S)=\mathbb{E}[O+H]$ and the **share** of it that is
+heterogeneity, $\pi(S)=\mathbb{E}[H]/\mu(S)$, each with the model above. Predictions
+are recombined so the parts always add up:
+
+$$\widehat C=1-\widehat\mu,\qquad \widehat O=\widehat\mu\,(1-\widehat\pi),\qquad
+\widehat H=\widehat\mu\,\widehat\pi .$$
+
+The spread curves of the share are not constrained to be positive because the
+partition can shift in either direction along a gradient.
+
+### Geography: distance, and location
+
+Geographic distance, $g(\bar d_S)$, is *isotropic*: a north--south separation of
+500 km and an east--west separation of 500 km count the same. On large extents this
+can hide something ecological. Suppose composition changes along **latitude**
+(temperature, season length, productivity) and not along longitude. A pair of
+sites far apart north to south is then very different, a pair far apart east to
+west is not, and the distance curve will average the two and be read as
+dispersal limitation or distance decay. It also cannot represent *where* a set is:
+tropical sets may be more dissimilar than temperate ones at the same separation.
+
+For that reason, when you supply `coordinates` the design also adds the coordinates
+as two predictors, `easting` and `northing`, each with its own spread and position
+effect, next to the distance curve. Switch this off with
+`coordinate_position = FALSE` if you want distance only. Use projected coordinates
+(for example UTM or an equal-area projection, in km) for large extents; longitude and
+latitude in degrees (`lonlat = TRUE`) are converted to kilometres on a projection
+centred on your sites.
+
+A small simulation shows why the default matters. Composition below changes only with
+northing; east--west position and distance play no role in how the data were generated.
+
+```{r latitude}
+set.seed(2)
+n <- 100
+xy_big <- cbind(easting = runif(n, 0, 10), northing = runif(n, 0, 10))
+optimum <- runif(100, -1, 11)                       # each taxon peaks at some northing
+lambda <- sapply(optimum, function(o) exp(-(xy_big[, "northing"] - o)^2 / (2 * 1.5^2)))
+comm_big <- matrix(rpois(n * 100, 8 * lambda), n); comm_big[rowSums(comm_big) == 0, 1] <- 1
+env_big <- data.frame(noise = rnorm(n))             # an irrelevant predictor
+sets_big <- sample_sets(n, 3, 3000, seed = 1)
+y_big <- ugdm_component_response(comm_big, sets_big)
+
+compare <- function(coordinate_position) {
+  d <- ugdm_component_design(env_big, sets_big, coordinates = xy_big,
+                             coordinate_position = coordinate_position)
+  f <- ugdm_fit_components(d, y_big)
+  im <- ugdm_component_importance(f, d, y_big, evaluation = d, evaluation_response = y_big, seed = 1)
+  p <- im$predictor[im$predictor$response == "total", ]
+  list(D2 = unique(p$D2), share = stats::setNames(round(p$relative, 2), p$predictor))
+}
+distance_only <- compare(FALSE)
+with_location <- compare(TRUE)
+distance_only
+with_location
+```
+
+With distance alone, the model explains much less, and nearly all of that is credited to
+geographic distance, which would be read as distance decay even though the data were
+generated by a latitudinal gradient. With easting and northing in the model, the
+explained deviance is much higher and the credit moves to **northing**, while
+**easting** gets almost none: the model has recovered the direction of the
+gradient. Some credit usually stays with distance because a north--south separation
+is also a distance, so the two are not fully separable; read their shares together.
+
+## 3. Fit the model
+
+```{r design}
+design <- ugdm_component_design(env, sets, coordinates = xy)    # spread + position, distance, easting/northing
+fit <- ugdm_fit_components(design, y, bootstrap = 30, seed = 1) # bootstrap: see section 4
 fit
 ```
+
+`ugdm_component_design(..., model = "spread_only")` fits the GDM-like comparator
+without position terms. The `summary()` reports the deviance explained and one row
+per predictor:
 
 ```{r summary}
 summary(fit)
 ```
 
-The summary gives the deviance explained by each fitted part, then one row per
-predictor: the spread effect (the maximum of its curve) and the position effects
-for sites one standard deviation below and above the reference mean, as medians
-with intervals over the draws. The header reports how many draws converged and
-the effective number of sets under the weights.
+*Spread* is the height of the partial-ecological-distance curve: the total
+turnover (on the logit scale) the predictor can produce across its observed range.
+*Position low/high* is the change in dissimilarity for sets located one standard
+deviation below or above the average conditions, compared with sets at the average.
 
-## The plot
+## 4. How sure are we? A Bayesian bootstrap over sites
 
-By default the two panels are drawn side by side. Because the fit has bootstrap
-draws, the curves and points are medians over the draws and the forest plot adds
-66% and 95% intervals. A fit made without `bootstrap` is drawn from the full data
-with no intervals.
+The sets overlap heavily (the same lake appears in many of them), so treating the
+1000 sets as 1000 independent observations would overstate the evidence. The sampling
+units are the *sites*. The Bayesian bootstrap (Rubin 1981) respects this: each
+draw gives site $i$ a weight $w_i$ and each set the product of its sites' weights,
+
+$$w_i=\frac{n\,g_i}{\sum_{j=1}^{n} g_j},\quad g_i\sim\text{Exp}(1),
+\qquad W_S=\prod_{i\in S}w_i,$$
+
+where the weights are Dirichlet$(1,\dots,1)$ distributed with mean one. The model is
+refitted for each draw (`bootstrap = B`) and the spread of the results is the
+uncertainty coming from which lakes happened to be sampled. The *effective number of
+sets*, $(\sum_S W_S)^2/\sum_S W_S^2$, tells how many equally weighted sets the draw
+amounts to; it shrinks as the order grows, which is a property of the data (few
+combinations of many lakes are informative) and not a defect. The header of
+`summary()` reports it.
+
+Use more draws (100--500) for a final analysis; `cores` runs them in parallel. If
+you compare several orders, pass the same site-weight matrix to every fit
+(`wsite = site_weights(n, B, seed)`) so the draws are paired.
+
+## 5. Seeing the effects
+
+By default the plot places the spread curves (left) and the position effects
+(right) side by side. With bootstrap draws the curves are medians and the forest
+adds 66% and 95% intervals.
 
 ```{r plot}
 plot(fit)
 ```
 
-Either panel can be drawn alone, and predictors can be selected:
+How to read it:
+
+* **Left: spread.** A steep curve means that separation along that gradient
+  produces a lot of turnover. Compare *heights* across predictors: a predictor whose
+  curve stays flat contributes little turnover however different lakes are on it.
+  A curve that rises early and then flattens means that turnover is produced
+  mostly by differences at the low end of the gradient.
+* **Right: position.** Points to the right of zero mean that sets located there are
+  *more* dissimilar than sets at average conditions; points to the left, *less*.
+  Intervals that cross zero mean that location on that predictor is not resolved.
+
+Either panel can be drawn alone and predictors can be chosen:
 
 ```{r single, fig.width = 4.2}
 ugdm_plot_components(fit, which = "spread")
-ugdm_plot_components(fit, which = "position", predictors = "env1")
+ugdm_plot_components(fit, which = "position", predictors = "TP")
 ```
 
-`distance = TRUE` adds the geographic-distance curve as a third panel, and
-`labels` renames the predictors. The data behind the plot are returned and can be
-redrawn with any graphics package:
+The numbers behind the plot are available for other graphics packages:
 
 ```{r data-out}
 eff <- ugdm_component_effects(fit)
@@ -99,33 +290,129 @@ head(eff$spread[eff$spread$draw == 0, ], 3)
 head(eff$position[eff$position$draw == 0, ], 3)
 ```
 
-## Importance and prediction
+## 6. Which predictors matter? Shapley and Owen allocations
 
-`ugdm_component_importance()` attributes the explained deviance to the
-predictors (Shapley) and, within a predictor, to spread and position (Owen).
+Predictors are usually correlated (TP, nitrogen and chlorophyll rise together), so
+"how much does TP explain?" has no single answer: it depends on what else is in the
+model. The package therefore shares the explained deviance fairly with a method from
+cooperative game theory.
+
+The **deviance explained** by a model with predictor set $T$ is
+$D^2(T)=1-\text{Dev}(T)/\text{Dev}_0$, the proportional improvement over a model
+with no predictors. Treat the predictors as players who jointly produce $D^2$. The
+**Shapley value** (Shapley 1953) of predictor $j$ among $G$ predictors is its marginal
+gain averaged over every order in which predictors could be added:
+
+$$\phi_j=\sum_{T\subseteq N\setminus\{j\}}\frac{|T|!\,(G-|T|-1)!}{G!}
+\left[D^2(T\cup\{j\})-D^2(T)\right].$$
+
+Ecologically: how much does TP add when it joins the model first, second, last,
+with and without conductivity? The Shapley value averages over all those
+situations, so a variable that merely stands in for a correlated one does not get
+all the credit. The allocations of all predictors **add up exactly to the total
+$D^2$** (Lipovetsky & Conklin 2001; Grömping 2007 use the same idea for regression
+variance decomposition).
+
+Each predictor here has more than one part: spread and position (and geographic
+distance has only its own curve). Splitting a predictor's share between its parts
+with the same rule would count the predictor twice. The **Owen value** (Owen 1977)
+solves this by giving the players a structure: the parts of one predictor form a
+*union*. Credit is first shared among unions with Shapley weights, then, inside a
+union $B_m$ with $b_m$ members, among its members with a second set of Shapley weights,
+
+$$\phi_i=\sum_{M'\subseteq M\setminus\{m\}}\ \sum_{R\subseteq B_m\setminus\{i\}}
+\frac{|M'|!\,(|M|-|M'|-1)!}{|M|!}\;\frac{|R|!\,(b_m-|R|-1)!}{b_m!}
+\left[D^2(B_{M'}\cup R\cup\{i\})-D^2(B_{M'}\cup R)\right],$$
+
+where $B_{M'}$ is the union of the predictors in $M'$. The two levels give:
+(i) the share of each *predictor* (Shapley) and (ii) how that share divides between
+its *spread* and its *position* (Owen), and the parts again sum to the predictor.
 
 ```{r importance}
 imp <- ugdm_component_importance(fit, design, y, evaluation = design,
                                  evaluation_response = y, seed = 1)
-imp$hierarchy
+imp$predictor[imp$predictor$response == "total", ]
+imp$hierarchy[imp$hierarchy$response == "total", ]
 ```
 
-New sets are predicted from a design built with the training reference:
-
-```{r predict}
-new_sets <- sample_sets(60, k = 3, M = 5, seed = 2)
-new_design <- ugdm_component_design(env, new_sets, coordinates = xy, reference = fit)
-ugdm_predict_components(fit, new_design)
+```{r check}
+h <- imp$hierarchy[imp$hierarchy$response == "total", ]
+c(sum_of_allocations = sum(h$absolute), deviance_explained = unique(h$D2))
 ```
 
-## Reading the effects
+The `absolute` column is in units of deviance explained and adds up to $D^2$;
+`relative` divides by it. Read the hierarchy as: "TP accounts for this much of the
+explained turnover, mostly through *where* the lakes are on the TP gradient
+(position) and little through *how far apart* they are (spread)", or the reverse.
 
-* Effects are on the link (logit) scale. The spread maximum is the largest value
-  of the curve and is never negative for the total dissimilarity.
-* Position effects compare identical sites located above or below the reference
-  mean with identical sites at the mean; a position effect of zero means
-  location along the gradient does not matter by itself.
-* The heterogeneity share is a separate fitted part. Its curves can go in either
-  direction (`component = "share"`).
-* Uncertainty comes from the Bayesian bootstrap over sites; imputation of
-  missing predictors, if any, is outside the model.
+Two cautions. These allocations describe how the model's explained deviance is
+shared; they are **not significance tests**. And when `evaluation` is a different
+set of sites (held-out data) allocations can be **negative**: a part that hurts
+prediction. In the example the evaluation data are the training sites, so the
+allocations are in-sample; for generalisation use sites held out by spatial blocks
+(Roberts et al. 2017).
+
+## 7. Choices you will face, and how to make them
+
+| Decision | Choose | When, with an ecological example |
+|---|---|---|
+| **Order $k$** | 2--3 for the whole community; 4--10 for the widespread core | If your question is about *rare* taxa or beta diversity in general, use low orders. If it is whether the same gradients structure the widespread, persistent taxa, use higher ones (Latombe et al. 2017). At orders where almost no random set shares a taxon there is little variation left to model; screening orders by the probability that a set shares at least one taxon is a practical rule. |
+| **Response** | relative abundance (as here), or a 0/1 matrix for presence--absence | Abundance if dominance matters, e.g. cyanobacterial blooms in a nutrient gradient. A 0/1 matrix if abundance is not comparable across sites; each taxon then counts equally within a site. For biomass or counts that span orders of magnitude, transform first (for example log, then Hellinger) before calling `ugdm_component_response()`, because the response is a share of the transformed total. |
+| **Model** | `"additive"` or `"spread_only"` | Fit both. `"spread_only"` is the GDM-like model. If `"additive"` explains more on held-out sites, *location* along a gradient matters (for example trophic state), not only separation. |
+| **Coordinates** | `coordinate_position = TRUE` (default) or `FALSE` | Keep the default for regional to continental studies, where a latitudinal or longitudinal gradient would otherwise be absorbed by geographic distance. Use `FALSE` when you only want an isotropic distance-decay term, for example a small study area with no directional gradient. Project coordinates for large extents. |
+| **Which part** | `component = "total"`, or `"share"` | Total for "how different". Share for "is the difference replacement (occupancy) or abundance change (heterogeneity)?" |
+| **Bootstrap** | `bootstrap = 100`+ | Always for reporting. The sites, not the sets, are the sampling units. |
+| **Sets** | see `vignette("sampling")` | At higher orders random sets mostly share nothing; sampling strategy then decides whether there is any signal to model. |
+| **Importance** | in-sample or held-out | In-sample describes the fitted model. Held-out (spatial blocks) tells how much of the allocation generalises. |
+
+## 8. Writing it up
+
+Report: the order and the number of sets; whether the response is relative
+abundance or incidence; the model (additive, with spread-only comparator); the
+deviance explained; the bootstrap size and the effective number of sets; and for
+each predictor the spread height and the position effects with intervals. Say that
+Shapley/Owen allocations are descriptive and name the evaluation sites.
+
+## References
+
+Baselga, A. (2010). Partitioning the turnover and nestedness components of beta diversity. *Global Ecology and Biogeography* 19, 134--143.
+
+Baselga, A. (2013). Separating the two components of abundance-based dissimilarity: balanced changes in abundance vs. abundance gradients. *Methods in Ecology and Evolution* 4, 552--557.
+
+Baselga, A. (2017). Partitioning abundance-based multiple-site dissimilarity into components: balanced variation in abundance and abundance gradients. *Methods in Ecology and Evolution* 8, 799--808.
+
+Bray, J. R. & Curtis, J. T. (1957). An ordination of the upland forest communities of southern Wisconsin. *Ecological Monographs* 27, 325--349.
+
+Ferrier, S., Manion, G., Elith, J. & Richardson, K. (2007). Using generalized dissimilarity modelling to analyse and predict patterns of beta diversity in regional biodiversity assessment. *Diversity and Distributions* 13, 252--264.
+
+Grömping, U. (2007). Estimators of relative importance in linear regression based on variance decomposition. *The American Statistician* 61, 139--147.
+
+Hernández-Carrasco, D., Gillis, A. J., Lai, H. R., Siqueira, T. & Tonkin, J. D. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338.
+
+Hui, C. & McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684--694.
+
+Latombe, G., Hui, C. & McGeoch, M. A. (2017). Multi-site generalised dissimilarity modelling: using zeta diversity to differentiate drivers of turnover in rare and widespread species. *Methods in Ecology and Evolution* 8, 431--442.
+
+Legendre, P. (2014). Interpreting the replacement and richness difference components of beta diversity. *Global Ecology and Biogeography* 23, 1324--1334.
+
+Lipovetsky, S. & Conklin, M. (2001). Analysis of regression in game theory approach. *Applied Stochastic Models in Business and Industry* 17, 319--330.
+
+McGeoch, M. A., Latombe, G., Andrew, N. R., et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832.
+
+Mokany, K., Ware, C., Woolley, S. N. C., Ferrier, S. & Fitzpatrick, M. C. (2022). A working guide to harnessing generalized dissimilarity modelling for biodiversity analysis and conservation assessment. *Global Ecology and Biogeography* 31, 802--821.
+
+Nekola, J. C. & White, P. S. (1999). The distance decay of similarity in biogeography and ecology. *Journal of Biogeography* 26, 867--878.
+
+Owen, G. (1977). Values of games with a priori unions. In: Henn, R. & Moeschlin, O. (eds), *Essays in Mathematical Economics and Game Theory*. Springer, Berlin, pp. 76--88.
+
+Ramsay, J. O. (1988). Monotone regression splines in action. *Statistical Science* 3, 425--441.
+
+Roberts, D. R., Bahn, V., Ciuti, S., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography* 40, 913--929.
+
+Rubin, D. B. (1981). The Bayesian bootstrap. *The Annals of Statistics* 9, 130--134.
+
+Shapley, L. S. (1953). A value for n-person games. In: *Contributions to the Theory of Games* 2, 307--317.
+
+Soininen, J., McDonald, R. & Hillebrand, H. (2007). The distance decay of similarity in ecological communities. *Ecography* 30, 3--12.
+
+Wang, W. & Yan, J. (2021). Shape-restricted regression splines with R package splines2. *Journal of Data Science* 19, 498--517.

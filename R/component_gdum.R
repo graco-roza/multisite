@@ -39,9 +39,24 @@ ugdm_component_response <- function(community, sets) {
 #' @param sets Site index matrix as in [ugdm_component_response()].
 #' @param model Spread alone, or spread with additive nonlinear position.
 #'   Defaults to the reference model if supplied.
-#' @param coordinates Optional site coordinates for a geographic distance term.
+#' @param coordinates Optional two-column site coordinates (easting and northing,
+#'   or longitude and latitude if `lonlat = TRUE`). They give the geographic
+#'   distance term and, unless `coordinate_position = FALSE`, two further
+#'   predictors, `easting` and `northing`.
 #' @param reference Optional training design or component fit. Reuses its basis.
 #' @param lonlat Use great-circle distance for longitude and latitude.
+#' @param coordinate_position Add the site coordinates as predictors named
+#'   `easting` and `northing`, so each has a spread effect (how far apart the
+#'   sites of a set are east--west or north--south) and a position effect (where
+#'   the set lies), in addition to the isotropic geographic-distance curve. This
+#'   separates directional gradients, such as latitude, from distance decay
+#'   (default `TRUE`; it applies only when `coordinates` are supplied). Planar
+#'   coordinates are used as given and should be projected (for example UTM or an
+#'   equal-area projection) for large extents. With `lonlat = TRUE` they are
+#'   converted to kilometres on an azimuthal equidistant projection centred on the
+#'   mean of the training sites, which is exact from that centre and distorts
+#'   increasingly towards the edge of a continent-sized extent. When `reference`
+#'   is supplied the reference's choice and projection centre are reused.
 #' @return A component design containing training coordinates and set geometry.
 #' @examples
 #' set.seed(1)
@@ -51,13 +66,16 @@ ugdm_component_response <- function(community, sets) {
 #' sets <- sample_sets(n, 3, 300)
 #' design <- ugdm_component_design(env, sets)               # additive: spread + position
 #' spread_only <- ugdm_component_design(env, sets, "spread_only")  # GDM-like comparator
-#' # add geographic distance with coordinates (and lonlat = TRUE for degrees)
+#' # coordinates add geographic distance and, by default, easting/northing predictors
 #' xy <- cbind(runif(n), runif(n))
-#' with_distance <- ugdm_component_design(env, sets, coordinates = xy)
+#' with_space <- ugdm_component_design(env, sets, coordinates = xy)
+#' with_space$vars
+#' # distance only, no coordinate predictors
+#' distance_only <- ugdm_component_design(env, sets, coordinates = xy, coordinate_position = FALSE)
 #' @export
 ugdm_component_design <- function(environment, sets,
     model = c("additive", "spread_only"), coordinates = NULL,
-    reference = NULL, lonlat = FALSE) {
+    reference = NULL, lonlat = FALSE, coordinate_position = TRUE) {
   if (!is.null(reference) && !inherits(reference, c("ugdm_component_fit", "ugdm_component_design"))) {
     stop("Supply a component training design or fit as reference.")
   }
@@ -67,12 +85,26 @@ ugdm_component_design <- function(environment, sets,
   storage.mode(idx) <- "integer"
   env <- as.data.frame(environment)
   if (!ncol(env) || anyDuplicated(names(env))) stop("Provide uniquely named environmental predictors.")
+  xy <- NULL
   distance <- if (!is.null(coordinates)) {
     xy <- as.matrix(coordinates)
     if (!identical(dim(xy), c(nrow(env), 2L)) || !is.numeric(xy) || any(!is.finite(xy))) {
       stop("Supply two finite coordinate columns in site order.")
     }
     coords_dist(xy, lonlat)
+  }
+  if (!is.logical(coordinate_position) || length(coordinate_position) != 1L || is.na(coordinate_position)) {
+    stop("`coordinate_position` must be TRUE or FALSE.")
+  }
+  ref_cp <- reference$reference$coordinate_position
+  cp <- NULL
+  if (!is.null(xy) && coordinate_position && (is.null(reference) || !is.null(ref_cp))) {
+    cp <- .coordinate_position(xy, lonlat, ref_cp)
+    if (any(cp$spec$names %in% names(env))) {
+      stop("`environment` already has a column named ", paste(intersect(cp$spec$names, names(env)), collapse = ", "),
+           "; rename it or set coordinate_position = FALSE.")
+    }
+    env <- cbind(env, cp$values)
   }
   if (!is.null(reference) && xor(is.null(distance), is.null(reference$reference$dist_basis))) {
     stop("Training and evaluation must use the same geographic terms.")
@@ -82,6 +114,7 @@ ugdm_component_design <- function(environment, sets,
   design <- ugdm_position_design(base, env, "nonlinear")
   design$model <- model
   design$reference <- base[c("environment_basis", "dist_basis", "dist_range")]
+  design$reference$coordinate_position <- if (!is.null(cp)) cp$spec else ref_cp
   values <- as.matrix(env)
   design$raw_position <- vapply(seq_len(ncol(values)), function(j) {
     rowMeans(matrix(values[idx, j], nrow(idx)))
@@ -183,12 +216,16 @@ ugdm_component_design <- function(environment, sets,
 #'   so that draws are paired across orders.
 #' @param seed Optional random seed for the draws.
 #' @param cores Number of cores for the draws (forked processes, not on
-#'   Windows).
+#'   Windows). Each worker works with its own copies of the design matrices, so
+#'   with hundreds of thousands of sets use few cores: draws that run out of
+#'   memory are dropped with a warning that gives the reason.
 #' @return A fit for [ugdm_predict_components()] and [ugdm_component_importance()].
 #'   With `bootstrap > 0` it also holds `draws` (a list of refits that share the
-#'   design of the fit) and `bootstrap`, a list with the site weights, the
-#'   effective number of sets of each draw (`ess`) and whether each draw
-#'   `converged`.
+#'   design of the fit) and `bootstrap`, a list with the site weights of the kept
+#'   draws, their column numbers in the requested draws (`draw`, so that draws
+#'   of different models fitted with the same `wsite` can be paired even if some
+#'   failed), the effective number of sets of each draw (`ess`) and whether each
+#'   draw `converged`.
 #' @examples
 #' set.seed(1)
 #' n <- 40
@@ -246,23 +283,26 @@ ugdm_fit_components <- function(design, response, architecture = c("coherent", "
     stop("`wsite` must be a finite non-negative matrix with one row per site and one column per draw.")
   }
   if (cores > 1L && .Platform$OS.type != "unix") { warning("Forked draws are not available on this system; using one core."); cores <- 1L }
-  one <- function(b) {
+  one <- function(b) tryCatch({
     sw <- set_weights(wsite[, b], design$idx)
     ess <- sum(sw)^2 / sum(sw^2)
     w <- .model_weights(nrow(response), sampling_weights = sw * (if (is.null(sampling_weights)) 1 else sampling_weights))
     w <- w / max(w)
-    r <- tryCatch(.component_fits(X, P, response, w, fit$architecture, bounds), error = function(e) NULL)
-    if (is.null(r)) return(NULL)
+    r <- .component_fits(X, P, response, w, fit$architecture, bounds)
     d <- fit; d$fits <- r; d$weights <- w; d$converged <- all(vapply(r, function(f) f$converged, logical(1L)))
     d$share_identified <- attr(r, "share_identified"); d$draws <- NULL; d$bootstrap <- NULL
     list(fit = d, ess = ess)
-  }
+  }, error = function(e) list(error = conditionMessage(e)))
   res <- if (cores > 1L) parallel::mclapply(seq_len(B), one, mc.cores = cores, mc.preschedule = FALSE) else lapply(seq_len(B), one)
-  ok <- !vapply(res, function(z) is.null(z) || inherits(z, "try-error"), logical(1L))
-  if (!all(ok)) warning(sum(!ok), " of ", B, " bootstrap draws failed and were dropped.")
+  ok <- !vapply(res, function(z) is.null(z) || inherits(z, "try-error") || !is.null(z$error), logical(1L))
+  if (!all(ok)) {
+    msg <- unique(unlist(lapply(res[!ok], function(z) if (is.list(z)) z$error)))
+    warning(sum(!ok), " of ", B, " bootstrap draws failed and were dropped (first message: ",
+            if (length(msg)) msg[1L] else "unknown", "). `fit$bootstrap$draw` lists the kept draws.")
+  }
   res <- res[ok]
   fit$draws <- lapply(res, `[[`, "fit")
-  fit$bootstrap <- list(draws = length(res), requested = B, site_weights = wsite[, ok, drop = FALSE],
+  fit$bootstrap <- list(draws = length(res), requested = B, draw = which(ok), site_weights = wsite[, ok, drop = FALSE],
     ess = vapply(res, `[[`, 0, "ess"), converged = vapply(fit$draws, function(d) isTRUE(d$converged), logical(1L)))
   fit
 }
@@ -313,4 +353,32 @@ ugdm_predict_components <- function(fit, design, mask = FALSE, ...) {
   out <- .component_values(fit$fits, .component_prediction_matrix(fit, design), fit$architecture)
   if (isTRUE(mask)) out[!ugdm_component_support(fit, design, ...)$supported, ] <- NA_real_
   out
+}
+
+# Easting and northing predictors derived from the site coordinates. Planar coordinates are used as given;
+# longitude/latitude are projected (azimuthal equidistant, kilometres) about the training centre, which the design stores
+# so that evaluation designs reuse the same projection.
+.coordinate_position <- function(xy, lonlat, spec = NULL) {
+  if (is.null(spec)) {
+    centre <- if (lonlat) {
+      r <- pi / 180
+      c(lon = atan2(mean(sin(xy[, 1L] * r)), mean(cos(xy[, 1L] * r))) / r, lat = mean(xy[, 2L]))
+    }
+    spec <- list(names = c("easting", "northing"), lonlat = lonlat, centre = centre)
+  } else if (!identical(spec$lonlat, lonlat)) {
+    stop("Use the same coordinate system (`lonlat`) as the reference.")
+  }
+  v <- if (spec$lonlat) .azimuthal_equidistant(xy, spec$centre) else unname(xy)
+  v <- as.data.frame(v)
+  names(v) <- spec$names
+  list(values = v, spec = spec)
+}
+
+.azimuthal_equidistant <- function(xy, centre) {
+  r <- pi / 180
+  lam <- xy[, 1L] * r; phi <- xy[, 2L] * r; lam0 <- centre[[1L]] * r; phi0 <- centre[[2L]] * r
+  cc <- acos(pmin(1, pmax(-1, sin(phi0) * sin(phi) + cos(phi0) * cos(phi) * cos(lam - lam0))))
+  kk <- ifelse(cc < 1e-12, 1, cc / sin(cc))
+  cbind(6371 * kk * cos(phi) * sin(lam - lam0),
+        6371 * kk * (cos(phi0) * sin(phi) - sin(phi0) * cos(phi) * cos(lam - lam0)))
 }

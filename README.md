@@ -77,6 +77,7 @@ nonlinear set responses; similarity weights do not partition its fitted coeffici
 ```r
 sets <- sample_sets(100, k = 3, M = 1000, seed = 1)
 y <- ugdm_component_response(sim$comm, sets)
+# coordinates add geographic distance and, by default, easting/northing predictors
 design <- ugdm_component_design(sim$env, sets, coordinates = sim$coords)
 
 # weights go to the sites (Dirichlet), a set gets the product of its sites' weights

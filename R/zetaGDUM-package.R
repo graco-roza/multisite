@@ -11,4 +11,5 @@
 #' @importFrom stats rnorm rpois runif rgamma sd var cov cor median quantile plogis qlogis rlnorm
 #' @importFrom utils combn
 #' @importFrom parallel mclapply
+#' @importFrom splines2 isp
 "_PACKAGE"

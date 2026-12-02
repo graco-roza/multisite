@@ -101,6 +101,7 @@ export(zeta_temporal_retention)
 export(zeta_weights)
 importFrom(Rcpp,sourceCpp)
 importFrom(parallel,mclapply)
+importFrom(splines2,isp)
 importFrom(stats,
   cor,
   cov,

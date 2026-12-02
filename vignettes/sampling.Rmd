@@ -18,10 +18,7 @@ pairs and 24 million sets of five), so the model is fitted to a sample of sets.
 Plain random sampling, `sample_sets()`, is a sound default. The other samplers
 exist for specific problems; each one below says which problem, what it keeps
 unchanged, and what it does **not** do. This vignette covers sampling for a
-single order. Samplers that share sets across orders
-(`sample_sets_coupled()`, `sample_sets_conditioned()`, `sample_sets_matched()`)
-serve cross-order variance and covariance estimation and are documented in their
-help pages.
+single order.
 
 | Sampler | Ecological problem it addresses | Target distribution |
 |---|---|---|

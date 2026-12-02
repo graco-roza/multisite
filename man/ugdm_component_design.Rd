@@ -10,7 +10,8 @@ ugdm_component_design(
   model = c("additive", "spread_only"),
   coordinates = NULL,
   reference = NULL,
-  lonlat = FALSE
+  lonlat = FALSE,
+  coordinate_position = TRUE
 )
 }
 \arguments{
@@ -21,11 +22,27 @@ ugdm_component_design(
 \item{model}{Spread alone, or spread with additive nonlinear position.
 Defaults to the reference model if supplied.}
 
-\item{coordinates}{Optional site coordinates for a geographic distance term.}
+\item{coordinates}{Optional two-column site coordinates (easting and northing,
+or longitude and latitude if `lonlat = TRUE`). They give the geographic
+distance term and, unless `coordinate_position = FALSE`, two further
+predictors, `easting` and `northing`.}
 
 \item{reference}{Optional training design or component fit. Reuses its basis.}
 
 \item{lonlat}{Use great-circle distance for longitude and latitude.}
+
+\item{coordinate_position}{Add the site coordinates as predictors named
+`easting` and `northing`, so each has a spread effect (how far apart the
+sites of a set are east--west or north--south) and a position effect (where
+the set lies), in addition to the isotropic geographic-distance curve. This
+separates directional gradients, such as latitude, from distance decay
+(default `TRUE`; it applies only when `coordinates` are supplied). Planar
+coordinates are used as given and should be projected (for example UTM or an
+equal-area projection) for large extents. With `lonlat = TRUE` they are
+converted to kilometres on an azimuthal equidistant projection centred on the
+mean of the training sites, which is exact from that centre and distorts
+increasingly towards the edge of a continent-sized extent. When `reference`
+is supplied the reference's choice and projection centre are reused.}
 }
 \value{
 A component design containing training coordinates and set geometry.
@@ -44,7 +61,10 @@ community <- cbind(1, matrix(rpois(n * 9, 1), n))
 sets <- sample_sets(n, 3, 300)
 design <- ugdm_component_design(env, sets)               # additive: spread + position
 spread_only <- ugdm_component_design(env, sets, "spread_only")  # GDM-like comparator
-# add geographic distance with coordinates (and lonlat = TRUE for degrees)
+# coordinates add geographic distance and, by default, easting/northing predictors
 xy <- cbind(runif(n), runif(n))
-with_distance <- ugdm_component_design(env, sets, coordinates = xy)
+with_space <- ugdm_component_design(env, sets, coordinates = xy)
+with_space$vars
+# distance only, no coordinate predictors
+distance_only <- ugdm_component_design(env, sets, coordinates = xy, coordinate_position = FALSE)
 }

@@ -46,14 +46,18 @@ so that draws are paired across orders.}
 \item{seed}{Optional random seed for the draws.}
 
 \item{cores}{Number of cores for the draws (forked processes, not on
-Windows).}
+Windows). Each worker works with its own copies of the design matrices, so
+with hundreds of thousands of sets use few cores: draws that run out of
+memory are dropped with a warning that gives the reason.}
 }
 \value{
 A fit for [ugdm_predict_components()] and [ugdm_component_importance()].
   With `bootstrap > 0` it also holds `draws` (a list of refits that share the
-  design of the fit) and `bootstrap`, a list with the site weights, the
-  effective number of sets of each draw (`ess`) and whether each draw
-  `converged`.
+  design of the fit) and `bootstrap`, a list with the site weights of the kept
+  draws, their column numbers in the requested draws (`draw`, so that draws
+  of different models fitted with the same `wsite` can be paired even if some
+  failed), the effective number of sets of each draw (`ess`) and whether each
+  draw `converged`.
 }
 \description{
 The coherent model fits total dissimilarity and its heterogeneity share.

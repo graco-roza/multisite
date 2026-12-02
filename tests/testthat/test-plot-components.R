@@ -10,10 +10,6 @@ effects_fixture <- function(model = "additive", geo = FALSE, k = 3L) {
   list(d = d, y = y, fit = ugdm_fit_components(d, y), n = n, idx = idx)
 }
 
-with_png <- function(code) {
-  f <- tempfile(fileext = ".png"); grDevices::png(f); on.exit({ grDevices::dev.off(); unlink(f) })
-  force(code)
-}
 
 test_that("spread curves are GDM-style: start at zero, never decrease, end at the sum of coefficients", {
   a <- effects_fixture()
@@ -174,4 +170,14 @@ test_that("effects, summary and plots use the fit's own draws unless told otherw
   expect_equal(r$n_draws, 5L)
   pc <- function(w, idx) apply(matrix(w[idx], nrow(idx)), 1, prod)
   expect_equal(set_weights(site_weights(a$n, 1L, seed = 1)[, 1L], a$idx), pc(site_weights(a$n, 1L, seed = 1)[, 1L], a$idx))
+})
+
+test_that("failed bootstrap draws are reported and identified so that models can be paired", {
+  a <- effects_fixture()
+  W <- site_weights(a$n, 5L, seed = 4)
+  W[, 2L] <- 0                                   # a degenerate draw: no site has any weight
+  expect_warning(b <- ugdm_fit_components(a$d, a$y, wsite = W), "failed")
+  expect_false(2L %in% b$bootstrap$draw)
+  expect_equal(b$bootstrap$draw, setdiff(1:5, 2L))
+  expect_equal(ncol(b$bootstrap$site_weights), length(b$draws))
 })
