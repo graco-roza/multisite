@@ -4,7 +4,7 @@
 # absolute observed net change |N| against G_env (is G_env larger than |N|, i.e. do weak net changes hide substantial fitted environmental contributions?).
 # Model diagnostics (overflow share, identity errors, R2, deviance explained, number of combinations) are kept for later sensitivity analyses.
 source("dev/syntheses/biotime_tream/00_common.R"); suppressMessages({library(ggplot2)})
-MD <- file.path(PREP, "models"); IN <- file.path(RES, "models"); OUT <- file.path(RES, "cross_order"); dir.create(file.path(OUT, "figures"), recursive = TRUE, showWarnings = FALSE)
+LAMBDA <- Sys.getenv("MODEL_LAMBDA", "0"); SFX <- if (LAMBDA == "0") "" else paste0("_", LAMBDA); MD <- file.path(PREP, paste0("models", SFX)); IN <- file.path(RES, paste0("models", SFX)); OUT <- file.path(RES, paste0("cross_order", SFX)); dir.create(file.path(OUT, "figures"), recursive = TRUE, showWarnings = FALSE)
 key <- c("dataset", "programme", "metric", "q"); q25 <- function(v) as.numeric(quantile(v, .25, na.rm = TRUE)); q75 <- function(v) as.numeric(quantile(v, .75, na.rm = TRUE))
 fits <- fread(file.path(IN, "summary_by_fit.csv")); fits[, programme := as.character(programme)]
 for (v in intersect(c("H", "F", "N", "A", "C", "K_within_predictors", "K_between_predictors", "K_total", "G_env", "net_env", "prop_within", "prop_between", "prop_total"), names(fits))) fits[, (v) := suppressWarnings(as.numeric(get(v)))]   # undefined values were written as empty strings
@@ -12,11 +12,12 @@ for (v in intersect(c("H", "F", "N", "A", "C", "K_within_predictors", "K_between
 dg <- rbindlist(lapply(list.files(MD, "\\.rds$", full.names = TRUE), function(f) { r <- readRDS(f); k <- r$key[, .(dataset, programme = as.character(programme), metric, q, sites, years, lags)]
   if (r$status != "ok") return(cbind(k, status = r$status))
   d <- r$diagnostics; R <- r$derived; D <- r$deviance
-  cbind(k, status = "ok", n_combinations = d$n_combinations, extreme_share = d$extreme_share, identity_compensation = d$identity_compensation, R2_A = R[response == "A", R2_full], dR2_env_A = R[response == "A", dR2_env],
+  cbind(k, status = "ok", contrasts = if (!is.null(r$contrasts)) r$contrasts else NA_integer_, lambda_max = if (!is.null(r$lambda)) max(r$lambda) else 0, n_combinations = d$n_combinations, extreme_share = d$extreme_share, identity_compensation = d$identity_compensation, R2_A = R[response == "A", R2_full], dR2_env_A = R[response == "A", dR2_env],
         R2_N = R[response == "N", R2_full], dR2_env_N = R[response == "N", dR2_env], D2_full_mean = mean(D$D2_full), D2_env_mean = if ("D2_env" %in% names(D)) mean(D$D2_env) else NA_real_) }), fill = TRUE)
 x <- merge(dg, fits, by = key, all.x = TRUE)
 x[, `:=`(relG = G_env / A, absN = abs(N), G_over_absN = G_env / abs(N))]; x[, G_exceeds_absN := G_env > absN]
-x[, finite := status == "ok" & is.finite(G_env) & is.finite(prop_total) & is.finite(A)]; OVER <- 0.001; x[, overflow := status == "ok" & extreme_share > OVER]   # material overflow: more than 0.1% of combinations with overflowing fitted means (package diagnostic); kept, reported separately
+x[, finite := status == "ok" & is.finite(G_env) & is.finite(prop_total) & is.finite(A)]; x[, single_contrast := contrasts %in% 1L]   # one pair of years: change terms are aliased with initial terms, contributions are not identifiable
+ OVER <- 0.001; x[, overflow := status == "ok" & extreme_share > OVER]   # material overflow: more than 0.1% of combinations with overflowing fitted means (package diagnostic); kept, reported separately
 cs <- x[finite == TRUE, .(orders = uniqueN(q)), by = .(dataset, programme, metric)][orders == 3L]; x[, cross_order_set := paste(dataset, programme, metric) %in% cs[, paste(dataset, programme, metric)]]
 setorderv(x, key); fwrite(x, file.path(OUT, "programme_level_results.csv"))
 cat("fits:", nrow(x), "| ok:", sum(x$status == "ok"), "| ok but contributions undefined (overflow):", sum(x$status == "ok" & !x$finite), "| cross-order set:", nrow(cs), "metacommunity-dimension pairs\n"); print(cs[, .N, by = .(dataset, metric)])

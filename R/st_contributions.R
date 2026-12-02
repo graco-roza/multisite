@@ -14,6 +14,9 @@
 #' metacommunities, among metacommunities (`K_among_metacommunities`).
 #' A case is `negligible` when `G_env` is under 5% of the observed gross change `A` of the same contrast.
 #'
+#' A combination is **extreme** when a fitted mean with or without the environmental change is non-finite or more than twice the largest observed value of that part (the no-change point is then far outside the data,
+#' typically because an initial feature and its change are aliased, see `lambda` in [st_change_model()]). Extreme combinations are left out of all summaries (they stay in `by_combination` with `extreme = TRUE`); their share is reported (`share_extreme_rows`, `diagnostics`).
+#'
 #' Predictors that do not change through time have no change features and contribute exactly zero: they explain context (see [st_response()]), not change. These are fitted contributions along
 #' a straight path in feature space, not causal effects and not predictive importance.
 #'
@@ -35,17 +38,19 @@ st_contributions <- function(model) {
   long <- do.call(rbind, lapply(seq_len(nv), function(k) data.frame(combination = model$valid, metacommunity = grp, period = per, predictor = vars[k], eLH = traj$e[, 1, k], eLD = traj$e[, 2, k], eGH = traj$e[, 3, k], eGD = traj$e[, 4, k],
     eH = rc$eH[, k], eF = rc$eF[, k], eN = rc$eN[, k], eA = rc$eA[, k], K_within = rc$Kw[, k], extreme = traj$extreme)))
   comb <- data.frame(combination = model$valid, metacommunity = grp, period = per, observed_H = Hobs, observed_F = Fobs, G_env = rc$G, K_within = rc$Kw_sum, K_between = rc$Kb, K_total = rc$Kt, extreme = traj$extreme)
-  m <- function(x) mean(x); prop <- function(num, den) if (is.finite(den) && den > 0) num / den else NA_real_
+  # summaries leave extreme combinations out (their share is reported); by_combination keeps every row with its `extreme` flag
+  longm <- long; longm[longm$extreme, c("eLH", "eLD", "eGH", "eGD", "eH", "eF", "eN", "eA", "K_within")] <- NA_real_; combm <- comb; combm[combm$extreme, c("G_env", "K_within", "K_between", "K_total")] <- NA_real_
+  m <- function(x) mean(x, na.rm = TRUE); prop <- function(num, den) if (is.finite(den) && den > 0) num / den else NA_real_
   regc <- function(R) { EH <- R$E_H; EF <- R$E_F; EN <- EF - EH; G <- sum(abs(EH) + abs(EF)); Kt <- G - abs(sum(EN)); Kw <- sum(abs(EH) + abs(EF) - abs(EN)); Kb <- sum(abs(EN)) - abs(sum(EN)); list(Kw = Kw, Kb = Kb, Kt = Kt, G = G, EN = sum(EN), identity = Kt - Kw - Kb) }
   crow <- function(level, g, pp, q, n, o_Kt, o_G, among_c, among_x, A_obs, N_obs) data.frame(level = level, metacommunity = g, period = pp, n_combinations = n, K_within_predictors = q$Kw, K_between_predictors = q$Kb, K_total = q$Kt, G_env = q$G, net_env = q$EN,
     prop_within = prop(q$Kw, q$G), prop_between = prop(q$Kb, q$G), prop_total = prop(q$Kt, q$G), K_total_mean_within_combinations = o_Kt, G_env_mean_combinations = o_G, prop_total_mean_within_combinations = prop(o_Kt, o_G),
     K_among_combinations = among_c, K_among_contrasts = among_x, K_among_metacommunities = NA_real_, observed_A = A_obs, observed_N = N_obs, negligible = isTRUE(q$G < 0.05 * A_obs), identity_error = q$identity / max(1, q$G))
-  reg <- do.call(rbind, lapply(sort(unique(per)), function(pp) { k <- long[long$period == pp, ]; o <- comb[comb$period == pp, ]
+  reg <- do.call(rbind, lapply(sort(unique(per)), function(pp) { k <- longm[longm$period == pp, ]; o <- combm[combm$period == pp, ]
     do.call(rbind, lapply(vars, function(v) { s <- k[k$predictor == v, ]
       data.frame(metacommunity = o$metacommunity[1], period = pp, predictor = v, n_combinations = nrow(s), E_LH = m(s$eLH), E_LD = m(s$eLD), E_GH = m(s$eGH), E_GD = m(s$eGD), E_H = m(s$eH), E_F = m(s$eF), E_N = m(s$eN), E_A = m(s$eA),
                  observed_H = m(o$observed_H), observed_F = m(o$observed_F), observed_N = m(o$observed_F - o$observed_H), observed_A = m(o$observed_F + o$observed_H), share_extreme_rows = m(o$extreme)) })) }))
   rownames(reg) <- NULL
-  cont <- do.call(rbind, lapply(sort(unique(per)), function(pp) { R <- reg[reg$period == pp, ]; q <- regc(R); o <- comb[comb$period == pp, ]
+  cont <- do.call(rbind, lapply(sort(unique(per)), function(pp) { R <- reg[reg$period == pp, ]; q <- regc(R); o <- combm[combm$period == pp, ]
     crow("contrast", o$metacommunity[1], pp, q, nrow(o), m(o$K_total), m(o$G_env), q$Kt - m(o$K_total), NA_real_, m(o$observed_F + o$observed_H), m(o$observed_F - o$observed_H)) }))
   means <- function(d, by) do.call(rbind, lapply(unique(d[[by]]), function(g) { s <- d[d[[by]] == g, ]; do.call(rbind, lapply(vars, function(v) { t <- s[s$predictor == v, ]
     data.frame(g, predictor = v, E_LH = m(t$E_LH), E_LD = m(t$E_LD), E_GH = m(t$E_GH), E_GD = m(t$E_GD), E_H = m(t$E_H), E_F = m(t$E_F), E_N = m(t$E_N), E_A = m(t$E_A), observed_H = m(t$observed_H), observed_F = m(t$observed_F), observed_N = m(t$observed_N), observed_A = m(t$observed_A)) })) }))

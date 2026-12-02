@@ -37,6 +37,9 @@ as absolute amounts and as proportions of the gross environmental contribution \
 metacommunities, among metacommunities (\code{K_among_metacommunities}).
 A case is \code{negligible} when \code{G_env} is under 5\% of the observed gross change \code{A} of the same contrast.
 
+A combination is \strong{extreme} when a fitted mean with or without the environmental change is non-finite or more than twice the largest observed value of that part (the no-change point is then far outside the data,
+typically because an initial feature and its change are aliased, see \code{lambda} in \code{\link[=st_change_model]{st_change_model()}}). Extreme combinations are left out of all summaries (they stay in \code{by_combination} with \code{extreme = TRUE}); their share is reported (\code{share_extreme_rows}, \code{diagnostics}).
+
 Predictors that do not change through time have no change features and contribute exactly zero: they explain context (see \code{\link[=st_response]{st_response()}}), not change. These are fitted contributions along
 a straight path in feature space, not causal effects and not predictive importance.
 }

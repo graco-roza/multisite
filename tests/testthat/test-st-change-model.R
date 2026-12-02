@@ -100,3 +100,23 @@ test_that("the support rule does not reject predictors that vary only among meta
   expect_error(st_response(m, support = "none"), "arg")
   r1 <- st_response(m, level = .9); expect_lte(max(r1$curves$n_reference), max(mah$curves$n_reference))                      # a tighter limit keeps fewer reference combinations
 })
+
+test_that("lambda = 0 is the unpenalised model, a ridge penalty shrinks only environmental coefficients, and GCV chooses one per part", {
+  tr <- tr_for("temporal"); m0 <- st_change_model(~ ., tr); m00 <- st_change_model(~ ., tr, lambda = 0)
+  expect_equal(m0$B, m00$B); expect_equal(unname(m0$lambda), rep(0, 4))
+  m1 <- st_change_model(~ ., tr, lambda = 1); envn <- function(m, j) { B <- m$B[[j]]; cols <- names(B$center); sum(B$b[-1][cols %in% m$env_columns]^2) }
+  for (j in 1:4) expect_lt(envn(m1, j), envn(m0, j))
+  expect_equal(unname(m1$lambda), rep(1, 4)); expect_equal(m1$diagnostics$lambda[m1$diagnostics$model == "full"], rep(1, 4))
+  ct <- st_contributions(m1); expect_lt(ct$diagnostics$identity_response, 1e-10)                                    # contributions stay exact with a penalty
+  mg <- st_change_model(~ ., tr, lambda = "gcv"); expect_true(all(mg$lambda >= 0)); expect_true(all(is.finite(mg$diagnostics$edf[mg$diagnostics$model == "full"])))
+  expect_error(st_change_model(~ ., tr, lambda = -1), "lambda"); expect_error(st_change_model(~ ., tr, lambda = "aic"), "lambda")
+})
+
+test_that("extreme combinations are left out of the contribution summaries and counted", {
+  tr <- tr_for("temporal"); m <- st_change_model(~ ., tr); chg <- grep(":dP$", names(m$B$LD$center), value = TRUE)[1]
+  m$B$LD$b[1 + match(chg, names(m$B$LD$center))] <- 400                                                                 # force an absurd no-change prediction for part of the combinations
+  ct <- st_contributions(m); expect_gt(ct$diagnostics$extreme_share, 0)
+  expect_true(all(is.finite(ct$compensation$G_env[ct$compensation$level == "metacommunity"])))
+  expect_true(all(ct$by_combination$extreme[ct$by_combination$predictor == ct$by_combination$predictor[1]] == (seq_len(nrow(m$X)) %in% which(ct$by_combination$extreme[ct$by_combination$predictor == ct$by_combination$predictor[1]]))))
+  ok <- !ct$by_combination$extreme; mm <- ct$by_metacommunity; expect_equal(mm$E_LD[mm$predictor == ct$by_combination$predictor[1]], mean(ct$by_combination$eLD[ok & ct$by_combination$predictor == ct$by_combination$predictor[1]]), tolerance = 1e-12)
+})

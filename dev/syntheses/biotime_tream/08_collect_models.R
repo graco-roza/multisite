@@ -1,6 +1,6 @@
 # Collect the checkpointed fits of 07_models.R into tables, and describe across metacommunities (no tests, no meta-analysis):
 # how often drivers push net change in opposite directions, how much of their gross contribution cancels, and how this changes along zeta order (occupancy) and between incidence and relative abundance (numerical dominance).
-source("dev/syntheses/biotime_tream/00_common.R"); MD <- file.path(PREP, "models"); OUT <- file.path(RES, "models"); dir.create(OUT, showWarnings = FALSE)
+source("dev/syntheses/biotime_tream/00_common.R"); LAMBDA <- Sys.getenv("MODEL_LAMBDA", "0"); SFX <- if (LAMBDA == "0") "" else paste0("_", LAMBDA); MD <- file.path(PREP, paste0("models", SFX)); OUT <- file.path(RES, paste0("models", SFX)); dir.create(OUT, showWarnings = FALSE)
 fs <- list.files(MD, pattern = "\\.rds$", full.names = TRUE); rs <- lapply(fs, readRDS)
 grab <- function(k) rbindlist(lapply(rs, function(r) if (!is.null(r[[k]])) cbind(r$key, r[[k]])), fill = TRUE)
 status <- rbindlist(lapply(rs, function(r) cbind(r$key, status = r$status)), fill = TRUE); fwrite(status, file.path(OUT, "model_status.csv"))

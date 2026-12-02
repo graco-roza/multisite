@@ -13,11 +13,16 @@
 #'
 #' These terms are always in the model, because they are what the environment is judged against: the initial dissimilarity, the initial mean richness, the elapsed time (when it varies) and,
 #' when coordinates are supplied as a `lonlat` or `xy` space table, geographic distance and mean geographic position. Constant and exactly redundant columns are removed and reported.
-#' No penalty is used, so models with few combinations or many correlated columns can be unstable or saturated: this is flagged in `diagnostics`, not hidden.
+#' By default no penalty is used, so models with few combinations or many correlated columns can be unstable or saturated: this is flagged in `diagnostics`, not hidden.
+#' With few pairs of dates an initial feature and its change can be almost perfectly correlated; their coefficients are then not identified separately and can become very large with opposite effects
+#' that cancel in the data but not in the counterfactual of [st_contributions()]. A ridge penalty on the environmental coefficients (`lambda`) keeps such pairs bounded; the nuisance terms are never penalised.
 #'
 #' @param formula One-sided. Predictors are the columns of the `predictors` table given to [st_transitions()]; `.` means all of them. By default each predictor uses all its features.
 #'   `position(v)`, `spread(v)` and `change(v)` restrict a predictor to those features. Space terms are not allowed here: geography is a fixed nuisance term.
 #' @param transitions An `st_transitions` object.
+#' @param lambda Ridge penalty on the standardised environmental coefficients of the full model: `0` (default, unpenalised), a non-negative number, or `"gcv"` to choose it for each part
+#'   by generalised cross-validation, an in-sample criterion computed from the fit (deviance and effective degrees of freedom; no data are held out), over `c(0, 10^seq(-6, 2, 0.5))`.
+#'   The value used for each part is reported in `diagnostics` and `lambda`.
 #' @return An object of class `st_change_model` with `coefficients` (every coefficient with the centring and scaling used, and the columns removed), `deviance`
 #'   (`D2_full = 1 - Dev_full / Dev_null`, `D2_nuisance`, `D2_env = 1 - Dev_full / Dev_nuisance` and `dD2_env = D2_full - D2_nuisance`, per part), `derived` (in-sample R2 of `H`, `F`, `A` and `N`),
 #'   `diagnostics` (convergence, rank, saturation, non-finite predictions), `splines` (scaling and spline knots of each predictor) and the fitted objects used by [st_response()] and [st_contributions()].
@@ -25,7 +30,7 @@
 #' @seealso [st_transitions()], [st_response()], [st_contributions()]
 #' @md
 #' @export
-st_change_model <- function(formula = ~ ., transitions) {
+st_change_model <- function(formula = ~ ., transitions, lambda = 0) {
   tr <- transitions; stopifnot(inherits(tr, "st_transitions")); p <- tr$p
   if (any(grepl("space\\s*\\(", deparse(formula)))) stop("Space terms are not used in the change model: geographic distance and position are a fixed nuisance term when coordinates are supplied.")
   spec <- .st_spec(formula, p$env, character(), groups = c("position", "spread", "change"), allowed = c("position", "spread", "change"))
@@ -40,7 +45,10 @@ st_change_model <- function(formula = ~ ., transitions) {
   env_ok <- vapply(seq_len(nrow(cc)), function(i) cc$predictor[i] != "" && cc$group[i] %in% spec$use[[cc$predictor[i]]], TRUE); envc <- cc$name[env_ok]
   pn <- .st_prep(X[, nuis, drop = FALSE], w); pf <- .st_prep(X[, c(nuis, envc), drop = FALSE], w); n <- length(valid)
   null_Z <- matrix(1, n, 1, dimnames = list(NULL, "intercept")); comps <- c("LH", "LD", "GH", "GD")
-  fits <- lapply(1:4, function(j) list(null = .st_fit1(null_Z, Y[, j], w), nuisance = .st_fit1(pn$Z, Y[, j], w), full = .st_fit1(pf$Z, Y[, j], w)))
+  if (!(identical(lambda, "gcv") || (is.numeric(lambda) && length(lambda) == 1L && is.finite(lambda) && lambda >= 0))) stop("`lambda` must be a non-negative number or \"gcv\".")
+  pen <- colnames(pf$Z) %in% envc
+  full_fit <- function(y) if (identical(lambda, "gcv")) .st_fit_gcv(pf$Z, y, w, pen) else .st_fit1(pf$Z, y, w, pen, lambda)
+  fits <- lapply(1:4, function(j) list(null = .st_fit1(null_Z, Y[, j], w), nuisance = .st_fit1(pn$Z, Y[, j], w), full = full_fit(Y[, j])))
   names(fits) <- comps
   ok <- vapply(fits, function(f) !is.null(f$full$b) && !is.null(f$null$b), TRUE)
   if (!all(ok)) warning("Not estimable: ", paste(comps[!ok], collapse = ", "), " is zero in every combination.")
@@ -57,7 +65,7 @@ st_change_model <- function(formula = ~ ., transitions) {
   diag <- do.call(rbind, lapply(comps[ok], function(cp) { j <- match(cp, comps); f <- fits[[cp]]
     mk <- function(fit, pr, nm) data.frame(component = cp, model = nm, n_rows = n, n_contrasts = length(unique(tr$weight_group[valid])), n_columns_fitted = if (is.null(pr)) 0L else length(pr$cols), rank = if (is.null(pr)) 1L else pr$rank,
       dropped_constant = if (is.null(pr)) "" else paste(pr$constant, collapse = ";"), dropped_redundant = if (is.null(pr)) "" else paste(pr$redundant, collapse = ";"), converged = fit$converged, max_score = fit$score,
-      nonfinite_predictions = sum(!is.finite(fit$mu)), max_prediction_ratio = max(fit$mu) / max(Y[, j]), saturated = (if (is.null(pr)) 1L else pr$rank) >= n - 1L, low_df = n < 5 * (if (is.null(pr)) 1L else pr$rank))
+      nonfinite_predictions = sum(!is.finite(fit$mu)), max_prediction_ratio = max(fit$mu) / max(Y[, j]), lambda = if (is.null(fit$lambda)) 0 else fit$lambda, edf = if (is.null(fit$edf)) NA_real_ else fit$edf, saturated = (if (is.null(pr)) 1L else pr$rank) >= n - 1L, low_df = n < 5 * (if (is.null(pr)) 1L else pr$rank))
     rbind(mk(f$null, NULL, "null"), mk(f$nuisance, pn, "nuisance"), mk(f$full, pf, "full")) }))
   sp <- do.call(rbind, lapply(basis$vars, function(v) { s <- basis$native$splines[[match(v, basis$vars)]]; kn <- attr(s, "knots"); bk <- attr(s, "Boundary.knots")
     data.frame(variable = v, parameter = c("env_center", "env_scale", "boundary_knot_low", "boundary_knot_high", if (length(kn)) paste0("knot_", seq_along(kn))), value = c(basis$native$center[[v]], basis$native$scale[[v]], bk, as.numeric(kn))) }))
@@ -65,7 +73,7 @@ st_change_model <- function(formula = ~ ., transitions) {
   time_varying <- vapply(basis$vars, function(v) any(abs(X[, intersect(chg, grep(paste0("^", v, ":"), chg, value = TRUE)), drop = FALSE]) > 1e-12), TRUE)
   structure(list(formula = formula, spec = spec, transitions = tr, basis = basis, design = d, valid = valid, weights = w, X = X, Y = Y, columns = cc, nuisance = nuis, env_columns = envc,
                  prep = list(nuisance = pn, full = pf), fits = fits, estimable = ok, coefficients = coefs, deviance = dev, derived = derived, diagnostics = diag, splines = sp, time_varying = time_varying,
-                 B = .st_betas(fits, pf)), class = "st_change_model")
+                 B = .st_betas(fits, pf), lambda = vapply(fits, function(f) if (is.null(f$full$lambda)) 0 else f$full$lambda, 0)), class = "st_change_model")
 }
 
 #' @rdname st_change_model
@@ -96,20 +104,27 @@ print.st_change_model <- function(x, ...) {
   cols <- setdiff(colnames(Z), "intercept")
   list(Z = Z, cols = cols, center = pr$center[cols], scale = pr$scale[cols], constant = pr$constant, redundant = red, rank = qr(Z)$rank)
 }
-# Unpenalised log-link quasi-Poisson fit by damped Newton steps; the magnitude is scaled by its weighted mean so the intercept absorbs the scale.
-.zst_pois <- function(X, y, w) {
+# Log-link quasi-Poisson fit by damped Newton steps, with an optional ridge penalty lambda / 2 * sum(b[pen]^2) on the standardised columns flagged in `pen`;
+# the magnitude is scaled by its weighted mean so the intercept absorbs the scale. Returns the coefficients and the effective degrees of freedom.
+.zst_pois <- function(X, y, w, pen = rep(FALSE, ncol(X)), lambda = 0) {
   m <- sum(w * y); if (m < 1e-12) return(NULL)
-  y <- y / m; val <- function(b) { e <- drop(X %*% b); sum(w * (exp(e) - y * e)) }
+  y <- y / m; P <- diag(lambda * as.numeric(pen), ncol(X)); val <- function(b) { e <- drop(X %*% b); sum(w * (exp(e) - y * e)) + 0.5 * sum(b * drop(P %*% b)) }
   b <- rep(0, ncol(X))
-  for (i in 1:60) { mu <- exp(drop(X %*% b)); g <- crossprod(X, w * (y - mu)); s <- drop(solve(crossprod(X, X * (w * mu)) + diag(1e-10, ncol(X)), g)); f <- val(b); h <- 1
+  for (i in 1:60) { mu <- exp(drop(X %*% b)); g <- crossprod(X, w * (y - mu)) - drop(P %*% b); s <- drop(solve(crossprod(X, X * (w * mu)) + P + diag(1e-10, ncol(X)), g)); f <- val(b); h <- 1
     while (h > 1e-6 && !(val(b + h * s) <= f + 1e-12)) h <- h / 2
     b <- b + h * s; if (max(abs(h * s)) < 1e-8) break }
-  c(b[1] + log(m), b[-1])
+  mu <- exp(drop(X %*% b)); XtWX <- crossprod(X, X * (w * mu)); edf <- sum(diag(solve(XtWX + P + diag(1e-10, ncol(X)), XtWX)))
+  list(b = c(b[1] + log(m), b[-1]), edf = edf, dev_scaled = .st_dev(y, mu, w))
 }
-.st_fit1 <- function(Z, y, w) {
-  b <- .zst_pois(Z, y, w); if (is.null(b)) return(list(b = NULL, mu = rep(0, length(y)), converged = NA, score = NA_real_))
-  mu <- exp(drop(Z %*% b)); g <- drop(crossprod(Z, w * (y - mu))) / max(sum(w * y), 1e-12)
-  list(b = b, mu = mu, converged = all(is.finite(b)) && max(abs(g)) < 1e-6, score = max(abs(g)))
+.st_fit1 <- function(Z, y, w, pen = rep(FALSE, ncol(Z)), lambda = 0) {
+  r <- .zst_pois(Z, y, w, pen, lambda); if (is.null(r)) return(list(b = NULL, mu = rep(0, length(y)), converged = NA, score = NA_real_, lambda = lambda, edf = NA_real_))
+  b <- r$b; mu <- exp(drop(Z %*% b)); g <- drop(crossprod(Z, w * (y - mu)) - lambda * pen * c(0, b[-1])) / max(sum(w * y), 1e-12)
+  list(b = b, mu = mu, converged = all(is.finite(b)) && max(abs(g)) < 1e-6, score = max(abs(g)), lambda = lambda, edf = r$edf, dev_scaled = r$dev_scaled)
+}
+# Ridge penalty chosen by generalised cross-validation, GCV = deviance / (1 - edf / n)^2 (in sample; nothing is held out).
+.st_fit_gcv <- function(Z, y, w, pen, grid = c(0, 10^seq(-6, 2, 0.5))) {
+  n <- length(y); fs <- lapply(grid, function(l) .st_fit1(Z, y, w, pen, l)); if (is.null(fs[[1]]$b)) return(fs[[1]])
+  gcv <- vapply(fs, function(f) if (is.null(f$b) || !is.finite(f$edf) || f$edf >= n) Inf else f$dev_scaled / (1 - f$edf / n)^2, 0); k <- which.min(gcv); out <- fs[[k]]; out$gcv <- gcv[k]; out
 }
 # M: magnitudes (LH, LD, GH, GD, all >= 0). Returns the signed parts and H, F, N, A.
 .st_derived <- function(M) { M <- as.matrix(M); cbind(LH = -M[, 1], LD = M[, 2], GH = -M[, 3], GD = M[, 4], H = M[, 1] + M[, 3], F = M[, 2] + M[, 4], N = (M[, 2] + M[, 4]) - (M[, 1] + M[, 3]), A = (M[, 2] + M[, 4]) + (M[, 1] + M[, 3])) }

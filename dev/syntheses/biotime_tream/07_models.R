@@ -6,7 +6,8 @@
 # All pairs of sampled years (the lag is a nuisance term in the model), at most BUDGET site combinations per pair of years, in sample, no tests, nulls or cross-validation.
 # Every fit is checkpointed in prepared/models/, so an interrupted run resumes.  Usage: Rscript dev/syntheses/biotime_tream/07_models.R [dataset] [programme ...]
 source("dev/syntheses/biotime_tream/00_common.R"); suppressMessages(pkgload::load_all(".", quiet = TRUE))
-QS <- 2:4; BUDGET <- as.integer(Sys.getenv("MODEL_BUDGET", "100")); CORES <- as.integer(Sys.getenv("MODEL_CORES", "3")); MD <- file.path(PREP, "models"); dir.create(MD, showWarnings = FALSE)
+LAMBDA <- Sys.getenv("MODEL_LAMBDA", "0"); LAM <- if (LAMBDA == "gcv") "gcv" else as.numeric(LAMBDA)       # 0: unpenalised (first run); "gcv": ridge penalty chosen in sample by GCV
+QS <- 2:4; BUDGET <- as.integer(Sys.getenv("MODEL_BUDGET", "100")); CORES <- as.integer(Sys.getenv("MODEL_CORES", "3")); MD <- file.path(PREP, if (LAMBDA == "0") "models" else paste0("models_", LAMBDA)); dir.create(MD, showWarnings = FALSE)
 FORM <- ~ temperature_max + precipitation + agriculture_cover + urban_cover; PRED <- c("temperature_max", "precipitation", "agriculture_cover", "urban_cover")
 args <- commandArgs(TRUE); dsets <- if (length(args)) args[1] else c("tream", "biotime"); only <- if (length(args) > 1) args[-1] else NULL
 all_lags <- function(t) { u <- sort(unique(t)); if (length(u) < 2) numeric() else sort(unique(round(as.vector(stats::dist(u)), 8))) }
@@ -19,9 +20,9 @@ fit_one <- function(tag, g, sy, cm) {
     ck <- file.path(MD, sprintf("%s_%s_%s_q%d.rds", tag, gsub("[^A-Za-z0-9_]", "_", g), m, q)); if (file.exists(ck)) { out[[length(out) + 1L]] <- readRDS(ck); next }
     r <- tryCatch({
       tr <- st_transitions(W, pred, space = sp, space.type = "lonlat", time = "year", interval = lags, q = q, budget = BUDGET, metric = m, seed = 1L)
-      dec <- st_decompose(tr)$metacommunity; mod <- suppressWarnings(st_change_model(FORM, tr)); ct <- st_contributions(mod)
+      dec <- st_decompose(tr)$metacommunity; mod <- suppressWarnings(st_change_model(FORM, tr, lambda = LAM)); ct <- st_contributions(mod)
       cmp <- ct$compensation[ct$compensation$level == "metacommunity", , drop = FALSE]
-      list(status = "ok", decomposition = data.table(dec), deviance = data.table(mod$deviance), derived = data.table(mod$derived), contributions = data.table(ct$by_metacommunity), compensation = data.table(cmp), diagnostics = data.table(ct$diagnostics))
+      list(status = "ok", decomposition = data.table(dec), deviance = data.table(mod$deviance), derived = data.table(mod$derived), contributions = data.table(ct$by_metacommunity), compensation = data.table(cmp), diagnostics = data.table(ct$diagnostics), model_diagnostics = data.table(mod$diagnostics), lambda = mod$lambda, contrasts = length(unique(tr$rows$period)))
     }, error = function(e) list(status = conditionMessage(e)))
     r$key <- data.table(dataset = tag, programme = g, metric = m, q = q, sites = uniqueN(s$site), years = uniqueN(s$year), lags = length(lags)); saveRDS(r, ck); out[[length(out) + 1L]] <- r }
   out }

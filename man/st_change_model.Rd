@@ -5,7 +5,7 @@
 \alias{print.st_change_model}
 \title{Environmental model of homogenisation and differentiation}
 \usage{
-st_change_model(formula = ~., transitions)
+st_change_model(formula = ~., transitions, lambda = 0)
 
 \method{print}{st_change_model}(x, ...)
 }
@@ -14,6 +14,10 @@ st_change_model(formula = ~., transitions)
 \code{position(v)}, \code{spread(v)} and \code{change(v)} restrict a predictor to those features. Space terms are not allowed here: geography is a fixed nuisance term.}
 
 \item{transitions}{An \code{st_transitions} object.}
+
+\item{lambda}{Ridge penalty on the standardised environmental coefficients of the full model: \code{0} (default, unpenalised), a non-negative number, or \code{"gcv"} to choose it for each part
+by generalised cross-validation, an in-sample criterion computed from the fit (deviance and effective degrees of freedom; no data are held out), over \code{c(0, 10^seq(-6, 2, 0.5))}.
+The value used for each part is reported in \code{diagnostics} and \code{lambda}.}
 
 \item{x}{An `st_change_model` object.}
 
@@ -42,7 +46,9 @@ A predictor that does not change through time (for example land use measured onc
 
 These terms are always in the model, because they are what the environment is judged against: the initial dissimilarity, the initial mean richness, the elapsed time (when it varies) and,
 when coordinates are supplied as a \code{lonlat} or \code{xy} space table, geographic distance and mean geographic position. Constant and exactly redundant columns are removed and reported.
-No penalty is used, so models with few combinations or many correlated columns can be unstable or saturated: this is flagged in \code{diagnostics}, not hidden.
+By default no penalty is used, so models with few combinations or many correlated columns can be unstable or saturated: this is flagged in \code{diagnostics}, not hidden.
+With few pairs of dates an initial feature and its change can be almost perfectly correlated; their coefficients are then not identified separately and can become very large with opposite effects
+that cancel in the data but not in the counterfactual of \code{\link[=st_contributions]{st_contributions()}}. A ridge penalty on the environmental coefficients (\code{lambda}) keeps such pairs bounded; the nuisance terms are never penalised.
 }
 \seealso{
 \code{\link[=st_transitions]{st_transitions()}}, \code{\link[=st_response]{st_response()}}, \code{\link[=st_contributions]{st_contributions()}}
