@@ -10,6 +10,21 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// conditional_zeta_cpp
+List conditional_zeta_cpp(NumericMatrix x, int k, bool abundance, bool pairs, List include);
+RcppExport SEXP _zetaGDUM_conditional_zeta_cpp(SEXP xSEXP, SEXP kSEXP, SEXP abundanceSEXP, SEXP pairsSEXP, SEXP includeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type x(xSEXP);
+    Rcpp::traits::input_parameter< int >::type k(kSEXP);
+    Rcpp::traits::input_parameter< bool >::type abundance(abundanceSEXP);
+    Rcpp::traits::input_parameter< bool >::type pairs(pairsSEXP);
+    Rcpp::traits::input_parameter< List >::type include(includeSEXP);
+    rcpp_result_gen = Rcpp::wrap(conditional_zeta_cpp(x, k, abundance, pairs, include));
+    return rcpp_result_gen;
+END_RCPP
+}
 // zst_account_cpp
 List zst_account_cpp(const NumericMatrix& x, const IntegerMatrix& before, const IntegerMatrix& after, bool layers);
 RcppExport SEXP _zetaGDUM_zst_account_cpp(SEXP xSEXP, SEXP beforeSEXP, SEXP afterSEXP, SEXP layersSEXP) {
@@ -126,6 +141,7 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_zetaGDUM_conditional_zeta_cpp", (DL_FUNC) &_zetaGDUM_conditional_zeta_cpp, 5},
     {"_zetaGDUM_zst_account_cpp", (DL_FUNC) &_zetaGDUM_zst_account_cpp, 4},
     {"_zetaGDUM_zst_sort_rows", (DL_FUNC) &_zetaGDUM_zst_sort_rows, 1},
     {"_zetaGDUM_zst_configuration_cpp", (DL_FUNC) &_zetaGDUM_zst_configuration_cpp, 5},
