@@ -12,8 +12,8 @@ if (nrow(con)) {
   op <- con[, .(drivers_with_change = sum(abs(E_N) > 0), positive = sum(E_N > 0), negative = sum(E_N < 0), opposing = any(E_N > 0) & any(E_N < 0)), by = .(dataset, programme, metric, q)]
   fwrite(op, file.path(OUT, "opposing_drivers_by_fit.csv")) }
 key <- c("dataset", "programme", "metric", "q")
-tab <- Reduce(function(a, b) merge(a, b, by = key, all = TRUE), list(dec[, c(key, "H", "F", "N", "A", "C"), with = FALSE], cmp[, c(key, intersect(c("K_within", "K_between", "K_total", "G_env", "prop_within", "prop_between", "prop_total", "negligible"), names(cmp))), with = FALSE], if (nrow(con)) op[, c(key, "opposing"), with = FALSE]))
+tab <- Reduce(function(a, b) merge(a, b, by = key, all = TRUE), list(dec[, c(key, "H", "F", "N", "A", "C"), with = FALSE], cmp[, c(key, intersect(c("K_within_predictors", "K_between_predictors", "K_total", "G_env", "net_env", "prop_within", "prop_between", "prop_total", "negligible"), names(cmp))), with = FALSE], if (nrow(con)) op[, c(key, "opposing"), with = FALSE]))
 fwrite(tab, file.path(OUT, "summary_by_fit.csv"))
 sm <- tab[, .(fits = .N, median_observed_compensation_C = median(C, na.rm = TRUE), median_net_N = median(N, na.rm = TRUE), share_net_homogenising = mean(N < 0, na.rm = TRUE), share_drivers_opposing = mean(opposing, na.rm = TRUE),
-  median_K_between_over_G_env = median(K_between / G_env, na.rm = TRUE), median_K_total_over_G_env = median(K_total / G_env, na.rm = TRUE), median_G_env_over_A = median(G_env / A, na.rm = TRUE)), by = .(dataset, metric, q)]
+  median_prop_within = median(prop_within, na.rm = TRUE), median_prop_between = median(prop_between, na.rm = TRUE), median_prop_total = median(prop_total, na.rm = TRUE), median_G_env_over_A = median(G_env / A, na.rm = TRUE), share_negligible = mean(negligible, na.rm = TRUE)), by = .(dataset, metric, q)]
 setorder(sm, dataset, metric, q); fwrite(sm, file.path(OUT, "summary_across_metacommunities.csv")); print(sm, digits = 3)

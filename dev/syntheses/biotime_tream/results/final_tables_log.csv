@@ -1,0 +1,23 @@
+dataset,what,n
+tream,site-years before,26578
+tream,sites before,1810
+tream,programmes or studies before,47
+tream,site-years deleted: no temperature or precipitation,0
+tream,site-years deleted: no land cover (outside 1992-2020 or not extracted),1333
+tream,sites deleted: no site-year with all four predictors,8
+tream,programmes or studies deleted: no pair of sites with two common years left,5
+tream,site-years final,25198
+tream,sites final,1797
+tream,programmes or studies final,41
+tream,taxon records in the final community table,565419
+biotime,site-years before,259376
+biotime,sites before,42874
+biotime,programmes or studies before,441
+biotime,site-years deleted: no temperature or precipitation,26608
+biotime,site-years deleted: no land cover (outside 1992-2020 or not extracted),26585
+biotime,sites deleted: no site-year with all four predictors,979
+biotime,programmes or studies deleted: no pair of sites with two common years left,0
+biotime,site-years final,232768
+biotime,sites final,41895
+biotime,programmes or studies final,213
+biotime,taxon records in the final community table,2336818
