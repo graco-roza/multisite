@@ -23,3 +23,18 @@ run_all_pairs <- function(tag, comm, pred, space, space.type = "lonlat", time = 
   if (!is.null(ct)) { png(file.path(out, "figures", paste0("fig34_contributions_", tag, ".png")), 2400, 1100, res = 200); plot(ct); dev.off() }
   invisible(list(tr = tr, dec = dec, model = m, ct = ct, null = nul))
 }
+
+# Does the net change resolve at higher zeta order? Same data, q = 2..qmax, same combination budget per contrast, stationary-sampling null for each order.
+order_sweep <- function(tag, comm, pred, space, space.type = "lonlat", time = "year", metacommunity = NULL, qs = 2:5, budget = 3000, B = 50L, cores = 2L, out, seed = 1L) {
+  res <- lapply(qs, function(q) {
+    tr <- tryCatch(st_transitions(comm, pred, space = space, space.type = space.type, time = time, metacommunity = metacommunity, interval = all_lags(comm, time, metacommunity), q = q, budget = budget, seed = seed), error = function(e) { message(tag, " q=", q, ": ", conditionMessage(e)); NULL })
+    if (is.null(tr)) return(NULL)
+    d <- st_decompose(tr); top <- if (!is.null(d$overall)) d$overall else d$metacommunity
+    nu <- st_null(tr, "stationary", B = B, cores = cores, seed = seed); dr <- nu$draws; e <- nu$envelope; g <- function(qq) e[e$quantity == qq, ]
+    cat(tag, "q =", q, "|", nrow(tr$a), "combinations\n")
+    data.frame(dataset = tag, q = q, combinations = nrow(tr$a), H = top$H, F = top$F, N = top$N, A = top$A, C = top$C, N_over_A = top$N / top$A,
+      N_sampling_mean = mean(dr$N), N_sampling_sd = stats::sd(dr$N), N_z = (top$N - mean(dr$N)) / stats::sd(dr$N), N_outside = top$N < g("N")$null_lower | top$N > g("N")$null_upper,
+      C_sampling_mean = mean(dr$C), C_gap = mean(dr$C) - top$C, A_over_floor = top$A / mean(dr$A))
+  })
+  r <- do.call(rbind, res); dir.create(out, showWarnings = FALSE, recursive = TRUE); data.table::fwrite(r, file.path(out, paste0("zeta_order_sweep_", tag, ".csv"))); print(r[, c("q", "combinations", "N", "N_z", "N_outside", "C", "C_sampling_mean", "C_gap", "A_over_floor")]); invisible(r)
+}
