@@ -7,8 +7,10 @@
 # Every fit is checkpointed in prepared/models/, so an interrupted run resumes.  Usage: Rscript dev/syntheses/biotime_tream/07_models.R [dataset] [programme ...]
 source("dev/syntheses/biotime_tream/00_common.R"); suppressMessages(pkgload::load_all(".", quiet = TRUE))
 LAMBDA <- Sys.getenv("MODEL_LAMBDA", "0"); LAM <- if (LAMBDA == "gcv") "gcv" else as.numeric(LAMBDA)       # 0: unpenalised (first run); "gcv": ridge penalty chosen in sample by GCV
-QS <- 2:4; BUDGET <- as.integer(Sys.getenv("MODEL_BUDGET", "100")); CORES <- as.integer(Sys.getenv("MODEL_CORES", "3")); MD <- file.path(PREP, if (LAMBDA == "0") "models" else paste0("models_", LAMBDA)); dir.create(MD, showWarnings = FALSE)
-FORM <- ~ temperature_max + precipitation + agriculture_cover + urban_cover; PRED <- c("temperature_max", "precipitation", "agriculture_cover", "urban_cover")
+SET <- Sys.getenv("MODEL_SET", "four")                                    # "four": temperature, precipitation, agriculture, urban; "hlc": temperature, precipitation, human_land_cover = agriculture + urban
+QS <- as.integer(strsplit(Sys.getenv("MODEL_ORDERS", "2,3,4"), ",")[[1]]); BUDGET <- as.integer(Sys.getenv("MODEL_BUDGET", "100")); CORES <- as.integer(Sys.getenv("MODEL_CORES", "3")); MD <- file.path(PREP, paste0(if (LAMBDA == "0") "models" else paste0("models_", LAMBDA), if (SET == "four") "" else paste0("_", SET))); dir.create(MD, showWarnings = FALSE)
+FORM <- if (SET == "hlc") ~ temperature_max + precipitation + human_land_cover else ~ temperature_max + precipitation + agriculture_cover + urban_cover
+PRED <- if (SET == "hlc") c("temperature_max", "precipitation", "human_land_cover") else c("temperature_max", "precipitation", "agriculture_cover", "urban_cover")
 args <- commandArgs(TRUE); dsets <- if (length(args)) args[1] else c("tream", "biotime"); only <- if (length(args) > 1) args[-1] else NULL
 all_lags <- function(t) { u <- sort(unique(t)); if (length(u) < 2) numeric() else sort(unique(round(as.vector(stats::dist(u)), 8))) }
 fit_one <- function(tag, g, sy, cm) {
@@ -29,6 +31,7 @@ fit_one <- function(tag, g, sy, cm) {
 for (tag in dsets) {
   sy <- fread(file.path(PREP, paste0(tag, "_site_years_final.csv"))); sy[, `:=`(site = as.character(site), programme = as.character(programme))]
   if (tag == "tream") sy[, abundance_available := TRUE]
+  sy[, human_land_cover := agriculture_cover + urban_cover]                       # percentage of the 5 km circle under cropland or urban cover, per site-year
   cm <- fread(file.path(PREP, paste0(tag, "_community_final_long.csv.gz"))); cm[, `:=`(site = as.character(site), programme = as.character(programme))]; cm <- cm[abundance > 0 | tag == "biotime"]
   if (tag == "biotime") cm[abundance <= 0, abundance := 1]                          # presence records without abundance (biomass-only) enter incidence only; relative abundance is skipped for those studies
   gs <- sort(unique(sy$programme)); if (!is.null(only)) gs <- intersect(gs, only); cat(tag, ":", length(gs), "metacommunities\n"); t0 <- Sys.time()
