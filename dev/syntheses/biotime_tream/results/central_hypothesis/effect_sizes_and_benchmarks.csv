@@ -1,0 +1,393 @@
+set,model,dataset,metric,q,quantity,observed,ci_lo,ci_hi,benchmark_mean,benchmark_lo,benchmark_hi,beyond_structure,n,n_quartile
+all stable fits,four predictors,biotime,incidence,2,diff_prop_low_minus_high,-0.173640971186857,-0.393672221176816,0.0918150538975254,0.0546954309072255,-0.154935847857774,0.264170710432594,below benchmark,110,28
+all stable fits,four predictors,biotime,incidence,2,median_A_high,0.485536590257463,,,,,,,110,28
+all stable fits,four predictors,biotime,incidence,2,median_A_low,0.35975720396926,,,,,,,110,28
+all stable fits,four predictors,biotime,incidence,2,median_G_over_A_low,0.0801545460119263,,,,,,,110,28
+all stable fits,four predictors,biotime,incidence,2,median_absN_over_A_low,0.00779865465383132,,,,,,,110,28
+all stable fits,four predictors,biotime,incidence,2,ratio_GA_low_high,0.382660181462567,0.186409580185939,0.757859556832955,,,,,110,28
+all stable fits,four predictors,biotime,incidence,2,ratio_G_low_high,0.308777826593694,0.172305306454075,0.581295598407639,0.734639970143916,0.348881477310517,1.33883367008119,below benchmark,110,28
+all stable fits,four predictors,biotime,incidence,2,rho_absN_G,0.389040416563352,0.206642592332947,0.548924562128551,0.102758573586097,-0.072382616144084,0.278030340599148,above benchmark,110,28
+all stable fits,four predictors,biotime,incidence,2,rho_absN_K,0.365018823210855,0.167912412516118,0.530949244361763,,,,,110,28
+all stable fits,four predictors,biotime,incidence,2,rho_absN_netenv,0.189243288325857,-0.0100114367402203,0.368820031311848,,,,,110,28
+all stable fits,four predictors,biotime,incidence,2,rho_absN_prop,0.183859696767189,-0.00969660570388086,0.369609847790851,-0.070121119846474,-0.203499158366486,0.0640914622773966,above benchmark,110,28
+all stable fits,four predictors,biotime,incidence,2,rho_rel_absN_G,0.32178617316232,0.12574059542048,0.489960021056063,-0.000341180713657777,-0.176500011270653,0.179312490138178,above benchmark,110,28
+all stable fits,four predictors,biotime,incidence,2,rho_rel_absN_K,0.308717116699768,0.110808827404074,0.483225689652324,,,,,110,28
+all stable fits,four predictors,biotime,incidence,2,share_G_exceeds_absN_low,1,0.96551724137931,1,,,,,110,28
+all stable fits,four predictors,biotime,incidence,3,diff_prop_low_minus_high,-0.0886123734242961,-0.218221057302745,0.105690225799154,0.145170087761791,-0.0780641204494305,0.420755494862312,below benchmark,89,23
+all stable fits,four predictors,biotime,incidence,3,median_A_high,0.447012306009614,,,,,,,89,23
+all stable fits,four predictors,biotime,incidence,3,median_A_low,0.309291278093177,,,,,,,89,23
+all stable fits,four predictors,biotime,incidence,3,median_G_over_A_low,0.0991539302476994,,,,,,,89,23
+all stable fits,four predictors,biotime,incidence,3,median_absN_over_A_low,0.0122116015976978,,,,,,,89,23
+all stable fits,four predictors,biotime,incidence,3,ratio_GA_low_high,0.464986813568935,0.172399133584228,0.914586011522289,,,,,89,23
+all stable fits,four predictors,biotime,incidence,3,ratio_G_low_high,0.230281518223109,0.122323645685255,0.610734945654957,0.697747079841662,0.324753734665309,1.35161686601492,below benchmark,89,23
+all stable fits,four predictors,biotime,incidence,3,rho_absN_G,0.485205992509363,0.301884662417707,0.64426260585824,0.151108426966292,-0.0360938032005448,0.337120360912496,above benchmark,89,23
+all stable fits,four predictors,biotime,incidence,3,rho_absN_K,0.415255427546439,0.21218656145468,0.592707185129183,,,,,89,23
+all stable fits,four predictors,biotime,incidence,3,rho_absN_netenv,0.28003064351379,0.05851690288858,0.489450960231898,,,,,89,23
+all stable fits,four predictors,biotime,incidence,3,rho_absN_prop,0.111832277121702,-0.100271054324252,0.324844637823913,-0.126600313414323,-0.246805285431616,-0.00716005235588378,above benchmark,89,23
+all stable fits,four predictors,biotime,incidence,3,rho_rel_absN_G,0.378396322778345,0.177277893965307,0.553859829694977,0.0028654153898536,-0.192247616615594,0.200329417773238,above benchmark,89,23
+all stable fits,four predictors,biotime,incidence,3,rho_rel_absN_K,0.331742984949314,0.117004786482021,0.525317649463766,,,,,89,23
+all stable fits,four predictors,biotime,incidence,3,share_G_exceeds_absN_low,1,0.91304347826087,1,,,,,89,23
+all stable fits,four predictors,biotime,incidence,4,diff_prop_low_minus_high,0.039857675033918,-0.306948833587551,0.331472445583414,0.240483182353562,-0.038073413610928,0.598737060743987,within benchmark,73,19
+all stable fits,four predictors,biotime,incidence,4,median_A_high,0.409750641113613,,,,,,,73,19
+all stable fits,four predictors,biotime,incidence,4,median_A_low,0.225674528985389,,,,,,,73,19
+all stable fits,four predictors,biotime,incidence,4,median_G_over_A_low,0.117180183937019,,,,,,,73,19
+all stable fits,four predictors,biotime,incidence,4,median_absN_over_A_low,0.0180309678508891,,,,,,,73,19
+all stable fits,four predictors,biotime,incidence,4,ratio_GA_low_high,0.51410846630301,0.250896498491438,1.21981037521308,,,,,73,19
+all stable fits,four predictors,biotime,incidence,4,ratio_G_low_high,0.437039979562161,0.167985043370069,0.673125923934371,0.56418572995529,0.244082840531003,1.11739803452068,within benchmark,73,19
+all stable fits,four predictors,biotime,incidence,4,rho_absN_G,0.463470319634703,0.249986790901216,0.634281077406967,0.189798022337406,-0.0133592496606195,0.391376650623226,above benchmark,73,19
+all stable fits,four predictors,biotime,incidence,4,rho_absN_K,0.336274721705213,0.106118162104477,0.533326982488769,,,,,73,19
+all stable fits,four predictors,biotime,incidence,4,rho_absN_netenv,0.377236825866963,0.148408685244871,0.565887020826579,,,,,73,19
+all stable fits,four predictors,biotime,incidence,4,rho_absN_prop,-0.00475147326751104,-0.245759834145181,0.244493531857513,-0.162755776663057,-0.31717072042876,-0.00810622993984132,above benchmark,73,19
+all stable fits,four predictors,biotime,incidence,4,rho_rel_absN_G,0.368814019498951,0.145275886063542,0.539828362375912,0.0566208348759718,-0.154993520918178,0.266769252128841,above benchmark,73,19
+all stable fits,four predictors,biotime,incidence,4,rho_rel_absN_K,0.241893184527835,-2.58584437191404e-05,0.440397054970536,,,,,73,19
+all stable fits,four predictors,biotime,incidence,4,share_G_exceeds_absN_low,0.894736842105263,0.789473684210526,1,,,,,73,19
+all stable fits,human land cover,biotime,incidence,2,diff_prop_low_minus_high,-0.203292970149316,-0.39690866082904,-0.0302777077509738,-0.0747824526426382,-0.365462760018257,0.184779635145649,within benchmark,118,30
+all stable fits,human land cover,biotime,incidence,2,median_A_high,0.485536590257463,,,,,,,118,30
+all stable fits,human land cover,biotime,incidence,2,median_A_low,0.35975720396926,,,,,,,118,30
+all stable fits,human land cover,biotime,incidence,2,median_G_over_A_low,0.0671081094097694,,,,,,,118,30
+all stable fits,human land cover,biotime,incidence,2,median_absN_over_A_low,0.00904123059205728,,,,,,,118,30
+all stable fits,human land cover,biotime,incidence,2,ratio_GA_low_high,0.451020291216789,0.265187296764175,1.09967270612136,,,,,118,30
+all stable fits,human land cover,biotime,incidence,2,ratio_G_low_high,0.426390073213573,0.236545119450741,0.80677938653908,0.750439948668538,0.35288099864057,1.38908094055138,within benchmark,118,30
+all stable fits,human land cover,biotime,incidence,2,rho_absN_G,0.298923741595726,0.11330088175138,0.462456086364323,0.104886757310486,-0.0708628692676549,0.272459361841216,above benchmark,118,30
+all stable fits,human land cover,biotime,incidence,2,rho_absN_K,0.332233902301233,0.15381172142306,0.489348741989109,,,,,118,30
+all stable fits,human land cover,biotime,incidence,2,rho_absN_netenv,0.0599994887133471,-0.133489234290282,0.243093126733828,,,,,118,30
+all stable fits,human land cover,biotime,incidence,2,rho_absN_prop,0.248019376350165,0.0739652813420433,0.405790132076181,0.00176811038072415,-0.126256736515269,0.123494902559678,above benchmark,118,30
+all stable fits,human land cover,biotime,incidence,2,rho_rel_absN_G,0.262074582114463,0.0794353517658769,0.426167423934493,0.0127962632249771,-0.160329268604443,0.186066890902384,above benchmark,118,30
+all stable fits,human land cover,biotime,incidence,2,rho_rel_absN_K,0.261000744550638,0.0759253598657951,0.41931924531165,,,,,118,30
+all stable fits,human land cover,biotime,incidence,2,share_G_exceeds_absN_low,0.9,0.766666666666667,1,,,,,118,30
+all stable fits,four predictors,biotime,relative,2,diff_prop_low_minus_high,-0.0499755470149684,-0.240496174591507,0.099286150120491,0.241104187872122,-0.0579853364187063,0.583031818405502,within benchmark,108,27
+all stable fits,four predictors,biotime,relative,2,median_A_high,0.467073907219661,,,,,,,108,27
+all stable fits,four predictors,biotime,relative,2,median_A_low,0.466765313909696,,,,,,,108,27
+all stable fits,four predictors,biotime,relative,2,median_G_over_A_low,0.0560066286539896,,,,,,,108,27
+all stable fits,four predictors,biotime,relative,2,median_absN_over_A_low,0.00886066642575452,,,,,,,108,27
+all stable fits,four predictors,biotime,relative,2,ratio_GA_low_high,0.329469363702206,0.175473344311463,0.756247364779175,,,,,108,27
+all stable fits,four predictors,biotime,relative,2,ratio_G_low_high,0.399737602662886,0.129581481463233,0.749114591556903,0.906714805870002,0.397822838892142,2.00788905873616,within benchmark,108,27
+all stable fits,four predictors,biotime,relative,2,rho_absN_G,0.382663122695704,0.213918051713626,0.534536168385294,0.0370890422704279,-0.147202930444806,0.210313479474501,above benchmark,108,27
+all stable fits,four predictors,biotime,relative,2,rho_absN_K,0.337618909346032,0.155520181701331,0.497152158871941,,,,,108,27
+all stable fits,four predictors,biotime,relative,2,rho_absN_netenv,0.288128649956653,0.107587208553149,0.457729961102728,,,,,108,27
+all stable fits,four predictors,biotime,relative,2,rho_absN_prop,0.0693282014591985,-0.0950420668020023,0.232953653624504,-0.178445037871622,-0.313768358348358,-0.0438625219601776,above benchmark,108,27
+all stable fits,four predictors,biotime,relative,2,rho_rel_absN_G,0.38930330484819,0.218294619642751,0.538478344456491,0.0501268208103501,-0.130424085665019,0.228219821467699,above benchmark,108,27
+all stable fits,four predictors,biotime,relative,2,rho_rel_absN_K,0.345302459500882,0.168841493011989,0.503565458380895,,,,,108,27
+all stable fits,four predictors,biotime,relative,2,share_G_exceeds_absN_low,0.925925925925926,0.799827586206897,1,,,,,108,27
+all stable fits,four predictors,biotime,relative,3,diff_prop_low_minus_high,-0.0181478658239246,-0.181444251111087,0.228281862833377,0.0896165253640087,-0.138682078540059,0.348720566672851,within benchmark,89,23
+all stable fits,four predictors,biotime,relative,3,median_A_high,0.376610351023665,,,,,,,89,23
+all stable fits,four predictors,biotime,relative,3,median_A_low,0.279018493673909,,,,,,,89,23
+all stable fits,four predictors,biotime,relative,3,median_G_over_A_low,0.104081679655468,,,,,,,89,23
+all stable fits,four predictors,biotime,relative,3,median_absN_over_A_low,0.0157011363211089,,,,,,,89,23
+all stable fits,four predictors,biotime,relative,3,ratio_GA_low_high,0.736918018621394,0.315656944006879,1.90175688773307,,,,,89,23
+all stable fits,four predictors,biotime,relative,3,ratio_G_low_high,0.397368753602641,0.159404637489448,0.832642892899317,0.577990446336493,0.252486104219754,1.13046197153613,within benchmark,89,23
+all stable fits,four predictors,biotime,relative,3,rho_absN_G,0.336704119850187,0.131449649948844,0.516001815063204,0.178504136874361,-0.00634193054136874,0.357762172284644,within benchmark,89,23
+all stable fits,four predictors,biotime,relative,3,rho_absN_K,0.254664623765747,0.0223981967372007,0.460412185493336,,,,,89,23
+all stable fits,four predictors,biotime,relative,3,rho_absN_netenv,0.364725910793327,0.157224662017163,0.541888403419265,,,,,89,23
+all stable fits,four predictors,biotime,relative,3,rho_absN_prop,-0.0499148791283623,-0.25896929750469,0.172670215205393,-0.0938092802157568,-0.240605761565421,0.0529226390461019,within benchmark,89,23
+all stable fits,four predictors,biotime,relative,3,rho_rel_absN_G,0.284371807967314,0.066102578615134,0.472801622796578,0.0234808903643173,-0.159554392236977,0.209027919645897,above benchmark,89,23
+all stable fits,four predictors,biotime,relative,3,rho_rel_absN_K,0.225757575757576,-0.0137961842934953,0.43637719228001,,,,,89,23
+all stable fits,four predictors,biotime,relative,3,share_G_exceeds_absN_low,1,0.956521739130435,1,,,,,89,23
+all stable fits,four predictors,biotime,relative,4,diff_prop_low_minus_high,0.00269860788619647,-0.378607657273004,0.363170653854985,0.192858240099338,-0.110634423434977,0.55672990165068,within benchmark,64,16
+all stable fits,four predictors,biotime,relative,4,median_A_high,0.353014702154079,,,,,,,64,16
+all stable fits,four predictors,biotime,relative,4,median_A_low,0.199423956763261,,,,,,,64,16
+all stable fits,four predictors,biotime,relative,4,median_G_over_A_low,0.111917076674329,,,,,,,64,16
+all stable fits,four predictors,biotime,relative,4,median_absN_over_A_low,0.0215644906170062,,,,,,,64,16
+all stable fits,four predictors,biotime,relative,4,ratio_GA_low_high,0.818582652666983,0.233419238952845,1.84248848244492,,,,,64,16
+all stable fits,four predictors,biotime,relative,4,ratio_G_low_high,0.199606563507332,0.065151898046934,1.00162719764078,0.43671943500582,0.152656797177653,0.929722450819932,within benchmark,64,16
+all stable fits,four predictors,biotime,relative,4,rho_absN_G,0.387042124542125,0.138039782515645,0.603474903842422,0.283600343406592,0.0836870421245421,0.482722069597069,within benchmark,64,16
+all stable fits,four predictors,biotime,relative,4,rho_absN_K,0.289789377289377,0.0321140935105949,0.522327225813787,,,,,64,16
+all stable fits,four predictors,biotime,relative,4,rho_absN_netenv,0.434752747252747,0.164067124248023,0.641735878969915,,,,,64,16
+all stable fits,four predictors,biotime,relative,4,rho_absN_prop,-0.00297619047619048,-0.261637656818461,0.273065615759885,-0.104265570389459,-0.27783898336258,0.0691941647360516,within benchmark,64,16
+all stable fits,four predictors,biotime,relative,4,rho_rel_absN_G,0.306272893772894,0.0611353509501891,0.517031374490791,0.0664250686813187,-0.143059752747253,0.283047161172161,above benchmark,64,16
+all stable fits,four predictors,biotime,relative,4,rho_rel_absN_K,0.111630036630037,-0.149451764341435,0.368353229329757,,,,,64,16
+all stable fits,four predictors,biotime,relative,4,share_G_exceeds_absN_low,1,0.9375,1,,,,,64,16
+all stable fits,human land cover,biotime,relative,2,diff_prop_low_minus_high,-0.0893190668297044,-0.252001850666889,0.200748048831848,0.192197901052677,-0.156649068487954,0.576323681976078,within benchmark,116,29
+all stable fits,human land cover,biotime,relative,2,median_A_high,0.467073907219661,,,,,,,116,29
+all stable fits,human land cover,biotime,relative,2,median_A_low,0.438595263147751,,,,,,,116,29
+all stable fits,human land cover,biotime,relative,2,median_G_over_A_low,0.0467223976118186,,,,,,,116,29
+all stable fits,human land cover,biotime,relative,2,median_absN_over_A_low,0.011183724174411,,,,,,,116,29
+all stable fits,human land cover,biotime,relative,2,ratio_GA_low_high,0.587281143656283,0.267629867944235,1.17994823029222,,,,,116,29
+all stable fits,human land cover,biotime,relative,2,ratio_G_low_high,0.345155005938391,0.220615075483208,0.674742567844936,0.785516658876698,0.367363344116066,1.50198374424254,below benchmark,116,29
+all stable fits,human land cover,biotime,relative,2,rho_absN_G,0.364525429592896,0.195512195149987,0.516855968200557,0.084052308461154,-0.0864510052665975,0.248178603006189,above benchmark,116,29
+all stable fits,human land cover,biotime,relative,2,rho_absN_K,0.311200639694276,0.145099089329364,0.468560209049208,,,,,116,29
+all stable fits,human land cover,biotime,relative,2,rho_absN_netenv,0.267627724599239,0.0811074223985598,0.439423707942454,,,,,116,29
+all stable fits,human land cover,biotime,relative,2,rho_absN_prop,0.0557802312724077,-0.117035223145405,0.232050992950073,-0.1327740671535,-0.252726349399248,-0.011710119287544,above benchmark,116,29
+all stable fits,human land cover,biotime,relative,2,rho_rel_absN_G,0.348571867912198,0.180432849608082,0.50175829770923,0.0519897589666705,-0.125494175988929,0.214390497059163,above benchmark,116,29
+all stable fits,human land cover,biotime,relative,2,rho_rel_absN_K,0.294193627761187,0.126338217215778,0.455375052110162,,,,,116,29
+all stable fits,human land cover,biotime,relative,2,share_G_exceeds_absN_low,0.862068965517241,0.724137931034483,1,,,,,116,29
+all stable fits,four predictors,tream,incidence,2,diff_prop_low_minus_high,-0.127576326414095,-0.553573444753111,0.242805637619321,-0.0539000877128918,-0.431851825417859,0.284167956144822,within benchmark,31,8
+all stable fits,four predictors,tream,incidence,2,median_A_high,0.505586668115932,,,,,,,31,8
+all stable fits,four predictors,tream,incidence,2,median_A_low,0.482645824930513,,,,,,,31,8
+all stable fits,four predictors,tream,incidence,2,median_G_over_A_low,0.0825247474034512,,,,,,,31,8
+all stable fits,four predictors,tream,incidence,2,median_absN_over_A_low,0.00461007100203029,,,,,,,31,8
+all stable fits,four predictors,tream,incidence,2,ratio_GA_low_high,1.54570355286469,0.15832638989781,4.01379330864691,,,,,31,8
+all stable fits,four predictors,tream,incidence,2,ratio_G_low_high,1.45245241194473,0.122622434708662,4.45249396989226,1.10086682575807,0.267004184612818,3.01892951826347,within benchmark,31,8
+all stable fits,four predictors,tream,incidence,2,rho_absN_G,-0.0975806451612903,-0.430079237492798,0.24686427601777,0.00715302419354838,-0.340322580645161,0.360171370967741,within benchmark,31,8
+all stable fits,four predictors,tream,incidence,2,rho_absN_K,-0.0237903225806452,-0.350158301885197,0.315100543670343,,,,,31,8
+all stable fits,four predictors,tream,incidence,2,rho_absN_netenv,-0.0923387096774194,-0.46161378979036,0.256982707666181,,,,,31,8
+all stable fits,four predictors,tream,incidence,2,rho_absN_prop,0.0883064516129032,-0.286356125971622,0.414378748600725,0.0384797042539084,-0.230354249953544,0.299243944061385,within benchmark,31,8
+all stable fits,four predictors,tream,incidence,2,rho_rel_absN_G,-0.159274193548387,-0.469614319718218,0.18450264733709,0.0373131048387097,-0.312177419354839,0.388336693548387,within benchmark,31,8
+all stable fits,four predictors,tream,incidence,2,rho_rel_absN_K,-0.0620967741935484,-0.368700773347442,0.265483911242756,,,,,31,8
+all stable fits,four predictors,tream,incidence,2,share_G_exceeds_absN_low,0.875,0.625,1,,,,,31,8
+all stable fits,four predictors,tream,incidence,3,diff_prop_low_minus_high,0.0689424616467499,-0.20209096120269,0.574369003669146,-0.0373973977094144,-0.490928360522165,0.486043096749403,within benchmark,27,7
+all stable fits,four predictors,tream,incidence,3,median_A_high,0.388018423058142,,,,,,,27,7
+all stable fits,four predictors,tream,incidence,3,median_A_low,0.422271360865501,,,,,,,27,7
+all stable fits,four predictors,tream,incidence,3,median_G_over_A_low,0.117234854612138,,,,,,,27,7
+all stable fits,four predictors,tream,incidence,3,median_absN_over_A_low,0.00631352912400272,,,,,,,27,7
+all stable fits,four predictors,tream,incidence,3,ratio_GA_low_high,1.66672833710269,0.409917214132883,22.585265434289,,,,,27,7
+all stable fits,four predictors,tream,incidence,3,ratio_G_low_high,1.46196922034436,0.306251547567223,24.7499666859899,1.25158415442796,0.332066350511748,3.63064461333501,within benchmark,27,7
+all stable fits,four predictors,tream,incidence,3,rho_absN_G,-0.258852258852259,-0.591551208905503,0.127919538304742,0.0030479242979243,-0.362042124542124,0.366315628815629,within benchmark,27,7
+all stable fits,four predictors,tream,incidence,3,rho_absN_K,-0.332722832722833,-0.608405542669395,0.0349233655717022,,,,,27,7
+all stable fits,four predictors,tream,incidence,3,rho_absN_netenv,-0.0537240537240537,-0.456196677234842,0.349543486420976,,,,,27,7
+all stable fits,four predictors,tream,incidence,3,rho_absN_prop,-0.24969474969475,-0.594424626807529,0.132376427229368,0.00874923682896328,-0.256192704305612,0.259011014093319,within benchmark,27,7
+all stable fits,four predictors,tream,incidence,3,rho_rel_absN_G,-0.191697191697192,-0.572309417672313,0.243533468632276,0.0813443223443224,-0.2753663003663,0.443894993894993,within benchmark,27,7
+all stable fits,four predictors,tream,incidence,3,rho_rel_absN_K,-0.280830280830281,-0.62369847005121,0.124676516016196,,,,,27,7
+all stable fits,four predictors,tream,incidence,3,share_G_exceeds_absN_low,1,0.625,1,,,,,27,7
+all stable fits,four predictors,tream,incidence,4,diff_prop_low_minus_high,-0.1489395886778,-0.33081863255573,0.132498551830312,-0.444450406216201,-0.925888708549596,-0.0312069830871742,within benchmark,25,7
+all stable fits,four predictors,tream,incidence,4,median_A_high,0.323249106873177,,,,,,,25,7
+all stable fits,four predictors,tream,incidence,4,median_A_low,0.310772603714063,,,,,,,25,7
+all stable fits,four predictors,tream,incidence,4,median_G_over_A_low,0.119378880402503,,,,,,,25,7
+all stable fits,four predictors,tream,incidence,4,median_absN_over_A_low,0.0139873139666339,,,,,,,25,7
+all stable fits,four predictors,tream,incidence,4,ratio_GA_low_high,1.72546536009609,0.495067283012184,4.94822844873967,,,,,25,7
+all stable fits,four predictors,tream,incidence,4,ratio_G_low_high,1.70761374271048,0.452385744181176,3.39267829070816,0.970181664400714,0.226742892143376,2.66210178116757,within benchmark,25,7
+all stable fits,four predictors,tream,incidence,4,rho_absN_G,-0.136153846153846,-0.495199617985692,0.243909429493794,0.0815880769230769,-0.304673076923077,0.453076923076923,within benchmark,25,7
+all stable fits,four predictors,tream,incidence,4,rho_absN_K,-0.0969230769230769,-0.434175386528116,0.247971526073322,,,,,25,7
+all stable fits,four predictors,tream,incidence,4,rho_absN_netenv,-0.242307692307692,-0.607915526596069,0.180401338182131,,,,,25,7
+all stable fits,four predictors,tream,incidence,4,rho_absN_prop,0.174615384615385,-0.212121191901938,0.503386723926216,0.208295015529553,-0.0795565775471001,0.473942241995547,within benchmark,25,7
+all stable fits,four predictors,tream,incidence,4,rho_rel_absN_G,0.00769230769230769,-0.416111590434773,0.418612769949664,0.145534615384616,-0.205384615384615,0.476923076923077,within benchmark,25,7
+all stable fits,four predictors,tream,incidence,4,rho_rel_absN_K,0.13,-0.287484101931752,0.516974070507094,,,,,25,7
+all stable fits,four predictors,tream,incidence,4,share_G_exceeds_absN_low,1,0.666666666666667,1,,,,,25,7
+all stable fits,human land cover,tream,incidence,2,diff_prop_low_minus_high,-0.0819089158878923,-0.376198268700651,0.43857162110894,0.10865614740937,-0.198447464666729,0.487483946979339,within benchmark,32,8
+all stable fits,human land cover,tream,incidence,2,median_A_high,0.505586668115932,,,,,,,32,8
+all stable fits,human land cover,tream,incidence,2,median_A_low,0.482645824930513,,,,,,,32,8
+all stable fits,human land cover,tream,incidence,2,median_G_over_A_low,0.0265067156415594,,,,,,,32,8
+all stable fits,human land cover,tream,incidence,2,median_absN_over_A_low,0.00461007100203029,,,,,,,32,8
+all stable fits,human land cover,tream,incidence,2,ratio_GA_low_high,0.613103811450862,0.193989216635254,1.69909654519995,,,,,32,8
+all stable fits,human land cover,tream,incidence,2,ratio_G_low_high,0.613064810142661,0.157049473310212,1.79855380849664,1.07895708247503,0.297590682722774,2.7754946731893,within benchmark,32,8
+all stable fits,human land cover,tream,incidence,2,rho_absN_G,0.157624633431085,-0.181297635222622,0.46287468060237,0.00858284457478006,-0.352675953079179,0.34024926686217,within benchmark,32,8
+all stable fits,human land cover,tream,incidence,2,rho_absN_K,0.151759530791789,-0.207142711036245,0.465844383500823,,,,,32,8
+all stable fits,human land cover,tream,incidence,2,rho_absN_netenv,0.181818181818182,-0.171687031540698,0.504592698840743,,,,,32,8
+all stable fits,human land cover,tream,incidence,2,rho_absN_prop,0.0186950146627566,-0.381120054245005,0.417356847219893,-0.103930625707635,-0.357403225240326,0.13688564569927,within benchmark,32,8
+all stable fits,human land cover,tream,incidence,2,rho_rel_absN_G,0.229472140762463,-0.0783283869016168,0.510385078334064,0.0453453079178886,-0.293630865102639,0.398854472140762,within benchmark,32,8
+all stable fits,human land cover,tream,incidence,2,rho_rel_absN_K,0.148826979472141,-0.167298421596555,0.432846263984808,,,,,32,8
+all stable fits,human land cover,tream,incidence,2,share_G_exceeds_absN_low,0.875,0.625,1,,,,,32,8
+all stable fits,four predictors,tream,relative,2,diff_prop_low_minus_high,0.0650456837911888,-0.371884524857083,0.654767965588905,0.24363096784345,-0.204228124271732,0.912688031639662,within benchmark,28,7
+all stable fits,four predictors,tream,relative,2,median_A_high,0.564180666172949,,,,,,,28,7
+all stable fits,four predictors,tream,relative,2,median_A_low,0.448822849457179,,,,,,,28,7
+all stable fits,four predictors,tream,relative,2,median_G_over_A_low,0.0615222005675037,,,,,,,28,7
+all stable fits,four predictors,tream,relative,2,median_absN_over_A_low,0.00943903881773414,,,,,,,28,7
+all stable fits,four predictors,tream,relative,2,ratio_GA_low_high,0.43852277543575,0.0995106485815397,2.15220505861918,,,,,28,7
+all stable fits,four predictors,tream,relative,2,ratio_G_low_high,0.310476229470748,0.0771809531470056,1.82397633249107,1.0146310588738,0.211064019582808,2.79138512224071,within benchmark,28,7
+all stable fits,four predictors,tream,relative,2,rho_absN_G,0.344280240831965,-0.0434698320991558,0.675158278843296,0.0658040503557746,-0.310905856595512,0.435180623973727,within benchmark,28,7
+all stable fits,four predictors,tream,relative,2,rho_absN_K,0.253968253968254,-0.124246689524987,0.605828335295807,,,,,28,7
+all stable fits,four predictors,tream,relative,2,rho_absN_netenv,0.285166940339354,-0.132420221722628,0.648574617385874,,,,,28,7
+all stable fits,four predictors,tream,relative,2,rho_absN_prop,-0.0251778872468528,-0.422578550823713,0.395396730988418,-0.175819866243209,-0.376792567663109,0.0303473186171866,within benchmark,28,7
+all stable fits,four predictors,tream,relative,2,rho_rel_absN_G,0.307608100711549,-0.0829080218669507,0.633552571979991,-0.0273541324575808,-0.396373836891078,0.344307608100711,within benchmark,28,7
+all stable fits,four predictors,tream,relative,2,rho_rel_absN_K,0.243021346469622,-0.131543408747374,0.596506304772146,,,,,28,7
+all stable fits,four predictors,tream,relative,2,share_G_exceeds_absN_low,1,0.666666666666667,1,,,,,28,7
+all stable fits,four predictors,tream,relative,3,diff_prop_low_minus_high,-0.084574447967999,-0.565042404797418,0.732729932530994,0.555251344137824,-0.0377621013829328,0.917211391572176,below benchmark,23,6
+all stable fits,four predictors,tream,relative,3,median_A_high,0.391440186328414,,,,,,,23,6
+all stable fits,four predictors,tream,relative,3,median_A_low,0.330425956865711,,,,,,,23,6
+all stable fits,four predictors,tream,relative,3,median_G_over_A_low,0.0616557962143004,,,,,,,23,6
+all stable fits,four predictors,tream,relative,3,median_absN_over_A_low,0.00882081108443823,,,,,,,23,6
+all stable fits,four predictors,tream,relative,3,ratio_GA_low_high,0.321419653003095,0.0295097655787366,2.14965446878911,,,,,23,6
+all stable fits,four predictors,tream,relative,3,ratio_G_low_high,0.315852285754202,0.0251689382095872,1.83391948227245,1.03757094406502,0.211421657684578,3.04722942415368,within benchmark,23,6
+all stable fits,four predictors,tream,relative,3,rho_absN_G,0.430830039525692,-0.00259077053111521,0.691612367931139,0.0702969367588934,-0.348937747035573,0.459510869565217,within benchmark,23,6
+all stable fits,four predictors,tream,relative,3,rho_absN_K,0.155138339920949,-0.30212732505026,0.594335263276114,,,,,23,6
+all stable fits,four predictors,tream,relative,3,rho_absN_netenv,0.49802371541502,0.0972359731883016,0.748783490640293,,,,,23,6
+all stable fits,four predictors,tream,relative,3,rho_absN_prop,-0.129446640316206,-0.5582422714529,0.358648383072984,-0.299253361117878,-0.578984059819581,0.00303082998690449,within benchmark,23,6
+all stable fits,four predictors,tream,relative,3,rho_rel_absN_G,0.402173913043478,-0.0279147879539725,0.702786000844385,-0.0293320158102767,-0.4199604743083,0.371541501976285,above benchmark,23,6
+all stable fits,four predictors,tream,relative,3,rho_rel_absN_K,0.140316205533597,-0.335403146676691,0.554467114089983,,,,,23,6
+all stable fits,four predictors,tream,relative,3,share_G_exceeds_absN_low,0.833333333333333,0.5,1,,,,,23,6
+all stable fits,four predictors,tream,relative,4,diff_prop_low_minus_high,-0.131580336721604,-0.481460147741523,0.687538162992091,-0.059831616870792,-0.843207856627237,0.709343988530984,within benchmark,19,5
+all stable fits,four predictors,tream,relative,4,median_A_high,0.236687881920384,,,,,,,19,5
+all stable fits,four predictors,tream,relative,4,median_A_low,0.258301875262809,,,,,,,19,5
+all stable fits,four predictors,tream,relative,4,median_G_over_A_low,0.128396910514391,,,,,,,19,5
+all stable fits,four predictors,tream,relative,4,median_absN_over_A_low,0.01427905579112,,,,,,,19,5
+all stable fits,four predictors,tream,relative,4,ratio_GA_low_high,0.947861102159527,0.00752313057614498,11.3240097461483,,,,,19,5
+all stable fits,four predictors,tream,relative,4,ratio_G_low_high,0.805248457110575,0.00728402407706534,8.89837157352566,1.09923996140327,0.144542726950067,4.00994789157549,within benchmark,19,5
+all stable fits,four predictors,tream,relative,4,rho_absN_G,0.0526315789473684,-0.465519176654099,0.553456951577561,0.098293859649123,-0.340438596491228,0.535131578947368,within benchmark,19,5
+all stable fits,four predictors,tream,relative,4,rho_absN_K,-0.0947368421052632,-0.556816487001831,0.404687331335285,,,,,19,5
+all stable fits,four predictors,tream,relative,4,rho_absN_netenv,0.121052631578947,-0.463143653618031,0.586649429617044,,,,,19,5
+all stable fits,four predictors,tream,relative,4,rho_absN_prop,-0.0578947368421053,-0.558821686139892,0.462669212818966,-0.00869070056495718,-0.37355138338019,0.361388851723109,within benchmark,19,5
+all stable fits,four predictors,tream,relative,4,rho_rel_absN_G,-0.0578947368421053,-0.561351025562529,0.44499423632029,-0.0364964912280702,-0.461447368421053,0.408859649122807,within benchmark,19,5
+all stable fits,four predictors,tream,relative,4,rho_rel_absN_K,-0.147368421052632,-0.625230089581544,0.362699215296197,,,,,19,5
+all stable fits,four predictors,tream,relative,4,share_G_exceeds_absN_low,1,0.571428571428571,1,,,,,19,5
+all stable fits,human land cover,tream,relative,2,diff_prop_low_minus_high,0.379233807967893,-0.321844964999543,0.597329429258794,0.531816869240368,0.0453731842423129,0.909117875154168,within benchmark,30,8
+all stable fits,human land cover,tream,relative,2,median_A_high,0.553853765788193,,,,,,,30,8
+all stable fits,human land cover,tream,relative,2,median_A_low,0.448819253240254,,,,,,,30,8
+all stable fits,human land cover,tream,relative,2,median_G_over_A_low,0.021931126269627,,,,,,,30,8
+all stable fits,human land cover,tream,relative,2,median_absN_over_A_low,0.0094948142584217,,,,,,,30,8
+all stable fits,human land cover,tream,relative,2,ratio_GA_low_high,0.4031212940202,0.147594872037354,2.83662562869818,,,,,30,8
+all stable fits,human land cover,tream,relative,2,ratio_G_low_high,0.293154850020721,0.106888350432363,2.23968758862622,0.932320877438513,0.224474012118693,2.5805539948637,within benchmark,30,8
+all stable fits,human land cover,tream,relative,2,rho_absN_G,0.303670745272525,-0.0865917838018741,0.601526685186225,0.0956202447163515,-0.270333704115684,0.442969966629588,within benchmark,30,8
+all stable fits,human land cover,tream,relative,2,rho_absN_K,0.211123470522803,-0.170456776055304,0.537758686516614,,,,,30,8
+all stable fits,human land cover,tream,relative,2,rho_absN_netenv,0.288987764182425,-0.113293804245509,0.610217944820247,,,,,30,8
+all stable fits,human land cover,tream,relative,2,rho_absN_prop,-0.201779755283649,-0.550956029679418,0.188031992389766,-0.218761648362693,-0.409298427901991,-0.0380690670978721,within benchmark,30,8
+all stable fits,human land cover,tream,relative,2,rho_rel_absN_G,0.233370411568409,-0.160627438862876,0.552118200674094,-0.060761512791991,-0.410923248053393,0.316129032258065,within benchmark,30,8
+all stable fits,human land cover,tream,relative,2,rho_rel_absN_K,0.103893214682981,-0.265407629805056,0.454684509187775,,,,,30,8
+all stable fits,human land cover,tream,relative,2,share_G_exceeds_absN_low,0.875,0.555555555555556,1,,,,,30,8
+matched across orders,four predictors,biotime,incidence,2,diff_prop_low_minus_high,-0.140143611295541,-0.5137111051009,0.171778227916534,-0.0285753142967111,-0.277365558163573,0.17861366721393,within benchmark,66,17
+matched across orders,four predictors,biotime,incidence,2,median_A_high,0.437714161069871,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,2,median_A_low,0.359316451763702,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,2,median_G_over_A_low,0.0577150340985644,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,2,median_absN_over_A_low,0.00854913705817805,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,2,ratio_GA_low_high,0.351380668318601,0.246128694805236,0.856084440710906,,,,,66,17
+matched across orders,four predictors,biotime,incidence,2,ratio_G_low_high,0.424309161519739,0.168148895172565,0.725877506057528,0.763721043647228,0.328481662895877,1.52160465194142,within benchmark,66,17
+matched across orders,four predictors,biotime,incidence,2,rho_absN_G,0.398517900010437,0.158306558921135,0.597530076687886,0.116520697213235,-0.104119611731552,0.327973071704415,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,2,rho_absN_K,0.410003235626504,0.160042903186752,0.608170395676944,,,,,66,17
+matched across orders,four predictors,biotime,incidence,2,rho_absN_netenv,0.0897818599311137,-0.157368399741386,0.321640885336624,,,,,66,17
+matched across orders,four predictors,biotime,incidence,2,rho_absN_prop,0.240248828411254,0.00333483981067393,0.451276464697874,0.00363174114447907,-0.147610988490653,0.153836941737426,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,2,rho_rel_absN_G,0.3084646696587,0.0622881754026502,0.539052311428791,-0.00201022857739276,-0.219564763594614,0.23298716209164,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,2,rho_rel_absN_K,0.326775146402795,0.0757191663230727,0.543714051871032,,,,,66,17
+matched across orders,four predictors,biotime,incidence,2,share_G_exceeds_absN_low,1,0.882352941176471,1,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,diff_prop_low_minus_high,-0.179369590842769,-0.399819238748706,0.322875931757317,0.06958022232732,-0.182837028961352,0.342445313248598,within benchmark,66,17
+matched across orders,four predictors,biotime,incidence,3,median_A_high,0.405396649552358,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,median_A_low,0.297000194770974,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,median_G_over_A_low,0.088230723469396,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,median_absN_over_A_low,0.011817862927646,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,ratio_GA_low_high,0.518644307091565,0.276518670152496,0.855590318368252,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,ratio_G_low_high,0.295246924227155,0.172904634543274,0.742076370778806,0.75282631014628,0.324527850182846,1.51932760982842,below benchmark,66,17
+matched across orders,four predictors,biotime,incidence,3,rho_absN_G,0.468823713599833,0.244731191082683,0.640760430242294,0.14411574992172,-0.0828441707546185,0.363740736875065,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,3,rho_absN_K,0.392631249347667,0.155368760998164,0.581533098476284,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,rho_absN_netenv,0.212984030894479,-0.0546501075067636,0.447166336022291,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,rho_absN_prop,0.137501304665484,-0.121844468076748,0.376665051856163,-0.088642773316198,-0.228683517833988,0.0537205204913558,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,3,rho_rel_absN_G,0.332136520196222,0.088455234885964,0.535445300875849,0.0104290366350068,-0.211954910760881,0.225765577705876,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,3,rho_rel_absN_K,0.293727168354034,0.0476608542882451,0.489591962021313,,,,,66,17
+matched across orders,four predictors,biotime,incidence,3,share_G_exceeds_absN_low,1,0.882352941176471,1,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,diff_prop_low_minus_high,0.0196547224168734,-0.362943091490345,0.380243521896382,0.347406603787913,0.0277447149331614,0.725662688123413,below benchmark,66,17
+matched across orders,four predictors,biotime,incidence,4,median_A_high,0.426011385616611,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,median_A_low,0.225674528985389,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,median_G_over_A_low,0.104862860551912,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,median_absN_over_A_low,0.0180309678508891,,,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,ratio_GA_low_high,0.550305325492325,0.2205729602938,1.03837563222096,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,ratio_G_low_high,0.338078394773211,0.151507199840897,0.612064288478356,0.554444029521726,0.245932260685283,1.06799189909473,within benchmark,66,17
+matched across orders,four predictors,biotime,incidence,4,rho_absN_G,0.544348189124309,0.344798103678321,0.691617406823951,0.187447093205302,-0.026338586786348,0.400202484083081,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,4,rho_absN_K,0.436326441172302,0.202862778505002,0.614969888067009,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,rho_absN_netenv,0.406575514038201,0.171188972207546,0.610719766266215,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,rho_absN_prop,0.0361552672524365,-0.228739942441935,0.293341276600183,-0.20316574538149,-0.354172083279033,-0.0496336145540157,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,4,rho_rel_absN_G,0.379605469157708,0.152659951759796,0.573935323817602,0.0442282642730403,-0.177417806074523,0.263214695752009,above benchmark,66,17
+matched across orders,four predictors,biotime,incidence,4,rho_rel_absN_K,0.263315554920458,0.00452638323685602,0.474809161954965,,,,,66,17
+matched across orders,four predictors,biotime,incidence,4,share_G_exceeds_absN_low,0.882352941176471,0.736842105263158,1,,,,,66,17
+matched across orders,four predictors,biotime,relative,2,diff_prop_low_minus_high,-0.0291217616353199,-0.196758269474222,0.215246622460327,0.185615886411369,-0.109964981342889,0.517170724425642,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,2,median_A_high,0.46642752894416,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,2,median_A_low,0.417949993825462,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,2,median_G_over_A_low,0.0548061770186071,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,2,median_absN_over_A_low,0.0116407786272146,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,2,ratio_GA_low_high,0.427063881355439,0.245336146620317,1.30903271945532,,,,,62,16
+matched across orders,four predictors,biotime,relative,2,ratio_G_low_high,0.421662021789006,0.142967139919253,1.13577906233089,0.763018491439813,0.324237366024204,1.56159232359422,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,2,rho_absN_G,0.368739140288585,0.117029412606439,0.585157456283999,0.116849235728136,-0.109582987081665,0.349555538767596,above benchmark,62,16
+matched across orders,four predictors,biotime,relative,2,rho_absN_K,0.354339532393583,0.105446027939973,0.570427377465077,,,,,62,16
+matched across orders,four predictors,biotime,relative,2,rho_absN_netenv,0.27350104505049,0.0329905545712245,0.506599422010498,,,,,62,16
+matched across orders,four predictors,biotime,relative,2,rho_absN_prop,-0.00647183994209018,-0.226962988840645,0.2124013590453,-0.138343662289495,-0.303009107714524,0.0235042439458117,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,2,rho_rel_absN_G,0.251894940948352,-0.0217022650989771,0.505220244569179,-0.0385079700838559,-0.274359749187882,0.190973533781572,above benchmark,62,16
+matched across orders,four predictors,biotime,relative,2,rho_rel_absN_K,0.259880887946967,-0.0106949275507992,0.507412295797562,,,,,62,16
+matched across orders,four predictors,biotime,relative,2,share_G_exceeds_absN_low,0.9375,0.764705882352941,1,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,diff_prop_low_minus_high,0.00551238372291807,-0.261250712621686,0.222914706106293,0.111224646501509,-0.160139039341673,0.411530885824053,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,3,median_A_high,0.39163286936028,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,median_A_low,0.280757396685311,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,median_G_over_A_low,0.0853932785690555,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,median_absN_over_A_low,0.0156622617850091,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,ratio_GA_low_high,0.594418099605873,0.273619704868961,1.90041534355494,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,ratio_G_low_high,0.219585498722768,0.0898739325187229,0.865428744306085,0.578271337455613,0.212480667779195,1.20794622384192,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,3,rho_absN_G,0.344463750598071,0.0893386491180605,0.580051336366015,0.210163254513863,-0.00937649517765858,0.425354435798645,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,3,rho_absN_K,0.270731031704062,0.0138411045289782,0.508587952271756,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,rho_absN_netenv,0.34834176928307,0.089765348557313,0.570714626587665,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,rho_absN_prop,-0.0030973785600967,-0.266528541501199,0.262300670859133,-0.0649983489539528,-0.241116524238993,0.121144368082679,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,3,rho_rel_absN_G,0.207725819042583,-0.080289945288834,0.475186770325315,-0.018800206491904,-0.250686207851729,0.219397648006849,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,3,rho_rel_absN_K,0.149605902646622,-0.137144306459969,0.430710696650009,,,,,62,16
+matched across orders,four predictors,biotime,relative,3,share_G_exceeds_absN_low,1,0.941176470588235,1,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,diff_prop_low_minus_high,-0.00640110528947691,-0.33893672919021,0.392594415300675,0.173826322631882,-0.140980781025891,0.537334143360915,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,4,median_A_high,0.353014702154079,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,median_A_low,0.199423956763261,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,median_G_over_A_low,0.111917076674329,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,median_absN_over_A_low,0.0215644906170062,,,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,ratio_GA_low_high,0.830250552493988,0.296393080024009,1.97042181422992,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,ratio_G_low_high,0.227308438491746,0.0732004612854046,0.99229387784187,0.432089940498499,0.149029595894925,0.895903078205835,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,4,rho_absN_G,0.37030042053839,0.126538941277052,0.587019185453907,0.300899599607162,0.105738964015008,0.495240613432046,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,4,rho_absN_K,0.269421570849387,0.0185033471496819,0.505556429217689,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,rho_absN_netenv,0.438543476618569,0.180399295739713,0.637322162608415,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,rho_absN_prop,-0.0352798972576868,-0.306126309656434,0.231014373504526,-0.0910226218888676,-0.26445065704424,0.0863013606077456,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,4,rho_rel_absN_G,0.262723174938934,0.00360005821729264,0.481559717432611,0.0686259726524136,-0.139558308780942,0.276595905416635,within benchmark,62,16
+matched across orders,four predictors,biotime,relative,4,rho_rel_absN_K,0.0554758127470978,-0.208492226937256,0.313805899265363,,,,,62,16
+matched across orders,four predictors,biotime,relative,4,share_G_exceeds_absN_low,1,0.9375,1,,,,,62,16
+matched across orders,four predictors,tream,incidence,2,diff_prop_low_minus_high,-0.10049474013525,-0.581381019950572,0.282584981768541,-0.0711686055271316,-0.565543727946937,0.303875080692235,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,2,median_A_high,0.474870686171763,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,2,median_A_low,0.465207463517161,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,2,median_G_over_A_low,0.0738846168689204,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,2,median_absN_over_A_low,0.00574841238846115,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,2,ratio_GA_low_high,1.58802992031389,0.266672501777877,3.29773511287035,,,,,25,7
+matched across orders,four predictors,tream,incidence,2,ratio_G_low_high,1.63365495568216,0.215415698715043,3.80654048772382,1.0612696893568,0.269153722949476,2.81210062102255,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,2,rho_absN_G,-0.0853846153846154,-0.443804941148244,0.325616467937831,0.0038019230769231,-0.385423076923077,0.401538461538462,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,2,rho_absN_K,0.00538461538461539,-0.371263440811903,0.416550776991002,,,,,25,7
+matched across orders,four predictors,tream,incidence,2,rho_absN_netenv,-0.0446153846153846,-0.475422490728097,0.359822016751364,,,,,25,7
+matched across orders,four predictors,tream,incidence,2,rho_absN_prop,0.0923076923076923,-0.299383585041352,0.460092035199416,0.00764499469432354,-0.266318354430167,0.277071805257744,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,2,rho_rel_absN_G,-0.171538461538462,-0.537236146333567,0.256097639724591,0.0465500000000002,-0.349269230769231,0.449230769230769,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,2,rho_rel_absN_K,-0.0307692307692308,-0.404585600297501,0.381891022379402,,,,,25,7
+matched across orders,four predictors,tream,incidence,2,share_G_exceeds_absN_low,0.857142857142857,0.444444444444444,1,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,diff_prop_low_minus_high,-0.0746390960817689,-0.244005357094227,0.568904246696202,-0.146711644623281,-0.703209520621411,0.31530518720931,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,3,median_A_high,0.388018423058142,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,median_A_low,0.380566251578812,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,median_G_over_A_low,0.102897483648161,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,median_absN_over_A_low,0.00881596619326921,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,ratio_GA_low_high,1.49204378142449,0.401908706030769,5.62700667032131,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,ratio_G_low_high,1.44699838744554,0.280075170000752,4.14207788254827,1.18847805991554,0.278872830486725,3.48930260691111,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,3,rho_absN_G,-0.196923076923077,-0.551604174719753,0.214399092217559,0.0160784615384615,-0.379230769230769,0.393884615384615,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,3,rho_absN_K,-0.283846153846154,-0.575490976110715,0.0852456781894929,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,rho_absN_netenv,-0.185384615384615,-0.572942893949761,0.248355742061533,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,rho_absN_prop,-0.142307692307692,-0.525196219350723,0.234578580858011,0.0960624385604355,-0.183083191485333,0.36239128643677,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,3,rho_rel_absN_G,-0.122307692307692,-0.517224963913002,0.307348914357555,0.0843519230769232,-0.288557692307692,0.445403846153846,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,3,rho_rel_absN_K,-0.229230769230769,-0.598467985914794,0.180355483870581,,,,,25,7
+matched across orders,four predictors,tream,incidence,3,share_G_exceeds_absN_low,0.857142857142857,0.571428571428571,1,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,diff_prop_low_minus_high,-0.1489395886778,-0.33081863255573,0.132521604855077,-0.437951139955913,-0.926022182654304,-0.00997808985770421,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,4,median_A_high,0.323249106873177,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,median_A_low,0.310772603714063,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,median_G_over_A_low,0.119378880402503,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,median_absN_over_A_low,0.0139873139666339,,,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,ratio_GA_low_high,1.72546536009609,0.511631972012137,4.9481701145414,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,ratio_G_low_high,1.70761374271048,0.482113911887814,4.0479100579532,0.976203535293885,0.231415177859076,2.68313243822112,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,4,rho_absN_G,-0.136153846153846,-0.483989953042911,0.287682518539851,0.0766634615384615,-0.296942307692308,0.457711538461538,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,4,rho_absN_K,-0.0969230769230769,-0.419108153298805,0.312005275372538,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,rho_absN_netenv,-0.242307692307692,-0.60643184323924,0.176027331562145,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,rho_absN_prop,0.174615384615385,-0.189149803791605,0.528894186796215,0.203733181814802,-0.0854955958885274,0.473638385307234,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,4,rho_rel_absN_G,0.00769230769230769,-0.401503882071637,0.435442339566792,0.151676153846154,-0.209288461538462,0.493134615384615,within benchmark,25,7
+matched across orders,four predictors,tream,incidence,4,rho_rel_absN_K,0.13,-0.265868750981295,0.548011335111709,,,,,25,7
+matched across orders,four predictors,tream,incidence,4,share_G_exceeds_absN_low,1,0.714285714285714,1,,,,,25,7
+matched across orders,four predictors,tream,relative,2,diff_prop_low_minus_high,-0.123752661700343,-0.891160560537479,0.620786311037959,0.143021156534573,-0.775346115078787,0.897625399709626,within benchmark,17,5
+matched across orders,four predictors,tream,relative,2,median_A_high,0.505291447802674,,,,,,,17,5
+matched across orders,four predictors,tream,relative,2,median_A_low,0.448822849457179,,,,,,,17,5
+matched across orders,four predictors,tream,relative,2,median_G_over_A_low,0.0615222005675037,,,,,,,17,5
+matched across orders,four predictors,tream,relative,2,median_absN_over_A_low,0.00943903881773414,,,,,,,17,5
+matched across orders,four predictors,tream,relative,2,ratio_GA_low_high,0.571170088023823,0.0248348528202988,3.19816901733165,,,,,17,5
+matched across orders,four predictors,tream,relative,2,ratio_G_low_high,0.606226188795952,0.0200215426920269,3.18442294876814,1.38104425791139,0.167996468354398,4.62123141194466,within benchmark,17,5
+matched across orders,four predictors,tream,relative,2,rho_absN_G,0.441176470588235,-0.135136456135239,0.838368445383701,0.0383443627450981,-0.436274509803922,0.507475490196078,within benchmark,17,5
+matched across orders,four predictors,tream,relative,2,rho_absN_K,0.468137254901961,-0.0902713119494828,0.870967741935484,,,,,17,5
+matched across orders,four predictors,tream,relative,2,rho_absN_netenv,0.159313725490196,-0.405504782097024,0.685270917785956,,,,,17,5
+matched across orders,four predictors,tream,relative,2,rho_absN_prop,0.215686274509804,-0.361518660816572,0.673319162771295,-0.0497705889397292,-0.316917336927382,0.213435606477911,above benchmark,17,5
+matched across orders,four predictors,tream,relative,2,rho_rel_absN_G,0.441176470588235,-0.167427397490008,0.846591857141104,-0.0357536764705882,-0.514705882352941,0.443688725490196,within benchmark,17,5
+matched across orders,four predictors,tream,relative,2,rho_rel_absN_K,0.394607843137255,-0.169417315565482,0.839312747028034,,,,,17,5
+matched across orders,four predictors,tream,relative,2,share_G_exceeds_absN_low,1,0.399375,1,,,,,17,5
+matched across orders,four predictors,tream,relative,3,diff_prop_low_minus_high,0.0574548015183667,-0.663775957792612,0.646255162544384,0.51548306084873,-0.285124694083583,0.960610158271083,within benchmark,17,5
+matched across orders,four predictors,tream,relative,3,median_A_high,0.410909799436272,,,,,,,17,5
+matched across orders,four predictors,tream,relative,3,median_A_low,0.353419493951772,,,,,,,17,5
+matched across orders,four predictors,tream,relative,3,median_G_over_A_low,0.072410385824695,,,,,,,17,5
+matched across orders,four predictors,tream,relative,3,median_absN_over_A_low,0.0106810416301362,,,,,,,17,5
+matched across orders,four predictors,tream,relative,3,ratio_GA_low_high,0.441282212589148,0.0385820875156841,4.73743342202215,,,,,17,5
+matched across orders,four predictors,tream,relative,3,ratio_G_low_high,0.428031079161765,0.0438939139077065,4.07972186816806,1.42479209076076,0.158417862507999,5.38225835941924,within benchmark,17,5
+matched across orders,four predictors,tream,relative,3,rho_absN_G,0.455882352941177,-0.18160410401061,0.822745497599034,0.0187781862745098,-0.465808823529412,0.500061274509804,within benchmark,17,5
+matched across orders,four predictors,tream,relative,3,rho_absN_K,0.32843137254902,-0.261497977601646,0.744065384424264,,,,,17,5
+matched across orders,four predictors,tream,relative,3,rho_absN_netenv,0.397058823529412,-0.141120595056987,0.796784478633737,,,,,17,5
+matched across orders,four predictors,tream,relative,3,rho_absN_prop,-0.00490196078431373,-0.596083260096156,0.606131863186318,-0.301632688522342,-0.622600723436279,0.0184960358611711,within benchmark,17,5
+matched across orders,four predictors,tream,relative,3,rho_rel_absN_G,0.475490196078432,-0.147545247804266,0.846158690176322,0.00515686274509803,-0.487745098039216,0.490196078431373,within benchmark,17,5
+matched across orders,four predictors,tream,relative,3,rho_rel_absN_K,0.389705882352941,-0.203578531615896,0.798011276292457,,,,,17,5
+matched across orders,four predictors,tream,relative,3,share_G_exceeds_absN_low,0.8,0.333333333333333,1,,,,,17,5
+matched across orders,four predictors,tream,relative,4,diff_prop_low_minus_high,0.1210299375704,-0.399634600211797,0.687538162992091,0.0812858785147576,-0.719324906999332,0.794038683961639,within benchmark,17,5
+matched across orders,four predictors,tream,relative,4,median_A_high,0.236687881920384,,,,,,,17,5
+matched across orders,four predictors,tream,relative,4,median_A_low,0.270864354588397,,,,,,,17,5
+matched across orders,four predictors,tream,relative,4,median_G_over_A_low,0.128396910514391,,,,,,,17,5
+matched across orders,four predictors,tream,relative,4,median_absN_over_A_low,0.01427905579112,,,,,,,17,5
+matched across orders,four predictors,tream,relative,4,ratio_GA_low_high,0.947861102159527,0.00619523275747507,6.86887596700968,,,,,17,5
+matched across orders,four predictors,tream,relative,4,ratio_G_low_high,0.807477425476867,0.00728402407706534,9.22590495099259,1.38645956843318,0.206507164750725,4.51327862585399,within benchmark,17,5
+matched across orders,four predictors,tream,relative,4,rho_absN_G,0.0416666666666667,-0.532812577255872,0.586996636420525,0.00477328431372549,-0.465992647058824,0.490257352941176,within benchmark,17,5
+matched across orders,four predictors,tream,relative,4,rho_absN_K,-0.0906862745098039,-0.611485075620511,0.45659879032258,,,,,17,5
+matched across orders,four predictors,tream,relative,4,rho_absN_netenv,0.166666666666667,-0.466887269136048,0.639513480735143,,,,,17,5
+matched across orders,four predictors,tream,relative,4,rho_absN_prop,-0.0661764705882353,-0.619533189779149,0.465946277927134,-0.101231234798305,-0.479161425476111,0.291035124275526,within benchmark,17,5
+matched across orders,four predictors,tream,relative,4,rho_rel_absN_G,-0.0122549019607843,-0.604540890665571,0.563846189591078,0.00850857843137255,-0.473100490196079,0.478002450980392,within benchmark,17,5
+matched across orders,four predictors,tream,relative,4,rho_rel_absN_K,-0.115196078431373,-0.661733412147185,0.455923631247133,,,,,17,5
+matched across orders,four predictors,tream,relative,4,share_G_exceeds_absN_low,1,0.4,1,,,,,17,5
