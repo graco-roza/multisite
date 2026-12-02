@@ -1,0 +1,5 @@
+dataset,metric,metacommunities,spearman_cor_change_vs_K_pair_over_A,share_opposing_when_cor_negative,share_opposing_when_cor_positive,n_cor_negative,n_cor_positive
+biotime,incidence,73,-0.322018339853805,0.641791044776119,0.333333333333333,67,6
+biotime,relative,74,-0.45593127974041,0.695652173913044,0.4,69,5
+tream,incidence,24,-0.207741874807229,0.65,0.75,20,4
+tream,relative,22,-0.336819136762059,0.7,0.5,20,2

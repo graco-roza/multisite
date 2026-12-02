@@ -1,0 +1,13 @@
+dataset,metric,trajectory_sign,metacommunities,share_opposing_contributions,median_K_pair_over_A,median_cor_change
+biotime,incidence,negative,67,0.641791044776119,0.0039709486147,-0.415531473111492
+biotime,incidence,no correlation (one cover does not change),7,0,0,
+biotime,incidence,positive,6,0.333333333333333,0,0.113759487326661
+biotime,relative,negative,69,0.695652173913044,0.006850207787963,-0.415531473111492
+biotime,relative,no correlation (one cover does not change),9,0,0,
+biotime,relative,positive,5,0.4,0,0.15187972974345
+tream,incidence,negative,20,0.65,0.00596415325927049,-0.452993681505404
+tream,incidence,no correlation (one cover does not change),1,0,0,
+tream,incidence,positive,4,0.75,0.010547050717192,0.0834197941746796
+tream,relative,negative,20,0.7,0.00526224716956597,-0.452993681505404
+tream,relative,no correlation (one cover does not change),1,0,0,
+tream,relative,positive,2,0.5,0.00250132002325027,0.179990649533645
