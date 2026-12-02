@@ -1,5 +1,5 @@
 # Descriptive pre/post-2010 comparison from the 01_metrics.R tables. No tests. Each programme uses its own equal-length windows and the same (core) sites on both sides.
-suppressMessages(library(data.table)); R <- "dev/case_studies/tream_haase2023/results"
+suppressMessages(library(data.table)); TAX <- Sys.getenv("TAXRES", "family"); R <- paste0("dev/case_studies/tream_haase2023/results_", TAX); UNIT <- if (TAX == "family") "families" else "taxa"
 cov <- fread(file.path(R, "coverage_table.csv")); loc <- fread(file.path(R, "annual_local.csv")); sp <- fread(file.path(R, "annual_spatial.csv"))
 tj <- fread(file.path(R, "annual_change_lag1.csv")); wn <- fread(file.path(R, "window_change_allpairs.csv"))
 cv <- cov[window_years >= 1 & core_sites > 0, .(programme, w = window_years)]; cv[, `:=`(pre0 = 2010L - w, pre1 = 2009L, post0 = 2010L, post1 = 2009L + w)]

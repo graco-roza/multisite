@@ -1,7 +1,9 @@
 # Shared data preparation and helpers for the TREAM case study (sourced by 01_metrics.R and 04_slopes.R).
 suppressMessages({library(data.table); pkgload::load_all(".", quiet = TRUE)})
 D <- "/Users/graco-roza/Library/CloudStorage/OneDrive-UniversityofHelsinki/Admin/Academic-History/Post-graduation-UERJ/Doutorado/Capitulo IV/benchmark_data/dataset7_tream_bagit/data"
-OUT <- "dev/case_studies/tream_haase2023/results"; dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
+TAX <- Sys.getenv("TAXRES", "family")                    # "family" (all records at family level) or "finest" (finest consistent resolution per programme, see 00_taxonomy.R)
+stopifnot(TAX %in% c("family", "finest")); UNIT <- if (TAX == "family") "families" else "taxa"
+OUT <- paste0("dev/case_studies/tream_haase2023/results_", TAX); dir.create(file.path(OUT, "figures"), showWarnings = FALSE, recursive = TRUE)
 BREAK <- 2010L; WMAX <- 10L; PAIRMAX <- 50000L; BUDGET <- 2000L
 args <- commandArgs(TRUE)
 
@@ -11,7 +13,12 @@ sl[, programme := fifelse(is.na(study_id) | study_id == "", "unassigned", study_
 dup <- c("100000309", "100000308")                                   # duplicated locations named in the data descriptor
 tx <- fread(file.path(D, "TREAM_allTaxa.csv"), encoding = "Latin-1"); setnames(tx, "site_id", "site"); tx[, site := as.character(site)]
 tx <- tx[abundance > 0 & !site %in% dup & site %in% sl$site]; tx[, fam := fifelse(Family %in% c("", NA), Group, Family)]
-cm <- tx[, .(abundance = sum(abundance)), by = .(site, year, fam)]; cm <- merge(cm, sl[, .(site, programme)], by = "site")
+if (TAX == "family") {
+  cm <- tx[, .(abundance = sum(abundance)), by = .(site, year, fam)]; cm <- merge(cm, sl[, .(site, programme)], by = "site")
+} else {                                                              # finest consistent resolution within each programme (00_taxonomy.R)
+  source("dev/case_studies/tream_haase2023/00_taxonomy.R"); tx <- merge(add_ranks(tx), sl[, .(site, programme)], by = "site")
+  tx <- rbindlist(lapply(split(tx, tx$programme), harmonise_programme)); cm <- tx[, .(abundance = sum(abundance)), by = .(site, year, programme, fam = node)]
+}
 progs <- sort(unique(sl$programme)); if (length(args)) progs <- intersect(progs, args)
 
 # ---- helpers --------------------------------------------------------------------------------------------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 # One trajectory figure per programme; 2010 is the dashed vertical line. Core sites (sampled both before and after 2010) solid, all sites in the programme light.
-suppressMessages(library(data.table)); R <- "dev/case_studies/tream_haase2023/results"; FD <- file.path(R, "figures"); dir.create(FD, showWarnings = FALSE)
+suppressMessages(library(data.table)); TAX <- Sys.getenv("TAXRES", "family"); R <- paste0("dev/case_studies/tream_haase2023/results_", TAX); UNIT <- if (TAX == "family") "families" else "taxa"; FD <- file.path(R, "figures"); dir.create(FD, showWarnings = FALSE)
 cov <- fread(file.path(R, "coverage_table.csv")); loc <- fread(file.path(R, "annual_local.csv")); sp <- fread(file.path(R, "annual_spatial.csv")); tj <- fread(file.path(R, "annual_change_lag1.csv"))
 col <- c(core = "#0072B2", all = "#9DB9CF"); col2 <- c(a = "#D55E00", b = "#0072B2"); safe <- function(x) gsub("[^A-Za-z0-9_]+", "_", x)
 for (g in cov$programme) {
@@ -9,7 +9,7 @@ for (g in cov$programme) {
   ln <- function(d, y, main, ylab, ...) { plot(NA, xlim = xl, ylim = range(unlist(lapply(split(d, d$set), function(z) z[[y]])), na.rm = TRUE) * c(1, 1) + c(-1e-9, 1e-9), main = main, xlab = "Year", ylab = ylab, ...)
     for (s in c("all", "core")) { z <- d[set == s]; if (nrow(z)) { lines(z$year, z[[y]], col = col[s], lwd = 2); points(z$year, z[[y]], col = col[s], pch = 16, cex = 0.8) } }; abline(v = 2010, lty = 2) }
   ok <- function(d) !is.null(d) && nrow(d) > 0
-  ln(L, "richness", "Local richness (families)", "mean per site")
+  ln(L, "richness", paste0("Local richness (", UNIT, ")"), "mean per site")
   ln(L, "abundance", "Local total abundance", "mean per site")
   if (ok(S)) ln(S, "dissim_incidence", "Spatial dissimilarity, incidence (1 - normalised zeta)", "mean over site pairs") else { plot.new(); title("Spatial dissimilarity"); text(.5, .5, "not calculable") }
   if (ok(S)) { ln(S, "dissim_relative", "Spatial dissimilarity, relative abundance (LCZD)", "mean over site pairs") } else { plot.new(); title("Relative abundance"); text(.5, .5, "not calculable") }

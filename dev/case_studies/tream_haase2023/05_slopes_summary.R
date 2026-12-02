@@ -1,7 +1,7 @@
 # Descriptive annual slopes before and after 2010, combined with gross/net change, compensation and coverage; scatterplots of post-2010 local slopes against post-2010 gross regional change.
 # Slope = least-squares slope of the annual means on year within the window (at least 3 sampled years). No tests, no pooling.
-suppressMessages({library(data.table); library(ggplot2); library(ggrepel)}); R <- "dev/case_studies/tream_haase2023/results"
-cov <- fread(file.path(R, "coverage_table.csv")); csite <- fread(file.path(R, "consistent_sites.csv"))
+suppressMessages({library(data.table); library(ggplot2); library(ggrepel)}); TAX <- Sys.getenv("TAXRES", "family"); R <- paste0("dev/case_studies/tream_haase2023/results_", TAX); UNIT <- if (TAX == "family") "families" else "taxa"
+dir.create(file.path(R, "figures"), showWarnings = FALSE); cov <- fread(file.path(R, "coverage_table.csv")); csite <- fread(file.path(R, "consistent_sites.csv"))
 loc <- rbind(fread(file.path(R, "annual_local.csv")), fread(file.path(R, "consistent_annual_local.csv")), fill = TRUE)
 sp <- rbind(fread(file.path(R, "annual_spatial.csv")), fread(file.path(R, "consistent_annual_spatial.csv")), fill = TRUE)
 wn <- rbind(fread(file.path(R, "window_change_allpairs.csv")), fread(file.path(R, "consistent_window_change_allpairs.csv")), fill = TRUE)
@@ -23,7 +23,7 @@ setorder(out, -sites); fwrite(out, file.path(R, "programme_summary.csv")); cat("
 # scatterplots: post-2010 slope of local richness / log abundance against post-2010 gross change (incidence, all pairs of dates in the post window)
 mk <- function(set, nsites) { d <- out[, .(programme, n = get(nsites), A = get(paste0("change_A_inc_post_", set)), richness = get(paste0("slope_richness_post_", set)), `log abundance` = get(paste0("slope_log_abundance_post_", set)))]
   d <- melt(d[is.finite(A) & n > 0], id.vars = c("programme", "n", "A"), variable.name = "metric", value.name = "slope"); d[is.finite(slope)] }
-lab <- c(richness = "Local richness slope after 2010 (families per year)", `log abundance` = "Local log abundance slope after 2010 (per year)")
+lab <- c(richness = paste0("Local richness slope after 2010 (", UNIT, " per year)"), `log abundance` = "Local log abundance slope after 2010 (per year)")
 for (s in list(c("core", "core_sites", "sites sampled in both windows"), c("consistent", "consistent_sites", "consistently sampled sites (>= 75% of sampled years in each window)"))) {
   d <- mk(s[1], s[2]); if (!nrow(d)) next; d[, metric := factor(metric, names(lab))]
   g <- ggplot(d, aes(A, slope)) + geom_hline(yintercept = 0, colour = "grey70") + geom_point(aes(size = n), colour = "#0072B2", alpha = 0.75) +
