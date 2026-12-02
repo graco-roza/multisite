@@ -1,0 +1,145 @@
+dataset,metric,quantity,contrast,n,median_difference,q25,q75,n_increase,n_decrease,subset
+biotime,incidence,G_env,q3 - q2,139,0.0093291298547744,-0.002295802768001,0.0355964210298419,97,42,all fits
+biotime,incidence,G_env,q4 - q2,139,0.0126768612763426,-0.00575491150783555,0.0735415991882324,87,52,all fits
+biotime,incidence,G_env,q4 - q3,139,0.0015481330503637,-0.00579734698175485,0.027991202276731,75,64,all fits
+biotime,incidence,absN,q3 - q2,139,0.00292212787017265,-0.00283511572171083,0.00707384877718051,90,49,all fits
+biotime,incidence,absN,q4 - q2,139,0.000911895203561903,-0.00771595889098605,0.010465630476987,77,62,all fits
+biotime,incidence,absN,q4 - q3,139,-0.000109329516337323,-0.00384257793624028,0.00498338171542655,66,73,all fits
+biotime,incidence,prop_between,q3 - q2,139,0.0302137586790989,-0.0512185524625418,0.178831387372743,79,48,all fits
+biotime,incidence,prop_between,q4 - q2,139,0.046768332944915,-0.0941766486433835,0.262890705928736,75,52,all fits
+biotime,incidence,prop_between,q4 - q3,139,0,-0.116846410205739,0.10323845105507,65,63,all fits
+biotime,incidence,prop_total,q3 - q2,139,0.00406792922025601,-0.0847605520911711,0.137842712683752,73,65,all fits
+biotime,incidence,prop_total,q4 - q2,139,0,-0.169929184664778,0.20741544440699,69,69,all fits
+biotime,incidence,prop_total,q4 - q3,139,-0.00269846517876499,-0.117414049217728,0.118069878414467,64,72,all fits
+biotime,incidence,prop_within,q3 - q2,139,-0.030087176511774,-0.212274122130053,0.080732776132941,52,81,all fits
+biotime,incidence,prop_within,q4 - q2,139,-0.100599839071348,-0.242719352731046,0.0835099721947364,47,88,all fits
+biotime,incidence,prop_within,q4 - q3,139,-0.010170291568642,-0.120166350002943,0.0899848945409406,56,74,all fits
+biotime,incidence,relG,q3 - q2,139,0.0364635161582661,0.00858211561088374,0.161226326035977,117,22,all fits
+biotime,incidence,relG,q4 - q2,139,0.0874639298382028,0.0264223833046398,0.338910238289197,121,18,all fits
+biotime,incidence,relG,q4 - q3,139,0.0330170914801627,0.00279870740151692,0.172357255619936,109,30,all fits
+biotime,relative,G_env,q3 - q2,136,0.00536236849933768,-0.0044936330559747,0.0204538833883879,87,49,all fits
+biotime,relative,G_env,q4 - q2,136,0.00433607016821355,-0.00847365070992498,0.0529788794256613,80,56,all fits
+biotime,relative,G_env,q4 - q3,136,0.000317673866694752,-0.00846065914330048,0.0201481777827138,71,65,all fits
+biotime,relative,absN,q3 - q2,136,9.01372638323003e-05,-0.00710018900538413,0.00710775222484612,68,68,all fits
+biotime,relative,absN,q4 - q2,136,-0.00166877042531757,-0.0105180178217933,0.00804973390112868,59,77,all fits
+biotime,relative,absN,q4 - q3,136,-0.00120144851486075,-0.00549873058981858,0.00340962299477468,55,81,all fits
+biotime,relative,prop_between,q3 - q2,136,0.00312393697366847,-0.088305265749165,0.174134555109976,68,52,all fits
+biotime,relative,prop_between,q4 - q2,136,0.0189322288386835,-0.104151916802249,0.222782890806508,77,49,all fits
+biotime,relative,prop_between,q4 - q3,136,0.00124761763384248,-0.0999144403948613,0.139448843069955,69,59,all fits
+biotime,relative,prop_total,q3 - q2,136,-0.00605730074073788,-0.156535128877569,0.139996757021906,64,71,all fits
+biotime,relative,prop_total,q4 - q2,136,0.00353270821210153,-0.149620061829713,0.188945669027114,70,64,all fits
+biotime,relative,prop_total,q4 - q3,136,0.0025008786338275,-0.0695952449694532,0.135873506577374,68,66,all fits
+biotime,relative,prop_within,q3 - q2,136,-0.028699427540701,-0.155133571473037,0.0723074823502022,49,78,all fits
+biotime,relative,prop_within,q4 - q2,136,-0.0415380447269953,-0.216631755640551,0.113802196398809,56,77,all fits
+biotime,relative,prop_within,q4 - q3,136,0.00657082560914703,-0.115723949822223,0.112967560720049,70,56,all fits
+biotime,relative,relG,q3 - q2,136,0.0413418438910678,0.0095800013575044,0.162201294541074,112,24,all fits
+biotime,relative,relG,q4 - q2,136,0.10808762502917,0.0329521899054791,0.428750124156017,125,11,all fits
+biotime,relative,relG,q4 - q3,136,0.0467018831164616,0.00873999910447689,0.187624088178036,109,27,all fits
+tream,incidence,G_env,q3 - q2,28,0.00228755825709085,-0.00182408097301642,0.00793335435970805,18,10,all fits
+tream,incidence,G_env,q4 - q2,28,0.00101038912256664,-0.00363414994905548,0.00988837658582313,17,11,all fits
+tream,incidence,G_env,q4 - q3,28,0.000904106720280211,-0.00255505828827745,0.00547985409047862,17,11,all fits
+tream,incidence,absN,q3 - q2,28,0.00201360868546364,-0.00189321062400219,0.00469382769656953,17,11,all fits
+tream,incidence,absN,q4 - q2,28,0.000884387682523849,-0.0039863451631876,0.0047756128384728,17,11,all fits
+tream,incidence,absN,q4 - q3,28,0.00050306976811203,-0.00199026271538878,0.00228198151548484,15,13,all fits
+tream,incidence,prop_between,q3 - q2,28,0.0873671217935119,-0.153496563694693,0.207093053081898,15,9,all fits
+tream,incidence,prop_between,q4 - q2,28,0.115501841633295,-0.0054759488359715,0.309612544229728,19,7,all fits
+tream,incidence,prop_between,q4 - q3,28,0.08220929073373,-0.0261446561454668,0.205787534762475,18,8,all fits
+tream,incidence,prop_total,q3 - q2,28,0.025661281891564,-0.125294916680672,0.10428064344498,16,12,all fits
+tream,incidence,prop_total,q4 - q2,28,0.051910810956264,-0.0367004471621376,0.140943479831845,19,9,all fits
+tream,incidence,prop_total,q4 - q3,28,-0.00481624308942852,-0.0714438496072345,0.12835917000496,13,15,all fits
+tream,incidence,prop_within,q3 - q2,28,-0.061125159108808,-0.103856334950408,0.040306221516682,8,20,all fits
+tream,incidence,prop_within,q4 - q2,28,-0.0766512933718793,-0.21222368308324,-0.0195689083714855,6,22,all fits
+tream,incidence,prop_within,q4 - q3,28,-0.0114545150383155,-0.0922725654949898,0.0139133880380255,10,17,all fits
+tream,incidence,relG,q3 - q2,28,0.0154360446056228,0.003980546233008,0.0475035582428511,23,5,all fits
+tream,incidence,relG,q4 - q2,28,0.0273122706097403,0.00708263164481734,0.117713091073345,24,4,all fits
+tream,incidence,relG,q4 - q3,28,0.00969411416637274,0.00251279795809731,0.0622624351928389,24,4,all fits
+tream,relative,G_env,q3 - q2,28,0.000704252208077432,-0.00553789745955065,0.00720089807760848,15,13,all fits
+tream,relative,G_env,q4 - q2,28,-0.00253387360304132,-0.0107018190244085,0.00466316002963123,13,15,all fits
+tream,relative,G_env,q4 - q3,28,-0.00207162858573355,-0.00750722005782343,0.00184736700486946,12,16,all fits
+tream,relative,absN,q3 - q2,28,-0.00141600771412513,-0.00448055920376727,0.00159109981736134,10,18,all fits
+tream,relative,absN,q4 - q2,28,-0.00164576163852212,-0.00717967662240885,0.00219500344559347,10,18,all fits
+tream,relative,absN,q4 - q3,28,-1.74098439091022e-06,-0.00295257387486888,0.00111273865331078,14,14,all fits
+tream,relative,prop_between,q3 - q2,28,-0.0309660164095255,-0.222038847186369,0.0627699767995086,12,15,all fits
+tream,relative,prop_between,q4 - q2,28,-0.046533209032073,-0.277265983360783,0.0717127081312866,11,16,all fits
+tream,relative,prop_between,q4 - q3,28,-0.0147263180048015,-0.128185140768596,0.129917077167501,11,14,all fits
+tream,relative,prop_total,q3 - q2,28,0.0231007998226873,-0.160754288673092,0.114030471294827,16,12,all fits
+tream,relative,prop_total,q4 - q2,28,-0.024121233707203,-0.209050092364658,0.163536191698042,13,15,all fits
+tream,relative,prop_total,q4 - q3,28,0.023645516932112,-0.096997144710073,0.149221518401714,17,11,all fits
+tream,relative,prop_within,q3 - q2,28,0.0355011879162595,-0.013098499386634,0.288129501607027,16,11,all fits
+tream,relative,prop_within,q4 - q2,28,0.0426998296329738,-0.0246741379945976,0.293881979140984,18,9,all fits
+tream,relative,prop_within,q4 - q3,28,0.0055224540495598,-0.078940536499645,0.076591495527142,14,12,all fits
+tream,relative,relG,q3 - q2,28,0.0251335844811174,0.00367845453806578,0.0686014376118633,23,5,all fits
+tream,relative,relG,q4 - q2,28,0.0362627245558322,0.0141984944261028,0.0761801825041937,26,2,all fits
+tream,relative,relG,q4 - q3,28,0.0113428526085497,-0.000446923228131509,0.033338980713853,20,8,all fits
+biotime,incidence,G_env,q3 - q2,67,0.006103510904243,-0.00150872474154237,0.017367576442223,45,22,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,G_env,q4 - q2,67,0.0032427895402996,-0.00368068125138975,0.0249267551745854,39,28,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,G_env,q4 - q3,67,-0.000514052116795595,-0.0055120217343668,0.0084695593983544,31,36,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,absN,q3 - q2,67,0.0023505487591737,-0.00315866939741318,0.0049943557820169,42,25,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,absN,q4 - q2,67,0.000911895203561903,-0.00463165643893665,0.00524700459846563,35,32,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,absN,q4 - q3,67,-0.00039009907632744,-0.00315322898376505,0.0030626177102449,32,35,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_between,q3 - q2,67,0.080523050476803,-0.00805839569083447,0.185277027799317,43,19,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_between,q4 - q2,67,0.086574512384676,-0.013012372120511,0.301999669041705,41,19,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_between,q4 - q3,67,0.0159800108075927,-0.094515717927684,0.085425979265896,36,28,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_total,q3 - q2,67,0.0153467108334321,-0.074440109903633,0.143644104719727,36,30,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_total,q4 - q2,67,0,-0.118910706120217,0.183415731367782,33,33,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_total,q4 - q3,67,0,-0.0882082541043731,0.102363108830979,33,33,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_within,q3 - q2,67,-0.046452341012164,-0.227294455561013,0.0300920259075135,20,43,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_within,q4 - q2,67,-0.129174434154408,-0.255910512122049,0.0108541272310389,20,46,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,prop_within,q4 - q3,67,-0.010170291568642,-0.094675430992003,0.054524305159966,26,36,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,relG,q3 - q2,67,0.0266286189593712,0.00784413571166607,0.0505549031465491,60,7,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,relG,q4 - q2,67,0.0384103434872166,0.0144868906690097,0.0877722371407326,60,7,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,relG,q4 - q3,67,0.0141521561747278,0.0021014534152911,0.0387195490966528,52,15,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,G_env,q3 - q2,70,0.00353127337831135,-0.00252403631195674,0.013359412424797,44,26,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,G_env,q4 - q2,70,0.000667728661166999,-0.00791728180014163,0.0253514277634157,37,33,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,G_env,q4 - q3,70,-0.000446852277028655,-0.0064350774558793,0.0119841843465815,33,37,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,absN,q3 - q2,70,-0.000155019580179949,-0.00365814257064707,0.00636657910703513,34,36,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,absN,q4 - q2,70,-0.000913198939498085,-0.00516640701447582,0.00820751374094345,33,37,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,absN,q4 - q3,70,-0.000499865965222689,-0.00269168968876813,0.00327004445419383,31,39,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_between,q3 - q2,70,0,-0.098619772502385,0.112714698946353,32,29,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_between,q4 - q2,70,0.00257726915405595,-0.157889329759897,0.118911373353648,37,27,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_between,q4 - q3,70,-0.000441034507892013,-0.111808112931595,0.0875721442409634,30,35,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_total,q3 - q2,70,-0.0284184357436775,-0.151289411459489,0.0906567454438709,30,39,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_total,q4 - q2,70,-0.03341789377462,-0.185191257105266,0.058219437072873,31,38,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_total,q4 - q3,70,-0.011644708256962,-0.0593013726412733,0.101624765993526,31,38,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_within,q3 - q2,70,-0.00807906474536879,-0.13888498655583,0.0880571730238722,26,37,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_within,q4 - q2,70,-0.0415380447269953,-0.166045591132478,0.0904982560383515,29,39,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,prop_within,q4 - q3,70,0.00932638642911147,-0.0876948231704638,0.105494326639327,38,26,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,relG,q3 - q2,70,0.0290461859649051,0.0104102977076892,0.0732339431368449,58,12,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,relG,q4 - q2,70,0.0525578051446683,0.0151119730812592,0.16471896614718,63,7,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,relG,q4 - q3,70,0.024587380296046,0.00107750156196424,0.0832284150621026,53,17,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,G_env,q3 - q2,25,0.00143377679455004,-0.0019010377960365,0.0069102616816532,15,10,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,G_env,q4 - q2,25,0.0003945848501354,-0.0038958247934229,0.0079430264181692,14,11,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,G_env,q4 - q3,25,0.00015676947888044,-0.002731223278504,0.0030630870831348,14,11,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,absN,q3 - q2,25,0.00143413273997589,-0.0018265595931351,0.00376417711556329,15,10,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,absN,q4 - q2,25,0.000713337789667697,-0.0037013151986936,0.0040276251347311,15,10,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,absN,q4 - q3,25,0.00045807676292059,-0.0018797468412837,0.0021539576835415,13,12,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_between,q3 - q2,25,0.103959557083471,-0.045253906728162,0.22262947909425,15,7,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_between,q4 - q2,25,0.138557636695733,0,0.341031652192231,17,6,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_between,q4 - q3,25,0.05839689252377,-0.054838750844346,0.186941110813346,15,8,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_total,q3 - q2,25,0.024882575213934,-0.109601629205952,0.101133162653326,14,11,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_total,q4 - q2,25,0.047949716638263,-0.0347124053597381,0.142890997806428,17,8,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_total,q4 - q3,25,-0.00690408168496004,-0.070580044769856,0.118913307614363,11,14,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_within,q3 - q2,25,-0.061855764574465,-0.0923227890877379,-0.0075389194660818,6,19,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_within,q4 - q2,25,-0.0823936286934657,-0.213938041876922,-0.0260579239798427,5,20,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,prop_within,q4 - q3,25,-0.010514404407142,-0.0595490500878139,0.010310475347723,9,15,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,relG,q3 - q2,25,0.0130205231052866,0.00318494229769128,0.0391741319354054,20,5,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,relG,q4 - q2,25,0.0240716581205363,0.00625546343763339,0.0617467708934026,21,4,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,relG,q4 - q3,25,0.0069430264534095,0.00249625430817523,0.0508493508290251,21,4,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,G_env,q3 - q2,18,0.00155064054170416,-0.00283849454579074,0.0050174873744333,11,7,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,G_env,q4 - q2,18,-0.00253387360304132,-0.00820573975463958,0.00235306461913289,8,10,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,G_env,q4 - q3,18,-0.00140635934675395,-0.00698914112361418,0.00171250255991462,8,10,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,absN,q3 - q2,18,-0.0002479765729521,-0.00410779249695707,0.00172897121210701,8,10,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,absN,q4 - q2,18,-0.00085693610698441,-0.00573393096659008,0.0029191309329332,7,11,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,absN,q4 - q3,18,-0.00113319425344245,-0.00304738976553446,0.000588081663072349,7,11,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_between,q3 - q2,18,-0.0812598537818245,-0.208182863558879,0.0209423724541993,6,11,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_between,q4 - q2,18,-0.0850395162526175,-0.283488637375545,0.0168920939660295,5,12,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_between,q4 - q3,18,-0.0160287262518555,-0.121255718600913,0.11501587809026,7,9,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_total,q3 - q2,18,-0.013208602624349,-0.149094126414475,0.0796998152401665,9,9,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_total,q4 - q2,18,-0.00788673451102351,-0.200457175727123,0.16167522258186,9,9,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_total,q4 - q3,18,0.0429449513493315,-0.0837566295671188,0.146826727975525,11,7,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_within,q3 - q2,18,0.0147418058345385,-0.00990425443110694,0.168509026094919,10,7,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_within,q4 - q2,18,0.0832631529484081,-0.0165635973807093,0.298107091058821,12,5,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,prop_within,q4 - q3,18,0.0161186297299368,-0.0379168595868736,0.107351134072986,10,6,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,relG,q3 - q2,18,0.0128189179063714,0.000339361308969853,0.0391424386702357,13,5,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,relG,q4 - q2,18,0.0237873234540489,0.0139645505839239,0.0546247817620834,17,1,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,relG,q4 - q3,18,0.00840176167184902,-0.00108204657539935,0.0160165190851018,12,6,no material overflow (<= 0.1% of combinations) at any order

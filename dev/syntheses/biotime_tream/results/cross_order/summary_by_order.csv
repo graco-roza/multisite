@@ -1,145 +1,145 @@
 dataset,metric,q,quantity,n,median,q25,q75,subset
-biotime,incidence,2,G_env,132,0.0541982666268177,0.0278827527228169,0.162571015340555,all fits
-biotime,incidence,3,G_env,132,0.0795261385487803,0.032686936615099,0.224262687693475,all fits
-biotime,incidence,4,G_env,132,0.091328543984483,0.0350571380189706,0.750261211036552,all fits
-biotime,incidence,2,Spearman correlation |N| vs G_env,132,0.330414864364242,,,all fits
-biotime,incidence,3,Spearman correlation |N| vs G_env,132,0.388900773794305,,,all fits
-biotime,incidence,4,Spearman correlation |N| vs G_env,132,0.375444162105472,,,all fits
-biotime,incidence,2,absN,132,0.0168844090910356,0.00719985631165798,0.0394201397338982,all fits
-biotime,incidence,3,absN,132,0.0179143860940483,0.00721074422302377,0.037659255648713,all fits
-biotime,incidence,4,absN,132,0.0193014498937036,0.00751187522168325,0.0391412857951927,all fits
-biotime,incidence,2,prop_between,132,0.250807887057106,0.0344688917380663,0.476615103752989,all fits
-biotime,incidence,3,prop_between,132,0.2961645263808,0.0693023359836549,0.579410044031375,all fits
-biotime,incidence,4,prop_between,132,0.318152512427187,0.0295910888668915,0.582168133061103,all fits
-biotime,incidence,2,prop_total,132,0.67765249702034,0.391223650837702,0.885725232760191,all fits
-biotime,incidence,3,prop_total,132,0.639726676524266,0.346075324335277,0.890759741599148,all fits
-biotime,incidence,4,prop_total,132,0.628224807406619,0.22808367925404,0.849332005308286,all fits
-biotime,incidence,2,prop_within,132,0.291645199471655,0.0794548839874592,0.556640645689999,all fits
-biotime,incidence,3,prop_within,132,0.153654682770013,0.00285242258010536,0.400115833307378,all fits
-biotime,incidence,4,prop_within,132,0.127162841688165,5.62812731078576e-08,0.338604958112465,all fits
-biotime,incidence,2,relG,132,0.150282968799145,0.0719971560608064,0.481766908481487,all fits
-biotime,incidence,3,relG,132,0.248729585254244,0.0988161054706686,0.816164982599547,all fits
-biotime,incidence,4,relG,132,0.327274052205885,0.126981550312979,2.77365019528888,all fits
-biotime,incidence,2,share with G_env > |N|,132,0.840909090909091,,,all fits
-biotime,incidence,3,share with G_env > |N|,132,0.878787878787879,,,all fits
-biotime,incidence,4,share with G_env > |N|,132,0.909090909090909,,,all fits
-biotime,relative,2,G_env,132,0.0520592622426446,0.0220389596911197,0.155200237453114,all fits
-biotime,relative,3,G_env,132,0.0572237015708164,0.0226999037932592,0.191669470395358,all fits
-biotime,relative,4,G_env,132,0.0678672124590235,0.0253051704235084,0.347867268541584,all fits
-biotime,relative,2,Spearman correlation |N| vs G_env,132,0.230014661915023,,,all fits
-biotime,relative,3,Spearman correlation |N| vs G_env,132,0.34483154451013,,,all fits
-biotime,relative,4,Spearman correlation |N| vs G_env,132,0.271553275972722,,,all fits
-biotime,relative,2,absN,132,0.0193571849006677,0.00889803358229575,0.0456514384442325,all fits
-biotime,relative,3,absN,132,0.0176933626542748,0.00778356607473259,0.0430045384079117,all fits
-biotime,relative,4,absN,132,0.0157253793257591,0.00561173505714262,0.0347915693927753,all fits
-biotime,relative,2,prop_between,132,0.199661706448199,0.0387914546385272,0.473522028696688,all fits
-biotime,relative,3,prop_between,132,0.268900288589205,0.0592859110391852,0.558389677714962,all fits
-biotime,relative,4,prop_between,132,0.257317102463835,0.0367904813410015,0.537056456826775,all fits
-biotime,relative,2,prop_total,132,0.626087137288489,0.295914071165771,0.832196759133719,all fits
-biotime,relative,3,prop_total,132,0.597897237732473,0.31817891203604,0.814290001296114,all fits
-biotime,relative,4,prop_total,132,0.624985564629615,0.308446268361435,0.8373322896723,all fits
-biotime,relative,2,prop_within,132,0.205847562554193,0.0135955275798748,0.425013046228102,all fits
-biotime,relative,3,prop_within,132,0.136520478596644,0.0121744721334987,0.375840262186301,all fits
-biotime,relative,4,prop_within,132,0.161808259257494,0.00403285955689578,0.405678321810882,all fits
-biotime,relative,2,relG,132,0.136438610807665,0.0523681060088193,0.450378457168682,all fits
-biotime,relative,3,relG,132,0.217137412861776,0.0853213419714497,0.718238917071847,all fits
-biotime,relative,4,relG,132,0.291568970546178,0.118912594520864,1.96507506430078,all fits
-biotime,relative,2,share with G_env > |N|,132,0.75,,,all fits
-biotime,relative,3,share with G_env > |N|,132,0.795454545454545,,,all fits
-biotime,relative,4,share with G_env > |N|,132,0.840909090909091,,,all fits
+biotime,incidence,2,G_env,137,0.0530117917902663,0.0277714132159138,0.147859623346151,all fits
+biotime,incidence,3,G_env,137,0.0707639612883697,0.025353768400818,0.16340593296559,all fits
+biotime,incidence,4,G_env,137,0.0714408510610424,0.0278807874840719,0.217372081942721,all fits
+biotime,incidence,2,Spearman correlation |N| vs G_env,137,0.353109190359736,,,all fits
+biotime,incidence,3,Spearman correlation |N| vs G_env,137,0.493764817891612,,,all fits
+biotime,incidence,4,Spearman correlation |N| vs G_env,137,0.484850747661807,,,all fits
+biotime,incidence,2,absN,137,0.0167853254842927,0.00727794417657746,0.0404721147198125,all fits
+biotime,incidence,3,absN,137,0.0187059305544259,0.00721431492373761,0.0385989489145956,all fits
+biotime,incidence,4,absN,137,0.0196354421795654,0.00726112716281863,0.0391284298763564,all fits
+biotime,incidence,2,prop_between,137,0.271795925443781,0.0522914037434043,0.518831142417696,all fits
+biotime,incidence,3,prop_between,137,0.318147216892335,0.10643063912442,0.589750721560088,all fits
+biotime,incidence,4,prop_between,137,0.386091520679667,0.0771683159346635,0.62412737359627,all fits
+biotime,incidence,2,prop_total,137,0.734305074714004,0.485737623664178,0.899655495517778,all fits
+biotime,incidence,3,prop_total,137,0.711232524777332,0.465604760344681,0.894932865027633,all fits
+biotime,incidence,4,prop_total,137,0.702181568960287,0.443986255124368,0.863078609647723,all fits
+biotime,incidence,2,prop_within,137,0.332847757237751,0.0947438665852783,0.56621371994038,all fits
+biotime,incidence,3,prop_within,137,0.243704481547576,0.0615874735772501,0.482943253488528,all fits
+biotime,incidence,4,prop_within,137,0.200102403424481,0.0330516470037921,0.423806583239817,all fits
+biotime,incidence,2,relG,137,0.148447550869564,0.0652179781881733,0.352943164533466,all fits
+biotime,incidence,3,relG,137,0.226598230577625,0.0930598737551436,0.539704458825883,all fits
+biotime,incidence,4,relG,137,0.290154765269776,0.118208600056799,0.752522777983712,all fits
+biotime,incidence,2,share with G_env > |N|,137,0.824817518248175,,,all fits
+biotime,incidence,3,share with G_env > |N|,137,0.875912408759124,,,all fits
+biotime,incidence,4,share with G_env > |N|,137,0.897810218978102,,,all fits
+biotime,relative,2,G_env,132,0.0474595726940997,0.019741746825019,0.10985410461069,all fits
+biotime,relative,3,G_env,132,0.0510077101003591,0.0200199498473466,0.119568942318538,all fits
+biotime,relative,4,G_env,132,0.0538146971973006,0.0194431624739898,0.135472163474461,all fits
+biotime,relative,2,Spearman correlation |N| vs G_env,132,0.338820681126828,,,all fits
+biotime,relative,3,Spearman correlation |N| vs G_env,132,0.452771415005244,,,all fits
+biotime,relative,4,Spearman correlation |N| vs G_env,132,0.487584332100202,,,all fits
+biotime,relative,2,absN,132,0.0205016055729251,0.00902567523140425,0.0456514384442325,all fits
+biotime,relative,3,absN,132,0.018163532748223,0.00778356607473259,0.04369659861356,all fits
+biotime,relative,4,absN,132,0.0161027593271137,0.00553797214017108,0.0358397414340528,all fits
+biotime,relative,2,prop_between,132,0.252995746597147,0.0616379343605001,0.505489519762582,all fits
+biotime,relative,3,prop_between,132,0.30669629806833,0.0699525824773689,0.624198103060957,all fits
+biotime,relative,4,prop_between,132,0.313467964713646,0.106045360006471,0.593729108135389,all fits
+biotime,relative,2,prop_total,132,0.689094088486764,0.381012370735846,0.851612486232395,all fits
+biotime,relative,3,prop_total,132,0.676030611347724,0.40513668381758,0.842534955128462,all fits
+biotime,relative,4,prop_total,132,0.709961402184225,0.481961128448447,0.869755559988711,all fits
+biotime,relative,2,prop_within,132,0.260868949905462,0.0363563041826918,0.476241233867327,all fits
+biotime,relative,3,prop_within,132,0.162079193553274,0.0372027979974717,0.425508054013174,all fits
+biotime,relative,4,prop_within,132,0.203336686014758,0.0318729140987177,0.477424886730158,all fits
+biotime,relative,2,relG,132,0.120592206714835,0.0500755669121272,0.270759974875317,all fits
+biotime,relative,3,relG,132,0.182375681432441,0.0844581659962573,0.392415508043791,all fits
+biotime,relative,4,relG,132,0.273161399561396,0.11691752014944,0.682036338069977,all fits
+biotime,relative,2,share with G_env > |N|,132,0.727272727272727,,,all fits
+biotime,relative,3,share with G_env > |N|,132,0.772727272727273,,,all fits
+biotime,relative,4,share with G_env > |N|,132,0.833333333333333,,,all fits
 tream,incidence,2,G_env,28,0.0261754675274954,0.0124346422206998,0.0509595764868558,all fits
 tream,incidence,3,G_env,28,0.0301364678826681,0.0145399697419077,0.051906581274747,all fits
-tream,incidence,4,G_env,28,0.0273764585728677,0.0167540374767997,0.0506018819013256,all fits
+tream,incidence,4,G_env,28,0.0273764585728677,0.0167540374767997,0.0484147479457138,all fits
 tream,incidence,2,Spearman correlation |N| vs G_env,28,-0.100711548987411,,,all fits
 tream,incidence,3,Spearman correlation |N| vs G_env,28,-0.186097427476738,,,all fits
-tream,incidence,4,Spearman correlation |N| vs G_env,28,-0.0333880678708265,,,all fits
+tream,incidence,4,Spearman correlation |N| vs G_env,28,-0.0684181718664477,,,all fits
 tream,incidence,2,absN,28,0.017226653213851,0.00922155528289264,0.0244071498216438,all fits
 tream,incidence,3,absN,28,0.0169865304919303,0.0094869817200388,0.0311170181907881,all fits
 tream,incidence,4,absN,28,0.0187174690226088,0.00762163746707616,0.0293722295130358,all fits
 tream,incidence,2,prop_between,28,0.255943397722629,0.101931038663463,0.634656428736248,all fits
 tream,incidence,3,prop_between,28,0.392584343986328,0.170995184589996,0.576882193133413,all fits
-tream,incidence,4,prop_between,28,0.412973201995279,0.231051675942911,0.592408361650804,all fits
-tream,incidence,2,prop_total,28,0.713339968166955,0.413827485532001,0.90241900843701,all fits
-tream,incidence,3,prop_total,28,0.693489910511595,0.567651498434838,0.885752018745951,all fits
-tream,incidence,4,prop_total,28,0.703379455305484,0.533340428138413,0.871772880032792,all fits
+tream,incidence,4,prop_between,28,0.412989601502814,0.232571405417483,0.592408361650804,all fits
+tream,incidence,2,prop_total,28,0.7178201243301,0.413827485532001,0.90241900843701,all fits
+tream,incidence,3,prop_total,28,0.693489910511595,0.56759523426307,0.885752018745951,all fits
+tream,incidence,4,prop_total,28,0.703379455305484,0.548006416071597,0.871743148616214,all fits
 tream,incidence,2,prop_within,28,0.208724384432785,0.123171071870496,0.516992277964505,all fits
-tream,incidence,3,prop_within,28,0.276637147691785,0.0423949435995788,0.481179879040748,all fits
-tream,incidence,4,prop_within,28,0.158377031329149,0.0433279535842362,0.39899763261483,all fits
+tream,incidence,3,prop_within,28,0.263780051962301,0.0423949435995788,0.481179879040748,all fits
+tream,incidence,4,prop_within,28,0.206608383749496,0.0445467079522128,0.43667874324432,all fits
 tream,incidence,2,relG,28,0.0614601716482532,0.0304773285386681,0.106933715020516,all fits
-tream,incidence,3,relG,28,0.0881728326972093,0.0393441113664775,0.15127491587666,all fits
-tream,incidence,4,relG,28,0.093878652225787,0.0514777655958617,0.232720010233521,all fits
+tream,incidence,3,relG,28,0.088166354799751,0.0393441113664775,0.15127491587666,all fits
+tream,incidence,4,relG,28,0.093878652225787,0.0514777655958617,0.195112571574297,all fits
 tream,incidence,2,share with G_env > |N|,28,0.678571428571429,,,all fits
 tream,incidence,3,share with G_env > |N|,28,0.535714285714286,,,all fits
 tream,incidence,4,share with G_env > |N|,28,0.607142857142857,,,all fits
-tream,relative,2,G_env,28,0.028996691565908,0.0146545303302076,0.0453287265652792,all fits
-tream,relative,3,G_env,28,0.0301425955060762,0.0132617414089428,0.0576439401676434,all fits
-tream,relative,4,G_env,28,0.0274719938232186,0.00927289579124456,0.059055324388171,all fits
+tream,relative,2,G_env,28,0.0289968206657608,0.0146545303302076,0.0453287265652792,all fits
+tream,relative,3,G_env,28,0.0268586120572176,0.0132308486672503,0.0493007556712413,all fits
+tream,relative,4,G_env,28,0.0233522278391493,0.00921446555550858,0.0397743648106377,all fits
 tream,relative,2,Spearman correlation |N| vs G_env,28,0.172413793103448,,,all fits
-tream,relative,3,Spearman correlation |N| vs G_env,28,0.216748768472906,,,all fits
-tream,relative,4,Spearman correlation |N| vs G_env,28,0.140667761357417,,,all fits
+tream,relative,3,Spearman correlation |N| vs G_env,28,0.28024083196497,,,all fits
+tream,relative,4,Spearman correlation |N| vs G_env,28,0.196496989600438,,,all fits
 tream,relative,2,absN,28,0.0134680169836808,0.00490347461656297,0.0223315615853098,all fits
 tream,relative,3,absN,28,0.0115758323760298,0.00433284980592615,0.0218984225181115,all fits
 tream,relative,4,absN,28,0.0081740093429928,0.00288572917648672,0.0170042486264524,all fits
-tream,relative,2,prop_between,28,0.446168290800409,0.116252600116783,0.725055724979634,all fits
-tream,relative,3,prop_between,28,0.339115179948067,0.116801342599019,0.587004658816664,all fits
-tream,relative,4,prop_between,28,0.222072115845023,0.0778614781824357,0.569290694945034,all fits
-tream,relative,2,prop_total,28,0.72282081992052,0.253806888183913,0.867968886024905,all fits
-tream,relative,3,prop_total,28,0.702322269514813,0.418059969032069,0.864612876361479,all fits
-tream,relative,4,prop_total,28,0.687953732355411,0.424287349127649,0.806993464140706,all fits
-tream,relative,2,prop_within,28,0.0898724541858469,0,0.323912142252315,all fits
-tream,relative,3,prop_within,28,0.200645528228093,0.0218061118041123,0.363190751756172,all fits
-tream,relative,4,prop_within,28,0.256276205343023,0.0300510831281026,0.446400439368496,all fits
+tream,relative,2,prop_between,28,0.448066091300428,0.116326550217659,0.725055724979634,all fits
+tream,relative,3,prop_between,28,0.345090827310274,0.116801342599019,0.5920150841689,all fits
+tream,relative,4,prop_between,28,0.247448651908253,0.106300326758495,0.581167937937444,all fits
+tream,relative,2,prop_total,28,0.72282081992052,0.25923289854055,0.867968886024905,all fits
+tream,relative,3,prop_total,28,0.729564520408149,0.473120227935824,0.875697175797422,all fits
+tream,relative,4,prop_total,28,0.70736272344053,0.483074446369482,0.825786604426922,all fits
+tream,relative,2,prop_within,28,0.0946381193039864,0,0.323912142252315,all fits
+tream,relative,3,prop_within,28,0.212179366972295,0.0375986419643546,0.343737193499676,all fits
+tream,relative,4,prop_within,28,0.293241187329302,0.0429983225413809,0.461183872170454,all fits
 tream,relative,2,relG,28,0.0629535321051409,0.0277464975350753,0.116356283542138,all fits
-tream,relative,3,relG,28,0.108532157120149,0.050756303661384,0.178756105659478,all fits
-tream,relative,4,relG,28,0.117170259255881,0.0593751405377667,0.363803996400505,all fits
+tream,relative,3,relG,28,0.10851091768681,0.0503388837536287,0.174948302871973,all fits
+tream,relative,4,relG,28,0.103310106437561,0.0592403861083907,0.24286315042328,all fits
 tream,relative,2,share with G_env > |N|,28,0.75,,,all fits
 tream,relative,3,share with G_env > |N|,28,0.75,,,all fits
-tream,relative,4,share with G_env > |N|,28,0.75,,,all fits
-biotime,incidence,2,G_env,66,0.0301386628148413,0.0174090581784685,0.0544252002808487,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,3,G_env,66,0.0402477958049433,0.0190052949999892,0.0758055892550361,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,4,G_env,66,0.0431324480122742,0.0192982395613847,0.0720263529948381,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,4,share with G_env > |N|,28,0.714285714285714,,,all fits
+biotime,incidence,2,G_env,66,0.03012769765254,0.017411276375855,0.0544252002808487,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,3,G_env,66,0.0402477958049433,0.0189687097335523,0.0758055892550361,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,4,G_env,66,0.0431232639825278,0.0192593908951722,0.0720263529948381,no material overflow (<= 0.1% of combinations) at any order
 biotime,incidence,2,Spearman correlation |N| vs G_env,66,0.398517900010437,,,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,3,Spearman correlation |N| vs G_env,66,0.467779981212817,,,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,4,Spearman correlation |N| vs G_env,66,0.544473437010751,,,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,3,Spearman correlation |N| vs G_env,66,0.468823713599833,,,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,4,Spearman correlation |N| vs G_env,66,0.544348189124309,,,no material overflow (<= 0.1% of combinations) at any order
 biotime,incidence,2,absN,66,0.0150856922849901,0.00779601138616613,0.0308418629642947,no material overflow (<= 0.1% of combinations) at any order
 biotime,incidence,3,absN,66,0.0163777378618339,0.0061672436308808,0.033679826120247,no material overflow (<= 0.1% of combinations) at any order
 biotime,incidence,4,absN,66,0.0148809426086754,0.00734470984910684,0.0310901354852129,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,2,prop_between,66,0.264007680487501,0.100846641288305,0.445242657720746,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,2,prop_between,66,0.264007680487501,0.1018630996418,0.445242657720746,no material overflow (<= 0.1% of combinations) at any order
 biotime,incidence,3,prop_between,66,0.356478246223431,0.148988029702187,0.595579115905555,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,4,prop_between,66,0.422525257392595,0.152471977802373,0.619149878527466,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,2,prop_total,66,0.759367125478728,0.477354119558721,0.903890517809274,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,3,prop_total,66,0.738776658488348,0.50983262566601,0.902778899993799,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,4,prop_total,66,0.753052194061236,0.542197362722526,0.878615370272931,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,2,prop_within,66,0.36125420256526,0.126409678258101,0.56675147067387,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,3,prop_within,66,0.265337155706795,0.0773408631700004,0.462103764728969,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,4,prop_within,66,0.186571854151002,0.0593588079722378,0.415060695953679,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,2,relG,66,0.0812331518512219,0.0449331555196372,0.153747702076536,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,3,relG,66,0.108459000744033,0.0608736687909845,0.215194778000385,no material overflow (<= 0.1% of combinations) at any order
-biotime,incidence,4,relG,66,0.137649325487421,0.0827723026263984,0.25501027418558,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,4,prop_between,66,0.422525257392595,0.152282944056482,0.619149878527466,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,2,prop_total,66,0.759367125478728,0.481552940294208,0.903890517809274,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,3,prop_total,66,0.734365481041171,0.50983262566601,0.902778899993799,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,4,prop_total,66,0.753052194061236,0.526354100466449,0.87790960140826,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,2,prop_within,66,0.362020499681928,0.126409678258101,0.56675147067387,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,3,prop_within,66,0.264014804463342,0.0773408631700004,0.462103764728969,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,4,prop_within,66,0.186571854151002,0.0590863862948377,0.415060695953679,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,2,relG,66,0.0812331518512219,0.0449343315669634,0.153720365371108,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,3,relG,66,0.108459000744033,0.0608736687909845,0.215245546778702,no material overflow (<= 0.1% of combinations) at any order
+biotime,incidence,4,relG,66,0.137650136703619,0.0828328823062623,0.254927215198883,no material overflow (<= 0.1% of combinations) at any order
 biotime,incidence,2,share with G_env > |N|,66,0.757575757575758,,,no material overflow (<= 0.1% of combinations) at any order
 biotime,incidence,3,share with G_env > |N|,66,0.818181818181818,,,no material overflow (<= 0.1% of combinations) at any order
 biotime,incidence,4,share with G_env > |N|,66,0.848484848484848,,,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,2,G_env,62,0.0368191532280546,0.0203136213531886,0.0641243935372813,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,3,G_env,62,0.0381844083663823,0.0175873821684986,0.0771433450303078,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,4,G_env,62,0.0386284276293632,0.0147855860010088,0.0655577939112588,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,3,G_env,62,0.0381844083663823,0.0175873821684986,0.0772043599119144,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,4,G_env,62,0.0386284276293632,0.014777520985409,0.0655425939979933,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,2,Spearman correlation |N| vs G_env,62,0.368739140288585,,,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,3,Spearman correlation |N| vs G_env,62,0.344463750598071,,,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,4,Spearman correlation |N| vs G_env,62,0.37004860114326,,,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,4,Spearman correlation |N| vs G_env,62,0.37030042053839,,,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,2,absN,62,0.0160071216659716,0.00892454860435685,0.0484967404964152,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,3,absN,62,0.0147380220962341,0.007467362138318,0.0402257681440577,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,4,absN,62,0.0151818916122455,0.00568530732276382,0.0336407522833665,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,2,prop_between,62,0.343522365034687,0.116267082583751,0.589838152972693,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,3,prop_between,62,0.398620311371119,0.163148936629944,0.667445363017855,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,4,prop_between,62,0.356258262344616,0.182659296442817,0.585700326740286,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,3,prop_between,62,0.398620311371119,0.162737386506108,0.667445363017855,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,4,prop_between,62,0.356116502832688,0.186103788706581,0.588691102594252,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,2,prop_total,62,0.72074582998471,0.48971929974949,0.855918011874041,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,3,prop_total,62,0.675921752987642,0.498233920946135,0.834873949152792,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,4,prop_total,62,0.681361037398377,0.361131891639178,0.834356889232634,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,3,prop_total,62,0.676030611347724,0.498451912016661,0.834873949152792,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,4,prop_total,62,0.680879580003458,0.368136486614268,0.834246170236238,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,2,prop_within,62,0.198766892297759,0.0252437892797079,0.42402131097775,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,3,prop_within,62,0.13545058734844,0.0231686947858921,0.408942950952606,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,4,prop_within,62,0.188206671777019,0.0370672286679926,0.324357830314817,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,3,prop_within,62,0.137217812715974,0.0231686947858921,0.408365744714403,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,4,prop_within,62,0.188179159602998,0.0349722892913368,0.324357830314817,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,2,relG,62,0.0841749145108948,0.0479399466009339,0.160699007112584,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,3,relG,62,0.119090527909951,0.0664455050546661,0.24270921051783,no material overflow (<= 0.1% of combinations) at any order
-biotime,relative,4,relG,62,0.135025148942053,0.0835304277063798,0.307426829681692,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,3,relG,62,0.119090527909951,0.0664455050546661,0.233758182496715,no material overflow (<= 0.1% of combinations) at any order
+biotime,relative,4,relG,62,0.13489286087936,0.0835304277063798,0.307960529497443,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,2,share with G_env > |N|,62,0.67741935483871,,,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,3,share with G_env > |N|,62,0.725806451612903,,,no material overflow (<= 0.1% of combinations) at any order
 biotime,relative,4,share with G_env > |N|,62,0.725806451612903,,,no material overflow (<= 0.1% of combinations) at any order
@@ -153,7 +153,7 @@ tream,incidence,2,absN,25,0.0185503286230847,0.00884237346851471,0.0262903076726
 tream,incidence,3,absN,25,0.0154553924204881,0.00906057913751859,0.0306125381462307,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,4,absN,25,0.0175940465116822,0.00856261665619244,0.0258526961929192,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,2,prop_between,25,0.237838310933892,0.10582225382986,0.59679940740629,no material overflow (<= 0.1% of combinations) at any order
-tream,incidence,3,prop_between,25,0.368868219636181,0.183286998595811,0.523394021745677,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,3,prop_between,25,0.368868219636181,0.183286998595811,0.523875039128504,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,4,prop_between,25,0.423066226289283,0.283563225673768,0.582068157031662,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,2,prop_total,25,0.717519753583171,0.350505626684114,0.900748206056062,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,3,prop_total,25,0.688826663795006,0.577266035942495,0.841734714956703,no material overflow (<= 0.1% of combinations) at any order
@@ -163,13 +163,13 @@ tream,incidence,3,prop_within,25,0.282418295584699,0.0411924882409269,0.48966267
 tream,incidence,4,prop_within,25,0.228196083298995,0.0575006104162912,0.424814113922532,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,2,relG,25,0.060253567155698,0.0281588929803046,0.100965790014033,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,3,relG,25,0.0716683875042077,0.0334525812535353,0.117234854612138,no material overflow (<= 0.1% of combinations) at any order
-tream,incidence,4,relG,25,0.0801605348966658,0.044824415222742,0.175719973427305,no material overflow (<= 0.1% of combinations) at any order
+tream,incidence,4,relG,25,0.0801605348966658,0.044824415222742,0.174841529098802,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,2,share with G_env > |N|,25,0.64,,,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,3,share with G_env > |N|,25,0.52,,,no material overflow (<= 0.1% of combinations) at any order
 tream,incidence,4,share with G_env > |N|,25,0.56,,,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,2,G_env,17,0.0276121268692252,0.00926909577539575,0.0452557803487052,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,3,G_env,17,0.0255912419150162,0.00984871992876906,0.0468546547736939,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,4,G_env,17,0.026058694723102,0.00802122812753432,0.0361323833492922,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,3,G_env,17,0.0255912419150162,0.00983921690822521,0.0468546547736939,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,4,G_env,17,0.0260197325657655,0.00801874711110561,0.035871280060545,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,2,Spearman correlation |N| vs G_env,17,0.441176470588235,,,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,3,Spearman correlation |N| vs G_env,17,0.455882352941177,,,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,4,Spearman correlation |N| vs G_env,17,0.0416666666666667,,,no material overflow (<= 0.1% of combinations) at any order
@@ -177,17 +177,17 @@ tream,relative,2,absN,17,0.0140621825595008,0.00692670311286761,0.02487043864151
 tream,relative,3,absN,17,0.0141478803182419,0.00639014495300416,0.0211767087716832,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,4,absN,17,0.0133486039475542,0.00592128225561167,0.0170109165236924,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,2,prop_between,17,0.574858340705884,0.101232971636585,0.845901746682116,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,3,prop_between,17,0.40932686650728,0.116141862259852,0.595082803588647,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,4,prop_between,17,0.255694270893025,0.118722017343517,0.573005007244919,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,3,prop_between,17,0.40932686650728,0.116141862259852,0.595551615079697,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,4,prop_between,17,0.248702200675362,0.118722017343517,0.572940707004736,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,2,prop_total,17,0.722019282674544,0.2126456970945,0.866801431491621,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,3,prop_total,17,0.672992345900299,0.282339878441889,0.775384276313035,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,4,prop_total,17,0.644815803825363,0.401426629883033,0.805503723853265,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,4,prop_total,17,0.644662247815296,0.401536299061024,0.806260180335608,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,2,prop_within,17,0.0307277805731445,0,0.120454744221179,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,3,prop_within,17,0.178087401785028,0.0219036786718861,0.268780353948468,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,4,prop_within,17,0.169110563791046,0.0489740693870996,0.342943998008656,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,3,prop_within,17,0.178087401785028,0.0219036786718861,0.268695293201178,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,4,prop_within,17,0.168960339233685,0.0480149616419309,0.342943998008656,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,2,relG,17,0.0615222005675036,0.0193013595174859,0.090141175777011,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,3,relG,17,0.0724103858246948,0.0297032538706697,0.122775271971964,no material overflow (<= 0.1% of combinations) at any order
-tream,relative,4,relG,17,0.0881617245438874,0.0319788171203511,0.135459626122289,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,3,relG,17,0.0724103858246948,0.0296745932291047,0.122775271971964,no material overflow (<= 0.1% of combinations) at any order
+tream,relative,4,relG,17,0.0879546243186834,0.0319689258706091,0.135459626122289,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,2,share with G_env > |N|,17,0.705882352941177,,,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,3,share with G_env > |N|,17,0.705882352941177,,,no material overflow (<= 0.1% of combinations) at any order
 tream,relative,4,share with G_env > |N|,17,0.647058823529412,,,no material overflow (<= 0.1% of combinations) at any order

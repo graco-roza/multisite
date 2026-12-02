@@ -1,0 +1,1293 @@
+dataset,programme,metric,q,sites,years,lags,status
+biotime,195,incidence,2,440,16,15,ok
+biotime,195,incidence,3,440,16,15,ok
+biotime,195,incidence,4,440,16,15,ok
+biotime,195,relative,2,440,16,15,ok
+biotime,195,relative,3,440,16,15,ok
+biotime,195,relative,4,440,16,15,ok
+biotime,214,incidence,2,126,19,18,ok
+biotime,214,incidence,3,126,19,18,ok
+biotime,214,incidence,4,126,19,18,ok
+biotime,214,relative,2,126,19,18,ok
+biotime,214,relative,3,126,19,18,ok
+biotime,214,relative,4,126,19,18,ok
+biotime,217,incidence,2,8331,12,13,ok
+biotime,217,incidence,3,8331,12,13,ok
+biotime,217,incidence,4,8331,12,13,ok
+biotime,217,relative,2,8331,12,13,ok
+biotime,217,relative,3,8331,12,13,ok
+biotime,217,relative,4,8331,12,13,ok
+biotime,221,incidence,2,9,14,15,ok
+biotime,221,incidence,3,9,14,15,ok
+biotime,221,incidence,4,9,14,15,ok
+biotime,221,relative,2,9,14,15,ok
+biotime,221,relative,3,9,14,15,ok
+biotime,221,relative,4,9,14,15,ok
+biotime,229,incidence,2,121,22,21,ok
+biotime,229,incidence,3,121,22,21,ok
+biotime,229,incidence,4,121,22,21,ok
+biotime,229,relative,2,121,22,21,ok
+biotime,229,relative,3,121,22,21,ok
+biotime,229,relative,4,121,22,21,ok
+biotime,231,incidence,2,2,6,5,ok
+biotime,231,relative,2,2,6,5,ok
+biotime,237,incidence,2,2,3,2,Only 3 combinations have complete data; at least 10 are needed.
+biotime,237,relative,2,2,3,2,Only 3 combinations have complete data; at least 10 are needed.
+biotime,238,incidence,2,3,20,19,ok
+biotime,238,incidence,3,3,20,19,ok
+biotime,238,relative,2,3,20,19,ok
+biotime,238,relative,3,3,20,19,ok
+biotime,242,incidence,2,43,7,8,ok
+biotime,242,incidence,3,43,7,8,ok
+biotime,242,incidence,4,43,7,8,ok
+biotime,242,relative,2,43,7,8,ok
+biotime,242,relative,3,43,7,8,ok
+biotime,242,relative,4,43,7,8,ok
+biotime,243,incidence,2,4,22,22,ok
+biotime,243,incidence,3,4,22,22,ok
+biotime,243,incidence,4,4,22,22,ok
+biotime,243,relative,2,4,22,22,ok
+biotime,243,relative,3,4,22,22,ok
+biotime,243,relative,4,4,22,22,ok
+biotime,247,incidence,2,5,29,28,ok
+biotime,247,incidence,3,5,29,28,ok
+biotime,247,incidence,4,5,29,28,ok
+biotime,247,relative,2,5,29,28,ok
+biotime,247,relative,3,5,29,28,ok
+biotime,247,relative,4,5,29,28,ok
+biotime,253,incidence,2,7,29,28,ok
+biotime,253,incidence,3,7,29,28,ok
+biotime,253,incidence,4,7,29,28,ok
+biotime,253,relative,2,7,29,28,ok
+biotime,253,relative,3,7,29,28,ok
+biotime,253,relative,4,7,29,28,ok
+biotime,254,incidence,2,3,26,25,ok
+biotime,254,incidence,3,3,26,25,ok
+biotime,254,relative,2,3,26,25,ok
+biotime,254,relative,3,3,26,25,ok
+biotime,275,incidence,2,10,6,5,ok
+biotime,275,incidence,3,10,6,5,ok
+biotime,275,incidence,4,10,6,5,ok
+biotime,275,relative,2,10,6,5,ok
+biotime,275,relative,3,10,6,5,ok
+biotime,275,relative,4,10,6,5,ok
+biotime,300,incidence,2,255,22,21,ok
+biotime,300,incidence,3,255,22,21,ok
+biotime,300,incidence,4,255,22,21,ok
+biotime,300,relative,2,255,22,21,ok
+biotime,300,relative,3,255,22,21,ok
+biotime,300,relative,4,255,22,21,ok
+biotime,301,incidence,2,14,23,22,ok
+biotime,301,incidence,3,14,23,22,ok
+biotime,301,incidence,4,14,23,22,ok
+biotime,301,relative,2,14,23,22,ok
+biotime,301,relative,3,14,23,22,ok
+biotime,301,relative,4,14,23,22,ok
+biotime,303,incidence,2,50,3,2,ok
+biotime,303,incidence,3,50,3,2,ok
+biotime,303,incidence,4,50,3,2,ok
+biotime,303,relative,2,50,3,2,ok
+biotime,303,relative,3,50,3,2,ok
+biotime,303,relative,4,50,3,2,ok
+biotime,317,incidence,2,4,9,10,A component is not estimable; contributions need all four.
+biotime,317,incidence,3,4,9,10,A component is not estimable; contributions need all four.
+biotime,317,incidence,4,4,9,10,Only 6 combinations have complete data; at least 10 are needed.
+biotime,317,relative,2,4,9,10,ok
+biotime,317,relative,3,4,9,10,ok
+biotime,317,relative,4,4,9,10,Only 6 combinations have complete data; at least 10 are needed.
+biotime,321,incidence,2,588,13,12,ok
+biotime,321,incidence,3,588,13,12,ok
+biotime,321,incidence,4,588,13,12,ok
+biotime,321,relative,2,588,13,12,ok
+biotime,321,relative,3,588,13,12,ok
+biotime,321,relative,4,588,13,12,ok
+biotime,340,incidence,2,2,15,14,ok
+biotime,341,incidence,2,40,3,2,ok
+biotime,341,incidence,3,40,3,2,ok
+biotime,341,incidence,4,40,3,2,ok
+biotime,341,relative,2,40,3,2,ok
+biotime,341,relative,3,40,3,2,ok
+biotime,341,relative,4,40,3,2,ok
+biotime,343,incidence,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,343,relative,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,348,incidence,2,2,10,10,Only 1 combinations have complete data; at least 10 are needed.
+biotime,348,relative,2,2,10,10,Only 1 combinations have complete data; at least 10 are needed.
+biotime,356,incidence,2,20,13,18,ok
+biotime,356,incidence,3,20,13,18,ok
+biotime,356,incidence,4,20,13,18,ok
+biotime,356,relative,2,20,13,18,ok
+biotime,356,relative,3,20,13,18,ok
+biotime,356,relative,4,20,13,18,ok
+biotime,362,incidence,2,81,4,3,ok
+biotime,362,incidence,3,81,4,3,ok
+biotime,362,incidence,4,81,4,3,ok
+biotime,362,relative,2,81,4,3,ok
+biotime,362,relative,3,81,4,3,ok
+biotime,362,relative,4,81,4,3,ok
+biotime,369,incidence,2,3,6,5,ok
+biotime,369,incidence,3,3,6,5,A component is not estimable; contributions need all four.
+biotime,369,relative,2,3,6,5,ok
+biotime,369,relative,3,3,6,5,ok
+biotime,372,incidence,2,82,9,8,ok
+biotime,372,incidence,3,82,9,8,ok
+biotime,372,incidence,4,82,9,8,ok
+biotime,372,relative,2,82,9,8,ok
+biotime,372,relative,3,82,9,8,ok
+biotime,372,relative,4,82,9,8,ok
+biotime,373,incidence,2,31,8,7,ok
+biotime,373,incidence,3,31,8,7,ok
+biotime,373,incidence,4,31,8,7,ok
+biotime,373,relative,2,31,8,7,ok
+biotime,373,relative,3,31,8,7,ok
+biotime,373,relative,4,31,8,7,ok
+biotime,375,incidence,2,31,11,10,ok
+biotime,375,incidence,3,31,11,10,ok
+biotime,375,incidence,4,31,11,10,ok
+biotime,375,relative,2,31,11,10,ok
+biotime,375,relative,3,31,11,10,ok
+biotime,375,relative,4,31,11,10,ok
+biotime,376,incidence,2,131,5,4,ok
+biotime,376,incidence,3,131,5,4,ok
+biotime,376,incidence,4,131,5,4,ok
+biotime,376,relative,2,131,5,4,ok
+biotime,376,relative,3,131,5,4,ok
+biotime,376,relative,4,131,5,4,ok
+biotime,377,incidence,2,267,6,5,ok
+biotime,377,incidence,3,267,6,5,ok
+biotime,377,incidence,4,267,6,5,ok
+biotime,377,relative,2,267,6,5,ok
+biotime,377,relative,3,267,6,5,ok
+biotime,377,relative,4,267,6,5,ok
+biotime,402,incidence,2,7,6,5,ok
+biotime,402,incidence,3,7,6,5,ok
+biotime,402,incidence,4,7,6,5,ok
+biotime,402,relative,2,7,6,5,ok
+biotime,402,relative,3,7,6,5,ok
+biotime,402,relative,4,7,6,5,ok
+biotime,405,incidence,2,4,3,2,ok
+biotime,405,incidence,3,4,3,2,Only 6 combinations have complete data; at least 10 are needed.
+biotime,405,incidence,4,4,3,2,Only 1 combinations have complete data; at least 10 are needed.
+biotime,405,relative,2,4,3,2,ok
+biotime,405,relative,3,4,3,2,Only 6 combinations have complete data; at least 10 are needed.
+biotime,405,relative,4,4,3,2,Only 1 combinations have complete data; at least 10 are needed.
+biotime,420,incidence,2,2,10,9,Only 3 combinations have complete data; at least 10 are needed.
+biotime,420,relative,2,2,10,9,Only 3 combinations have complete data; at least 10 are needed.
+biotime,421,incidence,2,65,2,1,ok
+biotime,421,incidence,3,65,2,1,ok
+biotime,421,incidence,4,65,2,1,ok
+biotime,421,relative,2,65,2,1,ok
+biotime,421,relative,3,65,2,1,ok
+biotime,421,relative,4,65,2,1,ok
+biotime,422,incidence,2,3,5,4,ok
+biotime,422,incidence,3,3,5,4,Only 3 combinations have complete data; at least 10 are needed.
+biotime,422,relative,2,3,5,4,ok
+biotime,422,relative,3,3,5,4,Only 3 combinations have complete data; at least 10 are needed.
+biotime,423,incidence,2,3,6,5,Only 3 combinations have complete data; at least 10 are needed.
+biotime,423,relative,2,3,6,5,Only 3 combinations have complete data; at least 10 are needed.
+biotime,424,incidence,2,4,5,4,Only 9 combinations have complete data; at least 10 are needed.
+biotime,424,incidence,3,4,5,4,Only 1 combinations have complete data; at least 10 are needed.
+biotime,424,relative,2,4,5,4,Only 9 combinations have complete data; at least 10 are needed.
+biotime,424,relative,3,4,5,4,Only 1 combinations have complete data; at least 10 are needed.
+biotime,430,incidence,2,266,25,24,ok
+biotime,430,incidence,3,266,25,24,ok
+biotime,430,incidence,4,266,25,24,ok
+biotime,430,relative,2,266,25,24,ok
+biotime,430,relative,3,266,25,24,ok
+biotime,430,relative,4,266,25,24,ok
+biotime,431,incidence,2,153,24,23,ok
+biotime,431,incidence,3,153,24,23,ok
+biotime,431,incidence,4,153,24,23,ok
+biotime,431,relative,2,153,24,23,ok
+biotime,431,relative,3,153,24,23,ok
+biotime,431,relative,4,153,24,23,ok
+biotime,432,incidence,2,28,17,17,ok
+biotime,432,incidence,3,28,17,17,Only 1 combinations have complete data; at least 10 are needed.
+biotime,432,incidence,4,28,17,17,No pair of dates has at least 4 sites sampled at both dates.
+biotime,432,relative,2,28,17,17,ok
+biotime,432,relative,3,28,17,17,Only 1 combinations have complete data; at least 10 are needed.
+biotime,432,relative,4,28,17,17,No pair of dates has at least 4 sites sampled at both dates.
+biotime,433,incidence,2,21,9,10,ok
+biotime,433,incidence,3,21,9,10,ok
+biotime,433,incidence,4,21,9,10,ok
+biotime,433,relative,2,21,9,10,ok
+biotime,433,relative,3,21,9,10,ok
+biotime,433,relative,4,21,9,10,ok
+biotime,454,incidence,2,4,2,1,Only 6 combinations have complete data; at least 10 are needed.
+biotime,454,incidence,3,4,2,1,Only 4 combinations have complete data; at least 10 are needed.
+biotime,454,incidence,4,4,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,454,relative,2,4,2,1,Only 6 combinations have complete data; at least 10 are needed.
+biotime,454,relative,3,4,2,1,Only 4 combinations have complete data; at least 10 are needed.
+biotime,454,relative,4,4,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,458,incidence,2,44,4,3,ok
+biotime,458,incidence,3,44,4,3,ok
+biotime,458,incidence,4,44,4,3,ok
+biotime,458,relative,2,44,4,3,ok
+biotime,458,relative,3,44,4,3,ok
+biotime,458,relative,4,44,4,3,ok
+biotime,459,incidence,2,42,3,2,ok
+biotime,459,incidence,3,42,3,2,ok
+biotime,459,incidence,4,42,3,2,ok
+biotime,459,relative,2,42,3,2,ok
+biotime,459,relative,3,42,3,2,ok
+biotime,459,relative,4,42,3,2,ok
+biotime,460,incidence,2,31,5,4,ok
+biotime,460,incidence,3,31,5,4,ok
+biotime,460,incidence,4,31,5,4,ok
+biotime,460,relative,2,31,5,4,ok
+biotime,460,relative,3,31,5,4,ok
+biotime,460,relative,4,31,5,4,ok
+biotime,461,incidence,2,7,5,4,ok
+biotime,461,incidence,3,7,5,4,ok
+biotime,461,incidence,4,7,5,4,ok
+biotime,461,relative,2,7,5,4,ok
+biotime,461,relative,3,7,5,4,ok
+biotime,461,relative,4,7,5,4,ok
+biotime,463,incidence,2,22,5,4,ok
+biotime,463,incidence,3,22,5,4,ok
+biotime,463,incidence,4,22,5,4,ok
+biotime,463,relative,2,22,5,4,ok
+biotime,463,relative,3,22,5,4,ok
+biotime,463,relative,4,22,5,4,ok
+biotime,464,incidence,2,6,5,4,ok
+biotime,464,incidence,3,6,5,4,ok
+biotime,464,incidence,4,6,5,4,ok
+biotime,464,relative,2,6,5,4,ok
+biotime,464,relative,3,6,5,4,ok
+biotime,464,relative,4,6,5,4,ok
+biotime,465,incidence,2,20,6,5,ok
+biotime,465,incidence,3,20,6,5,ok
+biotime,465,incidence,4,20,6,5,ok
+biotime,465,relative,2,20,6,5,ok
+biotime,465,relative,3,20,6,5,ok
+biotime,465,relative,4,20,6,5,ok
+biotime,479,incidence,2,6,9,9,ok
+biotime,479,incidence,3,6,9,9,Only 7 combinations have complete data; at least 10 are needed.
+biotime,479,incidence,4,6,9,9,Only 1 combinations have complete data; at least 10 are needed.
+biotime,481,incidence,2,2,3,3,Only 1 combinations have complete data; at least 10 are needed.
+biotime,482,incidence,2,2,8,18,ok
+biotime,484,incidence,2,4,6,11,Only 4 combinations have complete data; at least 10 are needed.
+biotime,484,incidence,3,4,6,11,No pair of dates has at least 3 sites sampled at both dates.
+biotime,484,incidence,4,4,6,11,No pair of dates has at least 4 sites sampled at both dates.
+biotime,485,incidence,2,23,3,3,ok
+biotime,485,incidence,3,23,3,3,ok
+biotime,485,incidence,4,23,3,3,ok
+biotime,487,incidence,2,3,2,1,Only 3 combinations have complete data; at least 10 are needed.
+biotime,487,incidence,3,3,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,496,incidence,2,15,2,1,ok
+biotime,496,incidence,3,15,2,1,ok
+biotime,496,incidence,4,15,2,1,ok
+biotime,515,incidence,2,17,3,2,ok
+biotime,515,incidence,3,17,3,2,ok
+biotime,515,incidence,4,17,3,2,ok
+biotime,515,relative,2,17,3,2,ok
+biotime,515,relative,3,17,3,2,ok
+biotime,515,relative,4,17,3,2,ok
+biotime,516,incidence,2,12,5,7,ok
+biotime,516,incidence,3,12,5,7,ok
+biotime,516,incidence,4,12,5,7,ok
+biotime,516,relative,2,12,5,7,ok
+biotime,516,relative,3,12,5,7,ok
+biotime,516,relative,4,12,5,7,ok
+biotime,522,incidence,2,2,18,20,ok
+biotime,522,relative,2,2,18,20,ok
+biotime,525,incidence,2,110,3,3,ok
+biotime,525,incidence,3,110,3,3,ok
+biotime,525,incidence,4,110,3,3,ok
+biotime,525,relative,2,110,3,3,ok
+biotime,525,relative,3,110,3,3,ok
+biotime,525,relative,4,110,3,3,ok
+biotime,553,incidence,2,9,12,11,ok
+biotime,553,incidence,3,9,12,11,ok
+biotime,553,incidence,4,9,12,11,ok
+biotime,553,relative,2,9,12,11,ok
+biotime,553,relative,3,9,12,11,ok
+biotime,553,relative,4,9,12,11,ok
+biotime,555,incidence,2,54,26,25,ok
+biotime,555,incidence,3,54,26,25,ok
+biotime,555,incidence,4,54,26,25,ok
+biotime,555,relative,2,54,26,25,ok
+biotime,555,relative,3,54,26,25,ok
+biotime,555,relative,4,54,26,25,ok
+biotime,556,incidence,2,9,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,556,incidence,3,9,2,1,No pair of dates has at least 3 sites sampled at both dates.
+biotime,556,incidence,4,9,2,1,No pair of dates has at least 4 sites sampled at both dates.
+biotime,556,relative,2,9,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,556,relative,3,9,2,1,No pair of dates has at least 3 sites sampled at both dates.
+biotime,556,relative,4,9,2,1,No pair of dates has at least 4 sites sampled at both dates.
+biotime,558,incidence,2,50,29,28,ok
+biotime,558,incidence,3,50,29,28,ok
+biotime,558,incidence,4,50,29,28,ok
+biotime,558,relative,2,50,29,28,ok
+biotime,558,relative,3,50,29,28,ok
+biotime,558,relative,4,50,29,28,ok
+biotime,559,incidence,2,6,22,28,ok
+biotime,559,incidence,3,6,22,28,Only 2 combinations have complete data; at least 10 are needed.
+biotime,559,incidence,4,6,22,28,No pair of dates has at least 4 sites sampled at both dates.
+biotime,559,relative,2,6,22,28,ok
+biotime,559,relative,3,6,22,28,Only 2 combinations have complete data; at least 10 are needed.
+biotime,559,relative,4,6,22,28,No pair of dates has at least 4 sites sampled at both dates.
+biotime,560,incidence,2,54,29,28,ok
+biotime,560,incidence,3,54,29,28,ok
+biotime,560,incidence,4,54,29,28,ok
+biotime,560,relative,2,54,29,28,ok
+biotime,560,relative,3,54,29,28,ok
+biotime,560,relative,4,54,29,28,ok
+biotime,562,incidence,2,34,15,15,ok
+biotime,562,incidence,3,34,15,15,ok
+biotime,562,incidence,4,34,15,15,ok
+biotime,562,relative,2,34,15,15,ok
+biotime,562,relative,3,34,15,15,ok
+biotime,562,relative,4,34,15,15,ok
+biotime,564,incidence,2,2,3,2,Only 1 combinations have complete data; at least 10 are needed.
+biotime,564,relative,2,2,3,2,Only 1 combinations have complete data; at least 10 are needed.
+biotime,565,incidence,2,41,16,15,ok
+biotime,565,incidence,3,41,16,15,ok
+biotime,565,incidence,4,41,16,15,ok
+biotime,565,relative,2,41,16,15,ok
+biotime,565,relative,3,41,16,15,ok
+biotime,565,relative,4,41,16,15,ok
+biotime,566,incidence,2,3,3,2,Only 9 combinations have complete data; at least 10 are needed.
+biotime,566,incidence,3,3,3,2,Only 3 combinations have complete data; at least 10 are needed.
+biotime,566,relative,2,3,3,2,Only 9 combinations have complete data; at least 10 are needed.
+biotime,566,relative,3,3,3,2,Only 3 combinations have complete data; at least 10 are needed.
+biotime,569,incidence,2,97,18,18,ok
+biotime,569,incidence,3,97,18,18,ok
+biotime,569,incidence,4,97,18,18,ok
+biotime,569,relative,2,97,18,18,ok
+biotime,569,relative,3,97,18,18,ok
+biotime,569,relative,4,97,18,18,ok
+biotime,56,incidence,2,6,28,27,ok
+biotime,56,incidence,3,6,28,27,ok
+biotime,56,incidence,4,6,28,27,ok
+biotime,56,relative,2,6,28,27,ok
+biotime,56,relative,3,6,28,27,ok
+biotime,56,relative,4,6,28,27,ok
+biotime,570,incidence,2,11,24,23,ok
+biotime,570,incidence,3,11,24,23,ok
+biotime,570,incidence,4,11,24,23,ok
+biotime,570,relative,2,11,24,23,ok
+biotime,570,relative,3,11,24,23,ok
+biotime,570,relative,4,11,24,23,ok
+biotime,571,incidence,2,561,5,7,ok
+biotime,571,incidence,3,561,5,7,ok
+biotime,571,incidence,4,561,5,7,ok
+biotime,571,relative,2,561,5,7,ok
+biotime,571,relative,3,561,5,7,ok
+biotime,571,relative,4,561,5,7,ok
+biotime,576,incidence,2,3,9,8,A component is not estimable; contributions need all four.
+biotime,576,incidence,3,3,9,8,A component is not estimable; contributions need all four.
+biotime,577,incidence,2,4,25,24,ok
+biotime,577,incidence,3,4,25,24,ok
+biotime,577,incidence,4,4,25,24,ok
+biotime,577,relative,2,4,25,24,ok
+biotime,577,relative,3,4,25,24,ok
+biotime,577,relative,4,4,25,24,ok
+biotime,578,incidence,2,3,15,14,ok
+biotime,578,incidence,3,3,15,14,ok
+biotime,578,relative,2,3,15,14,ok
+biotime,578,relative,3,3,15,14,ok
+biotime,57,incidence,2,4,25,27,ok
+biotime,57,incidence,3,4,25,27,ok
+biotime,57,incidence,4,4,25,27,ok
+biotime,57,relative,2,4,25,27,ok
+biotime,57,relative,3,4,25,27,ok
+biotime,57,relative,4,4,25,27,ok
+biotime,593,incidence,2,26,23,22,ok
+biotime,593,incidence,3,26,23,22,ok
+biotime,593,incidence,4,26,23,22,ok
+biotime,593,relative,2,26,23,22,ok
+biotime,593,relative,3,26,23,22,ok
+biotime,593,relative,4,26,23,22,ok
+biotime,594,incidence,2,5,5,7,Only 1 combinations have complete data; at least 10 are needed.
+biotime,594,incidence,3,5,5,7,No pair of dates has at least 3 sites sampled at both dates.
+biotime,594,incidence,4,5,5,7,No pair of dates has at least 4 sites sampled at both dates.
+biotime,594,relative,2,5,5,7,Only 1 combinations have complete data; at least 10 are needed.
+biotime,594,relative,3,5,5,7,No pair of dates has at least 3 sites sampled at both dates.
+biotime,594,relative,4,5,5,7,No pair of dates has at least 4 sites sampled at both dates.
+biotime,596,incidence,2,7,23,22,ok
+biotime,596,incidence,3,7,23,22,ok
+biotime,596,incidence,4,7,23,22,ok
+biotime,596,relative,2,7,23,22,ok
+biotime,596,relative,3,7,23,22,ok
+biotime,596,relative,4,7,23,22,ok
+biotime,597,incidence,2,5,24,23,ok
+biotime,597,incidence,3,5,24,23,ok
+biotime,597,incidence,4,5,24,23,ok
+biotime,597,relative,2,5,24,23,ok
+biotime,597,relative,3,5,24,23,ok
+biotime,597,relative,4,5,24,23,ok
+biotime,602,incidence,2,3,25,25,ok
+biotime,602,incidence,3,3,25,25,ok
+biotime,602,relative,2,3,25,25,ok
+biotime,602,relative,3,3,25,25,ok
+biotime,604,incidence,2,14,24,23,ok
+biotime,604,incidence,3,14,24,23,ok
+biotime,604,incidence,4,14,24,23,ok
+biotime,604,relative,2,14,24,23,ok
+biotime,604,relative,3,14,24,23,ok
+biotime,604,relative,4,14,24,23,ok
+biotime,605,incidence,2,2,7,6,ok
+biotime,605,relative,2,2,7,6,ok
+biotime,606,incidence,2,8,8,8,ok
+biotime,606,incidence,3,8,8,8,ok
+biotime,606,incidence,4,8,8,8,ok
+biotime,606,relative,2,8,8,8,ok
+biotime,606,relative,3,8,8,8,ok
+biotime,606,relative,4,8,8,8,ok
+biotime,607,incidence,2,4,7,15,ok
+biotime,607,incidence,3,4,7,15,ok
+biotime,607,incidence,4,4,7,15,Only 6 combinations have complete data; at least 10 are needed.
+biotime,608,incidence,2,4,6,12,ok
+biotime,608,incidence,3,4,6,12,ok
+biotime,608,incidence,4,4,6,12,Only 6 combinations have complete data; at least 10 are needed.
+biotime,609,incidence,2,4,6,12,ok
+biotime,609,incidence,3,4,6,12,ok
+biotime,609,incidence,4,4,6,12,Only 6 combinations have complete data; at least 10 are needed.
+biotime,611,incidence,2,10,20,19,ok
+biotime,611,incidence,3,10,20,19,ok
+biotime,611,incidence,4,10,20,19,ok
+biotime,611,relative,2,10,20,19,ok
+biotime,611,relative,3,10,20,19,ok
+biotime,611,relative,4,10,20,19,ok
+biotime,612,incidence,2,6,13,12,ok
+biotime,612,incidence,3,6,13,12,ok
+biotime,612,incidence,4,6,13,12,ok
+biotime,612,relative,2,6,13,12,ok
+biotime,612,relative,3,6,13,12,ok
+biotime,612,relative,4,6,13,12,ok
+biotime,619,incidence,2,3,15,23,ok
+biotime,619,incidence,3,3,15,23,ok
+biotime,622,incidence,2,24,3,2,ok
+biotime,622,incidence,3,24,3,2,ok
+biotime,622,incidence,4,24,3,2,ok
+biotime,622,relative,2,24,3,2,ok
+biotime,622,relative,3,24,3,2,ok
+biotime,622,relative,4,24,3,2,ok
+biotime,629,incidence,2,16,9,16,ok
+biotime,629,incidence,3,16,9,16,ok
+biotime,629,incidence,4,16,9,16,ok
+biotime,632,incidence,2,7,5,5,ok
+biotime,632,incidence,3,7,5,5,ok
+biotime,632,incidence,4,7,5,5,ok
+biotime,632,relative,2,7,5,5,ok
+biotime,632,relative,3,7,5,5,ok
+biotime,632,relative,4,7,5,5,ok
+biotime,634,incidence,2,716,24,23,ok
+biotime,634,incidence,3,716,24,23,ok
+biotime,634,incidence,4,716,24,23,ok
+biotime,634,relative,2,716,24,23,ok
+biotime,634,relative,3,716,24,23,ok
+biotime,634,relative,4,716,24,23,ok
+biotime,635,incidence,2,447,9,8,ok
+biotime,635,incidence,3,447,9,8,ok
+biotime,635,incidence,4,447,9,8,ok
+biotime,635,relative,2,447,9,8,ok
+biotime,635,relative,3,447,9,8,ok
+biotime,635,relative,4,447,9,8,ok
+biotime,642,incidence,2,135,8,7,ok
+biotime,642,incidence,3,135,8,7,ok
+biotime,642,incidence,4,135,8,7,ok
+biotime,642,relative,2,135,8,7,ok
+biotime,642,relative,3,135,8,7,ok
+biotime,642,relative,4,135,8,7,ok
+biotime,644,incidence,2,133,19,18,ok
+biotime,644,incidence,3,133,19,18,ok
+biotime,644,incidence,4,133,19,18,ok
+biotime,644,relative,2,133,19,18,ok
+biotime,644,relative,3,133,19,18,ok
+biotime,644,relative,4,133,19,18,ok
+biotime,645,incidence,2,80,15,27,ok
+biotime,645,incidence,3,80,15,27,ok
+biotime,645,incidence,4,80,15,27,ok
+biotime,645,relative,2,80,15,27,ok
+biotime,645,relative,3,80,15,27,ok
+biotime,645,relative,4,80,15,27,ok
+biotime,648,incidence,2,3,18,17,ok
+biotime,648,incidence,3,3,18,17,ok
+biotime,648,relative,2,3,18,17,ok
+biotime,648,relative,3,3,18,17,ok
+biotime,654,incidence,2,33,2,1,ok
+biotime,654,incidence,3,33,2,1,ok
+biotime,654,incidence,4,33,2,1,ok
+biotime,654,relative,2,33,2,1,ok
+biotime,654,relative,3,33,2,1,ok
+biotime,654,relative,4,33,2,1,ok
+biotime,658,incidence,2,14,5,4,ok
+biotime,658,incidence,3,14,5,4,ok
+biotime,658,incidence,4,14,5,4,ok
+biotime,658,relative,2,14,5,4,ok
+biotime,658,relative,3,14,5,4,ok
+biotime,658,relative,4,14,5,4,ok
+biotime,662,incidence,2,6,2,1,ok
+biotime,662,incidence,3,6,2,1,ok
+biotime,662,incidence,4,6,2,1,ok
+biotime,663,incidence,2,16,5,6,ok
+biotime,663,incidence,3,16,5,6,ok
+biotime,663,incidence,4,16,5,6,ok
+biotime,663,relative,2,16,5,6,ok
+biotime,663,relative,3,16,5,6,ok
+biotime,663,relative,4,16,5,6,ok
+biotime,665,incidence,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,665,relative,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,666,incidence,2,10,4,3,ok
+biotime,666,incidence,3,10,4,3,ok
+biotime,666,incidence,4,10,4,3,ok
+biotime,666,relative,2,10,4,3,ok
+biotime,666,relative,3,10,4,3,ok
+biotime,666,relative,4,10,4,3,ok
+biotime,667,incidence,2,10,2,1,ok
+biotime,667,incidence,3,10,2,1,ok
+biotime,667,incidence,4,10,2,1,ok
+biotime,667,relative,2,10,2,1,ok
+biotime,667,relative,3,10,2,1,ok
+biotime,667,relative,4,10,2,1,ok
+biotime,671,incidence,2,7,18,17,ok
+biotime,671,incidence,3,7,18,17,ok
+biotime,671,incidence,4,7,18,17,ok
+biotime,671,relative,2,7,18,17,ok
+biotime,671,relative,3,7,18,17,ok
+biotime,671,relative,4,7,18,17,ok
+biotime,672,incidence,2,8,3,2,ok
+biotime,672,incidence,3,8,3,2,ok
+biotime,672,incidence,4,8,3,2,ok
+biotime,672,relative,2,8,3,2,ok
+biotime,672,relative,3,8,3,2,ok
+biotime,672,relative,4,8,3,2,ok
+biotime,673,incidence,2,5,3,2,ok
+biotime,673,incidence,3,5,3,2,ok
+biotime,673,incidence,4,5,3,2,ok
+biotime,673,relative,2,5,3,2,ok
+biotime,673,relative,3,5,3,2,ok
+biotime,673,relative,4,5,3,2,ok
+biotime,675,incidence,2,6,14,13,ok
+biotime,675,incidence,3,6,14,13,ok
+biotime,675,incidence,4,6,14,13,ok
+biotime,675,relative,2,6,14,13,ok
+biotime,675,relative,3,6,14,13,ok
+biotime,675,relative,4,6,14,13,ok
+biotime,676,incidence,2,128,14,13,ok
+biotime,676,incidence,3,128,14,13,ok
+biotime,676,incidence,4,128,14,13,ok
+biotime,676,relative,2,128,14,13,ok
+biotime,676,relative,3,128,14,13,ok
+biotime,676,relative,4,128,14,13,ok
+biotime,677,incidence,2,4,7,6,ok
+biotime,677,incidence,3,4,7,6,Only 6 combinations have complete data; at least 10 are needed.
+biotime,677,incidence,4,4,7,6,No pair of dates has at least 4 sites sampled at both dates.
+biotime,677,relative,2,4,7,6,ok
+biotime,677,relative,3,4,7,6,Only 6 combinations have complete data; at least 10 are needed.
+biotime,677,relative,4,4,7,6,No pair of dates has at least 4 sites sampled at both dates.
+biotime,678,incidence,2,8,8,7,ok
+biotime,678,incidence,3,8,8,7,ok
+biotime,678,incidence,4,8,8,7,ok
+biotime,678,relative,2,8,8,7,ok
+biotime,678,relative,3,8,8,7,ok
+biotime,678,relative,4,8,8,7,ok
+biotime,679,incidence,2,17,5,4,ok
+biotime,679,incidence,3,17,5,4,ok
+biotime,679,incidence,4,17,5,4,ok
+biotime,679,relative,2,17,5,4,ok
+biotime,679,relative,3,17,5,4,ok
+biotime,679,relative,4,17,5,4,ok
+biotime,67,incidence,2,337,15,14,ok
+biotime,67,incidence,3,337,15,14,ok
+biotime,67,incidence,4,337,15,14,ok
+biotime,67,relative,2,337,15,14,ok
+biotime,67,relative,3,337,15,14,ok
+biotime,67,relative,4,337,15,14,ok
+biotime,680,incidence,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,680,relative,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,681,incidence,2,20,5,4,ok
+biotime,681,incidence,3,20,5,4,ok
+biotime,681,incidence,4,20,5,4,ok
+biotime,681,relative,2,20,5,4,ok
+biotime,681,relative,3,20,5,4,ok
+biotime,681,relative,4,20,5,4,ok
+biotime,682,incidence,2,241,6,5,ok
+biotime,682,incidence,3,241,6,5,ok
+biotime,682,incidence,4,241,6,5,ok
+biotime,682,relative,2,241,6,5,ok
+biotime,682,relative,3,241,6,5,ok
+biotime,682,relative,4,241,6,5,ok
+biotime,683,incidence,2,100,6,5,ok
+biotime,683,incidence,3,100,6,5,ok
+biotime,683,incidence,4,100,6,5,ok
+biotime,683,relative,2,100,6,5,ok
+biotime,683,relative,3,100,6,5,ok
+biotime,683,relative,4,100,6,5,ok
+biotime,688,incidence,2,41,6,5,ok
+biotime,688,incidence,3,41,6,5,ok
+biotime,688,incidence,4,41,6,5,ok
+biotime,688,relative,2,41,6,5,ok
+biotime,688,relative,3,41,6,5,ok
+biotime,688,relative,4,41,6,5,ok
+biotime,689,incidence,2,12,13,12,ok
+biotime,689,incidence,3,12,13,12,ok
+biotime,689,incidence,4,12,13,12,ok
+biotime,689,relative,2,12,13,12,ok
+biotime,689,relative,3,12,13,12,ok
+biotime,689,relative,4,12,13,12,ok
+biotime,693,incidence,2,10234,22,21,ok
+biotime,693,incidence,3,10234,22,21,ok
+biotime,693,incidence,4,10234,22,21,ok
+biotime,693,relative,2,10234,22,21,ok
+biotime,693,relative,3,10234,22,21,ok
+biotime,693,relative,4,10234,22,21,ok
+biotime,694,incidence,2,6,12,11,ok
+biotime,694,incidence,3,6,12,11,ok
+biotime,694,incidence,4,6,12,11,ok
+biotime,694,relative,2,6,12,11,ok
+biotime,694,relative,3,6,12,11,ok
+biotime,694,relative,4,6,12,11,ok
+biotime,697,incidence,2,304,10,17,ok
+biotime,697,incidence,3,304,10,17,ok
+biotime,697,incidence,4,304,10,17,ok
+biotime,697,relative,2,304,10,17,ok
+biotime,697,relative,3,304,10,17,ok
+biotime,697,relative,4,304,10,17,ok
+biotime,700,incidence,2,63,3,2,ok
+biotime,700,incidence,3,63,3,2,ok
+biotime,700,incidence,4,63,3,2,ok
+biotime,700,relative,2,63,3,2,ok
+biotime,700,relative,3,63,3,2,ok
+biotime,700,relative,4,63,3,2,ok
+biotime,701,incidence,2,130,3,2,ok
+biotime,701,incidence,3,130,3,2,ok
+biotime,701,incidence,4,130,3,2,ok
+biotime,701,relative,2,130,3,2,ok
+biotime,701,relative,3,130,3,2,ok
+biotime,701,relative,4,130,3,2,ok
+biotime,702,incidence,2,117,21,20,ok
+biotime,702,incidence,3,117,21,20,ok
+biotime,702,incidence,4,117,21,20,ok
+biotime,702,relative,2,117,21,20,ok
+biotime,702,relative,3,117,21,20,ok
+biotime,702,relative,4,117,21,20,ok
+biotime,709,incidence,2,3,29,28,ok
+biotime,709,incidence,3,3,29,28,ok
+biotime,709,relative,2,3,29,28,ok
+biotime,709,relative,3,3,29,28,ok
+biotime,721,incidence,2,2,5,4,ok
+biotime,721,relative,2,2,5,4,ok
+biotime,731,incidence,2,10,23,22,ok
+biotime,731,incidence,3,10,23,22,ok
+biotime,731,incidence,4,10,23,22,ok
+biotime,731,relative,2,10,23,22,ok
+biotime,731,relative,3,10,23,22,ok
+biotime,731,relative,4,10,23,22,ok
+biotime,732,incidence,2,2,13,21,Only 6 combinations have complete data; at least 10 are needed.
+biotime,733,incidence,2,211,17,22,ok
+biotime,733,incidence,3,211,17,22,ok
+biotime,733,incidence,4,211,17,22,ok
+biotime,733,relative,2,211,17,22,ok
+biotime,733,relative,3,211,17,22,ok
+biotime,733,relative,4,211,17,22,ok
+biotime,734,incidence,2,8,10,16,A component is not estimable; contributions need all four.
+biotime,734,incidence,3,8,10,16,Only 6 combinations have complete data; at least 10 are needed.
+biotime,734,incidence,4,8,10,16,Only 1 combinations have complete data; at least 10 are needed.
+biotime,735,incidence,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,735,relative,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,737,incidence,2,2,3,3,Only 3 combinations have complete data; at least 10 are needed.
+biotime,737,relative,2,2,3,3,Only 3 combinations have complete data; at least 10 are needed.
+biotime,738,incidence,2,3,2,1,Only 3 combinations have complete data; at least 10 are needed.
+biotime,738,incidence,3,3,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,738,relative,2,3,2,1,Only 3 combinations have complete data; at least 10 are needed.
+biotime,738,relative,3,3,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,739,incidence,2,2,4,3,Only 6 combinations have complete data; at least 10 are needed.
+biotime,739,relative,2,2,4,3,Only 6 combinations have complete data; at least 10 are needed.
+biotime,740,incidence,2,2,3,3,Only 1 combinations have complete data; at least 10 are needed.
+biotime,740,relative,2,2,3,3,Only 1 combinations have complete data; at least 10 are needed.
+biotime,741,incidence,2,8,15,14,ok
+biotime,741,incidence,3,8,15,14,ok
+biotime,741,incidence,4,8,15,14,ok
+biotime,742,incidence,2,3,3,3,Only 9 combinations have complete data; at least 10 are needed.
+biotime,742,incidence,3,3,3,3,Only 3 combinations have complete data; at least 10 are needed.
+biotime,742,relative,2,3,3,3,Only 9 combinations have complete data; at least 10 are needed.
+biotime,742,relative,3,3,3,3,Only 3 combinations have complete data; at least 10 are needed.
+biotime,743,incidence,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,743,relative,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,746,incidence,2,2,7,6,ok
+biotime,746,relative,2,2,7,6,ok
+biotime,748,incidence,2,8,6,5,ok
+biotime,748,incidence,3,8,6,5,ok
+biotime,748,incidence,4,8,6,5,ok
+biotime,749,incidence,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,749,relative,2,2,2,1,Only 1 combinations have complete data; at least 10 are needed.
+biotime,751,incidence,2,2,5,5,Only 6 combinations have complete data; at least 10 are needed.
+biotime,751,relative,2,2,5,5,Only 6 combinations have complete data; at least 10 are needed.
+biotime,753,incidence,2,4,9,8,ok
+biotime,753,incidence,3,4,9,8,ok
+biotime,753,incidence,4,4,9,8,Only 6 combinations have complete data; at least 10 are needed.
+biotime,753,relative,2,4,9,8,ok
+biotime,753,relative,3,4,9,8,ok
+biotime,753,relative,4,4,9,8,Only 6 combinations have complete data; at least 10 are needed.
+biotime,754,incidence,2,17,29,28,ok
+biotime,754,incidence,3,17,29,28,ok
+biotime,754,incidence,4,17,29,28,ok
+biotime,754,relative,2,17,29,28,ok
+biotime,754,relative,3,17,29,28,ok
+biotime,754,relative,4,17,29,28,ok
+biotime,755,incidence,2,17,28,27,ok
+biotime,755,incidence,3,17,28,27,ok
+biotime,755,incidence,4,17,28,27,ok
+biotime,755,relative,2,17,28,27,ok
+biotime,755,relative,3,17,28,27,ok
+biotime,755,relative,4,17,28,27,ok
+biotime,756,incidence,2,71,6,7,ok
+biotime,756,incidence,3,71,6,7,ok
+biotime,756,incidence,4,71,6,7,ok
+biotime,756,relative,2,71,6,7,ok
+biotime,756,relative,3,71,6,7,ok
+biotime,756,relative,4,71,6,7,ok
+biotime,762,incidence,2,3,3,2,Only 9 combinations have complete data; at least 10 are needed.
+biotime,762,incidence,3,3,3,2,Only 3 combinations have complete data; at least 10 are needed.
+biotime,762,relative,2,3,3,2,Only 9 combinations have complete data; at least 10 are needed.
+biotime,762,relative,3,3,3,2,Only 3 combinations have complete data; at least 10 are needed.
+biotime,768,incidence,2,123,7,9,ok
+biotime,768,incidence,3,123,7,9,ok
+biotime,768,incidence,4,123,7,9,ok
+biotime,768,relative,2,123,7,9,ok
+biotime,768,relative,3,123,7,9,ok
+biotime,768,relative,4,123,7,9,ok
+biotime,772,incidence,2,11,3,2,ok
+biotime,772,incidence,3,11,3,2,ok
+biotime,772,incidence,4,11,3,2,ok
+biotime,772,relative,2,11,3,2,ok
+biotime,772,relative,3,11,3,2,ok
+biotime,772,relative,4,11,3,2,ok
+biotime,774,incidence,2,16,5,4,ok
+biotime,774,incidence,3,16,5,4,ok
+biotime,774,incidence,4,16,5,4,ok
+biotime,774,relative,2,16,5,4,ok
+biotime,774,relative,3,16,5,4,ok
+biotime,774,relative,4,16,5,4,ok
+biotime,775,incidence,2,35,5,4,ok
+biotime,775,incidence,3,35,5,4,ok
+biotime,775,incidence,4,35,5,4,ok
+biotime,775,relative,2,35,5,4,ok
+biotime,775,relative,3,35,5,4,ok
+biotime,775,relative,4,35,5,4,ok
+biotime,776,incidence,2,8,4,4,ok
+biotime,776,incidence,3,8,4,4,ok
+biotime,776,incidence,4,8,4,4,ok
+biotime,776,relative,2,8,4,4,ok
+biotime,776,relative,3,8,4,4,ok
+biotime,776,relative,4,8,4,4,ok
+biotime,777,incidence,2,10,2,1,ok
+biotime,777,incidence,3,10,2,1,ok
+biotime,777,incidence,4,10,2,1,ok
+biotime,777,relative,2,10,2,1,ok
+biotime,777,relative,3,10,2,1,ok
+biotime,777,relative,4,10,2,1,ok
+biotime,778,incidence,2,16,5,4,ok
+biotime,778,incidence,3,16,5,4,ok
+biotime,778,incidence,4,16,5,4,ok
+biotime,778,relative,2,16,5,4,ok
+biotime,778,relative,3,16,5,4,ok
+biotime,778,relative,4,16,5,4,ok
+biotime,779,incidence,2,11,10,9,ok
+biotime,779,incidence,3,11,10,9,ok
+biotime,779,incidence,4,11,10,9,ok
+biotime,779,relative,2,11,10,9,ok
+biotime,779,relative,3,11,10,9,ok
+biotime,779,relative,4,11,10,9,ok
+biotime,780,incidence,2,6,2,1,ok
+biotime,780,incidence,3,6,2,1,ok
+biotime,780,incidence,4,6,2,1,ok
+biotime,780,relative,2,6,2,1,ok
+biotime,780,relative,3,6,2,1,ok
+biotime,780,relative,4,6,2,1,ok
+biotime,781,incidence,2,59,14,13,ok
+biotime,781,incidence,3,59,14,13,ok
+biotime,781,incidence,4,59,14,13,ok
+biotime,781,relative,2,59,14,13,ok
+biotime,781,relative,3,59,14,13,ok
+biotime,781,relative,4,59,14,13,ok
+biotime,782,incidence,2,78,13,19,ok
+biotime,782,incidence,3,78,13,19,ok
+biotime,782,incidence,4,78,13,19,Only 5 combinations have complete data; at least 10 are needed.
+biotime,782,relative,2,78,13,19,ok
+biotime,782,relative,3,78,13,19,ok
+biotime,782,relative,4,78,13,19,Only 5 combinations have complete data; at least 10 are needed.
+biotime,783,incidence,2,10,17,16,ok
+biotime,783,incidence,3,10,17,16,ok
+biotime,783,incidence,4,10,17,16,ok
+biotime,783,relative,2,10,17,16,ok
+biotime,783,relative,3,10,17,16,ok
+biotime,783,relative,4,10,17,16,ok
+biotime,784,incidence,2,688,29,28,ok
+biotime,784,incidence,3,688,29,28,ok
+biotime,784,incidence,4,688,29,28,ok
+biotime,784,relative,2,688,29,28,ok
+biotime,784,relative,3,688,29,28,ok
+biotime,784,relative,4,688,29,28,ok
+biotime,785,incidence,2,117,21,20,ok
+biotime,785,incidence,3,117,21,20,ok
+biotime,785,incidence,4,117,21,20,ok
+biotime,785,relative,2,117,21,20,ok
+biotime,785,relative,3,117,21,20,ok
+biotime,785,relative,4,117,21,20,ok
+biotime,786,incidence,2,19,23,27,ok
+biotime,786,incidence,3,19,23,27,ok
+biotime,786,incidence,4,19,23,27,ok
+biotime,786,relative,2,19,23,27,ok
+biotime,786,relative,3,19,23,27,ok
+biotime,786,relative,4,19,23,27,ok
+biotime,787,incidence,2,2,16,16,ok
+biotime,787,relative,2,2,16,16,ok
+biotime,792,incidence,2,4,5,7,ok
+biotime,792,incidence,3,4,5,7,ok
+biotime,792,incidence,4,4,5,7,Only 6 combinations have complete data; at least 10 are needed.
+biotime,792,relative,2,4,5,7,ok
+biotime,792,relative,3,4,5,7,ok
+biotime,792,relative,4,4,5,7,Only 6 combinations have complete data; at least 10 are needed.
+biotime,795,incidence,2,16,5,4,ok
+biotime,795,incidence,3,16,5,4,ok
+biotime,795,incidence,4,16,5,4,ok
+biotime,795,relative,2,16,5,4,ok
+biotime,795,relative,3,16,5,4,ok
+biotime,795,relative,4,16,5,4,ok
+biotime,796,incidence,2,34,9,8,ok
+biotime,796,incidence,3,34,9,8,ok
+biotime,796,incidence,4,34,9,8,ok
+biotime,796,relative,2,34,9,8,ok
+biotime,796,relative,3,34,9,8,ok
+biotime,796,relative,4,34,9,8,ok
+biotime,797,incidence,2,59,5,4,ok
+biotime,797,incidence,3,59,5,4,ok
+biotime,797,incidence,4,59,5,4,ok
+biotime,797,relative,2,59,5,4,ok
+biotime,797,relative,3,59,5,4,ok
+biotime,797,relative,4,59,5,4,ok
+biotime,810,incidence,2,9,4,3,ok
+biotime,810,incidence,3,9,4,3,ok
+biotime,810,incidence,4,9,4,3,ok
+biotime,810,relative,2,9,4,3,ok
+biotime,810,relative,3,9,4,3,ok
+biotime,810,relative,4,9,4,3,ok
+biotime,813,incidence,2,10,2,1,ok
+biotime,813,incidence,3,10,2,1,ok
+biotime,813,incidence,4,10,2,1,ok
+biotime,813,relative,2,10,2,1,ok
+biotime,813,relative,3,10,2,1,ok
+biotime,813,relative,4,10,2,1,ok
+biotime,816,incidence,2,146,27,26,ok
+biotime,816,incidence,3,146,27,26,ok
+biotime,816,incidence,4,146,27,26,ok
+biotime,816,relative,2,146,27,26,ok
+biotime,816,relative,3,146,27,26,ok
+biotime,816,relative,4,146,27,26,ok
+biotime,817,incidence,2,46,9,8,ok
+biotime,817,incidence,3,46,9,8,ok
+biotime,817,incidence,4,46,9,8,ok
+biotime,817,relative,2,46,9,8,ok
+biotime,817,relative,3,46,9,8,ok
+biotime,817,relative,4,46,9,8,ok
+biotime,818,incidence,2,169,27,26,ok
+biotime,818,incidence,3,169,27,26,ok
+biotime,818,incidence,4,169,27,26,ok
+biotime,818,relative,2,169,27,26,ok
+biotime,818,relative,3,169,27,26,ok
+biotime,818,relative,4,169,27,26,ok
+biotime,820,incidence,2,49,22,23,ok
+biotime,820,incidence,3,49,22,23,ok
+biotime,820,incidence,4,49,22,23,ok
+biotime,820,relative,2,49,22,23,ok
+biotime,820,relative,3,49,22,23,ok
+biotime,820,relative,4,49,22,23,ok
+biotime,821,incidence,2,290,27,26,ok
+biotime,821,incidence,3,290,27,26,ok
+biotime,821,incidence,4,290,27,26,ok
+biotime,821,relative,2,290,27,26,ok
+biotime,821,relative,3,290,27,26,ok
+biotime,821,relative,4,290,27,26,ok
+biotime,822,incidence,2,3,11,10,ok
+biotime,822,incidence,3,3,11,10,ok
+biotime,822,relative,2,3,11,10,ok
+biotime,822,relative,3,3,11,10,ok
+biotime,823,incidence,2,6,11,14,Only 1 combinations have complete data; at least 10 are needed.
+biotime,823,incidence,3,6,11,14,No pair of dates has at least 3 sites sampled at both dates.
+biotime,823,relative,2,6,11,14,Only 1 combinations have complete data; at least 10 are needed.
+biotime,823,relative,3,6,11,14,No pair of dates has at least 3 sites sampled at both dates.
+biotime,824,incidence,2,111,19,24,ok
+biotime,824,incidence,3,111,19,24,ok
+biotime,824,incidence,4,111,19,24,ok
+biotime,824,relative,2,111,19,24,ok
+biotime,824,relative,3,111,19,24,ok
+biotime,824,relative,4,111,19,24,ok
+biotime,825,incidence,2,91,18,25,ok
+biotime,825,incidence,3,91,18,25,ok
+biotime,825,incidence,4,91,18,25,ok
+biotime,825,relative,2,91,18,25,ok
+biotime,825,relative,3,91,18,25,ok
+biotime,825,relative,4,91,18,25,ok
+biotime,826,incidence,2,43,15,25,ok
+biotime,826,incidence,3,43,15,25,ok
+biotime,826,incidence,4,43,15,25,ok
+biotime,826,relative,2,43,15,25,ok
+biotime,826,relative,3,43,15,25,ok
+biotime,826,relative,4,43,15,25,ok
+biotime,827,incidence,2,150,17,25,ok
+biotime,827,incidence,3,150,17,25,ok
+biotime,827,incidence,4,150,17,25,ok
+biotime,827,relative,2,150,17,25,ok
+biotime,827,relative,3,150,17,25,ok
+biotime,827,relative,4,150,17,25,ok
+biotime,828,incidence,2,92,27,26,ok
+biotime,828,incidence,3,92,27,26,ok
+biotime,828,incidence,4,92,27,26,ok
+biotime,828,relative,2,92,27,26,ok
+biotime,828,relative,3,92,27,26,ok
+biotime,828,relative,4,92,27,26,ok
+biotime,829,incidence,2,18,7,6,ok
+biotime,829,incidence,3,18,7,6,ok
+biotime,829,incidence,4,18,7,6,A component is not estimable; contributions need all four.
+biotime,829,relative,2,18,7,6,ok
+biotime,829,relative,3,18,7,6,ok
+biotime,829,relative,4,18,7,6,ok
+biotime,830,incidence,2,38,11,10,ok
+biotime,830,incidence,3,38,11,10,ok
+biotime,830,incidence,4,38,11,10,ok
+biotime,830,relative,2,38,11,10,ok
+biotime,830,relative,3,38,11,10,ok
+biotime,830,relative,4,38,11,10,ok
+biotime,831,incidence,2,2757,29,28,ok
+biotime,831,incidence,3,2757,29,28,ok
+biotime,831,incidence,4,2757,29,28,ok
+biotime,831,relative,2,2757,29,28,ok
+biotime,831,relative,3,2757,29,28,ok
+biotime,831,relative,4,2757,29,28,ok
+biotime,832,incidence,2,182,16,15,ok
+biotime,832,incidence,3,182,16,15,ok
+biotime,832,incidence,4,182,16,15,ok
+biotime,832,relative,2,182,16,15,ok
+biotime,832,relative,3,182,16,15,ok
+biotime,832,relative,4,182,16,15,ok
+biotime,833,incidence,2,388,17,16,ok
+biotime,833,incidence,3,388,17,16,ok
+biotime,833,incidence,4,388,17,16,ok
+biotime,833,relative,2,388,17,16,ok
+biotime,833,relative,3,388,17,16,ok
+biotime,833,relative,4,388,17,16,ok
+biotime,835,incidence,2,3,5,4,ok
+biotime,835,incidence,3,3,5,4,ok
+biotime,835,relative,2,3,5,4,ok
+biotime,835,relative,3,3,5,4,ok
+biotime,836,incidence,2,10,5,5,ok
+biotime,836,incidence,3,10,5,5,ok
+biotime,836,incidence,4,10,5,5,ok
+biotime,836,relative,2,10,5,5,ok
+biotime,836,relative,3,10,5,5,ok
+biotime,836,relative,4,10,5,5,ok
+biotime,837,incidence,2,12,5,4,ok
+biotime,837,incidence,3,12,5,4,ok
+biotime,837,incidence,4,12,5,4,ok
+biotime,837,relative,2,12,5,4,ok
+biotime,837,relative,3,12,5,4,ok
+biotime,837,relative,4,12,5,4,ok
+biotime,838,incidence,2,12,5,4,ok
+biotime,838,incidence,3,12,5,4,ok
+biotime,838,incidence,4,12,5,4,ok
+biotime,838,relative,2,12,5,4,ok
+biotime,838,relative,3,12,5,4,ok
+biotime,838,relative,4,12,5,4,ok
+biotime,846,incidence,2,3332,29,28,ok
+biotime,846,incidence,3,3332,29,28,ok
+biotime,846,incidence,4,3332,29,28,ok
+biotime,846,relative,2,3332,29,28,ok
+biotime,846,relative,3,3332,29,28,ok
+biotime,846,relative,4,3332,29,28,ok
+biotime,847,incidence,2,30,14,15,ok
+biotime,847,incidence,3,30,14,15,ok
+biotime,847,incidence,4,30,14,15,ok
+biotime,847,relative,2,30,14,15,ok
+biotime,847,relative,3,30,14,15,ok
+biotime,847,relative,4,30,14,15,ok
+biotime,848,incidence,2,4589,29,28,ok
+biotime,848,incidence,3,4589,29,28,ok
+biotime,848,incidence,4,4589,29,28,ok
+biotime,848,relative,2,4589,29,28,ok
+biotime,848,relative,3,4589,29,28,ok
+biotime,848,relative,4,4589,29,28,ok
+biotime,849,incidence,2,103,25,26,ok
+biotime,849,incidence,3,103,25,26,ok
+biotime,849,incidence,4,103,25,26,ok
+biotime,849,relative,2,103,25,26,ok
+biotime,849,relative,3,103,25,26,ok
+biotime,849,relative,4,103,25,26,ok
+biotime,852,incidence,2,2,3,2,Only 3 combinations have complete data; at least 10 are needed.
+biotime,852,relative,2,2,3,2,Only 3 combinations have complete data; at least 10 are needed.
+biotime,854,incidence,2,7,9,8,ok
+biotime,854,incidence,3,7,9,8,ok
+biotime,854,incidence,4,7,9,8,ok
+biotime,854,relative,2,7,9,8,ok
+biotime,854,relative,3,7,9,8,ok
+biotime,854,relative,4,7,9,8,ok
+biotime,857,incidence,2,10,7,7,ok
+biotime,857,incidence,3,10,7,7,ok
+biotime,857,incidence,4,10,7,7,ok
+biotime,857,relative,2,10,7,7,ok
+biotime,857,relative,3,10,7,7,ok
+biotime,857,relative,4,10,7,7,ok
+biotime,858,incidence,2,10,19,19,ok
+biotime,858,incidence,3,10,19,19,ok
+biotime,858,incidence,4,10,19,19,Only 3 combinations have complete data; at least 10 are needed.
+biotime,858,relative,2,10,19,19,ok
+biotime,858,relative,3,10,19,19,ok
+biotime,858,relative,4,10,19,19,Only 3 combinations have complete data; at least 10 are needed.
+biotime,859,incidence,2,462,28,27,ok
+biotime,859,incidence,3,462,28,27,ok
+biotime,859,incidence,4,462,28,27,ok
+biotime,859,relative,2,462,28,27,ok
+biotime,859,relative,3,462,28,27,ok
+biotime,859,relative,4,462,28,27,ok
+biotime,860,incidence,2,88,27,28,ok
+biotime,860,incidence,3,88,27,28,ok
+biotime,860,incidence,4,88,27,28,ok
+biotime,860,relative,2,88,27,28,ok
+biotime,860,relative,3,88,27,28,ok
+biotime,860,relative,4,88,27,28,ok
+biotime,861,incidence,2,40,13,12,ok
+biotime,861,incidence,3,40,13,12,ok
+biotime,861,incidence,4,40,13,12,ok
+biotime,861,relative,2,40,13,12,ok
+biotime,861,relative,3,40,13,12,ok
+biotime,861,relative,4,40,13,12,ok
+biotime,863,incidence,2,40,6,6,ok
+biotime,863,incidence,3,40,6,6,ok
+biotime,863,incidence,4,40,6,6,ok
+biotime,863,relative,2,40,6,6,ok
+biotime,863,relative,3,40,6,6,ok
+biotime,863,relative,4,40,6,6,ok
+biotime,864,incidence,2,119,24,27,ok
+biotime,864,incidence,3,119,24,27,ok
+biotime,864,incidence,4,119,24,27,ok
+biotime,864,relative,2,119,24,27,ok
+biotime,864,relative,3,119,24,27,ok
+biotime,864,relative,4,119,24,27,ok
+biotime,865,incidence,2,6,9,18,Only 3 combinations have complete data; at least 10 are needed.
+biotime,865,incidence,3,6,9,18,Only 1 combinations have complete data; at least 10 are needed.
+biotime,865,relative,2,6,9,18,Only 3 combinations have complete data; at least 10 are needed.
+biotime,865,relative,3,6,9,18,Only 1 combinations have complete data; at least 10 are needed.
+biotime,866,incidence,2,6,5,4,ok
+biotime,866,incidence,3,6,5,4,ok
+biotime,866,incidence,4,6,5,4,ok
+biotime,866,relative,2,6,5,4,ok
+biotime,866,relative,3,6,5,4,ok
+biotime,866,relative,4,6,5,4,ok
+biotime,870,incidence,2,6,28,27,ok
+biotime,870,incidence,3,6,28,27,ok
+biotime,870,incidence,4,6,28,27,ok
+biotime,870,relative,2,6,28,27,ok
+biotime,870,relative,3,6,28,27,ok
+biotime,870,relative,4,6,28,27,ok
+biotime,918,incidence,2,571,16,15,ok
+biotime,918,incidence,3,571,16,15,ok
+biotime,918,incidence,4,571,16,15,ok
+biotime,918,relative,2,571,16,15,ok
+biotime,918,relative,3,571,16,15,ok
+biotime,918,relative,4,571,16,15,ok
+tream,Austria_1,incidence,2,2,11,11,ok
+tream,Austria_1,relative,2,2,11,11,ok
+tream,Belgium_1_1,incidence,2,71,28,27,ok
+tream,Belgium_1_1,incidence,3,71,28,27,ok
+tream,Belgium_1_1,incidence,4,71,28,27,ok
+tream,Belgium_1_1,relative,2,71,28,27,ok
+tream,Belgium_1_1,relative,3,71,28,27,ok
+tream,Belgium_1_1,relative,4,71,28,27,ok
+tream,Belgium_1_2,incidence,2,11,27,27,ok
+tream,Belgium_1_2,incidence,3,11,27,27,ok
+tream,Belgium_1_2,incidence,4,11,27,27,ok
+tream,Belgium_1_2,relative,2,11,27,27,ok
+tream,Belgium_1_2,relative,3,11,27,27,ok
+tream,Belgium_1_2,relative,4,11,27,27,ok
+tream,Bulgaria_1,incidence,2,5,10,9,ok
+tream,Bulgaria_1,incidence,3,5,10,9,ok
+tream,Bulgaria_1,incidence,4,5,10,9,ok
+tream,Bulgaria_1,relative,2,5,10,9,ok
+tream,Bulgaria_1,relative,3,5,10,9,ok
+tream,Bulgaria_1,relative,4,5,10,9,ok
+tream,Bulgaria_3,incidence,2,3,7,14,ok
+tream,Bulgaria_3,incidence,3,3,7,14,Only 1 combinations have complete data; at least 10 are needed.
+tream,Bulgaria_3,relative,2,3,7,14,ok
+tream,Bulgaria_3,relative,3,3,7,14,Only 1 combinations have complete data; at least 10 are needed.
+tream,Cyprus_1,incidence,2,2,10,13,ok
+tream,Cyprus_1,relative,2,2,10,13,ok
+tream,Denmark_1,incidence,2,248,29,28,ok
+tream,Denmark_1,incidence,3,248,29,28,ok
+tream,Denmark_1,incidence,4,248,29,28,ok
+tream,Denmark_1,relative,2,248,29,28,ok
+tream,Denmark_1,relative,3,248,29,28,ok
+tream,Denmark_1,relative,4,248,29,28,ok
+tream,Estonia_1,incidence,2,10,12,16,ok
+tream,Estonia_1,incidence,3,10,12,16,ok
+tream,Estonia_1,incidence,4,10,12,16,ok
+tream,Estonia_1,relative,2,10,12,16,ok
+tream,Estonia_1,relative,3,10,12,16,ok
+tream,Estonia_1,relative,4,10,12,16,ok
+tream,Finland_1,incidence,2,10,15,14,ok
+tream,Finland_1,incidence,3,10,15,14,ok
+tream,Finland_1,incidence,4,10,15,14,ok
+tream,Finland_1,relative,2,10,15,14,ok
+tream,Finland_1,relative,3,10,15,14,ok
+tream,Finland_1,relative,4,10,15,14,ok
+tream,France_1,incidence,2,2,22,22,ok
+tream,France_1,relative,2,2,22,22,ok
+tream,France_2,incidence,2,299,26,25,ok
+tream,France_2,incidence,3,299,26,25,ok
+tream,France_2,incidence,4,299,26,25,ok
+tream,France_2,relative,2,299,26,25,ok
+tream,France_2,relative,3,299,26,25,ok
+tream,France_2,relative,4,299,26,25,ok
+tream,France_3,incidence,2,4,20,19,ok
+tream,France_3,incidence,3,4,20,19,ok
+tream,France_3,incidence,4,4,20,19,ok
+tream,France_3,relative,2,4,20,19,ok
+tream,France_3,relative,3,4,20,19,ok
+tream,France_3,relative,4,4,20,19,ok
+tream,Germany_1,incidence,2,5,12,11,ok
+tream,Germany_1,incidence,3,5,12,11,ok
+tream,Germany_1,incidence,4,5,12,11,ok
+tream,Germany_1,relative,2,5,12,11,ok
+tream,Germany_1,relative,3,5,12,11,ok
+tream,Germany_1,relative,4,5,12,11,ok
+tream,Germany_2_1,incidence,2,130,22,21,ok
+tream,Germany_2_1,incidence,3,130,22,21,ok
+tream,Germany_2_1,incidence,4,130,22,21,ok
+tream,Germany_2_1,relative,2,130,22,21,ok
+tream,Germany_2_1,relative,3,130,22,21,ok
+tream,Germany_2_1,relative,4,130,22,21,ok
+tream,Germany_2_2,incidence,2,4,9,8,ok
+tream,Germany_2_2,incidence,3,4,9,8,ok
+tream,Germany_2_2,incidence,4,4,9,8,ok
+tream,Germany_2_2,relative,2,4,9,8,ok
+tream,Germany_2_2,relative,3,4,9,8,ok
+tream,Germany_2_2,relative,4,4,9,8,ok
+tream,Germany_3,incidence,2,3,16,15,ok
+tream,Germany_3,incidence,3,3,16,15,ok
+tream,Germany_3,relative,2,3,16,15,ok
+tream,Germany_3,relative,3,3,16,15,ok
+tream,Hungary_1,incidence,2,87,15,14,ok
+tream,Hungary_1,incidence,3,87,15,14,ok
+tream,Hungary_1,incidence,4,87,15,14,ok
+tream,Hungary_1,relative,2,87,15,14,ok
+tream,Hungary_1,relative,3,87,15,14,ok
+tream,Hungary_1,relative,4,87,15,14,ok
+tream,Ireland_1,incidence,2,16,17,16,ok
+tream,Ireland_1,incidence,3,16,17,16,ok
+tream,Ireland_1,incidence,4,16,17,16,ok
+tream,Ireland_1,relative,2,16,17,16,ok
+tream,Ireland_1,relative,3,16,17,16,ok
+tream,Ireland_1,relative,4,16,17,16,ok
+tream,Italy_1,incidence,2,3,8,7,ok
+tream,Italy_1,incidence,3,3,8,7,ok
+tream,Italy_1,relative,2,3,8,7,ok
+tream,Italy_1,relative,3,3,8,7,ok
+tream,Italy_2,incidence,2,2,9,8,ok
+tream,Italy_2,relative,2,2,9,8,ok
+tream,Latvia_1,incidence,2,3,20,19,ok
+tream,Latvia_1,incidence,3,3,20,19,ok
+tream,Latvia_1,relative,2,3,20,19,ok
+tream,Latvia_1,relative,3,3,20,19,ok
+tream,Luxembourg_1,incidence,2,20,10,10,ok
+tream,Luxembourg_1,incidence,3,20,10,10,ok
+tream,Luxembourg_1,incidence,4,20,10,10,ok
+tream,Luxembourg_1,relative,2,20,10,10,ok
+tream,Luxembourg_1,relative,3,20,10,10,ok
+tream,Luxembourg_1,relative,4,20,10,10,ok
+tream,Netherlands_1,incidence,2,51,28,27,ok
+tream,Netherlands_1,incidence,3,51,28,27,ok
+tream,Netherlands_1,incidence,4,51,28,27,ok
+tream,Netherlands_1,relative,2,51,28,27,ok
+tream,Netherlands_1,relative,3,51,28,27,ok
+tream,Netherlands_1,relative,4,51,28,27,ok
+tream,Norway_1,incidence,2,3,8,7,ok
+tream,Norway_1,incidence,3,3,8,7,ok
+tream,Norway_1,relative,2,3,8,7,ok
+tream,Norway_1,relative,3,3,8,7,ok
+tream,Norway_2,incidence,2,4,18,17,ok
+tream,Norway_2,incidence,3,4,18,17,ok
+tream,Norway_2,incidence,4,4,18,17,ok
+tream,Norway_2,relative,2,4,18,17,ok
+tream,Norway_2,relative,3,4,18,17,ok
+tream,Norway_2,relative,4,4,18,17,ok
+tream,Norway_3_2,incidence,2,59,18,17,ok
+tream,Norway_3_2,incidence,3,59,18,17,ok
+tream,Norway_3_2,incidence,4,59,18,17,ok
+tream,Norway_3_2,relative,2,59,18,17,ok
+tream,Norway_3_2,relative,3,59,18,17,ok
+tream,Norway_3_2,relative,4,59,18,17,ok
+tream,Portugal_1,incidence,2,2,27,26,ok
+tream,Portugal_1,relative,2,2,27,26,ok
+tream,Spain_1,incidence,2,37,10,9,ok
+tream,Spain_1,incidence,3,37,10,9,ok
+tream,Spain_1,incidence,4,37,10,9,ok
+tream,Spain_1,relative,2,37,10,9,ok
+tream,Spain_1,relative,3,37,10,9,ok
+tream,Spain_1,relative,4,37,10,9,ok
+tream,Spain_3_1,incidence,2,120,27,26,ok
+tream,Spain_3_1,incidence,3,120,27,26,ok
+tream,Spain_3_1,incidence,4,120,27,26,ok
+tream,Spain_3_1,relative,2,120,27,26,ok
+tream,Spain_3_1,relative,3,120,27,26,ok
+tream,Spain_3_1,relative,4,120,27,26,ok
+tream,Spain_3_2,incidence,2,72,26,25,ok
+tream,Spain_3_2,incidence,3,72,26,25,ok
+tream,Spain_3_2,incidence,4,72,26,25,ok
+tream,Spain_3_2,relative,2,72,26,25,ok
+tream,Spain_3_2,relative,3,72,26,25,ok
+tream,Spain_3_2,relative,4,72,26,25,ok
+tream,Spain_4,incidence,2,13,8,7,ok
+tream,Spain_4,incidence,3,13,8,7,ok
+tream,Spain_4,incidence,4,13,8,7,ok
+tream,Spain_4,relative,2,13,8,7,ok
+tream,Spain_4,relative,3,13,8,7,ok
+tream,Spain_4,relative,4,13,8,7,ok
+tream,Sweden_1,incidence,2,37,20,19,ok
+tream,Sweden_1,incidence,3,37,20,19,ok
+tream,Sweden_1,incidence,4,37,20,19,ok
+tream,Sweden_1,relative,2,37,20,19,ok
+tream,Sweden_1,relative,3,37,20,19,ok
+tream,Sweden_1,relative,4,37,20,19,ok
+tream,Sweden_2_1,incidence,2,41,23,22,ok
+tream,Sweden_2_1,incidence,3,41,23,22,ok
+tream,Sweden_2_1,incidence,4,41,23,22,ok
+tream,Sweden_2_1,relative,2,41,23,22,ok
+tream,Sweden_2_1,relative,3,41,23,22,ok
+tream,Sweden_2_1,relative,4,41,23,22,ok
+tream,Sweden_2_2,incidence,2,8,18,23,ok
+tream,Sweden_2_2,incidence,3,8,18,23,ok
+tream,Sweden_2_2,incidence,4,8,18,23,ok
+tream,Sweden_2_2,relative,2,8,18,23,ok
+tream,Sweden_2_2,relative,3,8,18,23,ok
+tream,Sweden_2_2,relative,4,8,18,23,ok
+tream,Sweden_2_3,incidence,2,2,11,11,ok
+tream,Sweden_2_3,relative,2,2,11,11,ok
+tream,Sweden_2_4,incidence,2,2,12,11,ok
+tream,Sweden_2_4,relative,2,2,12,11,ok
+tream,UK_1_1,incidence,2,98,26,25,ok
+tream,UK_1_1,incidence,3,98,26,25,ok
+tream,UK_1_1,incidence,4,98,26,25,ok
+tream,UK_1_1,relative,2,98,26,25,ok
+tream,UK_1_1,relative,3,98,26,25,ok
+tream,UK_1_1,relative,4,98,26,25,ok
+tream,UK_1_2,incidence,2,269,26,25,ok
+tream,UK_1_2,incidence,3,269,26,25,ok
+tream,UK_1_2,incidence,4,269,26,25,ok
+tream,UK_1_2,relative,2,269,26,25,ok
+tream,UK_1_2,relative,3,269,26,25,ok
+tream,UK_1_2,relative,4,269,26,25,ok
+tream,UK_2,incidence,2,25,20,19,ok
+tream,UK_2,incidence,3,25,20,19,ok
+tream,UK_2,incidence,4,25,20,19,ok
+tream,UK_2,relative,2,25,20,19,ok
+tream,UK_2,relative,3,25,20,19,ok
+tream,UK_2,relative,4,25,20,19,ok
+tream,UK_3,incidence,2,2,16,15,ok
+tream,UK_3,relative,2,2,16,15,ok
+tream,UK_4,incidence,2,12,14,13,ok
+tream,UK_4,incidence,3,12,14,13,ok
+tream,UK_4,incidence,4,12,14,13,ok
+tream,UK_4,relative,2,12,14,13,ok
+tream,UK_4,relative,3,12,14,13,ok
+tream,UK_4,relative,4,12,14,13,ok
