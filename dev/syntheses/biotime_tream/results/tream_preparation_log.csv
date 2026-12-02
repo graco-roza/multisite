@@ -1,0 +1,16 @@
+step,what,n
+start,rows in the site table,1818
+drop,empty rows (no site identifier),2
+start,taxon records,727696
+keep,records with abundance > 0,727693
+check,"records whose month is a range (e.g. 6to8), treated as month missing",477
+keep,sites with community records,1816
+keep,sites with coordinates,1816
+check,sites whose records name more than one country,0
+exclude,freshwater only: no marine communities in TREAM,0
+exclude,upstream catchment predictors (crop and urban upstream) and dam impact dropped from the predictor set,0
+exclude,"sites that duplicate a site of another programme (<= 100 m, overlapping years)",4
+exclude,duplicate locations named in the descriptor,2
+keep,sites retained,1810
+keep,records retained,725362
+keep,site-years retained,26578

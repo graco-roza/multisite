@@ -1,0 +1,11 @@
+item,value
+programmes (metacommunities) retained,47
+sites retained,1810
+site-years retained,26578
+site-years with several sampling events,0
+site-years with month missing or a month range,24
+site-years inside the TerraClimate 12-month window,26578
+site-years inside the ESA CCI land-cover years,25245
+site-years with all four predictors possible,25245
+"programmes with a site pair sampled in two common years inside the predictor years (eligible, provisional)",41
+sites in eligible programmes (inside predictor years),1797
