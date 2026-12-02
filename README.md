@@ -1,9 +1,68 @@
 # zetaGDUM
 
-Zeta diversity with relative abundance, exact species contributions to shared composition and
-total dissimilarity, the retention-rate breakpoint, a shared-species partition for sets of sites,
-and a multi-site extension of generalised
-dissimilarity uniqueness models (GDUM) with paired-bootstrap importance and Shapley decomposition of deviance explained.
+*What drives compositional change among sites, and how?*
+
+[![status: in development](https://img.shields.io/badge/status-in%20development-orange)](#status)
+
+The package compares **sets of sites**, not only pairs. For community data (counts, biomass or
+presence--absence) and site predictors it separates
+
+* **how different the sites are along a gradient** (*spread*, drawn as a GDM-style partial ecological
+  distance curve), from
+* **where on the gradient they are** (*position*, drawn as a forest plot), for
+* **two kinds of compositional change**: taxa gained, lost or replaced (*occupancy-associated*) and
+  the same taxa changing in abundance (*heterogeneity*),
+
+with uncertainty from a Bayesian bootstrap over sites, a fair allocation of explained deviance
+among predictors (Shapley and Owen values), and the coordinates of your sites treated as predictors too,
+so a latitudinal gradient is not mistaken for distance decay.
+
+<img src="man/figures/overview.png" alt="Spread curves (left) and position effects (right) for two predictors" width="100%">
+
+*Simulated example: spread (left) and position (right) effects of two predictors.*
+
+## A first analysis
+
+```r
+# remotes::install_github("graco-roza/zetaGDUM")
+library(zetaGDUM)
+
+sim  <- simulate_metacommunity(n_sites = 70, n_species = 70, seed = 3)   # replace by your data
+sets <- sample_sets(70, k = 3, M = 1500, seed = 1)          # sets of three sites
+y    <- ugdm_component_response(sim$comm, sets)             # total, occupancy, heterogeneity
+design <- ugdm_component_design(sim$env, sets, coordinates = sim$coords)
+
+fit <- ugdm_fit_components(design, y, bootstrap = 100, seed = 1)  # uncertainty from the sites
+summary(fit)        # deviance explained, one row of effects per predictor
+plot(fit)           # spread and position side by side
+```
+
+## Where to go next
+
+| If you want to ... | Read |
+|---|---|
+| understand the question, the model and how to read the figures | `vignette("components")` |
+| choose how to sample site sets (and what each sampler is for) | `vignette("sampling")` |
+| compute zeta diversity, retention and species contributions | the sections below |
+
+## What is in the package
+
+* **Zeta diversity and species contributions**: exact zeta curves for incidence and relative abundance,
+  the retention rate and its breakpoint, and the exact contribution of each taxon to shared composition.
+* **Local distinctiveness and retention**: how persistent the composition of one site is across the region.
+* **Component models** (the core): total dissimilarity split into occupancy and heterogeneity, modelled
+  with spread, position and geographic terms (`ugdm_fit_components()`).
+* **Inference and attribution**: Bayesian bootstrap over sites, Shapley and Owen allocation of explained
+  deviance (`ugdm_component_importance()`), spatial validation.
+* **Sampling of site sets**: random, species-sharing, balanced and weighted designs.
+* **A simulator** of metacommunities with environmental niches.
+
+## Status
+
+In development and not yet released; the interface may still change. A manuscript describing the framework
+is in preparation.
+
+## Zeta diversity tools and reference
 
 For sets of more than two sites, the partition uses species shared by every site; it does not
 capture all replacement among subsets. The simulator includes environmental niches, optional
