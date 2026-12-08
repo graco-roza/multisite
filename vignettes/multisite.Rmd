@@ -26,7 +26,10 @@ Run these commands in R. Installing from source needs R 4.0 or later and a C++ t
 if (!requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes")
 }
-remotes::install_github("graco-roza/zetaGDUM", ref = "multisite/initial-release")
+remotes::install_github(
+  "graco-roza/multisite",
+  ref = "multisite/initial-release"
+)
 library(multisite)
 packageVersion("multisite")
 ```

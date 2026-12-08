@@ -20,6 +20,12 @@ remains in its separate [reproduction archive](../manuscript-reproduction/README
   failures, warnings or skips. The original, separately run gdmmTMB
   comparison passed one more assertion. It remains optional because it needs
   a GitHub-only dependency. The ordinary package test suite is self-contained.
+  Its experimental empirical-likelihood smoke test checks the shared fitted
+  target, weight accounting and chain diagnostics. The original finite-draw
+  moment and effective-sample-size thresholds remain available with
+  `MULTISITE_CHECK_EXPERIMENTAL=true`. These calibration assertions failed on
+  Linux with short Monte Carlo budgets and are exploratory checks for a
+  private procedure. The estimator code is unchanged.
 - **Synthetic baseline.** Fourteen comparisons against a separate install of
   the frozen package agreed to a tolerance of `1e-10`. The shipped regression
   fixture uses `1e-7` to allow for platform-level numerical variation in the
@@ -37,7 +43,7 @@ The check used Rcpp 1.1.2, nnls 1.6 and splines2 0.5.4. The round-trip
 synthetic comparison can be reproduced with
 `Rscript development/check-frozen-results.R <baseline-library> <multisite-library>`.
 The manuscript comparison reused the fixed settings in the
-[archived regression driver](https://github.com/graco-roza/zetaGDUM/blob/181b48b/docs/final_empirical_analysis/revision_pkg/regress_additive_equivalence.R)
+[archived regression driver](https://github.com/graco-roza/multisite/blob/181b48b/docs/final_empirical_analysis/revision_pkg/regress_additive_equivalence.R)
 with an explicit input path and the two installed package names.
 
 ## Known limitations

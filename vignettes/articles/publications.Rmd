@@ -4,7 +4,7 @@ title: Publications
 
 ## Manuscripts in preparation
 
-**Multisite community composition, retention and environmental associations.** Caio Graco-Roza. Manuscript in preparation. The accompanying analyses use Barro Colorado Island tree communities and lake macroinvertebrate and zooplankton communities to study shared composition, local distinctiveness, and additive environmental position and spread. The [archived analysis handover](https://github.com/graco-roza/zetaGDUM/blob/181b48b/docs/final_empirical_analysis/FINAL_HANDOVER.md) records the empirical workflows and validation results.
+**Multisite community composition, retention and environmental associations.** Caio Graco-Roza. Manuscript in preparation. The accompanying analyses use Barro Colorado Island tree communities and lake macroinvertebrate and zooplankton communities to study shared composition, local distinctiveness, and additive environmental position and spread. The [archived analysis handover](https://github.com/graco-roza/multisite/blob/181b48b/docs/final_empirical_analysis/FINAL_HANDOVER.md) records the empirical workflows and validation results.
 
 ## Methodological foundations
 

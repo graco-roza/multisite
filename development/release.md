@@ -2,8 +2,7 @@
 
 Release target: **v0.1.0**. Author metadata and MIT licence are in `DESCRIPTION`
 and `LICENSE`. `inst/CITATION` provides the installed R citation and
-`CITATION.cff` provides GitHub and archive metadata. Use the existing repository's
-name and URL until any separate repository change is approved.
+`CITATION.cff` provides GitHub and archive metadata. The source repository is `graco-roza/multisite`.
 
 ## Build from a checkout
 

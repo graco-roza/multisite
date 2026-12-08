@@ -1,4 +1,4 @@
-url: https://graco-roza.github.io/zetaGDUM/
+url: https://graco-roza.github.io/multisite/
 destination: site
 development:
   mode: release
@@ -34,7 +34,7 @@ navbar:
     github:
       text: GitHub
       icon: fab fa-github
-      href: https://github.com/graco-roza/zetaGDUM
+      href: https://github.com/graco-roza/multisite
       aria-label: GitHub
 articles:
 - title: Tutorials

@@ -7,7 +7,7 @@ authors:
     family-names: Graco-Roza
 version: 0.1.0
 license: MIT
-repository-code: "https://github.com/graco-roza/zetaGDUM"
+repository-code: "https://github.com/graco-roza/multisite"
 abstract: >-
   R software for quantifying, decomposing and modelling biodiversity across
   ecological communities using incidence, relative abundance, local

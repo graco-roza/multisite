@@ -4,5 +4,5 @@ bibentry(
   author = person("Caio", "Graco-Roza"),
   year = "2026",
   note = paste("R package version", meta$Version),
-  url = "https://github.com/graco-roza/zetaGDUM"
+  url = "https://github.com/graco-roza/multisite"
 )

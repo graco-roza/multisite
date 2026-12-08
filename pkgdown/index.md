@@ -14,12 +14,15 @@ Run these commands in R to install the development version from the `multisite/i
 if (!requireNamespace("remotes", quietly = TRUE)) {
   install.packages("remotes")
 }
-remotes::install_github("graco-roza/zetaGDUM", ref = "multisite/initial-release")
+remotes::install_github(
+  "graco-roza/multisite",
+  ref = "multisite/initial-release"
+)
 library(multisite)
 packageVersion("multisite")
 ```
 
-The GitHub repository is named `zetaGDUM`. The installed R package is named `multisite`. To reproduce a specific version of the development build, replace the branch name in `ref` with the full Git commit SHA you used.
+To reproduce a specific version of the development build, replace the branch name in `ref` with the full Git commit SHA you used.
 
 ### Install from a local checkout
 
@@ -66,6 +69,6 @@ sets <- sample_sets(nrow(community), k = 3)
 ugdm_component_response(community, sets)
 ```
 
-Start with [the introductory tutorial](articles/multisite.html), browse the [function reference](reference/index.html), or read the [methodological publications](articles/publications.html). For software citation details use `citation("multisite")`. Source code and issues are on [GitHub](https://github.com/graco-roza/zetaGDUM).
+Start with [the introductory tutorial](articles/multisite.html), browse the [function reference](reference/index.html), or read the [methodological publications](articles/publications.html). For software citation details use `citation("multisite")`. Source code and issues are on [GitHub](https://github.com/graco-roza/multisite).
 
-The package implements the additive MS-GDUM and its matched spread-only comparator. Interpret attribution as predictive association at a specified order and within the evaluated environmental support. The [manuscript reproduction guide](https://github.com/graco-roza/zetaGDUM/tree/multisite/initial-release/manuscript-reproduction) points to the frozen analysis branch.
+The package implements the additive MS-GDUM and its matched spread-only comparator. Interpret attribution as predictive association at a specified order and within the evaluated environmental support. The [manuscript reproduction guide](https://github.com/graco-roza/multisite/tree/multisite/initial-release/manuscript-reproduction) points to the frozen analysis branch.

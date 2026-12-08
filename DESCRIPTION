@@ -9,9 +9,9 @@ Description: A unified framework for quantifying, decomposing and modelling
     environmental associations. Provides tools for studying zeta diversity and
     for additive multisite generalised dissimilarity uniqueness modelling.
 License: MIT + file LICENSE
-URL: https://github.com/graco-roza/zetaGDUM,
-    https://graco-roza.github.io/zetaGDUM/
-BugReports: https://github.com/graco-roza/zetaGDUM/issues
+URL: https://github.com/graco-roza/multisite,
+    https://graco-roza.github.io/multisite/
+BugReports: https://github.com/graco-roza/multisite/issues
 Encoding: UTF-8
 Depends: R (>= 4.0.0)
 Imports: Rcpp (>= 1.0.0), nnls, splines2, stats, utils, parallel
