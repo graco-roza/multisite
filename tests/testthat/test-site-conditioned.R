@@ -42,7 +42,7 @@ test_that("conditional means and score identities agree with complete enumeratio
     mode(sampled) <- "integer"
     sets <- structure(list(list(idx = sampled, sampling_weights = rep(1, nrow(sampled)))),
       focal = focal, draws = as.integer(tabulate(focal)), evaluations = nrow(sampled))
-    control <- zetaGDUM:::.conditioned_data(x, env, sets, NULL, d, "relative", "constant",
+    control <- multisite:::.conditioned_data(x, env, sets, NULL, d, "relative", "constant",
       c("response", "predictors"), NULL)
     control$coefficients <- a$coefficients[j]
     control$strata <- split(seq_along(focal), focal)

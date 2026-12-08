@@ -69,7 +69,7 @@ test_that("penalty selection holds out sites and compares the same pools", {
 })
 
 test_that("explicit interactions are not part of the public interface", {
-  exports <- getNamespaceExports("zetaGDUM")
+  exports <- getNamespaceExports("multisite")
   expect_false(any(grepl("interaction|contextual", exports)))
   expect_false("interaction" %in% eval(formals(ugdm_component_design)$model))
 })

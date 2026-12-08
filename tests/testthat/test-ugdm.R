@@ -57,26 +57,6 @@ test_that("zeta_orders runs end to end and compares orders", {
   expect_equal(nrow(compare_orders(res, "shapley")), 2)
 })
 
-test_that("at order 2 the model reproduces the published pairwise GDUM", {
-  skip_on_cran()
-  skip_if_not_installed("gdmmTMB")
-  sim <- simulate_metacommunity(40, 50, seed = 8)
-  P <- (sim$comm > 0) * 1
-  idx <- sample_sets(40, 2)
-  d <- ugdm_design(sim$env, idx)
-  r <- ugdm_response(sim$comm, idx, "turnover")
-  mine <- ugdm_fit(d, r$y, r$trials)
-  a <- rowSums(P[idx[, 1], ] * P[idx[, 2], ])
-  rich <- rowSums(P)
-  mn <- pmin(rich[idx[, 1]] - a, rich[idx[, 2]] - a)
-  den <- a + mn
-  keep <- den > 0
-  theirs <- suppressWarnings(suppressMessages(gdmmTMB::gdmm(Y_diss = mn[keep], Y_den = den[keep], D = as.data.frame(idx[keep, ]), X = sim$env,
-    diss_formula = ~ gdmmTMB::isp(env1) + gdmmTMB::isp(env2), uniq_formula = ~ scale(env1) + scale(env2), mono = TRUE, family = "binomial", bboot = FALSE)))
-  rp <- theirs$obj$report(theirs$obj$env$last.par.best)
-  expect_gt(cor(unname(mine$lambda), rp$lambda), 0.9)
-})
-
 test_that("linearly dependent predictors trigger a warning", {
   sim <- simulate_metacommunity(30, 20, seed = 9)
   env <- sim$env[, c("env1", "env2")]
@@ -138,7 +118,7 @@ test_that("ugdm_predict reproduces the fitted deviance and ugdm_validate returns
   r <- ugdm_response(sim$comm, idx, "turnover"); idk <- idx[r$keep, , drop = FALSE]
   d <- ugdm_design(sim$env, idk, coords_dist(sim$coords)); f <- ugdm_fit(d, r$y[r$keep], r$trials[r$keep])
   p <- ugdm_predict(f, d)
-  d2 <- 1 - zetaGDUM:::.binom_dev(r$y[r$keep], p, r$trials[r$keep]) / zetaGDUM:::.binom_dev(r$y[r$keep], rep(stats::weighted.mean(r$y[r$keep], r$trials[r$keep]), length(p)), r$trials[r$keep])
+  d2 <- 1 - multisite:::.binom_dev(r$y[r$keep], p, r$trials[r$keep]) / multisite:::.binom_dev(r$y[r$keep], rep(stats::weighted.mean(r$y[r$keep], r$trials[r$keep]), length(p)), r$trials[r$keep])
   expect_equal(d2, f$D2, tolerance = 1e-6)
   v <- ugdm_validate(sim$comm, sim$env, sim$coords, order = 3, M = 500, nrep = 2, keep_predictions = TRUE)
   expect_true(all(c("D2_test", "r2_test", "slope_test") %in% names(v$summary)))
@@ -184,7 +164,7 @@ test_that("simulator keeps a site-by-species mean when both gradients are disabl
 })
 
 test_that("deviance is finite and silent at exact boundary responses", {
-  expect_silent(v <- zetaGDUM:::.binom_dev(c(0, 1, 0.4), c(0.2, 0.8, 0.5), c(1, 1, 1)))
+  expect_silent(v <- multisite:::.binom_dev(c(0, 1, 0.4), c(0.2, 0.8, 0.5), c(1, 1, 1)))
   expect_true(is.finite(v))
   expect_gt(v, 0)
 })

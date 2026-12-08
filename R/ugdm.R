@@ -7,6 +7,11 @@
 #' @export
 #' @examples
 #' coords_dist(cbind(runif(5), runif(5)))
+#'
+#' @section Assumptions and limitations:
+#'   Use projected coordinates in a common unit for Euclidean distance. For geographic coordinates use longitude and latitude in degrees and interpret output in kilometres.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
 coords_dist <- function(coords, lonlat = FALSE) {
   coords <- as.matrix(coords)
   if (ncol(coords) != 2) stop("`coords` must have two columns.")
@@ -52,6 +57,11 @@ coords_dist <- function(coords, lonlat = FALSE) {
 #' idx <- sample_sets(40, 3, M = 500, seed = 1)
 #' d <- ugdm_design(sim$env, idx, dist_matrix = coords_dist(sim$coords))
 #' dim(d$Xdir)
+#'
+#' @section Assumptions and limitations:
+#'   Site order and predictor units must agree across input tables. Geographic distances must have one row and column per site. Spread splines are clipped to their training bounds in evaluation.
+#' @references
+#'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
 ugdm_design <- function(env, idx, dist_matrix = NULL, ref = NULL, dist_range = NULL,
                         basis_sites = NULL) {
   env <- as.matrix(as.data.frame(env))
@@ -111,7 +121,12 @@ ugdm_design <- function(env, idx, dist_matrix = NULL, ref = NULL, dist_range = N
   Xdist <- NULL
   dist_basis <- NULL
   if (!is.null(dist_matrix)) {
-    dd <- meanpair_dist_cpp(unname(as.matrix(dist_matrix)), idx)
+    dist_matrix <- as.matrix(dist_matrix)
+    if (!identical(dim(dist_matrix), rep(nrow(env), 2L)) ||
+        !is.numeric(dist_matrix) || any(!is.finite(dist_matrix))) {
+      stop("`dist_matrix` must be a finite numeric sites-by-sites matrix.")
+    }
+    dd <- meanpair_dist_cpp(unname(dist_matrix), idx)
     if (is.null(ref) || is.null(ref$dist_basis)) {
       if (is.null(dist_range)) dist_range <- range(dd)
       if (!is.numeric(dist_range) || length(dist_range) != 2L ||
@@ -156,6 +171,11 @@ ugdm_design <- function(env, idx, dist_matrix = NULL, ref = NULL, dist_range = N
 #' sim <- simulate_metacommunity(n_sites = 40, n_species = 30, seed = 1)
 #' idx <- sample_sets(40, 3, M = 200, seed = 1)
 #' str(ugdm_response(sim$comm, idx, "turnover"))
+#'
+#' @section Assumptions and limitations:
+#'   Incidence responses and the relative-abundance response use different denominators. Undefined comparisons are flagged by `keep`. Use the same response convention for training and evaluation.
+#' @references
+#'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
 ugdm_response <- function(x, idx, component = c("turnover", "total", "nestedness", "relative", "balanced", "bray_curtis", "gradient"), abundance_trials = 1, working_weights = c("default", "constant")) {
   component <- match.arg(component)
   working_weights <- match.arg(working_weights)
@@ -305,6 +325,11 @@ ugdm_response <- function(x, idx, component = c("turnover", "total", "nestedness
 #' r <- ugdm_response(sim$comm, idx, "turnover")
 #' f <- ugdm_fit(d, r$y[r$keep], r$trials[r$keep])
 #' f$height
+#'
+#' @section Assumptions and limitations:
+#'   Use aligned design rows, responses and working weights. The working loss does not account for dependence among sets sharing sites. Use site-level hold-out validation to assess transfer.
+#' @references
+#'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
 ugdm_fit <- function(design, y, trials, weights = NULL, vars = NULL, distance = TRUE, free_sign = FALSE, sampling_weights = NULL) {
   if (nrow(design$Xpos) != length(y) || length(y) != length(trials)) stop("`y`, `trials` and the design must refer to the same sets.")
   dm <- .design_matrix(design, vars, distance)
@@ -332,6 +357,9 @@ ugdm_fit <- function(design, y, trials, weights = NULL, vars = NULL, distance = 
                  has_distance = distance && !is.null(design$Xdist)), class = "ugdm_fit")
 }
 
+#' @rdname ugdm_fit
+#' @param x A fitted `ugdm_fit` object to display.
+#' @param ... Reserved for future use by the print method.
 #' @export
 print.ugdm_fit <- function(x, ...) {
   cat("Multi-site GDUM fit: D2 =", round(x$D2, 3), "\n")
@@ -358,7 +386,7 @@ print.ugdm_fit <- function(x, ...) {
 #' @param trials Response-specific working weights used in the fit.
 #' @param sampling_weights Optional proposal corrections used in the fit, as in [ugdm_fit()].
 #' @return Named numeric vector of shares (predictors and, if present, `distance`).
-#' @export
+#' @noRd
 ugdm_importance <- function(fit, design, weights = NULL, trials = NULL, sampling_weights = NULL) {
   dm <- .design_matrix(design, fit$vars, fit$has_distance)
   V <- length(fit$vars)
@@ -388,7 +416,7 @@ ugdm_importance <- function(fit, design, weights = NULL, trials = NULL, sampling
 #' @param groups Named list; each element is a character vector of predictor names (use
 #'   `"distance"` for the distance term). Every group can contain directional and position terms.
 #' @return A named numeric vector of contributions to D2 with attribute `D2` (full model).
-#' @export
+#' @noRd
 #' @examples
 #' sim <- simulate_metacommunity(n_sites = 40, n_species = 40, seed = 1)
 #' idx <- sample_sets(40, 2)
@@ -442,6 +470,11 @@ ugdm_shapley <- function(design, y, trials, groups, weights = NULL, free_sign = 
 #' @examples
 #' w <- site_weights(10, 5, seed = 1)
 #' colMeans(w)
+#'
+#' @section Assumptions and limitations:
+#'   Draws are computational perturbations of the site weights. Their distribution alone does not calibrate uncertainty for spatially dependent ecological sites.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
 site_weights <- function(n, ndraw, seed = NULL) {
   if (!is.null(seed)) set.seed(seed)
   g <- matrix(stats::rgamma(n * ndraw, 1), n, ndraw)
@@ -456,6 +489,14 @@ site_weights <- function(n, ndraw, seed = NULL) {
 #' @param idx Integer matrix of sets.
 #' @return Numeric vector with one weight per set.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Products can concentrate on very few site sets. Weights are unnormalised and carry no information about site independence.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' idx <- sample_sets(5, 2)
+#' set_weights(c(.1, .2, .4, .2, .1), idx)
 set_weights <- function(wsite, idx) {
   apply(matrix(wsite[idx], nrow(idx)), 1, prod)
 }

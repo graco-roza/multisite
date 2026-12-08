@@ -38,6 +38,15 @@
 #' @return A list with `mean`, `site`, optional `pair` (diagonal `NA`),
 #'   and `forced` (one entry per requested subset).
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Conditioning sites are selected from the observed community. Relative abundance requires positive row totals. Expectations apply to uniform sampling over the remaining sites.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). *The American Naturalist* 184, 684–694. \doi{10.1086/678125}. Legendre, P. and De Cáceres, M. (2013). *Ecology Letters* 16, 951–963. \doi{10.1111/ele.12141}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' conditional_zeta(x, 3, "relative", include = c(1, 2))
 conditional_zeta <- function(x, k, type = c("incidence", "relative"), include = NULL, pairs = FALSE) {
   type <- match.arg(type)
   x <- .conditional_community(x, type == "relative")
@@ -77,6 +86,15 @@ conditional_zeta <- function(x, k, type = c("incidence", "relative"), include = 
 #'   dissimilarities in place of expected shared composition and a
 #'   `shared` element containing the original zeta expectations.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Conditioning sites are selected from the observed community. The incidence response is in richness units. Relative abundance requires positive row totals.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). *The American Naturalist* 184, 684–694. \doi{10.1086/678125}. Legendre, P. and De Cáceres, M. (2013). *Ecology Letters* 16, 951–963. \doi{10.1111/ele.12141}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' conditional_zeta_dissimilarity(x, 3, "relative")
 conditional_zeta_dissimilarity <- function(x, k, type = c("incidence", "relative"),
                                            include = NULL, pairs = FALSE) {
   type <- match.arg(type)
@@ -146,6 +164,15 @@ conditional_zeta_dissimilarity <- function(x, k, type = c("incidence", "relative
 #'   estimates. In the exact version each site's expected dissimilarity is the
 #'   mean over all sets containing it.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   If D_i is the expected dissimilarity conditional on site i, LCZD is D_i / sum_j D_j. The centred column subtracts the overall expected dissimilarity. In the sampled richness-normalised case, sparse site coverage can make local estimates undefined.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). *The American Naturalist* 184, 684–694. \doi{10.1086/678125}. Legendre, P. and De Cáceres, M. (2013). *Ecology Letters* 16, 951–963. \doi{10.1111/ele.12141}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' zeta_lczd(x, 2:3)
 zeta_lczd <- function(x, k, type = c("relative", "incidence", "normalised"),
                       idx = NULL, sampling_weights = NULL) {
   type <- match.arg(type)

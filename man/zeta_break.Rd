@@ -7,7 +7,7 @@
 zeta_break(curve, level = 0.97)
 }
 \arguments{
-\item{curve}{A data frame from [zeta_curve()].}
+\item{curve}{A data frame from \code{\link[=zeta_curve]{zeta_curve()}}.}
 
 \item{level}{Fraction of the maximum retention rate (default 0.97).}
 }
@@ -15,12 +15,21 @@ zeta_break(curve, level = 0.97)
 An integer order.
 }
 \description{
-The first order at which the retention rate reaches a given fraction (default 97%) of
+The first order at which the retention rate reaches a given fraction (default 97\%) of
 its maximum. Beyond it the species still shared are, essentially, those that occupy
 most sites.
 }
+\section{Assumptions and limitations}{
+
+This breakpoint is a descriptive summary of the observed curve. A flat, short or sparsely supported retention profile can leave the breakpoint weakly determined.
+}
+
 \examples{
 set.seed(1)
 x <- matrix(rbinom(2000, 1, runif(2000, 0.05, 0.9)), 100, 20)
 zeta_break(zeta_curve(x))
+
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}.
 }

@@ -20,6 +20,16 @@
 #'   (targeted species probabilities), and `alpha` (effective mixture probability,
 #'   zero when no eligible combination can share a species).
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Use the returned importance weights for the declared base distribution. Concentrated weights can reduce the effective number of combinations.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' s <- sample_sets_species(x, k = 3, M = 40, seed = 12)
+#' weighted.mean(s$shared, s$sampling_weights)
 sample_sets_species <- function(x, k, M = 1e4, alpha = 0.5, omega = NULL, seed = NULL) {
   x <- .as_abundance(x)
   .sample_sets_mixture((x > 0) * 1L, k, M, alpha, omega, seed)

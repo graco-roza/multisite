@@ -54,15 +54,15 @@ test_that("Owen values match sampled blocked orderings and cache each coalition"
     counter[[key]] <- if (is.null(counter[[key]])) 1L else counter[[key]] + 1L
     list(coef = c(-.27, rep(.8, length(keep) - 1L)), converged = TRUE)
   }
-  exact <- zetaGDUM:::.within_importance_game(p, fit_coalition = mock)
+  exact <- multisite:::.within_importance_game(p, fit_coalition = mock)
   expect_equal(unlist(as.list(counter)) |> unname(), rep(1L, length(ls(counter))))
   expect_equal(sum(exact$hierarchy$absolute), exact$predictors$total)
   expect_equal(as.numeric(tapply(exact$hierarchy$absolute, exact$hierarchy$predictor, sum)),
     unname(exact$predictors$absolute))
   expect_equal(exact$diagnostics$null_deviance,
-    zetaGDUM:::.binom_dev(.57, plogis(-.27), 1))
+    multisite:::.binom_dev(.57, plogis(-.27), 1))
   set.seed(30)
-  mc <- zetaGDUM:::.within_importance_game(p, permutations = 2500L,
+  mc <- multisite:::.within_importance_game(p, permutations = 2500L,
     exact_max = 0L, fit_coalition = mock)
   expect_true(all(abs(mc$hierarchy$absolute - exact$hierarchy$absolute) <=
     4 * mc$hierarchy$mc_se))
@@ -71,8 +71,8 @@ test_that("Owen values match sampled blocked orderings and cache each coalition"
     if (identical(keep, c(1L, 2L))) return(list(converged = FALSE))
     mock(keep, start)
   }
-  expect_error(zetaGDUM:::.within_importance_game(p, fit_coalition = bad), "Coalition 1 failed")
-  expect_warning(result <- zetaGDUM:::.within_importance_game(p,
+  expect_error(multisite:::.within_importance_game(p, fit_coalition = bad), "Coalition 1 failed")
+  expect_warning(result <- multisite:::.within_importance_game(p,
     fit_coalition = bad, failure = "warn"), "coalition fits failed")
   expect_equal(result$diagnostics$failures[["1"]]$columns, c("intercept", "x"))
   expect_true(anyNA(result$hierarchy$absolute))

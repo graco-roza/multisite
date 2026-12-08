@@ -14,11 +14,11 @@ ugdm_component_surface(
 )
 }
 \arguments{
-\item{fit, design}{As in [ugdm_predict_components()].}
+\item{fit, design}{As in \code{\link[=ugdm_predict_components]{ugdm_predict_components()}}.}
 
 \item{predictor}{Name of the displayed environmental predictor.}
 
-\item{bins, min_sets, min_sites}{As in [ugdm_component_support()].}
+\item{bins, min_sets, min_sites}{As in \code{\link[=ugdm_component_support]{ugdm_component_support()}}.}
 }
 \value{
 Grid with raw position and spread, support counts and predictions.
@@ -28,4 +28,23 @@ Averages model predictions over supplied site sets in each raw spread and
 position cell. Other predictors and within-set configurations follow their
 distribution among those sets. The surface is a conditional predictive
 display. Empty or unsupported cells have missing predictions.
+}
+\section{Assumptions and limitations}{
+
+Cell averages retain the empirical distribution of other predictors. They should be interpreted as conditional predictive summaries.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_component_design(env, idx)
+r <- ugdm_component_response(x, idx)
+fit <- ugdm_fit_components(d, r)
+ugdm_component_surface(fit, d, "pH", bins = 3, min_sets = 2, min_sites = 3)
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

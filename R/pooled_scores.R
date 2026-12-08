@@ -42,7 +42,7 @@
 #' @param theta Coefficients in canonical mean-position units.
 #' @param method Site score construction.
 #' @return A sites by coefficients matrix.
-#' @export
+#' @noRd
 ugdm_pool_scores <- function(pools, theta,
     method = c("conditional", "deletion", "centered", "inclusion")) {
   p <- .prepare_score_pools(pools)
@@ -58,7 +58,7 @@ ugdm_pool_scores <- function(pools, theta,
 #' @param first,second Finite sites by contrasts matrices with aligned rows.
 #' @return Numerical and average jackknife covariance, their diagonal ratios,
 #'   plus jackknife covariance of the mean pseudovalues.
-#' @export
+#' @noRd
 ugdm_pseudovalue_noise <- function(first, second) {
   a <- as.matrix(first)
   b <- as.matrix(second)

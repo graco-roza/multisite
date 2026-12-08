@@ -32,6 +32,13 @@
 #' @return An integer matrix with one set per row. Unit weights target
 #'   the uniform distribution. Repeated sets across rows are possible.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Rows are dependent across a balanced cycle. Use independent cycles to assess integration sensitivity. Balance does not guarantee environmental support for a particular contrast.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' sample_sets_balanced(12, 3, M = 8, design = "site", seed = 3)
 sample_sets_balanced <- function(n, k, M = 1e4,
                                  design = c("site", "pair", "environment"),
                                  strata = NULL, seed = NULL) {
@@ -103,7 +110,7 @@ sample_sets_balanced <- function(n, k, M = 1e4,
 #' @param groups Number of matched groups (at least two).
 #' @param sets_per_group Number of disjoint sets in each group.
 #' @return A list with site indices `idx` and matched group labels `group`.
-#' @export
+#' @noRd
 sample_sets_matched <- function(n, k, groups = 100L, sets_per_group = n %/% k, seed = NULL) {
   n <- .set_design_integer(n, "n", 4L)
   k <- .zeta_order_integer(k, n %/% 2L, 2L)
@@ -148,7 +155,7 @@ sample_sets_matched <- function(n, k, groups = 100L, sets_per_group = n %/% k, s
 #'   sandwich propagation to a regular interior parameter estimate.
 #' @return Kernel covariance matrices, within and total covariance,
 #'   minimum eigenvalues, and optional sandwich matrices.
-#' @export
+#' @noRd
 u_matched_covariance <- function(scores, matched, hessian = NULL) {
   idx <- as.matrix(matched$idx)
   if (!is.numeric(idx) || !length(idx) || ncol(idx) < 2L || anyNA(idx) || any(!is.finite(idx) | idx < 1 | idx != floor(idx)) ||
@@ -194,7 +201,7 @@ u_matched_covariance <- function(scores, matched, hessian = NULL) {
 #' @return Overlap probabilities, covariance contrasts relative to zero
 #'   overlap, complete covariance, and optional sandwich covariance.
 #'   Estimates can have negative eigenvalues.
-#' @export
+#' @noRd
 u_overlap_covariance <- function(n, k, kernel, pairs_per_overlap = 1000L, hessian = NULL, seed = NULL) {
   n <- .set_design_integer(n, "n", 4L)
   k <- .zeta_order_integer(k, n %/% 2L, 2L)

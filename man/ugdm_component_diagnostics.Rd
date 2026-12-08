@@ -7,7 +7,7 @@
 ugdm_component_diagnostics(fit, design, response)
 }
 \arguments{
-\item{fit, design}{As in [ugdm_predict_components()].}
+\item{fit, design}{As in \code{\link[=ugdm_predict_components]{ugdm_predict_components()}}.}
 
 \item{response}{Training responses.}
 }
@@ -18,4 +18,23 @@ A list of stage diagnostics and the identification status of the share.
 Reports unpenalised scaled design and information rank, condition and
 active constraints for each fitted part. For the coherent share, only rows
 with positive total contribute.
+}
+\section{Assumptions and limitations}{
+
+Working information describes the fitted design. At low total dissimilarity the coherent heterogeneity share can have little effective information.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_component_design(env, idx)
+r <- ugdm_component_response(x, idx)
+fit <- ugdm_fit_components(d, r)
+ugdm_component_diagnostics(fit, d, r)$stages
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

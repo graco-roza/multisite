@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use multisite, please cite the software version used."
+title: "multisite: Multisite Community Ecology"
+type: software
+authors:
+  - given-names: Caio
+    family-names: Graco-Roza
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/graco-roza/zetaGDUM"
+abstract: >-
+  R software for quantifying, decomposing and modelling biodiversity across
+  ecological communities using incidence, relative abundance, local
+  compositional distinctiveness and environmental associations.
+keywords:
+  - community ecology
+  - zeta diversity
+  - biodiversity
+  - community composition
+  - ecological modelling

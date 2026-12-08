@@ -28,14 +28,14 @@ at least two blocks.}
 \item{order}{Order of the GDUM response.}
 
 \item{response}{Function accepting an index matrix with original site
-numbers. Return a numeric response or a list with `y`, optionally
-`trials` and `keep`, as in [ugdm_response()].}
+numbers. Return a numeric response or a list with \code{y}, optionally
+\code{trials} and \code{keep}, as in \code{\link[=ugdm_response]{ugdm_response()}}.}
 
 \item{penalties}{Data frame with candidate rows and columns
-`spread_smooth`, `position_smooth` and `ridge`. Optionally include
-`spread_null` and `position_null`.}
+\code{spread_smooth}, \code{position_smooth} and \code{ridge}. Optionally include
+\code{spread_null} and \code{position_null}.}
 
-\item{position}{As in [ugdm_position_design()].}
+\item{position}{As in \code{\link[=ugdm_position_design]{ugdm_position_design()}}.}
 
 \item{dist_matrix}{Optional site distance matrix.}
 
@@ -43,13 +43,13 @@ numbers. Return a numeric response or a list with `y`, optionally
 
 \item{seed}{Optional seed for combination sampling.}
 
-\item{penalty_scale}{As in [ugdm_fit_position()].}
+\item{penalty_scale}{As in \code{\link[=ugdm_fit_position]{ugdm_fit_position()}}.}
 
 \item{warm_start}{Reuse the preceding converged fit along the regularisation path.}
 }
 \value{
 Candidate scores, fold scores, fold-omission choices and the
-  index of the selected row. Ties follow the supplied candidate order.
+index of the selected row. Ties follow the supplied candidate order.
 }
 \description{
 Each fold's environmental scales, knot bounds and distance scaling come
@@ -58,4 +58,23 @@ disjoint sites and identical set pools across candidate penalties. Folds
 contribute equally to the validation loss. Use spatial blocks to assess
 transfer across space. The fold-omission choices diagnose sensitivity
 of the selected strengths to the validation blocks.
+}
+\section{Assumptions and limitations}{
+
+Use a separate outer evaluation when reporting predictive skill after tuning. Choose the partition geometry to match the transfer question.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+fold <- rep(1:3, length.out = nrow(x))
+candidates <- data.frame(spread_smooth = 0, position_smooth = c(0, .002),
+                         ridge = .002)
+response <- function(sets) ugdm_response(x, sets, "relative")
+ugdm_select_penalties(env, fold, 2, response, candidates, M = 40, seed = 12)$selected
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

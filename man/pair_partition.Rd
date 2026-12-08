@@ -10,19 +10,28 @@ pair_partition(x)
 \item{x}{Numeric sites x species matrix (only presence is used).}
 }
 \value{
-A data frame with one row per pair and columns `i`, `j`, `a`, `b`, `c`,
-  `sorensen`, `simpson`, `nestedness`, `jaccard`, `replacement`, `richness_difference`.
+A data frame with one row per pair and columns \code{i}, \code{j}, \code{a}, \code{b}, \code{c},
+\code{sorensen}, \code{simpson}, \code{nestedness}, \code{jaccard}, \code{replacement}, \code{richness_difference}.
 }
 \description{
 For every pair of sites returns (a) the Baselga (2010) partition of Sorensen dissimilarity
-into turnover (Simpson, `min(b, c) / (a + min(b, c))`) and nestedness-resultant, and (b) the
+into turnover (Simpson, \code{min(b, c) / (a + min(b, c))}) and nestedness-resultant, and (b) the
 Podani-Schmera / Legendre (2014) Jaccard-based partition into replacement
-(`2 min(b, c) / (a + b + c)`) and richness difference (`|b - c| / (a + b + c)`), where
-`a` is the number of shared species and `b`, `c` the species unique to each site.
-These are defined for pairs only; for sets use [zeta_sets()].
+(\verb{2 min(b, c) / (a + b + c)}) and richness difference (\verb{|b - c| / (a + b + c)}), where
+\code{a} is the number of shared species and \code{b}, \code{c} the species unique to each site.
+These are defined for pairs only; for sets use \code{\link[=zeta_sets]{zeta_sets()}}.
 }
+\section{Assumptions and limitations}{
+
+Both sites must be comparable in sampling and taxonomy. Undefined terms arise when their richness denominator is zero. Enumerating all pairs requires quadratic storage.
+}
+
 \examples{
 set.seed(1)
 x <- matrix(rbinom(300, 1, 0.3), 30, 10)
 head(pair_partition(x))
+
+}
+\references{
+Baselga, A. (2010). Partitioning the turnover and nestedness components of beta diversity. \emph{Global Ecology and Biogeography} 19, 134–143. \doi{10.1111/j.1466-8238.2009.00490.x}.
 }

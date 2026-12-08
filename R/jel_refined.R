@@ -235,7 +235,7 @@
 #' @return Posterior draws and weights, batch/chain labels, mode and
 #'   curvature diagnostics and Monte Carlo diagnostics. A successful
 #'   computation does not establish ecological calibration.
-#' @export
+#' @noRd
 ugdm_jel_refined <- function(data, prior_sd = 2, method = c("EL", "ETEL"),
     score = c("centered", "conditional", "deletion", "inclusion"),
     integration = c("adaptive", "mcmc"), draws = 1000L, batches = 2L,

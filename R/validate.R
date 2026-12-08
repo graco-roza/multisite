@@ -10,6 +10,21 @@
 #' @param type `"response"` (default; expected dissimilarity) or `"link"` (linear predictor, the "predicted ecological distance").
 #' @return A numeric vector with one value per set.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Build an evaluation design using the training basis and covariate names. Predictions outside the training support should be identified before ecological interpretation.
+#' @references
+#'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+#' r <- ugdm_response(x, idx, "relative")
+#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+#' head(ugdm_predict(fit, d))
 ugdm_predict <- function(fit, design, type = c("response", "link")) {
   type <- match.arg(type)
   if (inherits(fit, "ugdm_position_fit")) return(.position_predict(fit, design, type))
@@ -58,6 +73,11 @@ ugdm_predict <- function(fit, design, type = c("response", "link")) {
 #' sim <- simulate_metacommunity(n_sites = 80, n_species = 60, seed = 1)
 #' v <- ugdm_validate(sim$comm, sim$env, sim$coords, order = 3, M = 2000, nrep = 3)
 #' v$summary
+#'
+#' @section Assumptions and limitations:
+#'   Form validation sets entirely from held-out sites. Random partitions assess transfer within the sampled landscape under that split design. Use geographic blocks to examine spatial transfer.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
 ugdm_validate <- function(comm, env, coords = NULL, lonlat = FALSE, order = 2, component = "turnover",
                           test_frac = 0.3, M = 1e4, nrep = 20, seed = 1, keep_predictions = FALSE,
                           sampling = c("conventional", "species"), alpha = 0.5,
@@ -137,6 +157,13 @@ ugdm_validate <- function(comm, env, coords = NULL, lonlat = FALSE, order = 2, c
 #' @param seed Optional partition seed.
 #' @return Integer matrix of site-by-partition assignments.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Repeated folds reuse the same observed sites. Variability across partitions describes sensitivity to partitioning.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' head(ugdm_site_partitions(18, blocks = 3, repetitions = 2, seed = 4))
 ugdm_site_partitions <- function(n, blocks = 5L, repetitions = 10L,
                                 coords = NULL, seed = NULL) {
   n <- .set_design_integer(n, "n", 2L)

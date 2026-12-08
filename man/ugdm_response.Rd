@@ -18,28 +18,37 @@ ugdm_response(
 
 \item{idx}{Integer matrix of sets.}
 
-\item{component}{One of `"turnover"` (Simpson-type: `1 - shared / min richness`), `"total"`
-(Sorensen-type: `1 - shared / mean richness`), `"nestedness"` (nestedness-resultant),
-or, for abundance data, `"relative"` (relative-abundance dissimilarity),
-`"balanced"`, `"bray_curtis"`, `"gradient"` (the last three use raw counts).}
+\item{component}{One of \code{"turnover"} (Simpson-type: \verb{1 - shared / min richness}), \code{"total"}
+(Sorensen-type: \verb{1 - shared / mean richness}), \code{"nestedness"} (nestedness-resultant),
+or, for abundance data, \code{"relative"} (relative-abundance dissimilarity),
+\code{"balanced"}, \code{"bray_curtis"}, \code{"gradient"} (the last three use raw counts).}
 
 \item{abundance_trials}{Constant working weight for raw-count abundance
 responses (default 1). It is not an observed binomial trial count. A
 constant multiplier does not change fitted coefficients or D2.}
 
-\item{working_weights}{`"default"` uses the original richness weights for
-incidence and unit weights for relative abundance. `"constant"` uses unit
+\item{working_weights}{\code{"default"} uses the original richness weights for
+incidence and unit weights for relative abundance. \code{"constant"} uses unit
 weights for incidence and relative abundance. Raw-count weights are set
-by `abundance_trials` in either mode.}
+by \code{abundance_trials} in either mode.}
 }
 \value{
-A list with `y` (response), `trials`, and `keep` (logical, sets with a defined response).
+A list with \code{y} (response), \code{trials}, and \code{keep} (logical, sets with a defined response).
 }
 \description{
-Dissimilarity-type response in `[0, 1]` and binomial trials for a set of sites.
+Dissimilarity-type response in \verb{[0, 1]} and binomial trials for a set of sites.
 }
+\section{Assumptions and limitations}{
+
+Incidence responses and the relative-abundance response use different denominators. Undefined comparisons are flagged by \code{keep}. Use the same response convention for training and evaluation.
+}
+
 \examples{
 sim <- simulate_metacommunity(n_sites = 40, n_species = 30, seed = 1)
 idx <- sample_sets(40, 3, M = 200, seed = 1)
 str(ugdm_response(sim$comm, idx, "turnover"))
+
+}
+\references{
+Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. \emph{Ecology Letters} 29, e70338. \doi{10.1111/ele.70338}.
 }

@@ -1,0 +1,89 @@
+---
+title: "Getting started with multisite"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with multisite}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.25, dpi = 160,
+                      fig.align = "center", out.width = "100%", collapse = TRUE,
+                      comment = "#>")
+knitr::opts_chunk$set(dev = "png")
+forest <- "#164B38"
+teal <- "#226866"
+ochre <- "#9B622B"
+neutral <- "#7B8DA5"
+```
+
+## Install from GitHub
+
+Run these commands in R. Installing from source needs R 4.0 or later and a C++ toolchain for your platform.
+
+```{r install, eval=FALSE}
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
+remotes::install_github("graco-roza/zetaGDUM", ref = "multisite/initial-release")
+library(multisite)
+packageVersion("multisite")
+```
+
+Record the Git commit and use its full SHA as `ref` for a reproducible installation.
+
+## Prepare a community table
+
+`multisite` works with a community table whose rows are sites and columns are taxa. A zeta order is the number of distinct sites in a set. Use one taxonomic resolution and sample units that are comparable across sites. The relative-abundance methods require a positive count total at every site.
+
+```{r}
+library(multisite)
+x <- rbind(
+  Lake_A = c(diatom = 7, green = 3, flagellate = 0, cyanobacterium = 1),
+  Lake_B = c(diatom = 4, green = 2, flagellate = 4, cyanobacterium = 0),
+  Lake_C = c(diatom = 1, green = 0, flagellate = 9, cyanobacterium = 2),
+  Lake_D = c(diatom = 5, green = 3, flagellate = 2, cyanobacterium = 0),
+  Lake_E = c(diatom = 3, green = 5, flagellate = 1, cyanobacterium = 0),
+  Lake_F = c(diatom = 2, green = 0, flagellate = 6, cyanobacterium = 1)
+)
+```
+
+## From shared composition to local distinctiveness
+
+Incidence zeta averages the number of shared taxa. Abundance zeta averages the sum of each taxon's smallest relative abundance across the set. Both use the same orders but have different units, so compare the order-to-order retention ratios on a common scale.
+
+```{r retention, fig.alt="The incidence and relative-abundance retention ratios rise differently across orders two through six."}
+incidence <- zeta_curve(x, kmax = 6, type = "presence")
+abundance <- zeta_curve(x, kmax = 6, type = "abundance")
+
+plot(incidence$k[-1], incidence$retention[-1], type = "o", lwd = 2,
+     col = forest, pch = 19, ylim = c(0, 1), xlab = "Zeta order",
+     ylab = "Retention ratio")
+lines(abundance$k[-1], abundance$retention[-1], type = "o", lwd = 2,
+      col = ochre, pch = 17, lty = 2)
+legend("bottomright", c("Incidence", "Relative abundance"),
+       col = c(forest, ochre), pch = c(19, 17), lty = 1:2, bty = "n")
+```
+
+Calculate dissimilarity for every pair and find each site's share of expected dissimilarity at orders two and three.
+
+```{r}
+sets <- sample_sets(nrow(x), 2)
+head(ugdm_component_response(x, sets))
+head(zeta_lczd(x, k = 2:3))
+```
+
+## Connect composition to environment
+
+To fit additive MS-GDUM, align a numeric environment table to the community rows. Expect environmental position to describe where a set occurs along a gradient, and spread to describe differences within that set. Specify the response and order before model comparison. Assess transfer using sites held out from fitting and inspect support before interpreting a contrast.
+
+| To quantify | Start with |
+| --- | --- |
+| Multisite diversity and the taxa that contribute | `zeta_curve()`, `expected_species_contributions()` |
+| Relative-abundance dissimilarity and its components | `ugdm_component_response()` |
+| Local distinctiveness and characteristic retention | `zeta_lczd()`, `zeta_local_retention()` |
+| Environmental position and spread | `ugdm_position_design()`, `ugdm_fit_position()` |
+| Order information and independent evaluation | `zeta_order_information()`, `ugdm_validate_components()` |
+
+See `citation("multisite")` for the software citation. Separate tutorials develop each workflow.

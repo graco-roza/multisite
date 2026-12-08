@@ -12,7 +12,7 @@
 #'   incidence and abundance retention, and inverse concentration of
 #'   expected shared species contributions. Effective species counts are
 #'   missing when there is no expected shared contribution.
-#' @export
+#' @noRd
 zeta_order_support <- function(x, orders = seq_len(nrow(x)), abundance = TRUE) {
   x <- .conditional_community(x, relative = FALSE)
   if (isTRUE(abundance) && any(!is.finite(rowSums(x)) | rowSums(x) <= 0)) {
@@ -89,6 +89,16 @@ zeta_order_support <- function(x, orders = seq_len(nrow(x)), abundance = TRUE) {
 #'   estimated positive mass and its pilot standard error, mass source,
 #'   proposal counts and fallback reason when applicable.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Use returned weights for the uniform target. Unweighted estimates describe the chosen allocation. Pilot uncertainty concerns the observed finite site pool.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' s <- sample_sets_stratified(x, k = 3, M = 40, seed = 12)
+#' s$positive_mass
 sample_sets_stratified <- function(x, k, M = 1e4, positive_fraction = .5, mass_draws = max(10000L, M),
                                    exact_limit = 50000L, max_proposals = 20 * M, seed = NULL) {
   x <- .conditional_community(x)

@@ -14,14 +14,23 @@ site_weights(n, ndraw, seed = NULL)
 \item{seed}{Optional random seed.}
 }
 \value{
-An `n x ndraw` matrix.
+An \verb{n x ndraw} matrix.
 }
 \description{
 Dirichlet(1, ..., 1) weights over sites with mean one, one column per draw. Using the same
-matrix at every order gives *paired* draws, so that importance or ranks can be compared across
+matrix at every order gives \emph{paired} draws, so that importance or ranks can be compared across
 orders draw by draw.
 }
+\section{Assumptions and limitations}{
+
+Draws are computational perturbations of the site weights. Their distribution alone does not calibrate uncertainty for spatially dependent ecological sites.
+}
+
 \examples{
 w <- site_weights(10, 5, seed = 1)
 colMeans(w)
+
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

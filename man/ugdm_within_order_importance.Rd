@@ -22,7 +22,7 @@ ugdm_within_order_importance(
 )
 }
 \arguments{
-\item{fit}{Fitted [ugdm_fit_position()] model.}
+\item{fit}{Fitted \code{\link[=ugdm_fit_position]{ugdm_fit_position()}} model.}
 
 \item{design}{Its training design.}
 
@@ -34,7 +34,7 @@ ugdm_within_order_importance(
 response and weights, required with evaluation.}
 
 \item{permutations}{Number of random blocked predictor orderings when
-the number of predictors exceeds `exact_max`.}
+the number of predictors exceeds \code{exact_max}.}
 
 \item{seed}{Optional permutation seed.}
 
@@ -43,15 +43,15 @@ the number of predictors exceeds `exact_max`.}
 \item{exact_max}{Maximum group count for exact subset calculation, from
 zero through eight. Zero forces a permutation approximation.}
 
-\item{failure}{Use `"error"` to stop or `"warn"` to return affected
+\item{failure}{Use \code{"error"} to stop or \code{"warn"} to return affected
 allocations as missing with coalition failure details.}
 }
 \value{
 Predictor Shapley and aggregated component Owen contributions.
-  The hierarchy table gives one row per predictor-component pair.
-  Monte Carlo standard errors are conditional on the fitted data and
-  measure permutation error only. Diagnostics identify invalid coalition
-  fits and undefined intercept-only deviance.
+The hierarchy table gives one row per predictor-component pair.
+Monte Carlo standard errors are conditional on the fitted data and
+measure permutation error only. Diagnostics identify invalid coalition
+fits and undefined intercept-only deviance.
 }
 \description{
 Each predictor is one group of its directional and position terms.
@@ -65,4 +65,23 @@ when fitted, is a single-component group.
 Coalitions share the declared penalty, coefficient bounds and evaluation
 sets. Held-out gains can be negative. The intercept-only reference is
 estimated on the training sets, including for held-out evaluation.
+}
+\section{Assumptions and limitations}{
+
+Allocation is a predictive association at a fixed order. Correlated predictors can share predictive information. Repeated site sets and Monte Carlo permutations do not quantify uncertainty across new sites.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+r <- ugdm_response(x, idx, "relative")
+fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+ugdm_within_order_importance(fit, d, r$y, r$trials)$hierarchy
+}
+\references{
+Owen, G. (1977). Values of games with a priori unions. In \emph{Mathematical Economics and Game Theory}, 76–88. \doi{10.1007/978-3-642-45494-3_7}.
 }

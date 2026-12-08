@@ -26,11 +26,11 @@ ugdm_component_importance(
 
 \item{resolution}{Full hierarchy or predictor-only coalitions.}
 
-\item{permutations, exact_max, seed, min_D2}{As in [ugdm_within_order_importance()].}
+\item{permutations, exact_max, seed, min_D2}{As in \code{\link[=ugdm_within_order_importance]{ugdm_within_order_importance()}}.}
 }
 \value{
 Predictor allocations, a predictor-term hierarchy and failed coalition
-  identifiers. Standard errors describe permutation sampling only.
+identifiers. Standard errors describe permutation sampling only.
 }
 \description{
 Refits both stages or all independent marginals for each coalition. The
@@ -39,4 +39,23 @@ the products from the coherent model. Predictor groups use Shapley weights.
 Within a group, spread and position use Owen weights, which avoids double
 counting. Negative held-out allocations are
 possible. Relative allocations require positive explained deviance.
+}
+\section{Assumptions and limitations}{
+
+Attributions depend on the predictors, model class, penalty and evaluation pool. Coalition failure can yield missing estimates. Correlated predictors can share predictive information.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_component_design(env, idx)
+r <- ugdm_component_response(x, idx)
+fit <- ugdm_fit_components(d, r)
+ugdm_component_importance(fit, d, r)$hierarchy
+}
+\references{
+Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. \emph{Ecology Letters} 29, e70338. \doi{10.1111/ele.70338}.
 }

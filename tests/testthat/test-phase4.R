@@ -68,9 +68,9 @@ test_that("order limits require ecological stability and handle exhaustive and b
   expect_identical(ans$precision$preceding[ans$precision$order == 3 & ans$precision$effect == "spread"],
                    c(NA_integer_, 2L))
   pairdiff <- ans$deletes[[2]]$first - ans$deletes[[1]]$first
-  expect_equal(unname(zetaGDUM:::.jackknife_sd(pairdiff)),
+  expect_equal(unname(multisite:::.jackknife_sd(pairdiff)),
     ans$precision$jackknife_1[ans$precision$order == 3 & !is.na(ans$precision$preceding)])
-  unstable <- zetaGDUM:::.limit_eco(matrix(1:8, 4), -matrix(1:8, 4), .35)
+  unstable <- multisite:::.limit_eco(matrix(1:8, 4), -matrix(1:8, 4), .35)
   expect_false(any(unstable$reliable))
   expect_true(all(unstable$noise_ratio > 1))
 })

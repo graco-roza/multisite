@@ -14,9 +14,9 @@ ugdm_fit_components(
 )
 }
 \arguments{
-\item{design}{Component design from [ugdm_component_design()].}
+\item{design}{Component design from \code{\link[=ugdm_component_design]{ugdm_component_design()}}.}
 
-\item{response}{Aligned component response from [ugdm_component_response()].}
+\item{response}{Aligned component response from \code{\link[=ugdm_component_response]{ugdm_component_response()}}.}
 
 \item{architecture}{Fit independent marginal regressions or a coherent model.}
 
@@ -27,7 +27,9 @@ ugdm_fit_components(
 \item{sampling_weights}{Optional uniform-target importance weights.}
 }
 \value{
-A fit for [ugdm_predict_components()] and [ugdm_component_importance()].
+An \code{ugdm_component_fit} with the fitted stages (\code{fits}), response
+predictions, convergence flags, and the training reference needed by
+\code{\link[=ugdm_predict_components]{ugdm_predict_components()}} and \code{\link[=ugdm_component_importance]{ugdm_component_importance()}}.
 }
 \description{
 The coherent model fits total dissimilarity and its heterogeneity share.
@@ -38,4 +40,23 @@ The independent architecture fits all three marginals separately.
 Spread monotonicity is optional for total and unrestricted for the
 components or conditional share. The same ridge penalty applies to the
 spread-only and additive models, so they are comparable.
+}
+\section{Assumptions and limitations}{
+
+If T is the predicted total and S is the predicted heterogeneity share, coherent predictions are H = T S and O = T (1 - S). Independent marginals can have nonzero closure error. Inspect stage convergence and held-out skill.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_component_design(env, idx)
+r <- ugdm_component_response(x, idx)
+fit <- ugdm_fit_components(d, r)
+fit$converged
+}
+\references{
+Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. \emph{Ecology Letters} 29, e70338. \doi{10.1111/ele.70338}.
 }

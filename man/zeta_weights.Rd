@@ -11,22 +11,31 @@ zeta_weights(x, k, abundance = FALSE)
 
 \item{k}{Zeta order (integer >= 1).}
 
-\item{abundance}{If `TRUE`, weights follow the abundance (multi-site Czekanowski) definition
-based on relative abundances within sites; if `FALSE`, presence-absence.}
+\item{abundance}{If \code{TRUE}, weights follow the abundance (multi-site Czekanowski) definition
+based on relative abundances within sites; if \code{FALSE}, presence-absence.}
 }
 \value{
 Numeric vector of species weights summing to one (zero vector if no species is shared).
 }
 \description{
-The share of each species in the zeta diversity of order `k`. For presence-absence
-data a species with occupancy `o` contributes `choose(o, k)` shared sets, so species
-with occupancy below `k` have zero weight and raising `k` removes species in increasing
+The share of each species in the zeta diversity of order \code{k}. For presence-absence
+data a species with occupancy \code{o} contributes \code{choose(o, k)} shared sets, so species
+with occupancy below \code{k} have zero weight and raising \code{k} removes species in increasing
 order of occupancy. For abundance data the weight is the expected minimum relative
-abundance over all sets of `k` sites, computed exactly from the sorted abundances.
+abundance over all sets of \code{k} sites, computed exactly from the sorted abundances.
 }
+\section{Assumptions and limitations}{
+
+Weights are relative within the chosen order and representation. When no species is shared, all contributions are zero and there is no informative ranking.
+}
+
 \examples{
 set.seed(1)
 x <- matrix(rpois(200, 1), 20, 10)
 zeta_weights(x, 3)
 zeta_weights(x, 3, abundance = TRUE)
+
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}.
 }

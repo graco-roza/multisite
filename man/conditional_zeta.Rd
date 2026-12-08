@@ -23,15 +23,28 @@ conditional_zeta(
 of such vectors. A zero-length vector refers to the unconditional mean.}
 
 \item{pairs}{Return the symmetric matrix for conditioning on pairs of
-distinct sites. Requires `k >= 2` and uses quadratic output memory.}
+distinct sites. Requires \code{k >= 2} and uses quadratic output memory.}
 }
 \value{
-A list with `mean`, `site`, optional `pair` (diagonal `NA`),
-  and `forced` (one entry per requested subset).
+A list with \code{mean}, \code{site}, optional \code{pair} (diagonal \code{NA}),
+and \code{forced} (one entry per requested subset).
 }
 \description{
 Expectations over uniform sets of distinct sites, conditional on a
 specified set of sites being included. The relative-abundance calculation
 adds threshold increments of within-site species proportions. Site and
 pair expectations use cumulative threshold lookups.
+}
+\section{Assumptions and limitations}{
+
+Conditioning sites are selected from the observed community. Relative abundance requires positive row totals. Expectations apply to uniform sampling over the remaining sites.
+}
+
+\examples{
+x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+           flagellate = c(2, 0, 3, 0, 1, 2))
+conditional_zeta(x, 3, "relative", include = c(1, 2))
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}. Legendre, P. and De Cáceres, M. (2013). \emph{Ecology Letters} 16, 951–963. \doi{10.1111/ele.12141}.
 }

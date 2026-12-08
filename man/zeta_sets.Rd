@@ -10,26 +10,35 @@ zeta_sets(x, idx, abundance = NULL)
 \item{x}{Numeric sites x species matrix. If it contains values other than 0/1 the
 abundance components are returned as well.}
 
-\item{idx}{Integer matrix of sets (rows) from [sample_sets()].}
+\item{idx}{Integer matrix of sets (rows) from \code{\link[=sample_sets]{sample_sets()}}.}
 
-\item{abundance}{Logical; compute abundance components (default: if `x` is not binary).}
+\item{abundance}{Logical; compute abundance components (default: if \code{x} is not binary).}
 }
 \value{
 A data frame with one row per set.
 }
 \description{
 For each set of sites, computes shared species, minimum and mean richness, the
-Simpson-type similarity (`shared / min richness`; replacement, or turnover), the
-Sorensen-type similarity (`shared / mean richness`; total) and the nestedness-resultant
-component (their difference), so that `1 - total = (1 - turnover) + nestedness`. With
+Simpson-type similarity (\verb{shared / min richness}; replacement, or turnover), the
+Sorensen-type similarity (\verb{shared / mean richness}; total) and the nestedness-resultant
+component (their difference), so that \code{1 - total = (1 - turnover) + nestedness}. With
 abundance data it returns the abundance-based counterparts: the summed minimum abundance
-`a`, balanced variation (`a / min total abundance`), the Bray-Curtis-type similarity
-(`a / mean total abundance`) and the abundance-gradient component (their difference).
+\code{a}, balanced variation (\verb{a / min total abundance}), the Bray-Curtis-type similarity
+(\verb{a / mean total abundance}) and the abundance-gradient component (their difference).
 For pairs these are the Baselga (2010, 2013) components.
 }
+\section{Assumptions and limitations}{
+
+Each index row represents a set of distinct sites. Denominators of zero give missing similarities. The raw-count results are sensitive to sampling effort and site totals.
+}
+
 \examples{
 set.seed(1)
 x <- matrix(rpois(300, 1), 30, 10)
 idx <- sample_sets(30, 3, M = 500, seed = 2)
 head(zeta_sets(x, idx))
+
+}
+\references{
+Baselga, A. (2013). Separating the two components of abundance-based dissimilarity. \emph{Methods in Ecology and Evolution} 4, 552–557. \doi{10.1111/2041-210X.12029}. This is background for the pairwise raw-abundance partition.
 }

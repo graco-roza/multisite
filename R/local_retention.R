@@ -65,6 +65,15 @@
 #'   \eqn{\zeta_k-\zeta_{k+1}}. The last column is right-censored mass
 #'   surviving through `max_order`.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Retention describes sharing as more sites are included. The final loss bin is censored at the chosen maximum order. It does not represent temporal survival.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). *The American Naturalist* 184, 684–694. \doi{10.1086/678125}. Legendre, P. and De Cáceres, M. (2013). *Ecology Letters* 16, 951–963. \doi{10.1111/ele.12141}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' zeta_local_retention(x, "relative", max_order = 4)$summary
 zeta_local_retention <- function(x, type = c("occurrence", "relative"), max_order = NULL) {
   type <- match.arg(type)
   if (anyNA(x)) stop("Omit unobserved sites and supply complete abundance rows.")
@@ -139,7 +148,7 @@ zeta_local_retention <- function(x, type = c("occurrence", "relative"), max_orde
 #'   `seasonal_profile`, `seasonal_loss` (station-level summaries),
 #'   `comparison` and
 #'   `max_order`.
-#' @export
+#' @noRd
 zeta_temporal_retention <- function(occasions, season = NULL,
                                     comparison = c("common_sites", "truncated"),
                                     type = c("occurrence", "relative"), max_order = NULL) {

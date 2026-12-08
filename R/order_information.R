@@ -3,7 +3,7 @@
 #' Profiles the finite community under uniform sampling of distinct sites.
 #' Relative information divides each response variance by its order-two
 #' variance. It can exceed one, rise with order, or be undefined. Exact zeta
-#' moments and means use [zeta_order_support()]. McGeoch et al. (2019,
+#' moments use occupancy counts and sorted relative abundances. McGeoch et al. (2019,
 #' doi:10.1002/ecy.2832) established incidence-based zeta variance.
 #'
 #' Incidence is one minus shared richness divided by mean set richness.
@@ -24,8 +24,8 @@
 #'
 #' The pre-fit flags identify provable degeneracy and otherwise indicate
 #' candidates for model checking. They do not establish ecological inference
-#' or set a transferable threshold. Use [ugdm_within_order_diagnostic()] for
-#' post-fit confirmation with independent prediction and calibrated intervals.
+#' or set a transferable threshold. Use [ugdm_validate_components()] or
+#' [ugdm_validate()] to check performance on held-out sites.
 #' Numerical standard errors quantify combination integration on fixed sites.
 #'
 #' @param community Numeric sites by species matrix. Every site must have
@@ -57,6 +57,16 @@
 #'   pre-fit candidate orders by response. Exact numerical errors are zero.
 #'   Sharing bounds and the sharing interval are both reported.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Comparisons share a finite observed pool. Low sharing or a poorly conditioned design can limit modelling at a given order. Candidate flags do not replace site-level validation.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' info <- zeta_order_information(x, orders = 2:4)
+#' info[c("order", "sharing_probability", "response_variance")]
 zeta_order_information <- function(community, environment = NULL, coordinates = NULL,
     orders = 2:30, response = "relative", method = "auto", combinations = 1000L,
     pools = 4L, exact_limit = 5000L, seed = NULL, lonlat = FALSE, threshold_limit = 256L) {
@@ -414,6 +424,16 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
 #' @param ... Reserved for future use.
 #' @return The input, invisibly.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Panels summarise order-specific sharing, variability and model geometry. Use the corresponding order table to inspect missing or unsupported values.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' info <- zeta_order_information(x, orders = 2:4)
+#' plot(info)
 plot.zeta_order_information <- function(x, ...) {
   has_env <- any(is.finite(x$position_variance))
   old <- graphics::par(mfrow = if (has_env) c(3L, 3L) else c(2L, 3L),

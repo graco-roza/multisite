@@ -16,7 +16,7 @@ ugdm_component_design(
 \arguments{
 \item{environment}{Numeric environmental data, one row per site.}
 
-\item{sets}{Site index matrix as in [ugdm_component_response()].}
+\item{sets}{Site index matrix as in \code{\link[=ugdm_component_response]{ugdm_component_response()}}.}
 
 \item{model}{Spread alone, or spread with additive nonlinear position.
 Defaults to the reference model if supplied.}
@@ -28,11 +28,31 @@ Defaults to the reference model if supplied.}
 \item{lonlat}{Use great-circle distance for longitude and latitude.}
 }
 \value{
-A component design containing training coordinates and set geometry.
+An \code{ugdm_component_design} containing the position-model basis, set
+indices, predictor-wise \code{raw_position} and \code{raw_spread} matrices, and a
+\code{reference} with the training basis and distance scales.
 }
 \description{
 Uses the existing nonlinear spread and position bases. The additive
 I-splines can already produce different effects for the same raw spread
 at different positions; position terms are an addition to, not a
 replacement of, the spread curves.
+}
+\section{Assumptions and limitations}{
+
+Keep the site indexing, predictor definitions and geographic terms consistent. Evaluate on a design built from the training reference.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_component_design(env, idx)
+r <- ugdm_component_response(x, idx)
+head(d$raw_position)
+}
+\references{
+Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. \emph{Ecology Letters} 29, e70338. \doi{10.1111/ele.70338}.
 }

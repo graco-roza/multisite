@@ -168,7 +168,7 @@
 #'   decisions, with pilot curves, matched ecological precision and fresh
 #'   confirmation results. The retention breakpoint and maximum passing
 #'   tested order are returned separately. The latter can be missing.
-#' @export
+#' @noRd
 ugdm_order_limits <- function(comm, env, orders, predictor, max_ecological_se, min_response_sd,
                               sampler = c("conventional", "species", "site", "stratified"),
                               alpha = .5, pilot_budgets = c(1000L, 4000L), reference_M = 10000L,

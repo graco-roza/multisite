@@ -23,14 +23,27 @@ conditional_zeta_dissimilarity(
 of such vectors. A zero-length vector refers to the unconditional mean.}
 
 \item{pairs}{Return the symmetric matrix for conditioning on pairs of
-distinct sites. Requires `k >= 2` and uses quadratic output memory.}
+distinct sites. Requires \code{k >= 2} and uses quadratic output memory.}
 }
 \value{
-The same structure as [conditional_zeta()], with expected
-  dissimilarities in place of expected shared composition and a
-  `shared` element containing the original zeta expectations.
+The same structure as \code{\link[=conditional_zeta]{conditional_zeta()}}, with expected
+dissimilarities in place of expected shared composition and a
+\code{shared} element containing the original zeta expectations.
 }
 \description{
 Uses exact relative-abundance or unnormalised incidence dissimilarity.
 The latter is mean site richness minus shared richness.
+}
+\section{Assumptions and limitations}{
+
+Conditioning sites are selected from the observed community. The incidence response is in richness units. Relative abundance requires positive row totals.
+}
+
+\examples{
+x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+           flagellate = c(2, 0, 3, 0, 1, 2))
+conditional_zeta_dissimilarity(x, 3, "relative")
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}. Legendre, P. and De Cáceres, M. (2013). \emph{Ecology Letters} 16, 951–963. \doi{10.1111/ele.12141}.
 }

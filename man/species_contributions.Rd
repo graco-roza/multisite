@@ -11,21 +11,35 @@ species_contributions(x, idx, type = c("presence", "relative", "absolute"))
 
 \item{idx}{Integer matrix of site sets, one set per row.}
 
-\item{type}{One of `"presence"`, `"relative"`, or `"absolute"`.}
+\item{type}{One of \code{"presence"}, \code{"relative"}, or \code{"absolute"}.}
 }
 \value{
-A list with matrices `similarity` and `dissimilarity` (sets by
-  species), and vectors `response` and `defined`. Undefined sets have `NA`
-  contributions and response (all sites in a set have zero total, or any
-  site has zero total for the relative-abundance response).
+A list with matrices \code{similarity} and \code{dissimilarity} (sets by
+species), and vectors \code{response} and \code{defined}. Undefined sets have \code{NA}
+contributions and response (all sites in a set have zero total, or any
+site has zero total for the relative-abundance response).
 }
 \description{
 For each set, partitions total dissimilarity into non-negative species terms.
-With `type = "presence"`, the response is one minus shared richness divided
-by mean site richness. With `type = "relative"`, counts are first divided by
+With \code{type = "presence"}, the response is one minus shared richness divided
+by mean site richness. With \code{type = "relative"}, counts are first divided by
 each site's total, and the response is one minus summed minimum relative
-abundance. With `type = "absolute"`, the response is one minus summed minimum
+abundance. With \code{type = "absolute"}, the response is one minus summed minimum
 count divided by mean site total. This last response includes variation in
 total abundance and requires comparable sampling effort. The relative response
 does not. In every case the species terms sum exactly to the response.
+}
+\section{Assumptions and limitations}{
+
+Row indices must be distinct within a set. Sampled-set averages describe the supplied set distribution unless weighted for the intended target.
+}
+
+\examples{
+x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+           flagellate = c(2, 0, 3, 0, 1, 2))
+idx <- sample_sets(nrow(x), 2)
+head(species_contributions(x, idx, "relative")$dissimilarity)
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}.
 }

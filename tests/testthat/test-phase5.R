@@ -161,10 +161,10 @@ test_that("linear spread supports exact cross-products and the site effect map",
   d <- ugdm_model_design(ugdm_design(s$env,idx,coords_dist(s$coords)),"B",s$env)
   r <- ugdm_response(x,idx,"relative")
   f <- ugdm_fit(d,r$y,r$trials,free_sign=TRUE)
-  X <- zetaGDUM:::.order_terms(d,f)
+  X <- multisite:::.order_terms(d,f)
   exact <- ugdm_crossproducts(x,s$env,d,"relative")$response
   use <- is.finite(exact)
   expect_equal(exact[use],colMeans(X*r$y)[use],tolerance=1e-10)
-  map <- zetaGDUM:::.order_effect_map(d,f)
-  expect_equal(drop(map %*% c(f$intercept,f$beta,f$lambda)),zetaGDUM:::.order_effects(f))
+  map <- multisite:::.order_effect_map(d,f)
+  expect_equal(drop(map %*% c(f$intercept,f$beta,f$lambda)),multisite:::.order_effects(f))
 })

@@ -2,3 +2,13 @@
 ^\.Rproj\.user$
 ^vignettes/.*\.html$
 ^docs$
+^\.github$
+^_pkgdown\.yml$
+^pkgdown$
+^development$
+^manuscript-reproduction$
+^CITATION\.cff$
+^cran-comments\.md$
+^site$
+^vignettes/articles$
+^\.git$

@@ -22,8 +22,8 @@ ugdm_validate_components(
 )
 }
 \arguments{
-\item{community, environment, coordinates}{As in [ugdm_component_design()]
-and [ugdm_component_response()]. Coordinates are required to construct
+\item{community, environment, coordinates}{As in \code{\link[=ugdm_component_design]{ugdm_component_design()}}
+and \code{\link[=ugdm_component_response]{ugdm_component_response()}}. Coordinates are required to construct
 folds when fold labels are absent.}
 
 \item{order}{Number of distinct sites in a set.}
@@ -36,7 +36,7 @@ folds when fold labels are absent.}
 
 \item{combinations}{Training and held-out combinations per fold.}
 
-\item{ridge, monotone_total}{As in [ugdm_fit_components()].}
+\item{ridge, monotone_total}{As in \code{\link[=ugdm_fit_components]{ugdm_fit_components()}}.}
 
 \item{geographic}{Include a distance predictor in addition to spatial folds.}
 
@@ -52,4 +52,21 @@ Sets contain only training sites or only validation sites. Each fold
 estimates its basis exclusively on training sites. All models share
 sampled sets within a fold. Fold-level scores are descriptive, especially
 with few spatial blocks.
+}
+\section{Assumptions and limitations}{
+
+Compare held-out metrics on matched sets. A low score or convergence failure limits interpretation. Verify that every validation block has enough sites for the requested order.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+fold <- rep(1:3, length.out = nrow(x))
+head(ugdm_validate_components(x, env, fold = fold, architectures = "coherent",
+                              combinations = 40, seed = 12))
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

@@ -17,3 +17,15 @@ Numeric vector with one weight per set.
 \description{
 The weight of a set is the product of the weights of its sites.
 }
+\section{Assumptions and limitations}{
+
+Products can concentrate on very few site sets. Weights are unnormalised and carry no information about site independence.
+}
+
+\examples{
+idx <- sample_sets(5, 2)
+set_weights(c(.1, .2, .4, .2, .1), idx)
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
+}

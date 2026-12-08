@@ -7,7 +7,7 @@
 \method{plot}{zeta_order_information}(x, ...)
 }
 \arguments{
-\item{x}{A profile from [zeta_order_information()].}
+\item{x}{A profile from \code{\link[=zeta_order_information]{zeta_order_information()}}.}
 
 \item{...}{Reserved for future use.}
 }
@@ -16,4 +16,18 @@ The input, invisibly.
 }
 \description{
 Plot the zeta order information profile
+}
+\section{Assumptions and limitations}{
+
+Panels summarise order-specific sharing, variability and model geometry. Use the corresponding order table to inspect missing or unsupported values.
+}
+
+\examples{
+x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+           flagellate = c(2, 0, 3, 0, 1, 2))
+info <- zeta_order_information(x, orders = 2:4)
+plot(info)
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

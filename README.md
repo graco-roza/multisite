@@ -1,92 +1,71 @@
-# zetaGDUM
+# multisite
 
-Zeta diversity with relative abundance, exact species contributions to shared composition and
-total dissimilarity, the retention-rate breakpoint, a shared-species partition for sets of sites,
-and a multi-site extension of generalised
-dissimilarity uniqueness models (GDUM) with paired-bootstrap importance and Shapley decomposition of deviance explained.
+**Multisite Community Ecology**
 
-For sets of more than two sites, the partition uses species shared by every site; it does not
-capture all replacement among subsets. The simulator includes environmental niches, optional
-geographic range windows and site-level thinning, but no dispersal dynamics or competition.
+A unified framework for quantifying, decomposing and modelling biodiversity across multiple ecological communities. Compare shared composition across orders, distinguish occupancy from relative abundance, quantify local distinctiveness, and model how dissimilarity varies with environmental position and spread.
 
-```r
-# install.packages("remotes"); remotes::install_github("graco-roza/zetaGDUM")
-library(zetaGDUM)
+![Conceptual workflow showing a site-by-taxon table, a set of communities and its environmental spread and position.](man/figures/multisite-workflow.png)
 
-sim <- simulate_metacommunity(100, 100, seed = 1)
+## Install from GitHub
 
-# 1. zeta curve, retention rate and breakpoint (presence, abundance, dominance)
-cur <- zeta_curve(sim$comm); zeta_break(cur)
-zeta_curve(sim$comm, type = "abundance")
-zeta_curve(sim$comm, type = "dominance", p = 0.8)
-
-# 2. species weights at order k (who is represented)
-zeta_weights(sim$comm, k = 5)
-zeta_weights(sim$comm, k = 5, abundance = TRUE)
-
-# 3. components for sets of sites
-idx <- sample_sets(100, 4, M = 2000, seed = 1)
-head(zeta_sets(sim$comm, idx))
-head(pair_partition(sim$comm))          # Baselga and Podani-Legendre partitions for pairs
-
-# Species contributions sum exactly to total set dissimilarity.
-inc <- species_contributions(sim$comm, idx, "presence")
-rel <- species_contributions(sim$comm, idx, "relative")
-head(inc$response)
-head(rel$response)
-
-# Raw-count and relative-abundance responses address different questions.
-head(ugdm_response(sim$comm, idx, "bray_curtis")$y)
-head(ugdm_response(sim$comm, idx, "relative")$y)
-
-# 4. multi-site GDUM across orders, paired bootstrap, Shapley groups
-res <- zeta_orders(sim$comm, sim$env, sim$coords, M = 5000, ndraw = 50,
-                   groups = list(env1 = "env1", env2 = "env2", distance = "distance"))
-compare_orders(res, "importance")
-compare_orders(res, "shapley")
-```
-
-Main functions
-
-| Function | Purpose |
-|---|---|
-| `zeta_curve()`, `zeta_break()` | exact zeta curve, retention rate, 97% breakpoint |
-| `zeta_weights()` | exact share of each species at order `k` (presence or abundance) |
-| `species_contributions()` | exact species contributions to total incidence, relative-abundance or raw-count dissimilarity |
-| `dominance_matrix()` | locally dominant species (cumulative abundance share `p`) |
-| `sample_sets()`, `zeta_sets()` | sets of sites and their turnover, total, nestedness (and abundance) components |
-| `pair_partition()` | Baselga and Podani-Legendre partitions for pairs |
-| `ugdm_design()`, `ugdm_fit()` | multi-site GDUM (spread = directional, position = non-directional, optional distance) |
-| `ugdm_importance()`, `ugdm_shapley()` | variance-partition importance and Shapley contributions to D2 |
-| `ugdm_position_design()`, `ugdm_fit_position()`, `ugdm_position_diagnostics()` | additive MS-GDUM with linear or nonlinear environmental position (spread-only comparator under identical bases, links, constraints and penalties) |
-| `ugdm_component_response()`, `ugdm_component_design()`, `ugdm_fit_components()`, `ugdm_predict_components()` | coherent and independent modelling of total dissimilarity and its occupancy-associated and abundance-heterogeneity components (`spread_only` or `additive`) |
-| `ugdm_within_order_importance()`, `ugdm_component_importance()` | within-order Shapley/Owen predictor attribution |
-| `zeta_order_information()`, `ugdm_order_limits()` | order-selection and retention diagnostics |
-
-The package presents an additive framework: environmental spread (I-spline) terms, optional environmental position terms and optional geographic distance. Explicit spread-by-position interaction models were evaluated and are not part of this interface (identifiability and recovery are documented in the analysis repository; the experimental implementation is kept on the `experimental/interactions` branch).
-| `site_weights()`, `zeta_orders()`, `compare_orders()` | paired Bayesian bootstrap across orders |
-| `simulate_metacommunity()` | niche-based simulation of a metacommunity |
-
-Relative-abundance zeta requires non-empty sites. Raw-count abundance responses also depend on
-total abundance and therefore require comparable sampling effort across sites. The GDUM fits
-nonlinear set responses; similarity weights do not partition its fitted coefficients.
-
-### Species-informed site-set sampling
-
-Set `sampling = "species"` in `zeta_orders()` or `ugdm_validate()` to draw
-more sets with shared species. The default mixture uses the targeted branch
-half the time. Sampling weights correct the fit and summaries back to the
-conventional target, including zero-sharing sets. The default
-`sampling = "conventional"` retains conventional sampling. For unit working
-weights on incidence or relative-abundance dissimilarity, set
-`working_weights = "constant"`.
+Run these commands in R to install the development version from the `multisite/initial-release` branch. Install `remotes` once if it is missing.
 
 ```r
-fit <- zeta_orders(sim$comm, sim$env, orders = c(2, 4, 8), M = 2000,
-                   sampling = "species", alpha = 0.5, working_weights = "constant")
-fit$point_diagnostics
-expected_species_contributions(sim$comm, k = 4, type = "relative")
+if (!requireNamespace("remotes", quietly = TRUE)) {
+  install.packages("remotes")
+}
+remotes::install_github("graco-roza/zetaGDUM", ref = "multisite/initial-release")
+library(multisite)
+packageVersion("multisite")
 ```
 
-See the [methods specification](docs/METHODS_SPEC.md) and
-[validation report](docs/VALIDATION_REPORT.md).
+The GitHub repository is named `zetaGDUM`. The installed R package is named `multisite`. To reproduce a specific version of the development build, replace the branch name in `ref` with the full Git commit SHA you used.
+
+### Install from a local checkout
+
+Install the runtime dependencies and run the source install from the repository root.
+
+```r
+install.packages(c("Rcpp", "nnls", "splines2"))
+```
+
+```sh
+R CMD INSTALL .
+```
+
+Source installation needs R ≥ 4.0 and a working C/C++ toolchain. On Windows, install the Rtools version matched to R. On macOS, install the Xcode Command Line Tools. Linux requires the compiler and build tools provided by the distribution.
+
+## Explore the methods
+
+| Family | Ecological question |
+| --- | --- |
+| [Multisite diversity](https://graco-roza.github.io/zetaGDUM/articles/multisite-diversity.html) | How much composition is shared across orders, and which taxa contribute? |
+| [Compositional decomposition](https://graco-roza.github.io/zetaGDUM/articles/compositional-decomposition.html) | How much dissimilarity is associated with missing taxa or with abundance variation among shared taxa? |
+| [Local distinctiveness](https://graco-roza.github.io/zetaGDUM/articles/local-distinctiveness.html) | Which sites contribute most to dissimilarity and retain shared composition through higher orders? |
+| [Environmental modelling](https://graco-roza.github.io/zetaGDUM/articles/environmental-modelling.html) | How do environmental spread and position relate to predicted dissimilarity? |
+| [Sampling and diagnostics](https://graco-roza.github.io/zetaGDUM/articles/sampling-validation.html) | Which orders and configurations have support, and how well does the model predict at held-out sites? |
+
+## A first analysis
+
+Rows are sites and columns are taxa. Order is the number of distinct sites in a set. At order two, the incidence curve gives mean pairwise shared richness and the abundance curve gives mean shared relative abundance.
+
+```r
+library(multisite)
+
+community <- rbind(
+  Lake_A = c(diatom = 7, green = 3, flagellate = 0),
+  Lake_B = c(diatom = 4, green = 2, flagellate = 4),
+  Lake_C = c(diatom = 1, green = 0, flagellate = 9),
+  Lake_D = c(diatom = 5, green = 3, flagellate = 2)
+)
+
+zeta_curve(community, kmax = 4, type = "presence")
+zeta_curve(community, kmax = 4, type = "abundance")
+
+sets <- sample_sets(nrow(community), k = 3)
+ugdm_component_response(community, sets)
+```
+
+Start with [the introductory tutorial](https://graco-roza.github.io/zetaGDUM/articles/multisite.html), browse the [function reference](https://graco-roza.github.io/zetaGDUM/reference/index.html), or read the [methodological publications](https://graco-roza.github.io/zetaGDUM/articles/publications.html). For software citation details use `citation("multisite")`. Source code and issues are on [GitHub](https://github.com/graco-roza/zetaGDUM).
+
+The package implements the additive MS-GDUM and its matched spread-only comparator. Interpret attribution as predictive association at a specified order and within the evaluated environmental support. The [manuscript reproduction guide](manuscript-reproduction/README.md) points to the frozen analysis branch.

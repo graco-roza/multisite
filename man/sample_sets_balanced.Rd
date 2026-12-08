@@ -28,15 +28,26 @@ sample_sets_balanced(
 }
 \value{
 An integer matrix with one set per row. Unit weights target
-  the uniform distribution. Repeated sets across rows are possible.
+the uniform distribution. Repeated sets across rows are possible.
 }
 \description{
 Each row has the uniform law of a distinct-site set, with dependence
 between rows. Site balancing uses disjoint blocks. Pair balancing
 uses complete pair cycles at order two and random relabelling of
 affine cycles for prime site counts at higher orders. At higher orders
-a complete prime cycle has `n * (n - 1)` rows. A truncated cycle
+a complete prime cycle has \code{n * (n - 1)} rows. A truncated cycle
 retains uniform individual rows and can have imperfect balance.
 Environmental stratification draws stratum counts from the uniform
 set law and uses cyclic random permutations within each stratum.
+}
+\section{Assumptions and limitations}{
+
+Rows are dependent across a balanced cycle. Use independent cycles to assess integration sensitivity. Balance does not guarantee environmental support for a particular contrast.
+}
+
+\examples{
+sample_sets_balanced(12, 3, M = 8, design = "site", seed = 3)
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

@@ -39,7 +39,7 @@
 #'   draws with shared species, and report Kish effective sample size based
 #'   on the combined sampling and bootstrap weights before working weights.
 #'   The selected fractions and any independent pilot results are included.
-#' @export
+#' @noRd
 #' @examples
 #' sim <- simulate_metacommunity(60, 60, seed = 1)
 #' res <- zeta_orders(sim$comm, sim$env, sim$coords, M = 2000, ndraw = 10,
@@ -187,7 +187,7 @@ print.zeta_orders <- function(x, ...) {
 #' @param what `"importance"` or `"shapley"`.
 #' @param from,to Orders to compare (default first and last used).
 #' @return A data frame with one row per term.
-#' @export
+#' @noRd
 compare_orders <- function(x, what = c("importance", "shapley"), from = NULL, to = NULL) {
   what <- match.arg(what)
   A <- if (what == "importance") x$importance else x$shapley

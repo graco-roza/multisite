@@ -1,3 +1,3 @@
 library(testthat)
-library(zetaGDUM)
-test_check("zetaGDUM")
+library(multisite)
+test_check("multisite")

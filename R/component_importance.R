@@ -15,6 +15,21 @@
 #' @return Predictor allocations, a predictor-term hierarchy and failed coalition
 #'   identifiers. Standard errors describe permutation sampling only.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Attributions depend on the predictors, model class, penalty and evaluation pool. Coalition failure can yield missing estimates. Correlated predictors can share predictive information.
+#' @references
+#'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_component_design(env, idx)
+#' r <- ugdm_component_response(x, idx)
+#' fit <- ugdm_fit_components(d, r)
+#' ugdm_component_importance(fit, d, r)$hierarchy
 ugdm_component_importance <- function(fit, design, response, evaluation = NULL,
     evaluation_response = NULL, resolution = c("hierarchy", "predictor"),
     permutations = 200L, exact_max = 4L, seed = NULL, min_D2 = 1e-4) {

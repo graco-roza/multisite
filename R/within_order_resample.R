@@ -132,7 +132,7 @@
 #' @param n Number of sites in older extended designs that do not store it.
 #' @return Draw matrices, conditional importance intervals and ranking
 #'   probabilities, fit failures, elapsed time and score diagnostics.
-#' @export
+#' @noRd
 ugdm_within_order_resample <- function(fit, design, y, trials = rep(1, length(y)),
     sampling_weights = NULL, evaluation = NULL, evaluation_y = NULL,
     evaluation_trials = NULL, evaluation_sampling_weights = NULL,

@@ -127,7 +127,7 @@
 #' @return Joint draws, score roots, Gaussian and sandwich covariance, frozen
 #'   moment covariance, and numerical diagnostics. The Gaussian approximation
 #'   includes the specified prior. The sandwich covariance omits it.
-#' @export
+#' @noRd
 ugdm_bayes_gmm <- function(data, pilot = data, site_scores = NULL, prior_sd = 2,
     integration = c("gaussian", "mcmc"), draws = 1000L, warmup = 700L,
     chains = 4L, project = FALSE, tolerance = 1e-9, seed = NULL,
@@ -275,7 +275,7 @@ ugdm_bayes_gmm <- function(data, pilot = data, site_scores = NULL, prior_sd = 2,
 #' @param draws Number of Gaussian increments.
 #' @param seed Optional random seed.
 #' @return Projected estimate, active indices, and centred sampling increments.
-#' @export
+#' @noRd
 ugdm_gmm_tangent <- function(fit, bounded, active = NULL, draws = 1000L, seed = NULL) {
   theta <- fit$estimate
   H <- fit$derivative

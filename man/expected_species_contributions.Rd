@@ -11,21 +11,34 @@ expected_species_contributions(x, k, type = c("presence", "relative"))
 
 \item{k}{Set size, an integer from 1 to the number of sites.}
 
-\item{type}{`"presence"` for unnormalised incidence or `"relative"` for
+\item{type}{\code{"presence"} for unnormalised incidence or \code{"relative"} for
 relative abundance. Relative abundance requires positive totals at all sites.}
 }
 \value{
 A data frame with species names, marginal means, sharing
-  probabilities, conditional mean minima (`NA` when no set can share the
-  species), expected minima and expected dissimilarity contributions.
+probabilities, conditional mean minima (\code{NA} when no set can share the
+species), expected minima and expected dissimilarity contributions.
 }
 \description{
-Computes the exact expectation over all sets of `k` distinct sites. For
+Computes the exact expectation over all sets of \code{k} distinct sites. For
 incidence, the contribution is marginal occurrence minus the probability
 of sharing the species. It is in richness units. The expected contribution
 to richness-normalised incidence dissimilarity is a separate quantity
-obtained by averaging the set-level ratios from [species_contributions()].
+obtained by averaging the set-level ratios from \code{\link[=species_contributions]{species_contributions()}}.
 For relative abundance the contribution is mean site relative abundance
 minus the expected minimum relative abundance. Its sum is expected
 relative-abundance dissimilarity.
+}
+\section{Assumptions and limitations}{
+
+The expectation is over the observed sites as a finite population. Unequal site weights and detectability corrections require a different estimand.
+}
+
+\examples{
+x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+           flagellate = c(2, 0, 3, 0, 1, 2))
+expected_species_contributions(x, 3, "relative")
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}.
 }

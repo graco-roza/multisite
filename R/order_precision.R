@@ -59,7 +59,7 @@
 #'   fit diagnostics. Unidentified or nonconverged candidates are ineligible.
 #'   The conventional sampler is used for exhaustive pairs or if the
 #'   pilot cannot estimate a positive variance for any candidate.
-#' @export
+#' @noRd
 ugdm_sampling_pilot <- function(comm, env, order, fractions = c(0, .1, .25, .5, .75, .9),
                                 M = 1000L, nrep = 8L, component = "turnover",
                                 working_weights = "default", free_sign = FALSE, seed = 1L,
@@ -161,7 +161,7 @@ ugdm_sampling_pilot <- function(comm, env, order, fractions = c(0, .1, .25, .5, 
 #' @return A list with effect-level precision curves, order-level diagnostics,
 #'   pilot results, the ecological retention breakpoint and the first
 #'   confirmed budget (or `NA`). No universal informative order is inferred.
-#' @export
+#' @noRd
 zeta_order_precision <- function(comm, env, orders, budgets = c(500, 1000, 2000, 4000, 10000, 20000, 50000),
                                  nrep = 8L, alpha = 0, pilot_M = 1000L, pilot_nrep = 8L,
                                  reference_M = 50000L, exact_limit = 50000L, mc_fraction = .2,

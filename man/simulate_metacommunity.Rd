@@ -31,18 +31,18 @@ simulate_metacommunity(
 
 \item{use_env}{Logical vector of length two: which gradients shape the niches.}
 
-\item{thin}{Strength of the site-level thinning by `u` (0 = none); the retained fraction of
-individuals is `plogis(2 - thin * u)`.}
+\item{thin}{Strength of the site-level thinning by \code{u} (0 = none); the retained fraction of
+individuals is \code{plogis(2 - thin * u)}.}
 
-\item{species}{Optional data frame from a previous call's `truth`, to simulate new sites for
-the same species pool. If it has columns `cx`, `cy` and `rad`, each species is also restricted
-to the sites within distance `rad` of the point (`cx`, `cy`) (a geographic range window).}
+\item{species}{Optional data frame from a previous call's \code{truth}, to simulate new sites for
+the same species pool. If it has columns \code{cx}, \code{cy} and \code{rad}, each species is also restricted
+to the sites within distance \code{rad} of the point (\code{cx}, \code{cy}) (a geographic range window).}
 
 \item{seed}{Optional random seed.}
 }
 \value{
-A list with `comm` (counts), `env` (data frame with `env1`, `env2` and, if `thin > 0`, `u`),
-  `coords`, and `truth` (species optima, breadths and maximum abundances).
+A list with \code{comm} (counts), \code{env} (data frame with \code{env1}, \code{env2} and, if \code{thin > 0}, \code{u}),
+\code{coords}, and \code{truth} (species optima, breadths and maximum abundances).
 }
 \description{
 Sites are placed at random in a unit square; the first environmental gradient is spatially
@@ -50,10 +50,19 @@ smooth, the second is independent noise. Species have Gaussian niches in the gra
 (optima uniform, breadths log-normal) and a maximum local abundance drawn from a log-normal
 distribution, so that locally dominant, regionally rare and widespread species all occur.
 Counts are Poisson. The broader the niches, the more widespread the species. Optionally,
-a site-level covariate `u` thins the individuals of a site at random (a non-directional
+a site-level covariate \code{u} thins the individuals of a site at random (a non-directional
 effect on richness and nestedness), and the second gradient can be made irrelevant.
 }
+\section{Assumptions and limitations}{
+
+This generator is for illustrative examples and software checks. Its parameters do not encode universal ecological effects or sampling requirements.
+}
+
 \examples{
 sim <- simulate_metacommunity(60, 50, seed = 1)
 dim(sim$comm)
+
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

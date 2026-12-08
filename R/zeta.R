@@ -14,6 +14,11 @@
 #' set.seed(1)
 #' x <- matrix(rpois(60, 3), 10, 6)
 #' dominance_matrix(x, 0.8)
+#'
+#' @section Assumptions and limitations:
+#'   Dominance is a within-site numerical abundance threshold. Ties at the cutoff follow column order. Occupancy counts all positive occurrences across sites.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
 dominance_matrix <- function(x, p = 0.8) {
   x <- .as_abundance(x)
   if (p <= 0 || p > 1) stop("`p` must be in (0, 1].")
@@ -49,6 +54,11 @@ dominance_matrix <- function(x, p = 0.8) {
 #' x <- matrix(rpois(200, 1), 20, 10)
 #' zeta_weights(x, 3)
 #' zeta_weights(x, 3, abundance = TRUE)
+#'
+#' @section Assumptions and limitations:
+#'   Weights are relative within the chosen order and representation. When no species is shared, all contributions are zero and there is no informative ranking.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
 zeta_weights <- function(x, k, abundance = FALSE) {
   x <- .as_abundance(x)
   n <- nrow(x)
@@ -98,6 +108,11 @@ zeta_weights <- function(x, k, abundance = FALSE) {
 #' set.seed(1)
 #' x <- matrix(rpois(400, 1), 40, 10)
 #' head(zeta_curve(x, kmax = 10))
+#'
+#' @section Assumptions and limitations:
+#'   Uniform distinct-site sets define the finite community target. Retention is undefined for the first order and when the previous order has zero sharing.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
 zeta_curve <- function(x, kmax = NULL, type = c("presence", "abundance", "dominance"), p = 0.8) {
   type <- match.arg(type)
   x <- .as_abundance(x)
@@ -126,6 +141,11 @@ zeta_curve <- function(x, kmax = NULL, type = c("presence", "abundance", "domina
 #' set.seed(1)
 #' x <- matrix(rbinom(2000, 1, runif(2000, 0.05, 0.9)), 100, 20)
 #' zeta_break(zeta_curve(x))
+#'
+#' @section Assumptions and limitations:
+#'   This breakpoint is a descriptive summary of the observed curve. A flat, short or sparsely supported retention profile can leave the breakpoint weakly determined.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
 zeta_break <- function(curve, level = 0.97) {
   r <- curve$retention
   ok <- is.finite(r) & curve$zeta > 1e-12
@@ -162,6 +182,11 @@ zeta_break <- function(curve, level = 0.97) {
 #' set.seed(1)
 #' x <- matrix(rpois(200, 1), 20, 10)
 #' zeta_decompose(x, 3)
+#'
+#' @section Assumptions and limitations:
+#'   This function partitions shared abundance by species into sharing probability and conditional minimum. Use [ugdm_component_response()] to partition relative-abundance dissimilarity.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
 zeta_decompose <- function(x, k) {
   x <- .as_abundance(x)
   P <- .species_zeta_presence(x, k)

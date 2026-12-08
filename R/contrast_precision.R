@@ -7,7 +7,7 @@
 #' @param fit,design A fitted model and its matching design.
 #' @param from,to Equal-length vectors of design row indices.
 #' @return A list of effect changes and the underlying design differences.
-#' @export
+#' @noRd
 ugdm_configuration_effects <- function(fit, design, from, to) {
   if (!length(from) || length(from) != length(to) ||
       any(!is.finite(c(from, to)) | c(from, to) < 1 | c(from, to) > nrow(design$idx) |
@@ -53,7 +53,7 @@ ugdm_configuration_effects <- function(fit, design, from, to) {
 #' @return Sampler choice, pilot diagnostics, contrast-level predicted counts,
 #'   and independent confirmation. Numerical confirmation is separate from
 #'   ecological or statistical certification.
-#' @export
+#' @noRd
 ugdm_contrast_budget <- function(fit_once, samplers, pilots, tolerance,
                                     ecological_se = NULL, calibrated = NULL, fraction = .2,
                                     nrep = 8L, max_budget = 50000L, seed = NULL) {
@@ -141,7 +141,7 @@ ugdm_contrast_budget <- function(fit_once, samplers, pilots, tolerance,
 #'   for separately declared ecological support, statistical precision,
 #'   and independent numerical confirmation.
 #' @return Per-contrast status and highest passing order per axis and effect.
-#' @export
+#' @noRd
 ugdm_order_status <- function(order, label, ecological, estimable, numerical) {
   n <- length(order)
   if (!n || anyNA(order) || anyNA(label) ||

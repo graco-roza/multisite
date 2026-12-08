@@ -12,17 +12,17 @@ carry unique names. Missing abundances are invalid. Relative abundance
 requires positive row totals.
 Occurrence return values are missing at sites with zero richness.}
 
-\item{type}{Focal-richness-normalised `"occurrence"` or `"relative"`
+\item{type}{Focal-richness-normalised \code{"occurrence"} or \code{"relative"}
 abundance.}
 
 \item{max_order}{Optional maximum retained order. Defaults to all sites.}
 }
 \value{
-A list with `summary` (site, richness, site count, maximum order,
-  `T`, `T_plus` and `T_full`), `profile` (site by order conditional
-  zeta), and `loss` (site by loss order). Loss at order \eqn{k+1} is
-  \eqn{\zeta_k-\zeta_{k+1}}. The last column is right-censored mass
-  surviving through `max_order`.
+A list with \code{summary} (site, richness, site count, maximum order,
+\code{T}, \code{T_plus} and \code{T_full}), \code{profile} (site by order conditional
+zeta), and \code{loss} (site by loss order). Loss at order \eqn{k+1} is
+\eqn{\zeta_k-\zeta_{k+1}}. The last column is right-censored mass
+surviving through \code{max_order}.
 }
 \description{
 A site's conditional zeta profile is expected shared composition among
@@ -35,9 +35,22 @@ at one for sites with defined composition.
 At each occupancy or abundance threshold with \eqn{m} eligible sites
 including the focal site, the expected retained order count is
 \eqn{n/(n-m+1)}. The count is averaged over the focal site's species or
-its abundance-threshold increments. `T` is the sum of conditional zeta
-through `max_order`. `T_full` uses the closed form through all orders.
+its abundance-threshold increments. \code{T} is the sum of conditional zeta
+through \code{max_order}. \code{T_full} uses the closed form through all orders.
 \eqn{T_+=1+(T-1)/\zeta_{2|i}} is the characteristic retained order count
 conditional on survival through order two. It is undefined when sharing
 at order two is zero or order two is unavailable.
+}
+\section{Assumptions and limitations}{
+
+Retention describes sharing as more sites are included. The final loss bin is censored at the chosen maximum order. It does not represent temporal survival.
+}
+
+\examples{
+x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+           flagellate = c(2, 0, 3, 0, 1, 2))
+zeta_local_retention(x, "relative", max_order = 4)$summary
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}. Legendre, P. and De Cáceres, M. (2013). \emph{Ecology Letters} 16, 951–963. \doi{10.1111/ele.12141}.
 }

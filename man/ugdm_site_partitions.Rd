@@ -34,3 +34,14 @@ perpendicular to a random spatial direction. Every site appears once
 per partition and block sizes differ by at most one. Spatial bands
 are a sensitivity design and do not imply independence between blocks.
 }
+\section{Assumptions and limitations}{
+
+Repeated folds reuse the same observed sites. Variability across partitions describes sensitivity to partitioning.
+}
+
+\examples{
+head(ugdm_site_partitions(18, blocks = 3, repetitions = 2, seed = 4))
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
+}

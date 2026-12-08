@@ -1,0 +1,59 @@
+---
+title: "Multisite diversity and species contributions"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Multisite diversity and species contributions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.25, dpi = 160,
+                      fig.align = "center", out.width = "100%", collapse = TRUE,
+                      comment = "#>")
+knitr::opts_chunk$set(dev = "png")
+forest <- "#164B38"
+teal <- "#226866"
+ochre <- "#9B622B"
+neutral <- "#7B8DA5"
+```
+
+At order $k$, incidence zeta is the expected number of taxa shared by a uniform set of $k$ distinct sites. A taxon occupying $o_s$ of $n$ sites is shared with probability $P_s(k) = {o_s \choose k}/{n \choose k}$. Its contribution is zero above order $o_s$.
+
+Relative-abundance zeta sums the expected taxon-wise minima of within-site proportions. For a taxon shared by at least one set, its expected minimum equals $P_s(k)$ times the mean minimum in sets sharing that taxon. A widespread taxon can have low numerical dominance in each site.
+
+```{r}
+library(multisite)
+x <- cbind(diatom = c(3, 5, 5, 6, 5, 2, 1, 1),
+           green = c(9, 3, 2, 0, 0, 0, 0, 0),
+           flagellate = c(0, 0, 3, 1, 2, 6, 9, 3),
+           cyanobacterium = c(0, 0, 0, 6, 0, 0, 5, 7))
+zeta_curve(x, 6, "presence")
+zeta_curve(x, 6, "abundance")
+zeta_decompose(x, 3)
+```
+
+## Follow taxon weights across orders
+
+The taxon weights sum to one wherever there is sharing. Comparing the same taxa across orders shows how raising the order changes the contributors. The order-to-order retention ratio is $\zeta_k / \zeta_{k-1}$. A zero denominator leaves the ratio undefined.
+
+```{r weights, fig.alt="Stacked bars show relative-abundance zeta weights by taxon at orders one through six. Contributions from low-occupancy taxa disappear at higher orders."}
+orders <- 1:6
+weights <- vapply(orders, function(k) zeta_weights(x, k, abundance = TRUE),
+                  numeric(ncol(x)))
+barplot(weights, names.arg = orders, col = c(forest, ochre, teal, neutral),
+        border = "white", xlab = "Zeta order", ylab = "Share of abundance zeta")
+legend("topleft", legend = colnames(x), fill = c(forest, ochre, teal, neutral),
+       bty = "n", ncol = 2, inset = c(0, -.03), xpd = TRUE, cex = .85)
+```
+
+For dissimilarity, `expected_species_contributions()` subtracts each expected minimum from its mean site proportion. With incidence it subtracts sharing probability from marginal occupancy and the sum is in richness units. Use `species_contributions()` with sampled sets to obtain richness-normalised incidence contributions.
+
+```{r}
+expected_species_contributions(x, 3, "relative")
+expected_species_contributions(x, 3, "presence")
+```
+
+Use a consistent community pool across representations. Zeros are observed absences. Occupancy can reflect imperfect detection. Presence, relative abundance and the optional within-site dominance threshold describe different properties.
+
+Hui and McGeoch introduced incidence zeta, and McGeoch and colleagues discussed retention across orders. [Hui and McGeoch (2014)](https://doi.org/10.1086/678125), [McGeoch et al. (2019)](https://doi.org/10.1002/ecy.2832).

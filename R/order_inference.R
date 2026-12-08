@@ -88,7 +88,7 @@
 #'   the inclusion-score projection without the deletion normalisation.
 #'   Position effects are per
 #'   training-standardised unit; spread heights use the common spline bounds.
-#' @export
+#' @noRd
 ugdm_site_uncertainty <- function(design, y, trials, sampling_weights = NULL,
                                   free_sign = FALSE, ndraw = 399L, seed = NULL,
                                   sites = seq_len(design$n)) {

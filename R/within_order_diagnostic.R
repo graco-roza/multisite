@@ -21,7 +21,7 @@
 #' @param component Response name for a component fit. Coherent occupancy and
 #'   heterogeneity require information in both fitted stages.
 #' @return Response, sharing, design and precision diagnostics with status.
-#' @export
+#' @noRd
 ugdm_within_order_diagnostic <- function(fit, design, y, integration, draws,
     heldout_D2, sharing = NULL, min_response_sd, min_heldout_D2, max_mc_se,
     max_width, max_condition, calibrated = FALSE, sampling_weights = NULL,

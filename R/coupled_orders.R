@@ -31,7 +31,7 @@
 #' @param seed Optional random seed.
 #' @return Named list of order-specific indices, raw proposal ratios and
 #'   sampling metadata. Random draws at each order use row number as path ID.
-#' @export
+#' @noRd
 sample_sets_coupled <- function(x, orders, M = 10000L,
                                 sampler = c("uniform", "species", "site"),
                                 alpha = .5, coupled = TRUE, exact_limit = 50000L, seed = NULL) {
@@ -103,7 +103,7 @@ sample_sets_coupled <- function(x, orders, M = 10000L,
 #' @param ref Optional fixed reference design from [ugdm_design()].
 #' @return Per-order design, matched normalised incidence and relative
 #'   abundance responses, shared richness and raw sampling weights.
-#' @export
+#' @noRd
 ugdm_path_data <- function(x, env, samples, dist_matrix = NULL, ref = NULL) {
   x <- .conditional_community(x)
   n <- nrow(x)

@@ -1,0 +1,116 @@
+url: https://graco-roza.github.io/zetaGDUM/
+destination: site
+development:
+  mode: release
+template:
+  bootstrap: 5
+  light-switch: false
+  bslib:
+    primary: "#164B38"
+    secondary: "#226866"
+    bg: "#FDFEFD"
+    fg: "#263A33"
+    link-color: "#226866"
+    code-color: "#164B38"
+    font-size-base: 1.04rem
+home:
+  sidebar:
+    html: pkgdown/sidebar.html
+  title: "multisite • Multisite Community Ecology"
+navbar:
+  structure:
+    left: [intro, articles, reference, publications, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/multisite.html
+    publications:
+      text: Publications
+      href: articles/publications.html
+    news:
+      text: Changelog
+      href: news/index.html
+    github:
+      text: GitHub
+      icon: fab fa-github
+      href: https://github.com/graco-roza/zetaGDUM
+      aria-label: GitHub
+articles:
+- title: Tutorials
+  navbar: Tutorials
+  contents:
+  - multisite
+  - multisite-diversity
+  - compositional-decomposition
+  - local-distinctiveness
+  - environmental-modelling
+  - sampling-validation
+- title: Publications
+  contents:
+  - articles/publications
+reference:
+- title: Multisite diversity
+  desc: Shared composition, retention ratios and species contributions.
+  contents:
+  - multisite-package
+  - zeta_decompose
+  - zeta_curve
+  - zeta_weights
+  - species_contributions
+  - expected_species_contributions
+  - dominance_matrix
+  - rarity_species_pool
+  - zeta_break
+- title: Compositional decomposition
+  desc: Shared abundance and partitions of variation in composition.
+  contents:
+  - ugdm_component_response
+  - zeta_sets
+  - pair_partition
+- title: Local distinctiveness
+  desc: Site contributions and conditional retention across orders.
+  contents:
+  - zeta_lczd
+  - zeta_local_retention
+  - conditional_zeta
+  - conditional_zeta_dissimilarity
+- title: Environmental modelling
+  desc: Additive models, predictions and predictive attribution.
+  contents:
+  - ugdm_response
+  - ugdm_design
+  - ugdm_fit
+  - ugdm_position_design
+  - ugdm_fit_position
+  - ugdm_predict
+  - ugdm_position_contrast
+  - ugdm_within_order_importance
+  - ugdm_component_design
+  - ugdm_fit_components
+  - ugdm_predict_components
+  - ugdm_component_importance
+- title: Sampling and diagnostics
+  desc: Design site sets, assess support and validate at held-out sites.
+  contents:
+  - sample_sets
+  - sample_sets_balanced
+  - sample_sets_stratified
+  - coords_dist
+  - zeta_order_information
+  - plot.zeta_order_information
+  - ugdm_component_support
+  - ugdm_component_surface
+  - ugdm_validate
+  - ugdm_validate_components
+  - ugdm_site_partitions
+  - ugdm_select_penalties
+  - ugdm_position_diagnostics
+  - ugdm_component_diagnostics
+  - sample_sets_species
+  - sample_sets_weighted
+  - set_weights
+  - site_weights
+  - simulate_metacommunity
+news:
+  cran_dates: false

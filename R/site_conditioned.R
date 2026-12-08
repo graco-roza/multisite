@@ -16,7 +16,7 @@
 #' @param seed Optional random seed.
 #' @return A list in the layout accepted by [ugdm_path_data()], with focal
 #'   site indices, per-site draw counts and total set evaluations as attributes.
-#' @export
+#' @noRd
 sample_sets_conditioned <- function(n, orders, draws = 100L, coupled = TRUE, seed = NULL) {
   n <- .set_design_integer(n, "n", 2L)
   orders <- .conditioned_orders(orders, n)
@@ -211,7 +211,7 @@ sample_sets_conditioned <- function(n, orders, draws = 100L, coupled = TRUE, see
 #' @param coupled,seed As in [sample_sets_conditioned()].
 #' @return A fixed score plan for [ugdm_conditioned_scores()], including
 #'   separate pilot and production costs.
-#' @export
+#' @noRd
 ugdm_conditioned_score_plan <- function(x, env, orders, draws = 100L, theta = NULL,
     type = c("relative", "incidence"), weighting = c("constant", "richness"),
     controls = character(), pilot_draws = 40L, adaptive = FALSE, minimum_draws = 10L,
@@ -283,7 +283,7 @@ ugdm_conditioned_score_plan <- function(x, env, orders, draws = 100L, theta = NU
 #'   coefficient, or vector for a single contrast.
 #' @return Global score, site conditional scores and pseudovalues, optional
 #'   site contrast, and counts including every focal site's draw.
-#' @export
+#' @noRd
 ugdm_conditioned_scores <- function(plan, theta, contrast = NULL) {
   theta <- .conditioned_theta(theta, plan$orders)
   strata <- plan$strata

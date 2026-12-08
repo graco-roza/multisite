@@ -1,0 +1,53 @@
+:root {
+  --ms-forest: #164b38;
+  --ms-teal: #226866;
+  --ms-ochre: #8a5319;
+  --ms-ink: #263a33;
+  --ms-muted: #52665d;
+  --ms-border: #d7e3dd;
+  --ms-surface: #f3f8f4;
+}
+
+body { background: #fdfefd; color: var(--ms-ink); line-height: 1.65; }
+h1, h2, h3, h4 { color: var(--ms-forest); font-weight: 650; letter-spacing: -.025em; }
+h1 { margin-bottom: 1.2rem; }
+h2 { margin-top: 2.4rem; }
+.navbar { border-bottom: 1px solid var(--ms-border); }
+.navbar .navbar-brand { color: var(--ms-forest); font-weight: 750; letter-spacing: -.035em; }
+a { text-underline-offset: .16em; }
+a:hover { color: var(--ms-ochre); }
+:focus-visible { outline: 2px solid var(--ms-teal); outline-offset: 3px; }
+.template-home h1 { font-size: clamp(2.65rem, 7vw, 4.8rem); margin-bottom: .15em; letter-spacing: -.06em; }
+.template-home main > p:first-of-type { font-size: 1.25rem; color: var(--ms-forest); }
+.template-home main img { max-width: 100%; height: auto; }
+.template-home main img[src*="multisite-workflow"] {
+  border: 1px solid var(--ms-border);
+  border-radius: .65rem;
+  margin: 1.3rem 0 .4rem;
+}
+.template-home table th, .template-home table td { padding: .8rem .75rem; vertical-align: top; }
+.template-home table th { background: var(--ms-surface); }
+pre, .sourceCode, .examples { border-color: var(--ms-border); }
+pre { background: var(--ms-surface); }
+.ref-index th { color: var(--ms-forest); }
+#toc { border-color: var(--ms-border); }
+.figure img { max-width: 100%; height: auto; }
+figcaption, .caption { color: var(--ms-muted); font-size: .94rem; }
+@media (min-width: 992px) {
+  main { padding-right: 1.5rem; }
+  .template-article main p { max-width: 76ch; }
+}
+@media (max-width: 575px) {
+  .template-home table th, .template-home table td { padding: .55rem .4rem; }
+  h2 { margin-top: 1.9rem; }
+}
+
+/* Keep long equations scrollable within a narrow article column. */
+main { min-width: 0; }
+.katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.math.display, main p:has(> math[display="block"]) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

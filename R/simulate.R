@@ -26,6 +26,11 @@
 #' @examples
 #' sim <- simulate_metacommunity(60, 50, seed = 1)
 #' dim(sim$comm)
+#'
+#' @section Assumptions and limitations:
+#'   This generator is for illustrative examples and software checks. Its parameters do not encode universal ecological effects or sampling requirements.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
 simulate_metacommunity <- function(n_sites = 100, n_species = 100, breadth = 0.8, breadth_sd = 0.5,
                                    abundance_mean = 1.5, abundance_sd = 1, spatial = 0.7, use_env = c(TRUE, TRUE),
                                    thin = 0, species = NULL, seed = NULL) {
@@ -89,6 +94,11 @@ simulate_metacommunity <- function(n_sites = 100, n_species = 100, breadth = 0.8
 #' @examples
 #' sp <- rarity_species_pool(100, dominant = 4, seed = 1)
 #' table(sp$form)
+#'
+#' @section Assumptions and limitations:
+#'   The occupancy and local-abundance thresholds affect the resulting pool. Interpret comparisons within a consistently defined taxonomic and sampling scope.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
 rarity_species_pool <- function(n_species = 200, dominant = NULL, p_dominant = 0.7, range_radius = c(0.9, 0.3),
                                 breadths = c(1.6, 0.45), abundances = c(20, 3), seed = NULL) {
   if (!is.null(seed)) set.seed(seed)

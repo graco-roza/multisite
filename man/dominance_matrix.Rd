@@ -17,12 +17,21 @@ Integer sites x species matrix of 0/1.
 \description{
 Converts an abundance matrix into a presence-absence matrix of local
 dominance: in each site, the smallest set of species whose cumulative relative
-abundance reaches `p` is marked as dominant. Zeta diversity of this matrix is
+abundance reaches \code{p} is marked as dominant. Zeta diversity of this matrix is
 the zeta diversity of dominance (species that are locally dominant in all
 sites of a set).
 }
+\section{Assumptions and limitations}{
+
+Dominance is a within-site numerical abundance threshold. Ties at the cutoff follow column order. Occupancy counts all positive occurrences across sites.
+}
+
 \examples{
 set.seed(1)
 x <- matrix(rpois(60, 3), 10, 6)
 dominance_matrix(x, 0.8)
+
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}.
 }

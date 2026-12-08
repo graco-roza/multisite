@@ -11,7 +11,7 @@
 #' @param n Number of sites. Requires at least four.
 #' @return Covariance estimates for the first and second Hoeffding
 #'   components, their sum, and the delete-one-site jackknife covariance.
-#' @export
+#' @noRd
 ugdm_pair_covariance <- function(scores, pairs, n) {
   n <- .set_design_integer(n, "n", 4L)
   pairs <- .species_indices(pairs, n)

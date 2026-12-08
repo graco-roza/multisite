@@ -8,7 +8,7 @@
 #' @param env Original environment, needed for B if the design has no cached
 #'   linear spread columns.
 #' @return A design for [ugdm_fit_variant()] and [ugdm_predict()].
-#' @export
+#' @noRd
 ugdm_model_design <- function(design, model = c("A", "B", "C"), env = NULL) {
   model <- match.arg(model)
   if (!is.null(design$spread_width)) {
@@ -37,7 +37,7 @@ ugdm_model_design <- function(design, model = c("A", "B", "C"), env = NULL) {
 #' quadrature is exact for the degree-two I-splines used by the design.
 #' @param design Original environmental spline design from [ugdm_design()].
 #' @return Named list of positive semidefinite matrices, one per predictor.
-#' @export
+#' @noRd
 ugdm_curvature_penalty <- function(design) {
   basis <- design$environment_basis$splines
   if (is.null(basis) || !is.null(design$spread_width)) stop("Supply an environmental I-spline design.")
@@ -129,7 +129,7 @@ ugdm_curvature_penalty <- function(design) {
 #' @param regularization Environmental smoothness penalty for C. The
 #'   integrated curvature leaves linear functions unpenalised.
 #' @return A fit usable with [ugdm_predict()] on the matching variant design.
-#' @export
+#' @noRd
 ugdm_fit_variant <- function(design, y, trials = rep(1, length(y)),
                               model = c("A", "B", "C"), position = c("sum", "mean"),
                               smooth = .001, ridge = .0001, sampling_weights = NULL,
@@ -182,7 +182,7 @@ ugdm_fit_variant <- function(design, y, trials = rep(1, length(y)),
 #' @return Working information rank and scaled condition, unpenalised fitted
 #'   deviance and two-block Shapley allocations. For C each coalition refits
 #'   the same restriction of the original penalty.
-#' @export
+#' @noRd
 ugdm_variant_diagnostics <- function(fit, design, y, trials = rep(1, length(y)),
                                      sampling_weights = NULL, contrasts = NULL) {
   w <- .model_weights(length(y), trials, sampling_weights = sampling_weights)

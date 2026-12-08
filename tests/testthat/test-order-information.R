@@ -59,7 +59,7 @@ test_that("position and mean pairwise spread variance have exact finite-site for
     expect_equal(d$cubic_variance, unname(apply(actual$pos[, c(3,6), drop=FALSE], 2, pop)))
     expect_equal(as.matrix(d[grep("spread_basis",names(d))]),
       t(matrix(apply(actual$dir, 2, pop), nrow=3)), ignore_attr=TRUE)
-    expect_equal(f$geographic_spread_variance[f$order == k], pop(zetaGDUM:::meanpair_dist_cpp(dist,idx)))
+    expect_equal(f$geographic_spread_variance[f$order == k], pop(multisite:::meanpair_dist_cpp(dist,idx)))
   }
   expect_identical(tail(f$recommended_status,1), "unsupported")
   bad <- zeta_order_information(x, data.frame(flat = 1, water = env$water), orders = 2)

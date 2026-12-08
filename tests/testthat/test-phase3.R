@@ -67,7 +67,7 @@ test_that("analytical GDUM moments use the stored environmental basis and fit th
     for (kind in c("incidence", "relative")) {
       r <- ugdm_response(x, idx, if (kind == "relative") kind else "total")
       ref <- ugdm_fit(design, r$y, r$trials)
-      X <- zetaGDUM:::.order_terms(design, ref)
+      X <- multisite:::.order_terms(design, ref)
       m <- ugdm_crossproducts(x, env, design, kind)
       exact <- !is.na(m$response)
       expect_equal(m$response[exact], colMeans(X * r$y * r$trials)[exact], tolerance = 1e-10)

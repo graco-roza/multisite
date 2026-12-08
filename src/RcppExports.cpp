@@ -12,7 +12,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // conditional_zeta_cpp
 List conditional_zeta_cpp(NumericMatrix x, int k, bool abundance, bool pairs, List include);
-RcppExport SEXP _zetaGDUM_conditional_zeta_cpp(SEXP xSEXP, SEXP kSEXP, SEXP abundanceSEXP, SEXP pairsSEXP, SEXP includeSEXP) {
+RcppExport SEXP _multisite_conditional_zeta_cpp(SEXP xSEXP, SEXP kSEXP, SEXP abundanceSEXP, SEXP pairsSEXP, SEXP includeSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -27,7 +27,7 @@ END_RCPP
 }
 // path_kernels_cpp
 Rcpp::List path_kernels_cpp(Rcpp::List paths, Rcpp::NumericMatrix counts, Rcpp::NumericMatrix relative, Rcpp::NumericMatrix spread_basis, Rcpp::NumericMatrix position, Rcpp::NumericMatrix distance);
-RcppExport SEXP _zetaGDUM_path_kernels_cpp(SEXP pathsSEXP, SEXP countsSEXP, SEXP relativeSEXP, SEXP spread_basisSEXP, SEXP positionSEXP, SEXP distanceSEXP) {
+RcppExport SEXP _multisite_path_kernels_cpp(SEXP pathsSEXP, SEXP countsSEXP, SEXP relativeSEXP, SEXP spread_basisSEXP, SEXP positionSEXP, SEXP distanceSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -43,7 +43,7 @@ END_RCPP
 }
 // score_inclusion_cpp
 Rcpp::NumericMatrix score_inclusion_cpp(Rcpp::IntegerMatrix idx, Rcpp::NumericMatrix X, Rcpp::NumericVector weighted_residual, Rcpp::NumericVector weights, int n);
-RcppExport SEXP _zetaGDUM_score_inclusion_cpp(SEXP idxSEXP, SEXP XSEXP, SEXP weighted_residualSEXP, SEXP weightsSEXP, SEXP nSEXP) {
+RcppExport SEXP _multisite_score_inclusion_cpp(SEXP idxSEXP, SEXP XSEXP, SEXP weighted_residualSEXP, SEXP weightsSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -58,7 +58,7 @@ END_RCPP
 }
 // site_score_kernel_cpp
 Rcpp::NumericMatrix site_score_kernel_cpp(Rcpp::IntegerMatrix sites, Rcpp::NumericMatrix design, Rcpp::NumericVector y, Rcpp::NumericVector effective, Rcpp::NumericVector theta, int n);
-RcppExport SEXP _zetaGDUM_site_score_kernel_cpp(SEXP sitesSEXP, SEXP designSEXP, SEXP ySEXP, SEXP effectiveSEXP, SEXP thetaSEXP, SEXP nSEXP) {
+RcppExport SEXP _multisite_site_score_kernel_cpp(SEXP sitesSEXP, SEXP designSEXP, SEXP ySEXP, SEXP effectiveSEXP, SEXP thetaSEXP, SEXP nSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -74,7 +74,7 @@ END_RCPP
 }
 // shared_species_cpp
 NumericVector shared_species_cpp(IntegerMatrix PA, IntegerMatrix idx);
-RcppExport SEXP _zetaGDUM_shared_species_cpp(SEXP PASEXP, SEXP idxSEXP) {
+RcppExport SEXP _multisite_shared_species_cpp(SEXP PASEXP, SEXP idxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -86,7 +86,7 @@ END_RCPP
 }
 // min_abundance_cpp
 NumericVector min_abundance_cpp(NumericMatrix A, IntegerMatrix idx);
-RcppExport SEXP _zetaGDUM_min_abundance_cpp(SEXP ASEXP, SEXP idxSEXP) {
+RcppExport SEXP _multisite_min_abundance_cpp(SEXP ASEXP, SEXP idxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -98,7 +98,7 @@ END_RCPP
 }
 // meanpair_dist_cpp
 NumericVector meanpair_dist_cpp(NumericMatrix D, IntegerMatrix idx);
-RcppExport SEXP _zetaGDUM_meanpair_dist_cpp(SEXP DSEXP, SEXP idxSEXP) {
+RcppExport SEXP _multisite_meanpair_dist_cpp(SEXP DSEXP, SEXP idxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -110,7 +110,7 @@ END_RCPP
 }
 // log_esym_cpp
 double log_esym_cpp(NumericVector log_weights, int k);
-RcppExport SEXP _zetaGDUM_log_esym_cpp(SEXP log_weightsSEXP, SEXP kSEXP) {
+RcppExport SEXP _multisite_log_esym_cpp(SEXP log_weightsSEXP, SEXP kSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -122,7 +122,7 @@ END_RCPP
 }
 // cps_sets_cpp
 IntegerMatrix cps_sets_cpp(NumericVector omega, int k, int M);
-RcppExport SEXP _zetaGDUM_cps_sets_cpp(SEXP omegaSEXP, SEXP kSEXP, SEXP MSEXP) {
+RcppExport SEXP _multisite_cps_sets_cpp(SEXP omegaSEXP, SEXP kSEXP, SEXP MSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -135,7 +135,7 @@ END_RCPP
 }
 // mean_pair_isp_cpp
 NumericMatrix mean_pair_isp_cpp(NumericMatrix B, NumericVector z, IntegerMatrix idx);
-RcppExport SEXP _zetaGDUM_mean_pair_isp_cpp(SEXP BSEXP, SEXP zSEXP, SEXP idxSEXP) {
+RcppExport SEXP _multisite_mean_pair_isp_cpp(SEXP BSEXP, SEXP zSEXP, SEXP idxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -148,7 +148,7 @@ END_RCPP
 }
 // relative_partition_cpp
 NumericMatrix relative_partition_cpp(const NumericMatrix& q, const IntegerMatrix& idx);
-RcppExport SEXP _zetaGDUM_relative_partition_cpp(SEXP qSEXP, SEXP idxSEXP) {
+RcppExport SEXP _multisite_relative_partition_cpp(SEXP qSEXP, SEXP idxSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -160,21 +160,21 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_zetaGDUM_conditional_zeta_cpp", (DL_FUNC) &_zetaGDUM_conditional_zeta_cpp, 5},
-    {"_zetaGDUM_path_kernels_cpp", (DL_FUNC) &_zetaGDUM_path_kernels_cpp, 6},
-    {"_zetaGDUM_score_inclusion_cpp", (DL_FUNC) &_zetaGDUM_score_inclusion_cpp, 5},
-    {"_zetaGDUM_site_score_kernel_cpp", (DL_FUNC) &_zetaGDUM_site_score_kernel_cpp, 6},
-    {"_zetaGDUM_shared_species_cpp", (DL_FUNC) &_zetaGDUM_shared_species_cpp, 2},
-    {"_zetaGDUM_min_abundance_cpp", (DL_FUNC) &_zetaGDUM_min_abundance_cpp, 2},
-    {"_zetaGDUM_meanpair_dist_cpp", (DL_FUNC) &_zetaGDUM_meanpair_dist_cpp, 2},
-    {"_zetaGDUM_log_esym_cpp", (DL_FUNC) &_zetaGDUM_log_esym_cpp, 2},
-    {"_zetaGDUM_cps_sets_cpp", (DL_FUNC) &_zetaGDUM_cps_sets_cpp, 3},
-    {"_zetaGDUM_mean_pair_isp_cpp", (DL_FUNC) &_zetaGDUM_mean_pair_isp_cpp, 3},
-    {"_zetaGDUM_relative_partition_cpp", (DL_FUNC) &_zetaGDUM_relative_partition_cpp, 2},
+    {"_multisite_conditional_zeta_cpp", (DL_FUNC) &_multisite_conditional_zeta_cpp, 5},
+    {"_multisite_path_kernels_cpp", (DL_FUNC) &_multisite_path_kernels_cpp, 6},
+    {"_multisite_score_inclusion_cpp", (DL_FUNC) &_multisite_score_inclusion_cpp, 5},
+    {"_multisite_site_score_kernel_cpp", (DL_FUNC) &_multisite_site_score_kernel_cpp, 6},
+    {"_multisite_shared_species_cpp", (DL_FUNC) &_multisite_shared_species_cpp, 2},
+    {"_multisite_min_abundance_cpp", (DL_FUNC) &_multisite_min_abundance_cpp, 2},
+    {"_multisite_meanpair_dist_cpp", (DL_FUNC) &_multisite_meanpair_dist_cpp, 2},
+    {"_multisite_log_esym_cpp", (DL_FUNC) &_multisite_log_esym_cpp, 2},
+    {"_multisite_cps_sets_cpp", (DL_FUNC) &_multisite_cps_sets_cpp, 3},
+    {"_multisite_mean_pair_isp_cpp", (DL_FUNC) &_multisite_mean_pair_isp_cpp, 3},
+    {"_multisite_relative_partition_cpp", (DL_FUNC) &_multisite_relative_partition_cpp, 2},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_zetaGDUM(DllInfo *dll) {
+RcppExport void R_init_multisite(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

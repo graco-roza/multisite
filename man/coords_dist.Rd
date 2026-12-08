@@ -9,7 +9,7 @@ coords_dist(coords, lonlat = FALSE)
 \arguments{
 \item{coords}{Two-column matrix or data frame (x/longitude, y/latitude).}
 
-\item{lonlat}{If `TRUE` (default `FALSE`) coordinates are decimal degrees and the haversine
+\item{lonlat}{If \code{TRUE} (default \code{FALSE}) coordinates are decimal degrees and the haversine
 distance in km is returned; otherwise Euclidean distance.}
 }
 \value{
@@ -18,6 +18,15 @@ A symmetric sites x sites matrix.
 \description{
 Distance matrix from coordinates
 }
+\section{Assumptions and limitations}{
+
+Use projected coordinates in a common unit for Euclidean distance. For geographic coordinates use longitude and latitude in degrees and interpret output in kilometres.
+}
+
 \examples{
 coords_dist(cbind(runif(5), runif(5)))
+
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

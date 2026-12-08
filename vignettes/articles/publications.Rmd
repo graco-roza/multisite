@@ -1,0 +1,18 @@
+---
+title: Publications
+---
+
+## Manuscripts in preparation
+
+**Multisite community composition, retention and environmental associations.** Caio Graco-Roza. Manuscript in preparation. The accompanying analyses use Barro Colorado Island tree communities and lake macroinvertebrate and zooplankton communities to study shared composition, local distinctiveness, and additive environmental position and spread. The [archived analysis handover](https://github.com/graco-roza/zetaGDUM/blob/181b48b/docs/final_empirical_analysis/FINAL_HANDOVER.md) records the empirical workflows and validation results.
+
+## Methodological foundations
+
+- Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. [DOI](https://doi.org/10.1086/678125).
+- McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. [DOI](https://doi.org/10.1002/ecy.2832).
+- Legendre, P. and De Cáceres, M. (2013). Beta diversity as the variance of community data. *Ecology Letters* 16, 951–963. [DOI](https://doi.org/10.1111/ele.12141).
+- Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. [DOI](https://doi.org/10.1111/ele.70338).
+
+## Software
+
+Use `citation("multisite")` to cite the version installed in R. See the [package citation](../authors.html#citation) for the software metadata. When an archive DOI is assigned, cite the DOI for the version used.

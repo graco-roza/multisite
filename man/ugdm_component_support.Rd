@@ -7,7 +7,7 @@
 ugdm_component_support(fit, design, bins = 8L, min_sets = 8L, min_sites = 12L)
 }
 \arguments{
-\item{fit, design}{As in [ugdm_predict_components()].}
+\item{fit, design}{As in \code{\link[=ugdm_predict_components]{ugdm_predict_components()}}.}
 
 \item{bins}{Number of equal-width bins along each axis.}
 
@@ -21,4 +21,23 @@ A rectangular joint grid is formed separately for each predictor. Training
 cells must contain the declared number of distinct site sets and sites.
 This is a display and extrapolation diagnostic. It does not establish
 overlap of all predictors jointly or turn reused sites into independent data.
+}
+\section{Assumptions and limitations}{
+
+Counts use distinct training sets and sites. Coarse bins can obscure sparse regions and marginal support does not establish support across all predictors.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_component_design(env, idx)
+r <- ugdm_component_response(x, idx)
+fit <- ugdm_fit_components(d, r)
+str(ugdm_component_support(fit, d, bins = 3, min_sets = 2, min_sites = 3))
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

@@ -53,7 +53,7 @@
 #' @param method Deletion ratios, centred deletion ratios or raw inclusion correction.
 #' @return Full and deleted scores, site pseudovalues and numerical diagnostics.
 #'   Deleted scores always use ratio weights.
-#' @export
+#' @noRd
 ugdm_score_pseudovalues <- function(design, y, theta, trials = NULL,
                                     sampling_weights = NULL, distance = !is.null(design$Xdist),
                                     position = c("mean", "sum"),
@@ -77,7 +77,7 @@ ugdm_score_pseudovalues <- function(design, y, theta, trials = NULL,
 #' @param seed Optional random seed.
 #' @return Bootstrap draws, pseudovalues and exact bootstrap and jackknife
 #'   covariance matrices. The draws approximate site-based uncertainty.
-#' @export
+#' @noRd
 ugdm_pseudovalue_bootstrap <- function(estimate, deletions, draws = 1000L, weights = NULL,
                                        centered = TRUE, seed = NULL) {
   a <- as.matrix(deletions)
@@ -127,7 +127,7 @@ ugdm_pseudovalue_bootstrap <- function(estimate, deletions, draws = 1000L, weigh
 #' @param certify Attempt a strict convex-hull separation certificate on failure.
 #' @return Log likelihood relative to uniform weights, estimated weights,
 #'   and an interior-solution diagnostic.
-#' @export
+#' @noRd
 ugdm_empirical_likelihood <- function(moments, method = c("EL", "ETEL"),
                                       adjusted = FALSE, certify = FALSE) {
   method <- match.arg(method)
@@ -206,7 +206,7 @@ ugdm_empirical_likelihood <- function(moments, method = c("EL", "ETEL"),
 #' @param seed Optional random seed.
 #' @return Joint draws and normalised weights, point estimate and numerical
 #'   diagnostics (importance ESS, rejected likelihood fraction and timing).
-#' @export
+#' @noRd
 ugdm_jel <- function(data, prior_sd = 2, draws = 1500L, method = c("EL", "ETEL"),
                       score = c("centered", "deletion", "inclusion"), seed = NULL) {
   method <- match.arg(method)

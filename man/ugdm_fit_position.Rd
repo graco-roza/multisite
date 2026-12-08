@@ -21,9 +21,15 @@ ugdm_fit_position(
 )
 }
 \arguments{
-\item{design}{Design from [ugdm_position_design()].}
+\item{design}{Design from \code{\link[=ugdm_position_design]{ugdm_position_design()}}.}
 
-\item{y, trials, sampling_weights, distance}{As in [ugdm_fit_variant()].}
+\item{y}{Numeric dissimilarity in \verb{[0, 1]}, one value per design row.}
+
+\item{trials}{Nonnegative working trial weights. Zero weights exclude rows.}
+
+\item{sampling_weights}{Optional nonnegative target-to-proposal weights.}
+
+\item{distance}{Include geographic spread terms when available in the design.}
 
 \item{spread_smooth, position_smooth, ridge}{Nonnegative penalty strengths
 in the average working loss.}
@@ -40,14 +46,35 @@ coefficient layout for warm-starting the optimiser.}
 \item{spread_only}{Fit without environmental position terms.}
 }
 \value{
-A fit for [ugdm_predict()].
+A fit with named coefficients (\code{coef}), working deviance explained
+(\code{D2}), a \code{converged} flag, and penalty and term metadata for prediction
+with \code{\link[=ugdm_predict]{ugdm_predict()}} or attribution with \code{\link[=ugdm_within_order_importance]{ugdm_within_order_importance()}}.
 }
 \description{
 The directional (spread) and geographic coefficients are constrained
 nonnegative; position coefficients are unrestricted. Three independent
 penalties act on directional curvature, position curvature and slope
-magnitude (ridge). With `spread_only = TRUE` the same design is fitted
+magnitude (ridge). With \code{spread_only = TRUE} the same design is fitted
 with the position columns removed (the spread-only MS-GDM comparator), so
 that bases, links, constraints and penalties are identical to the position
 model.
+}
+\section{Assumptions and limitations}{
+
+Fits a bounded mean via the logit link under a fractional-binomial working loss. Check the returned convergence flag and evaluate generalisation on disjoint sites. Working trial weights do not make overlapping sets independent.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+r <- ugdm_response(x, idx, "relative")
+fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+fit$D2
+}
+\references{
+Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. \emph{Ecology Letters} 29, e70338. \doi{10.1111/ele.70338}.
 }

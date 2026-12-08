@@ -8,3 +8,6 @@ doc
 Meta
 *.html
 vignettes/*.R
+/site/
+/multisite_*.tar.gz
+/*.Rcheck/

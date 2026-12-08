@@ -26,7 +26,7 @@
 #' @param regularization None, diagonal shrinkage, block shrinkage, an explicit
 #'   eigenvalue floor, or positive-semidefinite projection in score coordinates.
 #' @param blocks Block labels, one per coefficient, for block shrinkage.
-#' @param alpha Shrinkage strength in [0,1]. If missing, estimate strength
+#' @param alpha Shrinkage strength in `[0, 1]`. If missing, estimate strength
 #'   from at least three independent pools.
 #' @param eigen_floor Strictly positive standardised eigenvalue floor for
 #'   eigenvalue regularisation. The PSD projection instead uses zero.
@@ -34,7 +34,7 @@
 #' @return Covariance, average, cross, numerical, pooled and raw covariances,
 #'   before/after standardised spectra, adjustment diagnostics and numerical
 #'   standard errors across pools. Contrast covariances are returned if requested.
-#' @export
+#' @noRd
 ugdm_score_covariance <- function(pools, method = c("cross", "pooled", "average", "raw"),
     regularization = c("none", "diagonal", "block", "eigen", "psd"),
     blocks = NULL, alpha = NULL, eigen_floor = NULL, contrasts = NULL) {

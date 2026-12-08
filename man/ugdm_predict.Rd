@@ -13,7 +13,7 @@ ugdm_predict(fit, design, type = c("response", "link"))
 \item{design}{A matching original or extended design. Reuse the training
 reference when constructing evaluation sets.}
 
-\item{type}{`"response"` (default; expected dissimilarity) or `"link"` (linear predictor, the "predicted ecological distance").}
+\item{type}{\code{"response"} (default; expected dissimilarity) or \code{"link"} (linear predictor, the "predicted ecological distance").}
 }
 \value{
 A numeric vector with one value per set.
@@ -21,4 +21,23 @@ A numeric vector with one value per set.
 \description{
 Fitted dissimilarity (or linear predictor) of the sets of a design, as in the observed versus predicted
 plots of generalised dissimilarity models.
+}
+\section{Assumptions and limitations}{
+
+Build an evaluation design using the training basis and covariate names. Predictions outside the training support should be identified before ecological interpretation.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+r <- ugdm_response(x, idx, "relative")
+fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+head(ugdm_predict(fit, d))
+}
+\references{
+Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. \emph{Ecology Letters} 29, e70338. \doi{10.1111/ele.70338}.
 }

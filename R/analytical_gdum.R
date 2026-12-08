@@ -37,7 +37,7 @@
 #'   or `"incidence"` for mean-richness-weighted total incidence dissimilarity.
 #' @return List of named `response` and `predictor` moment vectors in
 #'   intercept, spread (including any distance columns), and position order.
-#' @export
+#' @noRd
 ugdm_crossproducts <- function(x, env, design, type = c("relative", "incidence")) {
   type <- match.arg(type)
   e <- .environment_for_moments(env, design)
@@ -108,7 +108,7 @@ ugdm_crossproducts <- function(x, env, design, type = c("relative", "incidence")
 #'   exactly the same sites, order, predictor basis, and distance columns.
 #' @return A `ugdm_fit` object with an additional `analytical` diagnostic.
 #'   Deviance summaries use the sampled sets and applied working weights.
-#' @export
+#' @noRd
 ugdm_fit_analytical <- function(x, env, design, type = c("relative", "incidence"),
                                 sampling_weights = NULL, free_sign = FALSE,
                                 method = c("hybrid", "control_variate"), fallback = TRUE,
@@ -217,7 +217,7 @@ ugdm_fit_analytical <- function(x, env, design, type = c("relative", "incidence"
 #' @return Site table with observed, predicted and residual dissimilarity,
 #'   conditional spread and position contributions and intercept baseline.
 #'   Unrepresented sites have missing conditional predictions.
-#' @export
+#' @noRd
 ugdm_local_distinctiveness <- function(x, fit, design, type = c("relative", "normalised"),
                                        sampling_weights = NULL) {
   type <- match.arg(type)

@@ -33,13 +33,13 @@ environmental predictors for the geographic distance term.}
 \item{orders}{Distinct orders from two to the number of sites. The default
 stops at the smaller of 30 and the number of sites.}
 
-\item{response}{One of `"relative"`, `"incidence"`, `"occupancy"`,
-`"heterogeneity"`, or `"all"`.}
+\item{response}{One of \code{"relative"}, \code{"incidence"}, \code{"occupancy"},
+\code{"heterogeneity"}, or \code{"all"}.}
 
-\item{method}{`"auto"` uses analytical moments and enumerates small
-populations when other quantities require integration. `"sample"` uses
-independent pools for non-analytical quantities. `"exact"` requires
-enumeration of quantities without an analytical result, within `exact_limit`.}
+\item{method}{\code{"auto"} uses analytical moments and enumerates small
+populations when other quantities require integration. \code{"sample"} uses
+independent pools for non-analytical quantities. \code{"exact"} requires
+enumeration of quantities without an analytical result, within \code{exact_limit}.}
 
 \item{combinations}{Number of IID uniform combinations per numerical pool.}
 
@@ -56,17 +56,17 @@ exact covariance of minimum-abundance indicators. Zero disables that
 calculation. Its memory use is quadratic in the retained thresholds.}
 }
 \value{
-An order data frame of class `zeta_order_information`. Multiple
-  responses give one row per response and order with shared ecological and
-  environmental columns. The `candidate_orders` attribute contains the
-  pre-fit candidate orders by response. Exact numerical errors are zero.
-  Sharing bounds and the sharing interval are both reported.
+An order data frame of class \code{zeta_order_information}. Multiple
+responses give one row per response and order with shared ecological and
+environmental columns. The \code{candidate_orders} attribute contains the
+pre-fit candidate orders by response. Exact numerical errors are zero.
+Sharing bounds and the sharing interval are both reported.
 }
 \description{
 Profiles the finite community under uniform sampling of distinct sites.
 Relative information divides each response variance by its order-two
 variance. It can exceed one, rise with order, or be undefined. Exact zeta
-moments and means use [zeta_order_support()]. McGeoch et al. (2019,
+moments use occupancy counts and sorted relative abundances. McGeoch et al. (2019,
 doi:10.1002/ecy.2832) established incidence-based zeta variance.
 }
 \details{
@@ -84,11 +84,25 @@ the mean pairwise difference, with exact variance from edge inclusion
 probabilities. Joint rank and conditioning use centred, unit-scaled
 design columns. Geographic splines use a common distance range across orders.
 Raw predictor-specific variances and the nonlinear basis variances are
-returned in the `environment_detail` attribute.
+returned in the \code{environment_detail} attribute.
 
 The pre-fit flags identify provable degeneracy and otherwise indicate
 candidates for model checking. They do not establish ecological inference
-or set a transferable threshold. Use [ugdm_within_order_diagnostic()] for
-post-fit confirmation with independent prediction and calibrated intervals.
+or set a transferable threshold. Use \code{\link[=ugdm_validate_components]{ugdm_validate_components()}} or
+\code{\link[=ugdm_validate]{ugdm_validate()}} to check performance on held-out sites.
 Numerical standard errors quantify combination integration on fixed sites.
+}
+\section{Assumptions and limitations}{
+
+Comparisons share a finite observed pool. Low sharing or a poorly conditioned design can limit modelling at a given order. Candidate flags do not replace site-level validation.
+}
+
+\examples{
+x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+           flagellate = c(2, 0, 3, 0, 1, 2))
+info <- zeta_order_information(x, orders = 2:4)
+info[c("order", "sharing_probability", "response_variance")]
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

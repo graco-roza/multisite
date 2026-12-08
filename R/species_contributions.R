@@ -17,6 +17,16 @@
 #'   contributions and response (all sites in a set have zero total, or any
 #'   site has zero total for the relative-abundance response).
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Row indices must be distinct within a set. Sampled-set averages describe the supplied set distribution unless weighted for the intended target.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' idx <- sample_sets(nrow(x), 2)
+#' head(species_contributions(x, idx, "relative")$dissimilarity)
 species_contributions <- function(x, idx, type = c("presence", "relative", "absolute")) {
   type <- match.arg(type)
   x <- .as_abundance(x)
@@ -74,6 +84,15 @@ species_contributions <- function(x, idx, type = c("presence", "relative", "abso
 #'   probabilities, conditional mean minima (`NA` when no set can share the
 #'   species), expected minima and expected dissimilarity contributions.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   The expectation is over the observed sites as a finite population. Unequal site weights and detectability corrections require a different estimand.
+#' @references
+#'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
+#' @examples
+#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+#'            flagellate = c(2, 0, 3, 0, 1, 2))
+#' expected_species_contributions(x, 3, "relative")
 expected_species_contributions <- function(x, k, type = c("presence", "relative")) {
   type <- match.arg(type)
   x <- .as_abundance(x)

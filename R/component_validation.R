@@ -45,6 +45,21 @@
 #' @param min_sets,min_sites Minimum distinct training combinations and sites per cell.
 #' @return Per-row support and a list of per-predictor support tables.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Counts use distinct training sets and sites. Coarse bins can obscure sparse regions and marginal support does not establish support across all predictors.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_component_design(env, idx)
+#' r <- ugdm_component_response(x, idx)
+#' fit <- ugdm_fit_components(d, r)
+#' str(ugdm_component_support(fit, d, bins = 3, min_sets = 2, min_sites = 3))
 ugdm_component_support <- function(fit, design, bins = 8L, min_sets = 8L, min_sites = 12L) {
   .component_prediction_matrix(fit, design)
   bins <- .set_design_integer(bins, "bins", 1L, 100L)
@@ -74,6 +89,21 @@ ugdm_component_support <- function(fit, design, bins = 8L, min_sets = 8L, min_si
 #' @param bins,min_sets,min_sites As in [ugdm_component_support()].
 #' @return Grid with raw position and spread, support counts and predictions.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Cell averages retain the empirical distribution of other predictors. They should be interpreted as conditional predictive summaries.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_component_design(env, idx)
+#' r <- ugdm_component_response(x, idx)
+#' fit <- ugdm_fit_components(d, r)
+#' ugdm_component_surface(fit, d, "pH", bins = 3, min_sets = 2, min_sites = 3)
 ugdm_component_surface <- function(fit, design, predictor, bins = 8L,
                                    min_sets = 8L, min_sites = 12L) {
   if (length(predictor) != 1L || !predictor %in% fit$vars) stop("Choose one fitted predictor.")
@@ -106,6 +136,21 @@ ugdm_component_surface <- function(fit, design, predictor, bins = 8L,
 #' @param response Training responses.
 #' @return A list of stage diagnostics and the identification status of the share.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Working information describes the fitted design. At low total dissimilarity the coherent heterogeneity share can have little effective information.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_component_design(env, idx)
+#' r <- ugdm_component_response(x, idx)
+#' fit <- ugdm_fit_components(d, r)
+#' ugdm_component_diagnostics(fit, d, r)$stages
 ugdm_component_diagnostics <- function(fit, design, response) {
   .component_match_response(design, response)
   X <- .component_prediction_matrix(fit, design)
@@ -161,7 +206,7 @@ ugdm_component_diagnostics <- function(fit, design, response) {
 #' @param ... Support settings for [ugdm_component_support()].
 #' @return Component RMSE, calibration bias and slope, deviance and explained deviance
 #'   relative to the training component means. Closure error is reported separately.
-#' @export
+#' @noRd
 ugdm_assess_components <- function(fit, design, response, training_response, mask = FALSE, ...) {
   .component_match_response(design, response)
   if (!inherits(training_response, "ugdm_component_response") ||
@@ -195,6 +240,19 @@ ugdm_assess_components <- function(fit, design, response, training_response, mas
 #' @param seed Optional random seed.
 #' @return Fold-level predictive metrics, overlap, closure and convergence.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Compare held-out metrics on matched sets. A low score or convergence failure limits interpretation. Verify that every validation block has enough sites for the requested order.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' fold <- rep(1:3, length.out = nrow(x))
+#' head(ugdm_validate_components(x, env, fold = fold, architectures = "coherent",
+#'                               combinations = 40, seed = 12))
 ugdm_validate_components <- function(community, environment, coordinates = NULL, order = 2L,
     fold = NULL, blocks = 4L, models = c("spread_only", "additive"),
     architectures = c("independent", "coherent"), combinations = 1000L,

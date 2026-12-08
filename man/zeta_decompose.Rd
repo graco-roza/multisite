@@ -12,19 +12,28 @@ zeta_decompose(x, k)
 \item{k}{Zeta order (integer >= 1).}
 }
 \value{
-A data frame with one row per species: occupancy `o`, `P` (probability shared by `k` sites), `m` (mean minimum
-  relative abundance when shared, `NA` if the species is never shared), `term_abundance` (`P * m`), the
-  occurrence weight `w_occ` and the abundance weight `w_abu`; the attribute `ratio` is the abundance to occurrence zeta.
+A data frame with one row per species: occupancy \code{o}, \code{P} (probability shared by \code{k} sites), \code{m} (mean minimum
+relative abundance when shared, \code{NA} if the species is never shared), \code{term_abundance} (\code{P * m}), the
+occurrence weight \code{w_occ} and the abundance weight \code{w_abu}; the attribute \code{ratio} is the abundance to occurrence zeta.
 }
 \description{
-The zeta diversity of abundance (mean summed minimum relative abundance of `k` sites) is a sum over
-species of the probability that the species is shared by a random set of `k` sites, `P_s(k) = C(o_s, k) / C(n, k)`,
-times `m_s(k)`, the mean minimum relative abundance of the species over the sets of `k` of the sites it occupies.
-The abundance weight of a species is therefore its occurrence weight multiplied by `m_s(k)` and renormalised, and
-the ratio of the abundance to the occurrence zeta is the occurrence-weighted mean of `m_s(k)`.
+The zeta diversity of abundance (mean summed minimum relative abundance of \code{k} sites) is a sum over
+species of the probability that the species is shared by a random set of \code{k} sites, \code{P_s(k) = C(o_s, k) / C(n, k)},
+times \code{m_s(k)}, the mean minimum relative abundance of the species over the sets of \code{k} of the sites it occupies.
+The abundance weight of a species is therefore its occurrence weight multiplied by \code{m_s(k)} and renormalised, and
+the ratio of the abundance to the occurrence zeta is the occurrence-weighted mean of \code{m_s(k)}.
 }
+\section{Assumptions and limitations}{
+
+This function partitions shared abundance by species into sharing probability and conditional minimum. Use \code{\link[=ugdm_component_response]{ugdm_component_response()}} to partition relative-abundance dissimilarity.
+}
+
 \examples{
 set.seed(1)
 x <- matrix(rpois(200, 1), 20, 10)
 zeta_decompose(x, 3)
+
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}.
 }

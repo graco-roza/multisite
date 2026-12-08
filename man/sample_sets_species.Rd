@@ -13,7 +13,7 @@ sample_sets_species(x, k, M = 10000, alpha = 0.5, omega = NULL, seed = NULL)
 
 \item{M}{Positive integer number of draws.}
 
-\item{alpha}{Probability of using the targeted branch, in `[0, 1)`.}
+\item{alpha}{Probability of using the targeted branch, in \verb{[0, 1)}.}
 
 \item{omega}{Optional finite non-negative site weights. Zero-weight sites
 are ineligible. By default all sites have equal weight.}
@@ -21,17 +21,31 @@ are ineligible. By default all sites have equal weight.}
 \item{seed}{Optional random seed.}
 }
 \value{
-A list with `idx` (site indices), `sampling_weights` (base-to-mixture
-  probability ratios), `shared` (species shared per set), `targeted` (branch
-  indicators), `expected_shared` (base expectation), `species_probability`
-  (targeted species probabilities), and `alpha` (effective mixture probability,
-  zero when no eligible combination can share a species).
+A list with \code{idx} (site indices), \code{sampling_weights} (base-to-mixture
+probability ratios), \code{shared} (species shared per set), \code{targeted} (branch
+indicators), \code{expected_shared} (base expectation), \code{species_probability}
+(targeted species probabilities), and \code{alpha} (effective mixture probability,
+zero when no eligible combination can share a species).
 }
 \description{
 Mixes conventional site-set draws with draws guaranteed to share a species.
 The base distribution is uniform, or proportional to the product of site
-weights if `omega` is supplied. The targeted branch selects a species in
+weights if \code{omega} is supplied. The targeted branch selects a species in
 proportion to its probability of being shared under the base distribution,
 then draws from that distribution conditional on sharing the selected species.
 Draws are independent, and the same combination can occur more than once.
+}
+\section{Assumptions and limitations}{
+
+Use the returned importance weights for the declared base distribution. Concentrated weights can reduce the effective number of combinations.
+}
+
+\examples{
+x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
+           flagellate = c(2, 0, 3, 0, 1, 2))
+s <- sample_sets_species(x, k = 3, M = 40, seed = 12)
+weighted.mean(s$shared, s$sampling_weights)
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

@@ -2,46 +2,46 @@
 # Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 conditional_zeta_cpp <- function(x, k, abundance, pairs, include) {
-    .Call(`_zetaGDUM_conditional_zeta_cpp`, x, k, abundance, pairs, include)
+    .Call(`_multisite_conditional_zeta_cpp`, x, k, abundance, pairs, include)
 }
 
 path_kernels_cpp <- function(paths, counts, relative, spread_basis, position, distance) {
-    .Call(`_zetaGDUM_path_kernels_cpp`, paths, counts, relative, spread_basis, position, distance)
+    .Call(`_multisite_path_kernels_cpp`, paths, counts, relative, spread_basis, position, distance)
 }
 
 score_inclusion_cpp <- function(idx, X, weighted_residual, weights, n) {
-    .Call(`_zetaGDUM_score_inclusion_cpp`, idx, X, weighted_residual, weights, n)
+    .Call(`_multisite_score_inclusion_cpp`, idx, X, weighted_residual, weights, n)
 }
 
 site_score_kernel_cpp <- function(sites, design, y, effective, theta, n) {
-    .Call(`_zetaGDUM_site_score_kernel_cpp`, sites, design, y, effective, theta, n)
+    .Call(`_multisite_site_score_kernel_cpp`, sites, design, y, effective, theta, n)
 }
 
 shared_species_cpp <- function(PA, idx) {
-    .Call(`_zetaGDUM_shared_species_cpp`, PA, idx)
+    .Call(`_multisite_shared_species_cpp`, PA, idx)
 }
 
 min_abundance_cpp <- function(A, idx) {
-    .Call(`_zetaGDUM_min_abundance_cpp`, A, idx)
+    .Call(`_multisite_min_abundance_cpp`, A, idx)
 }
 
 meanpair_dist_cpp <- function(D, idx) {
-    .Call(`_zetaGDUM_meanpair_dist_cpp`, D, idx)
+    .Call(`_multisite_meanpair_dist_cpp`, D, idx)
 }
 
 log_esym_cpp <- function(log_weights, k) {
-    .Call(`_zetaGDUM_log_esym_cpp`, log_weights, k)
+    .Call(`_multisite_log_esym_cpp`, log_weights, k)
 }
 
 cps_sets_cpp <- function(omega, k, M) {
-    .Call(`_zetaGDUM_cps_sets_cpp`, omega, k, M)
+    .Call(`_multisite_cps_sets_cpp`, omega, k, M)
 }
 
 mean_pair_isp_cpp <- function(B, z, idx) {
-    .Call(`_zetaGDUM_mean_pair_isp_cpp`, B, z, idx)
+    .Call(`_multisite_mean_pair_isp_cpp`, B, z, idx)
 }
 
 relative_partition_cpp <- function(q, idx) {
-    .Call(`_zetaGDUM_relative_partition_cpp`, q, idx)
+    .Call(`_multisite_relative_partition_cpp`, q, idx)
 }
 

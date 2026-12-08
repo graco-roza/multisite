@@ -12,6 +12,11 @@
 #' @examples
 #' dim(sample_sets(20, 2))
 #' dim(sample_sets(100, 5, M = 1000, seed = 1))
+#'
+#' @section Assumptions and limitations:
+#'   Each set contains distinct sites. Increasing the number of combinations improves numerical integration over the sampled sites and cannot increase the number of observed sites.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
 sample_sets <- function(n, k, M = 2e4, seed = NULL) {
   if (k < 2 || k > n) stop("`k` must be between 2 and `n`.")
   if (!is.null(seed)) set.seed(seed)
@@ -46,11 +51,21 @@ sample_sets <- function(n, k, M = 2e4, seed = NULL) {
 #' x <- matrix(rpois(300, 1), 30, 10)
 #' idx <- sample_sets(30, 3, M = 500, seed = 2)
 #' head(zeta_sets(x, idx))
+#'
+#' @section Assumptions and limitations:
+#'   Each index row represents a set of distinct sites. Denominators of zero give missing similarities. The raw-count results are sensitive to sampling effort and site totals.
+#' @references
+#'   Baselga, A. (2013). Separating the two components of abundance-based dissimilarity. *Methods in Ecology and Evolution* 4, 552–557. \doi{10.1111/2041-210X.12029}. This is background for the pairwise raw-abundance partition.
 zeta_sets <- function(x, idx, abundance = NULL) {
   x <- .as_abundance(x)
   if (is.null(abundance)) abundance <- any(x > 1 | (x > 0 & x < 1))
   P <- (x > 0) * 1L
   storage.mode(P) <- "integer"
+  idx <- as.matrix(idx)
+  if (!is.numeric(idx) || !nrow(idx) || !ncol(idx) || any(!is.finite(idx)) ||
+      any(idx != floor(idx) | idx < 1L | idx > nrow(x))) {
+    stop("`idx` must contain valid integer site indices.")
+  }
   storage.mode(idx) <- "integer"
   rich <- rowSums(P)
   rs <- matrix(rich[idx], nrow(idx))
@@ -95,6 +110,11 @@ zeta_sets <- function(x, idx, abundance = NULL) {
 #' set.seed(1)
 #' x <- matrix(rbinom(300, 1, 0.3), 30, 10)
 #' head(pair_partition(x))
+#'
+#' @section Assumptions and limitations:
+#'   Both sites must be comparable in sampling and taxonomy. Undefined terms arise when their richness denominator is zero. Enumerating all pairs requires quadratic storage.
+#' @references
+#'   Baselga, A. (2010). Partitioning the turnover and nestedness components of beta diversity. *Global Ecology and Biogeography* 19, 134–143. \doi{10.1111/j.1466-8238.2009.00490.x}.
 pair_partition <- function(x) {
   x <- .as_abundance(x)
   P <- (x > 0) * 1
@@ -127,6 +147,11 @@ pair_partition <- function(x) {
 #' w <- site_weights(50, 1, seed = 1)[, 1]
 #' idx <- sample_sets_weighted(w, k = 5, M = 100, seed = 1)
 #' dim(idx)
+#'
+#' @section Assumptions and limitations:
+#'   With unequal weights, the estimand is the product-weighted distribution of sets. Repeated sets can occur.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
 sample_sets_weighted <- function(omega, k, M = 1e4, seed = NULL) {
   if (!is.null(seed)) set.seed(seed)
   if (k < 2) stop("`k` must be at least 2.")

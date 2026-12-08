@@ -14,23 +14,32 @@ zeta_curve(
 \arguments{
 \item{x}{Numeric sites x species matrix.}
 
-\item{kmax}{Largest order (default `min(n - 1, 80)`).}
+\item{kmax}{Largest order (default \code{min(n - 1, 80)}).}
 
-\item{type}{`"presence"` (shared species), `"abundance"` (summed minimum relative
-abundance) or `"dominance"` (species dominant in all sites; uses `p`).}
+\item{type}{\code{"presence"} (shared species), \code{"abundance"} (summed minimum relative
+abundance) or \code{"dominance"} (species dominant in all sites; uses \code{p}).}
 
-\item{p}{Cumulative abundance share defining dominance when `type = "dominance"`.}
+\item{p}{Cumulative abundance share defining dominance when \code{type = "dominance"}.}
 }
 \value{
-A data frame with columns `k`, `zeta` and `retention`.
+A data frame with columns \code{k}, \code{zeta} and \code{retention}.
 }
 \description{
 Mean number of species (or mean summed minimum relative abundance, or mean number
-of locally dominant species) shared by `k` sites, for `k = 1, ..., kmax`, computed exactly,
-and the retention rate `zeta_k / zeta_(k-1)`.
+of locally dominant species) shared by \code{k} sites, for \verb{k = 1, ..., kmax}, computed exactly,
+and the retention rate \code{zeta_k / zeta_(k-1)}.
 }
+\section{Assumptions and limitations}{
+
+Uniform distinct-site sets define the finite community target. Retention is undefined for the first order and when the previous order has zero sharing.
+}
+
 \examples{
 set.seed(1)
 x <- matrix(rpois(400, 1), 40, 10)
 head(zeta_curve(x, kmax = 10))
+
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. \emph{The American Naturalist} 184, 684–694. \doi{10.1086/678125}.
 }

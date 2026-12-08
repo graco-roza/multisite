@@ -19,10 +19,19 @@ sample_sets(n, k, M = 20000, seed = NULL)
 Integer matrix with one set per row (1-based site indices).
 }
 \description{
-All pairs when `k = 2` and the number of pairs does not exceed `M`; otherwise `M`
-random sets of `k` distinct sites.
+All pairs when \code{k = 2} and the number of pairs does not exceed \code{M}; otherwise \code{M}
+random sets of \code{k} distinct sites.
 }
+\section{Assumptions and limitations}{
+
+Each set contains distinct sites. Increasing the number of combinations improves numerical integration over the sampled sites and cannot increase the number of observed sites.
+}
+
 \examples{
 dim(sample_sets(20, 2))
 dim(sample_sets(100, 5, M = 1000, seed = 1))
+
+}
+\references{
+McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. \emph{Ecology} 100, e02832. \doi{10.1002/ecy.2832}.
 }

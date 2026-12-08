@@ -12,11 +12,24 @@
 #' positions, so position terms should be interpreted as an addition to,
 #' not a replacement of, the spread curves.
 #'
-#' @param design Original [ugdm_design()] or a design from [ugdm_path_data()].
+#' @param design An object from [ugdm_design()], with site rows matching `env`.
 #' @param env Numeric site predictors in the same row order as `design`.
 #' @param position Linear or nonlinear local environmental position.
 #' @return Design for [ugdm_fit_position()].
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Use the same predictor names, transforms and training basis for evaluation. Dependence among position and spread terms can weaken identification of their separate contributions.
+#' @references
+#'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+#' head(d$pos)
 ugdm_position_design <- function(design, env, position = c("linear", "nonlinear")) {
   position <- match.arg(position)
   if (!is.null(design$spread_width)) stop("Supply the original environmental I-spline design.")
@@ -133,7 +146,10 @@ ugdm_position_design <- function(design, env, position = c("linear", "nonlinear"
 #' model.
 #'
 #' @param design Design from [ugdm_position_design()].
-#' @param y,trials,sampling_weights,distance As in [ugdm_fit_variant()].
+#' @param y Numeric dissimilarity in `[0, 1]`, one value per design row.
+#' @param trials Nonnegative working trial weights. Zero weights exclude rows.
+#' @param sampling_weights Optional nonnegative target-to-proposal weights.
+#' @param distance Include geographic spread terms when available in the design.
 #' @param spread_smooth,position_smooth,ridge Nonnegative penalty strengths
 #'   in the average working loss.
 #' @param penalty_scale Use native standardised predictor units or express
@@ -143,8 +159,25 @@ ugdm_position_design <- function(design, env, position = c("linear", "nonlinear"
 #' @param start Optional previous fit or numeric vector in the same basis and
 #'   coefficient layout for warm-starting the optimiser.
 #' @param spread_only Fit without environmental position terms.
-#' @return A fit for [ugdm_predict()].
+#' @return A fit with named coefficients (`coef`), working deviance explained
+#'   (`D2`), a `converged` flag, and penalty and term metadata for prediction
+#'   with [ugdm_predict()] or attribution with [ugdm_within_order_importance()].
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Fits a bounded mean via the logit link under a fractional-binomial working loss. Check the returned convergence flag and evaluate generalisation on disjoint sites. Working trial weights do not make overlapping sets independent.
+#' @references
+#'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+#' r <- ugdm_response(x, idx, "relative")
+#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+#' fit$D2
 ugdm_fit_position <- function(design, y, trials = rep(1, length(y)),
                               sampling_weights = NULL, distance = TRUE,
                               spread_smooth = 0, position_smooth = 0, ridge = 0,
@@ -221,6 +254,23 @@ ugdm_fit_position <- function(design, y, trials = rep(1, length(y)),
 #'   configurations and their common support should be declared beforehand.
 #' @return Link and response contrasts, a row per supplied contrast.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   A contrast is a weighted sum of the specified predictions. Hold the intended geometry fixed, verify joint support, and distinguish a difference in probabilities from a difference on the logit scale.
+#' @references
+#'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+#' r <- ugdm_response(x, idx, "relative")
+#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+#' w <- numeric(nrow(idx))
+#' w[c(1, 2)] <- c(-1, 1)
+#' ugdm_position_contrast(fit, d, w)
 ugdm_position_contrast <- function(fit, design, weights) {
   W <- if (is.null(dim(weights))) matrix(weights, 1L) else as.matrix(weights)
   if (!is.numeric(W) || ncol(W) != nrow(design$idx) || any(!is.finite(W))) {
@@ -246,6 +296,21 @@ ugdm_position_contrast <- function(fit, design, weights) {
 #' @return Rank, scaled condition, active constraints, predictor support and
 #'   spread and position deviances explained.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Working information and in-sample allocations are diagnostic. Penalty and correlated predictors can influence the apparent separation of spread and position.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+#' r <- ugdm_response(x, idx, "relative")
+#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+#' ugdm_position_diagnostics(fit, d, r$y, r$trials)$rank
 ugdm_position_diagnostics <- function(fit, design, y, trials = rep(1, length(y)),
                                       sampling_weights = NULL, contrasts = NULL) {
   w <- .model_weights(length(y), trials, sampling_weights = sampling_weights)
@@ -341,6 +406,21 @@ ugdm_position_diagnostics <- function(fit, design, y, trials = rep(1, length(y))
 #' @return Candidate scores, fold scores, fold-omission choices and the
 #'   index of the selected row. Ties follow the supplied candidate order.
 #' @export
+#'
+#' @section Assumptions and limitations:
+#'   Use a separate outer evaluation when reporting predictive skill after tuning. Choose the partition geometry to match the transfer question.
+#' @references
+#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
+#' @examples
+#' i <- seq_len(24)
+#' env <- data.frame(pH = 5 + i / 10)
+#' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
+#'            flagellate = pmax(3 - i %% 8, 0))
+#' fold <- rep(1:3, length.out = nrow(x))
+#' candidates <- data.frame(spread_smooth = 0, position_smooth = c(0, .002),
+#'                          ridge = .002)
+#' response <- function(sets) ugdm_response(x, sets, "relative")
+#' ugdm_select_penalties(env, fold, 2, response, candidates, M = 40, seed = 12)$selected
 ugdm_select_penalties <- function(env, folds, order, response, penalties,
                                   position = "nonlinear",
                                   dist_matrix = NULL, M = 1000L, seed = NULL,

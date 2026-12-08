@@ -96,7 +96,7 @@
 #' @param design_matrix Optional function from one order element of
 #'   \code{\link{ugdm_path_data}} to a numerical model matrix.
 #' @return A plan for evaluating independent production paths.
-#' @export
+#' @noRd
 ugdm_global_score_plan <- function(x, env, orders, pilot_paths = NULL, theta = NULL,
     type = c("relative", "incidence"), weighting = c("constant", "richness"),
     controls = c("inclusion", "response"), dist_matrix = NULL, ref = NULL, design_matrix = NULL) {
@@ -154,7 +154,7 @@ ugdm_global_score_plan <- function(x, env, orders, pilot_paths = NULL, theta = N
 #'   per-order vectors, matching the plan.
 #' @return Stacked conditional scores, unconditional score, and
 #'   sites-by-coefficients pseudovalues with pilot and production costs.
-#' @export
+#' @noRd
 ugdm_global_site_scores <- function(plan, paths, theta) {
   blocks <- plan$data(paths)
   if (!is.null(plan$layout) && !identical(lapply(blocks, function(a) colnames(a$X)), plan$layout)) {

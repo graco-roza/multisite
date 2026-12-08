@@ -14,12 +14,31 @@ ugdm_predict_components(fit, design, mask = FALSE, ...)
 \item{mask}{Replace predictions outside observed spread-position support
 with missing values.}
 
-\item{...}{Support settings for [ugdm_component_support()].}
+\item{...}{Support settings for \code{\link[=ugdm_component_support]{ugdm_component_support()}}.}
 }
 \value{
 A data frame with predicted shared composition, total dissimilarity,
-  occupancy, heterogeneity and the signed component closure error.
+occupancy, heterogeneity and the signed component closure error.
 }
 \description{
 Predict the component dissimilarities
+}
+\section{Assumptions and limitations}{
+
+The support mask uses marginal spread-position cells by predictor and does not guarantee joint multivariate support. Independent fits can yield nonzero closure error.
+}
+
+\examples{
+i <- seq_len(24)
+env <- data.frame(pH = 5 + i / 10)
+x <- cbind(diatom = 1 + i \%\% 7, green = pmax(i \%\% 6 - 1, 0),
+           flagellate = pmax(3 - i \%\% 8, 0))
+idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
+d <- ugdm_component_design(env, idx)
+r <- ugdm_component_response(x, idx)
+fit <- ugdm_fit_components(d, r)
+head(ugdm_predict_components(fit, d))
+}
+\references{
+Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. \emph{Ecology Letters} 29, e70338. \doi{10.1111/ele.70338}.
 }

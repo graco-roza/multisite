@@ -1,0 +1,65 @@
+---
+title: "Decomposing compositional dissimilarity"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Decomposing compositional dissimilarity}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.25, dpi = 160,
+                      fig.align = "center", out.width = "100%", collapse = TRUE,
+                      comment = "#>")
+knitr::opts_chunk$set(dev = "png")
+forest <- "#164B38"
+teal <- "#226866"
+ochre <- "#9B622B"
+neutral <- "#7B8DA5"
+```
+
+For each uniform or sampled set, let $q_{is}$ be taxon $s$'s proportion at site $i$, and let $m_s$ and $\bar q_s$ be its minimum and mean across the set. Shared relative abundance is $S = \sum_s m_s$, and total dissimilarity is $D = 1 - S$.
+
+$$
+D_O = \sum_{s:m_s=0} \bar q_s, \qquad
+D_H = \sum_{s:m_s>0}(\bar q_s-m_s), \qquad
+1 = S + D_O + D_H.
+$$
+
+The occupancy-associated component $D_O$ measures relative abundance carried by taxa absent from at least one site. The abundance-heterogeneity component $D_H$ measures variation among taxa shared across the full set. These are additive descriptions of a chosen set of communities.
+
+```{r}
+library(multisite)
+x <- rbind(
+  Lake_A = c(diatom = 7, green = 3, flagellate = 0),
+  Lake_B = c(diatom = 4, green = 2, flagellate = 4),
+  Lake_C = c(diatom = 1, green = 0, flagellate = 9),
+  Lake_D = c(diatom = 5, green = 3, flagellate = 2)
+)
+sets <- sample_sets(nrow(x), 3)
+p <- ugdm_component_response(x, sets)
+p
+stopifnot(isTRUE(all.equal(unname(p[, "total"]),
+                           unname(p[, "occupancy"] + p[, "heterogeneity"]))))
+```
+
+```{r closure, fig.alt="Four stacked bars each sum to one. The bars separate shared abundance, occupancy-associated dissimilarity and abundance heterogeneity for different three-site sets."}
+parts <- cbind(Shared = 1 - p[, "total"],
+               `Occupancy-associated` = p[, "occupancy"],
+               `Abundance heterogeneity` = p[, "heterogeneity"])
+barplot(t(parts), col = c(forest, ochre, teal), border = "white",
+        names.arg = apply(sets, 1, function(i) paste(LETTERS[i], collapse = "·")),
+        xlab = "Lake set", ylab = "Share of composition", ylim = c(0, 1.15))
+legend("top", colnames(parts), fill = c(forest, ochre, teal),
+       bty = "n", horiz = TRUE, cex = .82)
+```
+
+## Related responses
+
+`zeta_sets()` returns incidence similarities based on shared, mean and minimum richness. It also offers a raw-count partition of balanced variation and abundance gradients. Sampled raw counts are affected by effort and total abundance. `pair_partition()` gives conventional incidence partitions for pairs.
+
+```{r}
+head(zeta_sets(x, sets))
+```
+
+Relative-abundance dissimilarity requires non-empty sites and meaningful within-site proportions. Its components can move in opposite directions and leave a small total change. These partitions alone cannot distinguish ecological mechanisms. For related pairwise raw-count decompositions, see [Baselga (2013)](https://doi.org/10.1111/2041-210X.12029).
