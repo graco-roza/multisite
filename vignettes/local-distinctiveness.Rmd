@@ -264,7 +264,7 @@ community <- bci_1985$community
 coordinates <- bci_1985$coordinates
 
 N <- nrow(community)
-orders <- c(2, 5, 10, 20, 50, 100, N)
+orders <- c(2, 5, 10, 20, 50, 100)
 
 incidence <- lczd(community, order = orders, type = "incidence",
                   coordinates = coordinates)
@@ -280,31 +280,6 @@ overlap more. At the maximum order there is one group, so every
 quadrat has the same LCZD when dissimilarity is positive. Equality at
 this order follows from the grouping rule and can occur in a forest
 with substantial compositional variation.
-
-```{r bci-order-comparison, echo=FALSE, fig.width=8, fig.height=4.5}
-representation_colours <- c(Incidence = "#226B8A", Abundance = "#9A4D24")
-
-d <- rbind(
-  data.frame(order = incidence$order, LCZD = incidence$LCZD,
-             representation = "Incidence"),
-  data.frame(order = abundance$order, LCZD = abundance$LCZD,
-             representation = "Abundance")
-)
-d$representation <- factor(d$representation, levels = names(representation_colours))
-
-ggplot(d, aes(factor(order), LCZD, fill = representation)) +
-  geom_hline(yintercept = 1 / N, colour = "#888888", linetype = "dashed") +
-  geom_boxplot(width = 0.65, outlier.alpha = 0.25, outlier.size = 0.65,
-               linewidth = 0.35) +
-  facet_wrap(~representation) +
-  scale_fill_manual(values = representation_colours, guide = "none") +
-  scale_y_continuous(labels = scales::label_percent(accuracy = 0.01)) +
-  labs(x = "Zeta order", y = "LCZD (share of dissimilarity)")
-```
-
-The boxplots use the original LCZD shares on a common scale. The
-dashed line marks equal contributions, or about 0.08% per quadrat.
-Both distributions narrow towards this line as the order increases.
 
 ## Marginal contributions
 
@@ -328,14 +303,77 @@ contributions equal abundance LCZD. At higher orders, the measures
 use the same underlying shared composition but summarise different
 features of it.
 
-```{r bci-marginal-loss, echo=FALSE, fig.width=8, fig.height=4.5}
-ggplot(marginal, aes(factor(order), marginal)) +
-  geom_hline(yintercept = 0, colour = "#888888", linetype = "dashed") +
-  geom_boxplot(fill = multisite:::.component_plot_colours[["total"]],
-               alpha = 0.65, width = 0.65, outlier.alpha = 0.2,
-               outlier.size = 0.65, linewidth = 0.35) +
-  scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
-  labs(x = "Zeta order", y = "Marginal loss of relative abundance")
+```{r bci-quadrat-profiles, echo=FALSE, fig.width=8, fig.height=9}
+profile_plot <- function(d, title, colour) {
+
+  ggplot(d, aes(order, value, group = site)) +
+    geom_hline(
+      yintercept = 1,
+      linetype = "dashed",
+      colour = "grey40",
+      linewidth = 0.5
+    ) +
+    geom_line(
+      colour = colour,
+      alpha = 0.12,
+      linewidth = 0.45
+    ) +
+    scale_x_log10(breaks = orders) +
+    labs(
+      title = title,
+      x = "Zeta order",
+      y = "Relative contribution"
+    ) +
+    theme_classic(base_size = 13) +
+    theme(
+      plot.title = element_text(face = "bold"),
+      axis.title = element_text(face = "bold")
+    )
+}
+
+d_inc <- transform(incidence, value = N * LCZD)
+d_abu <- transform(abundance, value = N * LCZD)
+d_marginal <- transform(marginal, value = N * contribution)
+
+p1 <- profile_plot(
+  subset(d_inc, order %in% orders),
+  "a  Incidence LCZD",
+  "#226B8A"
+)
+
+p2 <- profile_plot(
+  subset(d_abu, order %in% orders),
+  "b  Abundance LCZD",
+  "#9A4D24"
+)
+
+p3 <- profile_plot(
+  subset(d_marginal,
+         order %in% orders & is.finite(value)),
+  "c  Abundance marginal contribution",
+  "#9A4D24"
+)
+
+p1 / p2 / p3
+```
+
+Each line follows one quadrat. Relative contributions are shown as
+multiples of an equal share, so the dashed line at one represents
+equal contribution. The panels use independent vertical scales. LCZD
+profiles converge towards equal contributions as order increases,
+while relative marginal contributions continue to vary widely.
+
+```{r bci-maximum-order, include=FALSE}
+max_incidence <- lczd(community, order = N, type = "incidence")
+max_abundance <- lczd(community, order = N, type = "abundance")
+max_marginal <- local_marginal(community, order = N, type = "abundance")
+
+stopifnot(
+  all(abs(max_incidence$LCZD - 1 / N) < 1e-12),
+  all(abs(max_abundance$LCZD - 1 / N) < 1e-12),
+  all(max_marginal$marginal == 0),
+  all(is.na(max_marginal$contribution))
+)
 ```
 
 Zero marks a quadrat that leaves the shared composition unchanged.
@@ -375,10 +413,11 @@ Quadrats with unusual species lists can occur in different parts of the
 forest from quadrats with unusual relative abundances. At order 20,
 abundance LCZD still reveals geographical structure even though the
 actual LCZD shares are close to equal. The maps show where differences
-occur, while the boxplots show their magnitude.
+occur, while the quadrat profiles show how relative contributions
+change across orders.
 
-```{r bci-spatial, echo=FALSE, fig.width=9, fig.height=6, fig.cap="Spatial distribution of local compositional distinctiveness and marginal contributions across zeta orders. Colours indicate deviations from the mean within each panel. Geographical patterns can be compared among panels, but colours do not represent comparable absolute metric values."}
-map_orders <- c(2, 20, N)
+```{r bci-spatial, echo=FALSE, fig.width=9, fig.height=4.5, fig.cap="Spatial distribution of local compositional distinctiveness and marginal contributions across zeta orders. Colours indicate deviations from the mean within each panel. Geographical patterns can be compared among panels, but colours do not represent comparable absolute metric values."}
+map_orders <- c(2, 20)
 i <- subset(incidence, order %in% map_orders)
 a <- subset(abundance, order %in% map_orders)
 m <- subset(marginal, order %in% map_orders)
@@ -425,6 +464,7 @@ ret_abu <- local_retention(community, type = "abundance")
 
 ```{r bci-focal-retention, echo=FALSE, fig.width=8, fig.height=4.5}
 focal_cols <- c(Q1 = blue, Q2 = red)
+focal_shapes <- c(Q1 = 1, Q2 = 17)
 richness <- rowSums(community > 0)
 
 focal_labels <- setNames(
@@ -484,8 +524,19 @@ focal_plot <- function(result, title) {
       aes(order, shared, colour = focal),
       linewidth = 1
     ) +
+    geom_point(
+      data = subset(d, order %in% c(2, 5, 20, 100)),
+      aes(order, shared, colour = focal, shape = focal),
+      size = 2,
+      stroke = 1
+    ) +
     scale_colour_manual(
       values = focal_cols,
+      breaks = names(selected),
+      labels = focal_labels
+    ) +
+    scale_shape_manual(
+      values = focal_shapes,
       breaks = names(selected),
       labels = focal_labels
     ) +
@@ -501,7 +552,8 @@ focal_plot <- function(result, title) {
       title = title,
       x = "Zeta order (log scale)",
       y = "Focal composition retained",
-      colour = NULL
+      colour = NULL,
+      shape = NULL
     )
 }
 
@@ -517,9 +569,16 @@ p2 <- focal_plot(ret_abu, "b  Abundance") +
 The grey ribbon represents the central 90% of quadrats at each order.
 The dashed line represents the regional median. Only the first 100
 orders are displayed, but characteristic retention order is calculated
-across the entire reference pool.
+across all 1,250 orders.
 
 ```{r bci-retention-summary, echo=FALSE}
+stopifnot(
+  ncol(ret_inc$profile) == N,
+  ncol(ret_abu$profile) == N,
+  isTRUE(all.equal(ret_inc$summary$T, unname(rowSums(ret_inc$profile)))),
+  isTRUE(all.equal(ret_abu$summary$T, unname(rowSums(ret_abu$profile))))
+)
+
 focal_summary <- data.frame(
   Quadrat = names(selected),
   Richness = richness[unname(selected)],
@@ -556,7 +615,11 @@ lcbd <- function(x) {
   ss / sum(ss)
 }
 
-retention_scatter <- function(result, lcbd_values, representation) {
+retention_scatter <- function(
+    result,
+    lcbd_values,
+    representation
+) {
 
   d <- data.frame(
     site = rownames(community),
@@ -571,6 +634,7 @@ retention_scatter <- function(result, lcbd_values, representation) {
   ]
 
   focal <- subset(d, !is.na(focal))
+  background <- subset(d, is.na(focal))
 
   rho <- cor(
     d$LCBD,
@@ -578,59 +642,121 @@ retention_scatter <- function(result, lcbd_values, representation) {
     method = "spearman"
   )
 
+  # Position labels independently of the actual observations.
+  x_span <- diff(range(d$LCBD))
+  y_span <- diff(range(d$T))
+
+  focal$label_x <- focal$LCBD +
+    ifelse(
+      focal$focal == "Q1",
+      -0.13 * x_span,
+       0.13 * x_span
+    )
+
+  focal$label_y <- focal$T + 0.10 * y_span
+
   ggplot(d, aes(LCBD, T)) +
-    geom_point(
-      colour = representation_colours[[representation]],
-      size = 1.4,
-      alpha = 0.28
-    ) +
-    geom_point(
-      data = focal,
-      aes(colour = focal),
-      size = 3.5
-    ) +
-    geom_text(
-      data = focal,
-      aes(label = focal, colour = focal, hjust = focal),
-      nudge_y = 0.6,
-      vjust = -0.5,
-      fontface = "bold",
-      show.legend = FALSE
-    ) +
-    scale_colour_manual(values = focal_cols) +
-    scale_discrete_manual(aesthetics = "hjust", values = c(Q1 = 1.15, Q2 = -0.15), guide = "none") +
-    scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
+
     geom_vline(
       xintercept = 1,
       linetype = "dashed",
-      colour = "#888888",
+      colour = "#A0A0A0",
       linewidth = 0.5
     ) +
+
+    geom_point(
+      data = background,
+      colour = "#92999E",
+      size = 1.4,
+      alpha = 0.30
+    ) +
+
+    geom_segment(
+      data = focal,
+      aes(
+        xend = label_x,
+        yend = label_y,
+        colour = focal
+      ),
+      linewidth = 0.5,
+      show.legend = FALSE
+    ) +
+
+    geom_point(
+      data = subset(focal, focal == "Q1"),
+      aes(colour = focal),
+      shape = focal_shapes[["Q1"]],
+      size = 4.8,
+      stroke = 1.4
+    ) +
+
+    geom_point(
+      data = subset(focal, focal == "Q2"),
+      aes(colour = focal),
+      shape = focal_shapes[["Q2"]],
+      size = 3.5
+    ) +
+
+    geom_text(
+      data = focal,
+      aes(
+        x = label_x,
+        y = label_y,
+        label = focal,
+        colour = focal
+      ),
+      fontface = "bold",
+      size = 4,
+      vjust = -0.3,
+      show.legend = FALSE
+    ) +
+
+    scale_colour_manual(
+      values = focal_cols,
+      guide = "none"
+    ) +
+
+    scale_x_continuous(
+      expand = expansion(mult = c(0.06, 0.10))
+    ) +
+
+    scale_y_continuous(
+      expand = expansion(mult = c(0.05, 0.20))
+    ) +
+
     labs(
       title = representation,
-      subtitle = sprintf("Spearman rho = %.2f", rho),
-      x = "LCBD relative to equal contribution",
-      y = "Characteristic retention order",
-      colour = NULL
+      subtitle = sprintf(
+        "Spearman \u03c1 = %.2f",
+        rho
+      ),
+      x = "Relative LCBD",
+      y = "Characteristic retention order"
+    ) +
+
+    theme_classic(base_size = 13) +
+
+    theme(
+      plot.title = element_text(face = "bold"),
+      axis.title = element_text(face = "bold"),
+      legend.position = "none"
     )
 }
 
 p1 <- retention_scatter(
   ret_inc,
   lcbd(community > 0),
-  "Incidence"
+  "a  Incidence"
 )
 
 p2 <- retention_scatter(
   ret_abu,
   lcbd(community),
-  "Abundance"
+  "b  Abundance"
 ) +
   labs(y = NULL)
 
-(p1 | p2) +
-  plot_layout(guides = "collect") &
-  theme(legend.position = "bottom")
+p1 | p2
 ```
 
 LCBD summarises dissimilarity to a regional centroid using
