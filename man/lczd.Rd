@@ -47,8 +47,8 @@ chosen order. Supply coordinates to map how distinctiveness varies
 across the study area.
 }
 \examples{
-data(amazon_fish)
-distinctiveness <- lczd(amazon_fish$community, coordinates = amazon_fish$coordinates,
+data(epa_lakes)
+distinctiveness <- lczd(epa_lakes$community, coordinates = epa_lakes$coordinates,
                         lonlat = TRUE)
 plot(distinctiveness)
 }

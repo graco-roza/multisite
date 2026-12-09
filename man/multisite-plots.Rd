@@ -63,6 +63,6 @@ Cross-validation score plots keep negative scores. Repeated validation
 displays a boxplot with individual scores superimposed.
 }
 \examples{
-data(amazon_fish)
-plot(zeta_diversity(amazon_fish$community), type = "retention")
+data(epa_lakes)
+plot(zeta_diversity(epa_lakes$community), type = "retention")
 }

@@ -5,7 +5,7 @@
 #' retention. Additive multisite generalised dissimilarity uniqueness models
 #' associate compositional dissimilarity with environmental spread and position.
 #'
-#' @details Start with [amazon_fish] for example data, [zeta_diversity()] to
+#' @details Start with [epa_lakes] for example data, [zeta_diversity()] to
 #'   compare orders, [zeta_partition()] to partition dissimilarity, [lczd()] for
 #'   local distinctiveness, and [msgdum()] and [msgdum_cv()] for environmental
 #'   modelling and cross-validation.

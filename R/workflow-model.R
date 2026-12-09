@@ -37,8 +37,8 @@
 #'   low-level fit for reproducibility.
 #' @seealso [msgdum_position_design()], [msgdum_fit_position()]
 #' @examples
-#' data(amazon_fish)
-#' model <- msgdum(amazon_fish$community, amazon_fish$environment)
+#' data(epa_lakes)
+#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
 #' summary(model)
 #' plot(model)
 #' @export
@@ -67,8 +67,8 @@ msgdum <- function(community, environment, order = 2L,
 #'   composition, total dissimilarity, and the two dissimilarity components.
 #' @seealso [msgdum_fit_components()], [zeta_partition()]
 #' @examples
-#' data(amazon_fish)
-#' summary(msgdum_components(amazon_fish$community, amazon_fish$environment))
+#' data(epa_lakes)
+#' summary(msgdum_components(epa_lakes$community, log10(epa_lakes$environment), seed = 13))
 #' @export
 msgdum_components <- function(community, environment, order = 2L, coordinates = NULL,
                               lonlat = FALSE, geographic = FALSE, sampling = "random",

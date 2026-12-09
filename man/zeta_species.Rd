@@ -28,8 +28,8 @@ composition. In abundance analyses its contribution also depends on how
 much of its relative abundance is shared.
 }
 \examples{
-data(amazon_fish)
-plot(zeta_species(amazon_fish$community, order = 3))
+data(epa_lakes)
+plot(zeta_species(epa_lakes$community, order = 3))
 }
 \seealso{
 \code{\link[=zeta_diversity]{zeta_diversity()}}, \code{\link[=zeta_species_sets]{zeta_species_sets()}}

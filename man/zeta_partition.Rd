@@ -47,8 +47,8 @@ abundance heterogeneity. The three components sum to one. The default
 evaluates every group of sites using the validated set-level partition.
 }
 \examples{
-data(amazon_fish)
-plot(zeta_partition(amazon_fish$community, order = 2:3))
+data(epa_lakes)
+plot(zeta_partition(epa_lakes$community, order = 2:3, sampling = "random", seed = 13))
 }
 \seealso{
 \code{\link[=msgdum_component_response]{msgdum_component_response()}}, \code{\link[=msgdum_components]{msgdum_components()}}

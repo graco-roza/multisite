@@ -1,0 +1,5 @@
+# EPA lakes example data
+
+`epa_lakes.R` packages the processed 2017 National Lakes Assessment workbooks used for the manuscript. Run it from the package root with the two processed workbooks, `LUSBM_2.xlsx` and `LUSZP_2.xlsx`, as arguments. The second workbook supplies only the eligibility check for the shared comparison pool. The original workbooks are not distributed with the package.
+
+The archived preparation scripts are `docs/fig6_eutrophication/01_prep.R` at [`d76c69b`](https://github.com/graco-roza/multisite/blob/d76c69b4d2db48357960a7029e7dac13c65caf62/docs/fig6_eutrophication/01_prep.R) and `docs/final_empirical_analysis/00_data.R` at [`181b48b`](https://github.com/graco-roza/multisite/blob/181b48bbd85d5bf8630c9d5d449b116f0acfec67/docs/final_empirical_analysis/00_data.R). The package script retains their filters and site order for the primary macroinvertebrate pool. It preserves the original measurements and labels and saves three aligned R tables. See `?epa_lakes` for the source archive, licence and measurement units.

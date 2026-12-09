@@ -13,38 +13,37 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-Zeta diversity traces how species with different levels of geographical commonness contribute to shared composition. When we compare two streams, any fish found in both contributes to sharing. When we compare eight, only fishes present in all eight contribute. Raising the order therefore shifts attention toward species that occur across more of the sampled network.
+Zeta diversity traces how geographical commonness shapes shared composition. When we compare lake pairs, any taxon found in both contributes. When we compare eight lakes, a taxon must occur in all eight to contribute. Raising the order shifts attention toward taxa that occur widely across the survey.
 
-In the Amazonian stream data, each row records the taxa and their counts at one site. We can analyse those counts in two ways. Incidence gives every recorded taxon equal weight within a site. Relative abundance also reflects numerical dominance within sites.
+Incidence-based zeta counts shared taxa. Abundance-based zeta also reflects how numerous they are in the lakes where they occur.
 
 ```{r}
 library(multisite)
-data(amazon_fish)
-community <- amazon_fish$community
-
-incidence <- zeta_diversity(community, max_order = 8)
+data(epa_lakes)
+community <- epa_lakes$community
+incidence <- zeta_diversity(community, max_order = 8, type = "incidence")
 abundance <- zeta_diversity(community, max_order = 8, type = "abundance")
 ```
 
-```{r incidence-decline, fig.alt="The mean count of shared fish taxa declines as more streams are included."}
+```{r incidence-decline, fig.alt="Mean richness declines from about 38 taxa in individual lakes to 14 shared in pairs and fewer than one shared in groups of eight."}
 plot(incidence)
 ```
 
-The incidence curve falls as larger groups share fewer taxa. To see how quickly sharing declines from one order to the next, plot retention. It measures the fraction of the previous order's shared composition that remains at the next order.
+A single lake contains about 38 taxa on average, while pairs share about 14. Even when little abundance is shared at higher orders, the retention curve shows how much of what remains persists when another lake joins the group.
 
-```{r abundance-retention, fig.alt="The fraction of relative abundance retained from one order to the next increases through order eight."}
+```{r abundance-retention, fig.alt="The fraction of shared relative abundance retained from one order to the next rises from 0.18 at order two to 0.62 at order eight."}
 plot(abundance, type = "retention")
 ```
 
-Relative-abundance retention rises even as the amount shared continues to fall. Among the taxa that can still contribute at higher orders, a larger fraction of their shared abundance persists to the next order.
+The fraction retained grows as the groups get larger. At high orders, much of the original shared abundance has already been lost, leaving the fraction most likely to persist as lakes are added.
 
-## Which fishes account for the sharing?
+## Which taxa account for sharing?
 
-A widespread species can contribute little shared abundance if it is scarce at many sites. Species contributions let us distinguish this from a fish that is both widespread and abundant across the streams it occupies.
+A taxon can occur in many lakes and still account for little shared abundance if it is scarce in many of them. The contribution plot ranks taxa by the relative abundance they have in common at the selected order.
 
-```{r taxon-contributions, fig.alt="Horizontal bars rank contributions to shared relative abundance at order three. Hyphessobrycon heterorhabdus has the largest contribution."}
-contributors <- zeta_species(community, order = 3)
-plot(contributors, top = 8)
+```{r taxon-contributions, fig.alt="Hyalella and Caenis make the largest contributions to shared relative abundance in groups of three lakes."}
+contributions <- zeta_species(community, order = 3)
+plot(contributions, top = 8)
 ```
 
-*Hyphessobrycon heterorhabdus* contributes the most shared relative abundance among groups of three. Its contribution reflects both its occurrence across streams and the abundance that those streams have in common. See the [mathematical foundations](foundations.html) for the exact calculation.
+*Hyalella* and *Caenis* contribute the most shared abundance in lake triplets. Each contribution combines how often the taxon occurs throughout a group with how abundant it is across those lakes. The original labels include several taxonomic ranks, so the bars represent taxa at the resolution used in the survey analysis.

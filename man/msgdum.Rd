@@ -73,8 +73,8 @@ position (where sites sit along a gradient) and environmental spread
 pairs. Larger orders use groups of more than two sites.
 }
 \examples{
-data(amazon_fish)
-model <- msgdum(amazon_fish$community, amazon_fish$environment)
+data(epa_lakes)
+model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
 summary(model)
 plot(model)
 }

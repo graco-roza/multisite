@@ -50,18 +50,18 @@ Source installation needs R ≥ 4.0 and a working C/C++ toolchain. On Windows, i
 
 ## A first analysis
 
-The included example uses fish counts and habitat measurements from 72 Amazonian streams. Load the data, calculate shared composition, and relate dissimilarity to habitat.
+The included [EPA lakes dataset](https://graco-roza.github.io/multisite/reference/epa_lakes.html) contains counts of 558 macroinvertebrate taxa, water chemistry and coordinates for 1,077 lakes from the 2017 National Lakes Assessment. Use it to compare shared composition and relate dissimilarity to lake chemistry.
 
 ```r
 library(multisite)
-data(amazon_fish)
+data(epa_lakes)
 
-community <- amazon_fish$community
-environment <- amazon_fish$environment
+community <- epa_lakes$community
+environment <- epa_lakes$environment
 
 plot(zeta_diversity(community, type = "abundance"))
 
-model <- msgdum(community, environment, order = 2)
+model <- msgdum(community, log10(environment), order = 2, seed = 13)
 summary(model)
 plot(model)
 ```

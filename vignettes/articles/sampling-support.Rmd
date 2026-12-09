@@ -26,9 +26,10 @@ observed sites. It does not create independent site observations.
 
 ```{r}
 library(multisite)
-data(amazon_fish)
+data(epa_lakes)
+environment <- log10(epa_lakes$environment)
 model <- msgdum(
-  amazon_fish$community, amazon_fish$environment,
+  epa_lakes$community, environment,
   order = 3, sampling = "environmental", n_sets = 1500, seed = 123
 )
 summary(model)
@@ -42,20 +43,20 @@ examine position and spread jointly, use the low-level support grid.
 The example uses a uniform component fit so that the surface averages
 over the groups represented in each cell.
 
-```{r support, fig.width=7, fig.height=4.8, fig.alt="A grid shows supported organic matter positions and spreads. Cells outside observed support have no predictions."}
+```{r support, fig.width=7, fig.height=4.8, fig.alt="A grid shows supported log-phosphorus positions and spreads. Cells outside observed support have no predictions."}
 library(ggplot2)
-components <- msgdum_components(amazon_fish$community, amazon_fish$environment)
+components <- msgdum_components(epa_lakes$community, environment, seed = 13)
 surface <- msgdum_component_surface(
   components$engine, components$training$design,
-  predictor = "Organic matter", bins = 8,
+  predictor = "TP", bins = 8,
   min_sets = 8, min_sites = 12
 )
 ggplot(surface, aes(position, spread, fill = total)) +
   geom_tile(colour = "white") +
   scale_fill_viridis_c(option = "cividis", na.value = "#E8EDE9") +
   labs(
-    x = "Mean organic matter (%)",
-    y = "Mean pairwise difference (percentage points)",
+    x = "Mean log10 phosphorus concentration",
+    y = "Mean pairwise difference in log10 phosphorus",
     fill = "Predicted\ndissimilarity"
   ) +
   theme_minimal(base_size = 12)

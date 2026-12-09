@@ -13,24 +13,22 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-Fish communities in nearby streams may share many species, yet differ in which fish are numerous. Pairwise comparisons show how much two streams have in common. Looking across larger groups reveals how much of that shared composition persists throughout the stream network.
+Two lakes can share many macroinvertebrate taxa and still differ in which taxa are abundant. Looking at larger groups asks how much of that shared composition persists across the survey.
 
-The same set of 72 Amazonian headwater streams runs through this handbook. The community table records one count per taxon at each site. A second table gives two habitat measures, and a third gives the stream locations. You can load them together with `data(amazon_fish)`. See [installation](../index.html#install-from-github) if you are setting up multisite for the first time.
+The [2017 National Lakes Assessment data](../reference/epa_lakes.html) provide counts for 558 benthic macroinvertebrate taxa at 1,077 sites, along with nutrient concentrations, chlorophyll-a and coordinates. The three tables already use the same site order. See [installation](../index.html#install-from-github) if you are setting up multisite for the first time.
 
 ```{r}
 library(multisite)
-data(amazon_fish)
-
-community <- amazon_fish$community
-shared <- zeta_diversity(community, max_order = 6, type = "abundance")
+data(epa_lakes)
+community <- epa_lakes$community
+environment <- epa_lakes$environment
+coordinates <- epa_lakes$coordinates
 ```
 
-The order is the number of streams considered together. At each order, the curve averages the relative abundance shared across every stream in a group.
+The zeta order is the number of lakes considered together. At each order, abundance-based zeta averages the relative abundance shared across every lake in a group.
 
-```{r first-decline, fig.alt="Shared relative abundance declines from 1 at order one to about 0.05 at order six."}
-plot(shared)
+```{r first-decline, fig.alt="Shared relative abundance drops from one for a single lake to about 0.18 for pairs and below 0.01 for groups of six."}
+plot(zeta_diversity(community, max_order = 6, type = "abundance"))
 ```
 
-Pairs share about a third of their relative abundance on average. Groups of six share about a twentieth. The decline shows how much composition is common to progressively larger groups of streams.
-
-The [diversity chapter](multisite-diversity.html) follows the fishes that account for this sharing. The [decomposition chapter](compositional-decomposition.html) looks at how the remaining differences arise.
+Pairs share about 18% of relative abundance on average. Groups of six share less than 1%, so taxa that occur across many lakes account for only a small fraction of the abundance those lakes have in common. The next chapter [compares occurrence and abundance](multisite-diversity.html) to understand this decline.

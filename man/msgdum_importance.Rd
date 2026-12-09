@@ -26,8 +26,8 @@ negative. Correlated predictors can share contributions, and importance
 measures association with the response.
 }
 \examples{
-data(amazon_fish)
-model <- msgdum(amazon_fish$community, amazon_fish$environment)
+data(epa_lakes)
+model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
 plot(msgdum_importance(model))
 }
 \seealso{

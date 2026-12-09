@@ -59,8 +59,8 @@ sites left out of that fit. Cross-validated explained deviance compares
 predictions with the training mean and can be negative.
 }
 \examples{
-data(amazon_fish)
-model <- msgdum(amazon_fish$community, amazon_fish$environment)
+data(epa_lakes)
+model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
 cv <- msgdum_cv(model, folds = 5, seed = 12)
 plot(cv)
 }

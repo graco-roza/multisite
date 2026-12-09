@@ -1,0 +1,20 @@
+test_that("the EPA lake data preserve the primary manuscript pool and site alignment", {
+  examples <- new.env(parent = emptyenv())
+  utils::data("epa_lakes", package = "multisite", envir = examples)
+  lakes <- examples$epa_lakes
+
+  expect_named(lakes, c("community", "environment", "coordinates"))
+  expect_identical(dim(lakes$community), c(1077L, 558L))
+  expect_identical(rownames(lakes$community), rownames(lakes$environment))
+  expect_identical(rownames(lakes$community), rownames(lakes$coordinates))
+  expect_named(lakes$environment, c("TP", "TN", "Chla"))
+  expect_named(lakes$coordinates, c("longitude", "latitude"))
+  expect_false(anyDuplicated(rownames(lakes$community)) > 0L)
+  expect_true(all(lakes$community >= 0 & lakes$community == trunc(lakes$community)))
+  expect_true(all(rowSums(lakes$community) > 0 & rowSums(lakes$environment > 0) == 3L))
+  expect_true(all(colSums(lakes$community) > 0))
+  expect_true(all(lakes$coordinates$longitude < 0 & lakes$coordinates$latitude > 0))
+  expect_equal(median(rowSums(lakes$community)), 504)
+  expect_equal(mean(rowSums(lakes$community > 0)), 38.338904363974)
+  expect_equal(median(lakes$environment$TP), 32.67125)
+})

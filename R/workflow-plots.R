@@ -23,8 +23,8 @@
 #' @param ... Additional arguments reserved for the generic.
 #' @returns A ggplot object.
 #' @examples
-#' data(amazon_fish)
-#' plot(zeta_diversity(amazon_fish$community), type = "retention")
+#' data(epa_lakes)
+#' plot(zeta_diversity(epa_lakes$community), type = "retention")
 #' @name multisite-plots
 NULL
 

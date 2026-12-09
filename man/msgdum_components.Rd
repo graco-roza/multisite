@@ -70,8 +70,8 @@ associated with abundance heterogeneity. Predicted occupancy-associated
 dissimilarity and abundance heterogeneity add to the predicted total.
 }
 \examples{
-data(amazon_fish)
-summary(msgdum_components(amazon_fish$community, amazon_fish$environment))
+data(epa_lakes)
+summary(msgdum_components(epa_lakes$community, log10(epa_lakes$environment), seed = 13))
 }
 \seealso{
 \code{\link[=msgdum_fit_components]{msgdum_fit_components()}}, \code{\link[=zeta_partition]{zeta_partition()}}

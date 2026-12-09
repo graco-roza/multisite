@@ -13,29 +13,29 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-Regional summaries can conceal the few sites whose communities differ most from their neighbours. A local contribution to zeta dissimilarity, or LCZD, measures how much a site contributes to dissimilarity among groups that include it. Comparing orders lets us see whether the same sites remain distinctive as those groups grow.
+A regional average can conceal lakes whose communities differ strongly from those elsewhere in the survey. A local contribution to zeta dissimilarity, or LCZD, measures how much a lake contributes to dissimilarity among groups that include it.
 
-Here we start with stream pairs and map the contributions using the coordinates in the same site order as the fish counts.
+The coordinates place each lake's contribution on a map. Begin with pairs, then change `order` to see which lakes remain distinctive in larger groups.
 
-```{r distinctiveness-map, fig.alt="Stream locations coloured by relative-abundance LCZD, with elevated values at several eastern sites."}
+```{r distinctiveness-map, fig.alt="Locations of 1,077 lakes across the contiguous United States, coloured by their local contributions to pairwise relative-abundance dissimilarity."}
 library(multisite)
-data(amazon_fish)
+data(epa_lakes)
 distinctiveness <- lczd(
-  amazon_fish$community, order = 2,
-  coordinates = amazon_fish$coordinates, lonlat = TRUE
+  epa_lakes$community, order = 2,
+  coordinates = epa_lakes$coordinates, lonlat = TRUE
 )
 plot(distinctiveness)
 ```
 
-Several eastern sites have high contributions. Their fish communities tend to differ more from the other communities in pairs that include them. To revisit the same question for larger groups, change `order` to three or four.
+High values occur in several parts of the survey area. They identify lakes whose communities share relatively little abundance with the other lakes in the comparison pool.
 
-## Follow one stream as its comparison group grows
+## Follow a lake as its comparison group grows
 
-Local retention starts with a focal community and follows how much of it is still shared as other streams are added. Plotting a few profiles makes it easier to see which sites lose sharing rapidly.
+Local retention starts with a focal lake and tracks how much of its composition is still shared as other lakes join the group. Here we compare the highest-LCZD lake with two examples from Nevada.
 
-```{r local-profiles, fig.alt="Retained relative abundance falls as the comparison group grows. The profile for site UA091 falls especially quickly."}
-retention <- local_retention(amazon_fish$community, max_order = 6)
-plot(retention, sites = c("UA001", "UA002", "UA091"))
+```{r local-profiles, fig.alt="Three lake profiles show rapidly declining sharing. The Georgia lake shares very little relative abundance even in pairs."}
+retention <- local_retention(epa_lakes$community, max_order = 6)
+plot(retention, sites = c("NLA17_NV-10018", "NLA17_NV-10036", "NLA17_GA-10001"))
 ```
 
-UA091 has high LCZD at order two and retains less shared composition than the other two streams displayed. Both summaries depend on the comparison pool. Including a different set of streams can change how distinctive UA091 appears.
+The Georgia lake has the highest pairwise LCZD and retains very little shared abundance even at order two. The Nevada examples retain more initially, then lose most of it by order six. These comparisons depend on the lakes included in the survey pool.

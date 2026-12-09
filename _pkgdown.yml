@@ -67,7 +67,7 @@ reference:
 - title: Core workflows
   desc: Start with these functions to analyse a site-by-taxon table.
   contents:
-  - amazon_fish
+  - epa_lakes
   - zeta_diversity
   - zeta_species
   - zeta_partition
@@ -136,5 +136,8 @@ reference:
   - sample_set_weights
   - sample_site_weights
   - simulate_metacommunity
+- title: Additional datasets
+  contents:
+  - amazon_fish
 news:
   cran_dates: false

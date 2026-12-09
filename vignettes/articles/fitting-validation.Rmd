@@ -23,11 +23,13 @@ target-to-proposal ratios and are applied separately.
 
 ```{r}
 library(multisite)
-data(amazon_fish)
-groups <- sample_sets(nrow(amazon_fish$community), 2)
-design <- msgdum_design(amazon_fish$environment, groups)
-design <- msgdum_position_design(design, amazon_fish$environment, "nonlinear")
-response <- msgdum_response(amazon_fish$community, groups, "relative")
+data(epa_lakes)
+environment <- log10(epa_lakes$environment)
+set.seed(13)
+groups <- sample_sets(nrow(epa_lakes$community), 2, M = 3000)
+design <- msgdum_design(environment, groups)
+design <- msgdum_position_design(design, environment, "nonlinear")
+response <- msgdum_response(epa_lakes$community, groups, "relative")
 fit <- msgdum_fit_position(design, response$y, response$trials, ridge = 0.001)
 fit$converged
 ```

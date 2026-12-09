@@ -29,9 +29,8 @@ data(amazon_fish)
 }
 \description{
 Counts of 100 fish taxa at 72 sites in the Acara and Capim basins, with
-habitat measurements, site coordinates and basin names. The tutorials
-use these observations to illustrate community analysis without implying
-that the two selected habitat predictors are a complete ecological model.
+habitat measurements, site coordinates and basin names, from an aligned
+subset of the openly archived study tables.
 }
 \examples{
 data(amazon_fish)

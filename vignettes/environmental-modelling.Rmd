@@ -13,40 +13,39 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-Fish communities may differ because streams occupy different parts of a habitat gradient or because the habitat varies widely within a group of streams. MS-GDUM separates these ideas. Environmental position tells us where the group lies along a gradient. Environmental spread tells us how far apart its members are. Two pairs can have similar mean litter cover even if one pair contains two similar streams and the other spans a large difference in cover.
+Lake communities may differ because they occupy different parts of a nutrient gradient or because nutrient levels vary widely within a group of lakes. MS-GDUM separates these associations. Two pairs can have similar average phosphorus concentrations even if one pair spans a much wider contrast than the other. The average describes environmental position, while the contrast describes environmental spread.
 
-The fish and habitat tables have the same site order. We use organic matter and coarse litter cover to model relative-abundance dissimilarity among stream pairs.
+We model relative-abundance dissimilarity against total phosphorus (`TP`), total nitrogen (`TN`) and chlorophyll-a (`Chla`). The concentrations span several orders of magnitude, so the example uses a log scale.
 
 ```{r}
 library(multisite)
-data(amazon_fish)
-community <- amazon_fish$community
-environment <- amazon_fish$environment
-
-model <- msgdum(community, environment, order = 2, type = "abundance")
+data(epa_lakes)
+community <- epa_lakes$community
+environment <- log10(epa_lakes$environment)
+model <- msgdum(community, environment, order = 2, seed = 13)
 summary(model)
 ```
 
-```{r environment-effects, fig.height=5.5, fig.alt="Separate fitted terms show how the contributions of environmental spread and position vary along the organic matter and coarse litter gradients."}
+```{r environment-effects, fig.height=6.2, fig.alt="Separate position and spread curves for log-scale phosphorus, nitrogen and chlorophyll-a show their fitted contributions to lake dissimilarity."}
 plot(model)
 ```
 
-For both predictors, wider differences between streams are associated with greater fitted dissimilarity. The position curves show how the contribution varies with the average habitat of the pair. Each curve is drawn from observed groups and shows the term's contribution on the model's link scale.
+The spread curves show how the fitted contribution changes as the difference between lakes grows. The position curves trace contributions along the average log concentration. Curves are drawn over contrasts supported by the sampled groups and show contributions on the model's link scale.
 
-```{r predictor-importance, fig.alt="Coarse litter contributes more training explained deviance than organic matter in this fit."}
+```{r predictor-importance, fig.alt="Phosphorus and nitrogen receive similar shares of training explained deviance, and chlorophyll-a receives a smaller share."}
 importance <- msgdum_importance(model)
 plot(importance)
 ```
 
-Coarse litter accounts for more of the explained deviance than organic matter in these fitted groups. This comparison describes the fit to these streams. The [cross-validation chapter](sampling-validation.html) asks how well the associations transfer to new ones.
+Phosphorus and nitrogen receive similar shares of explained deviance in the fit, with a smaller share assigned to chlorophyll-a. The predictors covary, so these allocations describe their contributions to this fit. Use [cross-validation](sampling-validation.html) to assess whether the associations are useful at new lakes.
 
-## Which part of dissimilarity is associated with habitat?
+## Which part of dissimilarity is associated with lake chemistry?
 
-The component model fits total dissimilarity and separates its predictions into occupancy-associated dissimilarity and abundance heterogeneity. This lets us see whether the same predictors capture variation in both components.
+The component model predicts both occupancy-associated dissimilarity and abundance heterogeneity. Their predictions add up to predicted total dissimilarity. A plot against observed values shows how well the fit captures variation in each component.
 
-```{r component-predictions, fig.height=3.8, fig.alt="Three observed-versus-predicted scatterplots show total, occupancy-associated and abundance-heterogeneity dissimilarity."}
-components <- msgdum_components(community, environment, order = 2)
-plot(components)
+```{r component-predictions, fig.width=8, fig.alt="Observed and fitted values for total dissimilarity, occupancy-associated dissimilarity and abundance heterogeneity among lake pairs."}
+components <- msgdum_components(community, environment, order = 2, seed = 13)
+plot(components, type = "observed")
 ```
 
-The abundance-heterogeneity predictions occupy a narrow range relative to the observations. The occupancy-associated predictions follow more of the observed variation. Use the [advanced methods](fitting-validation.html) for the fit and its limitations.
+The fitted values span a narrower range than the observations. Lake chemistry alone captures only part of the variation in how communities differ.

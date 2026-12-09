@@ -15,8 +15,8 @@
 #'   with `type = "decline"` or `type = "retention"`.
 #' @seealso [zeta_species()], [zeta_dominance_matrix()]
 #' @examples
-#' data(amazon_fish)
-#' plot(zeta_diversity(amazon_fish$community, max_order = 6))
+#' data(epa_lakes)
+#' plot(zeta_diversity(epa_lakes$community, max_order = 6))
 #' @export
 zeta_diversity <- function(community, max_order = min(10L, nrow(community)),
                            type = c("incidence", "abundance", "dominance"), p = 0.8) {
@@ -39,8 +39,8 @@ zeta_diversity <- function(community, max_order = min(10L, nrow(community)),
 #'   units. Use [plot()] to display the largest contributions.
 #' @seealso [zeta_diversity()], [zeta_species_sets()]
 #' @examples
-#' data(amazon_fish)
-#' plot(zeta_species(amazon_fish$community, order = 3))
+#' data(epa_lakes)
+#' plot(zeta_species(epa_lakes$community, order = 3))
 #' @export
 zeta_species <- function(community, order = 2L, type = c("abundance", "incidence")) {
   type <- match.arg(type)
@@ -65,8 +65,8 @@ zeta_species <- function(community, order = 2L, type = c("abundance", "incidence
 #'   Use [plot()] for stacked bars.
 #' @seealso [msgdum_component_response()], [msgdum_components()]
 #' @examples
-#' data(amazon_fish)
-#' plot(zeta_partition(amazon_fish$community, order = 2:3))
+#' data(epa_lakes)
+#' plot(zeta_partition(epa_lakes$community, order = 2:3, sampling = "random", seed = 13))
 #' @export
 zeta_partition <- function(community, order = 2L, sampling = "exact",
                            n_sets = 3000L, seed = NULL, strata = NULL) {
@@ -106,8 +106,8 @@ zeta_partition <- function(community, order = 2L, sampling = "exact",
 #'   nonzero dissimilarity. Use [plot()] to map or rank sites.
 #' @seealso [local_retention()], [zeta_conditional_dissimilarity()]
 #' @examples
-#' data(amazon_fish)
-#' distinctiveness <- lczd(amazon_fish$community, coordinates = amazon_fish$coordinates,
+#' data(epa_lakes)
+#' distinctiveness <- lczd(epa_lakes$community, coordinates = epa_lakes$coordinates,
 #'                         lonlat = TRUE)
 #' plot(distinctiveness)
 #' @export
@@ -141,8 +141,9 @@ lczd <- function(community, order = 2L, type = c("abundance", "incidence", "norm
 #'   selected sites or all profiles.
 #' @seealso [lczd()], [zeta_conditional()]
 #' @examples
-#' data(amazon_fish)
-#' plot(local_retention(amazon_fish$community, max_order = 6))
+#' data(epa_lakes)
+#' retention <- local_retention(epa_lakes$community, max_order = 6)
+#' plot(retention, sites = c("NLA17_NV-10018", "NLA17_GA-10001"))
 #' @export
 local_retention <- function(community, max_order = NULL, type = c("abundance", "incidence")) {
   type <- match.arg(type)

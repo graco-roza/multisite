@@ -31,8 +31,9 @@ are added to the group. Calculations are exact for both incidence and
 relative abundance.
 }
 \examples{
-data(amazon_fish)
-plot(local_retention(amazon_fish$community, max_order = 6))
+data(epa_lakes)
+retention <- local_retention(epa_lakes$community, max_order = 6)
+plot(retention, sites = c("NLA17_NV-10018", "NLA17_GA-10001"))
 }
 \seealso{
 \code{\link[=lczd]{lczd()}}, \code{\link[=zeta_conditional]{zeta_conditional()}}

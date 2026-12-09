@@ -35,8 +35,8 @@ the number of sites in a group. Incidence zeta is mean shared richness.
 Abundance zeta sums shared within-site proportions across taxa.
 }
 \examples{
-data(amazon_fish)
-plot(zeta_diversity(amazon_fish$community, max_order = 6))
+data(epa_lakes)
+plot(zeta_diversity(epa_lakes$community, max_order = 6))
 }
 \seealso{
 \code{\link[=zeta_species]{zeta_species()}}, \code{\link[=zeta_dominance_matrix]{zeta_dominance_matrix()}}

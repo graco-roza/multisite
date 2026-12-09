@@ -13,20 +13,21 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-Two streams may differ because one contains fishes absent from the other. They may also contain the same fishes in different proportions. These differences can occur together. Partitioning dissimilarity shows how much each contributes as we bring more sites into the comparison.
+Two lakes may differ because one contains taxa absent from the other or because their shared taxa occur in different proportions. Partitioning dissimilarity shows how these two dimensions of composition change when more lakes enter the comparison.
 
-Consider groups of two and three Amazonian streams. For each group, the partition uses the relative abundance of every taxon at each site. Every site therefore needs at least one recorded individual.
+There are more than 200 million possible triplets in the EPA example. A random sample of 3,000 groups at each order gives a quick comparison, with a seed so the example can be reproduced.
 
 ```{r}
 library(multisite)
-data(amazon_fish)
-parts <- zeta_partition(amazon_fish$community, order = 2:3)
+data(epa_lakes)
+parts <- zeta_partition(epa_lakes$community, order = 2:3,
+                        sampling = "random", seed = 13)
 ```
 
-```{r decomposition, fig.alt="Stacked bars at orders two and three show lower shared composition and greater occupancy-associated dissimilarity at order three."}
+```{r decomposition, fig.alt="Stacked bars show less shared composition and more occupancy-associated dissimilarity in lake triplets than in pairs."}
 plot(parts)
 ```
 
-Each bar accounts for all composition at that order. The shared fraction is the relative abundance held in common by every stream in the group. Occupancy-associated dissimilarity comes from taxa absent from at least one stream. Abundance heterogeneity comes from unequal proportions among taxa found throughout the group.
+Each bar accounts for all composition at that order. Shared composition is the relative abundance held in common by every lake in the group. Occupancy-associated dissimilarity comes from taxa absent from at least one lake. Abundance heterogeneity comes from unequal proportions among taxa found throughout the group.
 
-Adding a third stream increases the occupancy-associated fraction from about 0.29 to 0.43. Abundance heterogeneity increases from about 0.37 to 0.39. In these data, most of the decline in shared composition between these two orders is associated with which fishes occur in each stream. The next step is to ask [how the components relate to habitat](environmental-modelling.html).
+The occupancy-associated fraction rises from about 0.51 in pairs to 0.71 in triplets. Abundance heterogeneity falls from about 0.31 to 0.23. Fewer taxa occur throughout a triplet, leaving less shared composition and less abundance variation among taxa found in every member. The [environmental modelling chapter](environmental-modelling.html) relates these components to water chemistry.
