@@ -15,3 +15,6 @@ vignettes/*.R
 /site/
 /multisite_*.tar.gz
 /*.Rcheck/
+
+# local copies of the EPA source workbooks (not redistributed through git)
+data-raw/epa_source/
