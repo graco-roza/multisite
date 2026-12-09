@@ -6,6 +6,13 @@
 #' and sparsely represented bins are omitted. The curves describe fitted
 #' contributions over observed configurations and carry no uncertainty bands.
 #'
+#' LCZD and marginal-loss maps use standard deviations from the panel mean
+#' for colour only. Panels are grouped by metric, zeta order and representation.
+#' Finite values with a standard deviation of at most `1e-10` in the metric's
+#' original units are drawn in the neutral colour. Missing values are grey.
+#' Legend colours saturate at two standard deviations. Compare spatial
+#' patterns across panels and use quantitative plots to compare magnitudes.
+#'
 #' Cross-validation score plots keep negative scores. Repeated validation
 #' displays a boxplot with individual scores superimposed.
 #'
@@ -131,24 +138,96 @@ plot.zeta_partition <- function(x, ..., type = c("composition", "dissimilarity")
     ggplot2::labs(x = "Zeta order") + .multisite_theme()
 }
 
+.local_map_data <- function(x, value, metric, representation = "") {
+  maps <- as.data.frame(x)
+  maps$value <- value
+  maps$metric <- metric
+  maps$representation <- representation
+  maps
+}
+
+.local_spatial_colours <- function(maps, tolerance = 1e-10) {
+  maps$spatial_z <- NA_real_
+  maps$annotation <- NA_character_
+  panels <- split(seq_len(nrow(maps)), list(maps$metric, maps$order, maps$representation),
+                  drop = TRUE)
+  for (rows in panels) {
+    valid <- rows[is.finite(maps$value[rows])]
+    if (!length(valid)) {
+      maps$annotation[rows] <- "No available values"
+    } else {
+      values <- maps$value[valid]
+      spread <- if (length(valid) > 1L) stats::sd(values) else 0
+      if (spread > tolerance) {
+        maps$spatial_z[valid] <- (values - mean(values)) / spread
+      } else {
+        maps$spatial_z[valid] <- 0
+        maps$annotation[rows] <- "No spatial variation"
+      }
+    }
+  }
+  maps
+}
+
+.local_spatial_scale <- function(aesthetic) {
+  gradient <- switch(aesthetic, fill = ggplot2::scale_fill_gradient2,
+                     colour = ggplot2::scale_colour_gradient2)
+  gradient(low = "#5083B1", mid = "#F4F4F4", high = "#B44C43",
+           midpoint = 0, limits = c(-2, 2), oob = scales::squish,
+           breaks = c(-2, 0, 2), labels = c("Below average", "Average", "Above average"),
+           name = NULL, na.value = "#ABAFB4",
+           guide = ggplot2::guide_colourbar(barwidth = ggplot2::unit(85, "mm"),
+                                            barheight = ggplot2::unit(3, "mm")))
+}
+
+.local_spatial_plot <- function(maps, lonlat = FALSE, tile_size = NULL) {
+  maps <- .local_spatial_colours(maps)
+  panel <- ifelse(nzchar(maps$representation),
+                  paste(maps$metric, maps$representation, sep = " · "), maps$metric)
+  maps$panel <- factor(panel, levels = unique(panel))
+  maps$order_label <- factor(paste("Order", maps$order),
+                             levels = paste("Order", sort(unique(maps$order))))
+  notes <- unique(maps[!is.na(maps$annotation), c("panel", "order_label", "annotation")])
+  notes$x <- rep(mean(range(maps$x)), nrow(notes))
+  notes$y <- rep(mean(range(maps$y)), nrow(notes))
+
+  p <- ggplot2::ggplot(maps, ggplot2::aes(x = .data$x, y = .data$y))
+  if (is.null(tile_size)) {
+    p <- p + ggplot2::geom_point(ggplot2::aes(colour = .data$spatial_z), size = 2.8) +
+      .local_spatial_scale("colour")
+  } else {
+    p <- p + ggplot2::geom_tile(ggplot2::aes(fill = .data$spatial_z),
+                                width = tile_size, height = tile_size) +
+      .local_spatial_scale("fill")
+  }
+  p +
+    ggplot2::geom_text(data = notes, ggplot2::aes(label = .data$annotation),
+                        colour = "#252525", size = 3.1) +
+    ggplot2::facet_grid(rows = ggplot2::vars(.data$order_label),
+                        cols = ggplot2::vars(.data$panel), switch = "y") +
+    ggplot2::coord_fixed(ratio = if (lonlat) 1 / cos(mean(maps$y) * pi / 180) else 1) +
+    ggplot2::theme_void(base_size = 12) +
+    ggplot2::theme(legend.position = "bottom",
+                   strip.text = ggplot2::element_text(face = "bold", colour = "#252525"),
+                   panel.spacing = ggplot2::unit(3, "mm"),
+                   plot.margin = ggplot2::margin(5, 5, 5, 5),
+                   plot.caption = ggplot2::element_text(hjust = 0))
+}
+
 #' @rdname multisite-plots
 #' @export
 plot.lczd <- function(x, ...) {
-  d <- x[is.finite(x$LCZD), , drop = FALSE]
-  if (all(c("x", "y") %in% names(d))) {
-    lonlat <- isTRUE(attr(x, "lonlat"))
-    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$x, y = .data$y, colour = .data$LCZD)) +
-      ggplot2::geom_point(size = 2.8) +
-      ggplot2::scale_colour_viridis_c(option = "cividis", end = .87, n.breaks = 3) +
-      ggplot2::coord_fixed(ratio = if (lonlat) 1 / cos(mean(x$y) * pi / 180) else 1) +
-      ggplot2::labs(x = if (lonlat) "Longitude (degrees)" else "Easting",
-                    y = if (lonlat) "Latitude (degrees)" else "Northing", colour = "LCZD")
-  } else {
-    d$site <- stats::reorder(factor(d$site), d$LCZD)
-    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$LCZD, y = .data$site)) +
-      ggplot2::geom_point(colour = "#226866") +
-      ggplot2::labs(x = "LCZD (share of dissimilarity)", y = "Site")
+  if (all(c("x", "y") %in% names(x))) {
+    return(.local_spatial_plot(.local_map_data(x, x$LCZD, "LCZD"),
+                               lonlat = isTRUE(attr(x, "lonlat"))))
   }
+  d <- x[is.finite(x$LCZD), , drop = FALSE]
+  d$site <- stats::reorder(factor(d$site), d$LCZD)
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$LCZD, y = .data$site)) +
+    ggplot2::geom_vline(xintercept = 1 / length(unique(x$site)),
+                        colour = "grey55", linetype = "dashed") +
+    ggplot2::geom_point(colour = "#226866") +
+    ggplot2::labs(x = "LCZD (share of dissimilarity)", y = "Site")
   if (length(unique(x$order)) > 1L) p <- p + ggplot2::facet_wrap(~order)
   p + .multisite_theme()
 }
@@ -204,15 +283,9 @@ plot.local_marginal <- function(x, type = NULL, sites = NULL, ...) {
   total_colour <- palette[["Total marginal loss"]]
   if (type == "map") {
     if (!all(c("x", "y") %in% names(d))) stop("Supply coordinates to map marginal loss.", call. = FALSE)
-    lonlat <- isTRUE(attr(x, "lonlat"))
-    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$x, y = .data$y, colour = .data$marginal)) +
-      ggplot2::geom_point(size = 2.8) +
-      ggplot2::scale_colour_viridis_c(option = "cividis", end = .87, n.breaks = 3, labels = format) +
-      ggplot2::coord_fixed(ratio = if (lonlat) 1 / cos(mean(x$y) * pi / 180) else 1) +
-      ggplot2::labs(x = if (lonlat) "Longitude (degrees)" else "Easting",
-                    y = if (lonlat) "Latitude (degrees)" else "Northing", colour = axis)
-    if (multiple) p <- p + ggplot2::facet_wrap(~order, labeller = ggplot2::label_both)
-    return(p + .multisite_theme())
+    representation <- if (abundance) "Abundance" else "Incidence"
+    maps <- .local_map_data(d, d$marginal, "Marginal loss", representation)
+    return(.local_spatial_plot(maps, lonlat = isTRUE(attr(x, "lonlat"))))
   }
   d$site <- stats::reorder(factor(d$site), d$marginal)
   if (type == "sites") {

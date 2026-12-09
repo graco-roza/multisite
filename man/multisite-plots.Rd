@@ -73,6 +73,13 @@ and sparsely represented bins are omitted. The curves describe fitted
 contributions over observed configurations and carry no uncertainty bands.
 }
 \details{
+LCZD and marginal-loss maps use standard deviations from the panel mean
+for colour only. Panels are grouped by metric, zeta order and representation.
+Finite values with a standard deviation of at most \code{1e-10} in the metric's
+original units are drawn in the neutral colour. Missing values are grey.
+Legend colours saturate at two standard deviations. Compare spatial
+patterns across panels and use quantitative plots to compare magnitudes.
+
 Cross-validation score plots keep negative scores. Repeated validation
 displays a boxplot with individual scores superimposed.
 }
