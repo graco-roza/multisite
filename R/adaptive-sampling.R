@@ -1,0 +1,393 @@
+.coverage_fraction <- function(x, name) {
+  if (!is.numeric(x) || length(x) != 1L || !is.finite(x) || x <= 0 || x > 1) {
+    stop("`", name, "` must be in (0, 1].", call. = FALSE)
+  }
+  x
+}
+
+.coverage_scalar <- function(x, name, lower, inclusive = FALSE) {
+  if (!is.numeric(x) || length(x) != 1L || !is.finite(x) ||
+      x < lower || (!inclusive && x == lower)) {
+    stop("`", name, "` must be finite and ", if (inclusive) "at least " else "greater than ",
+         lower, ".", call. = FALSE)
+  }
+  x
+}
+
+.coverage_flag <- function(x, name) {
+  if (!is.logical(x) || length(x) != 1L || is.na(x)) {
+    stop("`", name, "` must be TRUE or FALSE.", call. = FALSE)
+  }
+  x
+}
+
+.coverage_scaling <- function(environment) {
+  x <- as.matrix(environment)
+  if (!is.numeric(x) || nrow(x) < 2L || !ncol(x) || any(!is.finite(x))) {
+    stop("Supply finite numeric predictors for at least two sites.", call. = FALSE)
+  }
+  if (is.null(colnames(x))) colnames(x) <- paste0("X", seq_len(ncol(x)))
+  if (anyDuplicated(colnames(x)) || anyNA(colnames(x)) || any(!nzchar(colnames(x)))) {
+    stop("Environmental predictors need distinct, nonempty names.", call. = FALSE)
+  }
+  z <- scale(x)
+  centre <- attr(z, "scaled:center")
+  s <- attr(z, "scaled:scale")
+  keep <- is.finite(s) & s > 0
+  if (!any(keep)) stop("No variable environmental predictors.", call. = FALSE)
+  list(environment = z[, keep, drop = FALSE], centre = centre, scale = s, retained = keep)
+}
+
+.coverage_controls <- function(coverage = .95, tolerance = .25, site_coverage = 1,
+    min_sets = 3000L, max_sets = 1000000L, reference_sets = 100000L,
+    growth = 2, stability = .005, patience = 2L, exact_pairwise = TRUE,
+    audit_sets = reference_sets) {
+  list(coverage = .coverage_fraction(coverage, "coverage"),
+       tolerance = .coverage_scalar(tolerance, "tolerance", 0),
+       site_coverage = .coverage_fraction(site_coverage, "site_coverage"),
+       min_sets = .set_design_integer(min_sets, "min_sets"),
+       max_sets = .set_design_integer(max_sets, "max_sets",
+                                      .set_design_integer(min_sets, "min_sets")),
+       reference_sets = .set_design_integer(reference_sets, "reference_sets"),
+       growth = .coverage_scalar(growth, "growth", 1),
+       stability = .coverage_scalar(stability, "stability", 0, inclusive = TRUE),
+       patience = .set_design_integer(patience, "patience"),
+       exact_pairwise = .coverage_flag(exact_pairwise, "exact_pairwise"),
+       audit_sets = .set_design_integer(audit_sets, "audit_sets"))
+}
+
+.coverage_space <- function(x, sets, distance = NULL, geo_scale = NULL) {
+  values <- matrix(0, nrow(sets), 2L * ncol(x))
+  for (j in seq_len(ncol(x))) {
+    z <- x[, j]
+    values[, 2L*j - 1L] <- rowMeans(matrix(z[sets], nrow(sets)))
+    values[, 2L*j] <- mean_pair_isp_cpp(matrix(z, ncol = 1L), z, sets)[, 1L]
+  }
+  colnames(values) <- as.vector(rbind(paste0(colnames(x), "_position"),
+                                     paste0(colnames(x), "_spread")))
+  if (!is.null(distance)) {
+    values <- cbind(values, geographical_spread =
+                      (meanpair_dist_cpp(distance, sets) - geo_scale[1L]) / geo_scale[2L])
+  }
+  values
+}
+
+.coverage_nearest <- function(sampled, reference) {
+  RANN::nn2(sampled, reference, k = 1L, eps = 0)$nn.dists[, 1L] / sqrt(ncol(reference))
+}
+
+.coverage_metrics <- function(distance, tolerance) {
+  c(coverage = mean(distance <= tolerance), mean_distance = mean(distance),
+    median_distance = stats::median(distance),
+    q95_distance = unname(stats::quantile(distance, .95)), max_distance = max(distance))
+}
+
+.coverage_target_rows <- function(candidates, sampled, reference, reference_distance, size) {
+  if (size == nrow(candidates)) return(seq_len(size))
+  # Prioritise candidates closest to poorly represented reference points.
+  if (is.null(sampled)) {
+    closest <- rowSums(sweep(candidates, 2L, colMeans(candidates))^2)
+  } else {
+    closest <- .coverage_nearest(sampled, candidates)
+  }
+  gaps <- utils::head(order(reference_distance, decreasing = TRUE), size)
+  matches <- RANN::nn2(candidates, reference[gaps, , drop = FALSE], k = 1L, eps = 0)
+  first <- if (is.null(sampled)) which.max(closest) else integer()
+  chosen <- unique(c(first, matches$nn.idx[, 1L]))
+  utils::head(c(chosen, setdiff(order(closest, decreasing = TRUE), chosen)), size)
+}
+
+.coverage_fit_matrix <- function(design, spread_only = FALSE) {
+  a <- .position_layout(design, TRUE)
+  if (spread_only) a$X[, -a$pos, drop = FALSE] else a$X
+}
+
+.coverage_regression <- function(environment, sets, audit, distance, tolerance, position,
+                                 spread_only = FALSE) {
+  if (nrow(environment) < 4L ||
+      any(vapply(as.data.frame(environment), function(x) length(unique(x)) < 4L, logical(1)))) {
+    return(list(reason = "Each training predictor needs at least four distinct values."))
+  }
+  a <- msgdum_design(environment, sets, dist_matrix = distance,
+                     dist_range = if (!is.null(distance)) .pair_distance_range(distance))
+  X <- .coverage_fit_matrix(msgdum_position_design(a, environment, position), spread_only)
+  # Compute on the actual unweighted model matrix, including its intercept.
+  singular <- svd(X, nu = 0L, nv = 0L)$d
+  rank <- sum(singular > max(dim(X)) * .Machine$double.eps * singular[1L])
+  condition <- if (rank == ncol(X)) singular[1L] / singular[length(singular)] else Inf
+  distance_summary <- .coverage_metrics(0, tolerance)
+  if (!is.null(audit)) {
+    b <- msgdum_design(environment, audit, dist_matrix = distance, ref = a)
+    Y <- .coverage_fit_matrix(msgdum_position_design(b, environment, position), spread_only)
+    # Omit the intercept from the RMS denominator. It has no spatial variation.
+    distance_summary <- .coverage_metrics(.coverage_nearest(X[, -1L, drop = FALSE],
+                                                            Y[, -1L, drop = FALSE]), tolerance)
+  }
+  list(rank = rank, columns = ncol(X), condition = condition, audit = distance_summary)
+}
+
+.coverage_order <- function(scaling, k, control, distance = NULL, geo_scale = NULL,
+                            strategy = "uniform", transformed = TRUE, position = "nonlinear",
+                            spread_only = FALSE, keep_space = TRUE, raw_environment = NULL) {
+  x <- scaling$environment
+  N <- nrow(x)
+  total <- round(choose(N, k))
+  limit <- min(control$max_sets, total)
+  exact <- total <= control$min_sets || (control$exact_pairwise && k == 2L && total <= limit)
+  matrix_sizes <- if (exact) limit else c(limit, control$reference_sets, control$audit_sets)
+  if (any(matrix_sizes * as.double(k) > .Machine$integer.max)) {
+    stop("The requested budgets and order exceed the supported set matrix size.", call. = FALSE)
+  }
+  tolerance <- control$tolerance
+  space <- function(sets) .coverage_space(x, sets, distance, geo_scale)
+  evaluate <- function(a, b) .coverage_metrics(.coverage_nearest(a, b), tolerance)
+  log_total <- lchoose(N, k)
+  participation <- integer(N)
+  history <- list()
+  # Isolate all streams up front, including the independent final audit.
+  seeds <- sample.int(.Machine$integer.max, 4L)
+  reference <- audit <- ref_space <- audit_space <- NULL
+
+  withr::with_seed(seeds[1L], {
+    if (exact) {
+      sets <- coverage_enumerate_cpp(N, k, total)
+      sampled <- if (keep_space) space(sets)
+      metrics <- .coverage_metrics(0, tolerance)
+      participation <- tabulate(sets, nbins = N)
+      history <- list(.coverage_history(k, nrow(sets), metrics, participation, NA_real_))
+      termination <- "complete_enumeration"
+    } else {
+      reference <- withr::with_seed(seeds[2L], coverage_reference_cpp(N, k, control$reference_sets))
+      ref_space <- space(reference)
+      rm(reference)
+      sampler <- coverage_sampler_cpp(N, k, log_total)
+      budget <- min(control$min_sets, limit)
+      stable <- 0L
+      previous <- NA_real_
+      termination <- "maximum_budget"
+      sets <- matrix(integer(), 0L, k)
+      sampled <- NULL
+      candidates <- matrix(integer(), 0L, k)
+      ref_distance <- rep(Inf, nrow(ref_space))
+      repeat {
+        additional <- budget - nrow(sets)
+        if (strategy == "uniform") {
+          new <- coverage_draw_cpp(sampler, additional)
+          new_space <- space(new)
+        } else {
+          # Carry unused proposals forward. Exhausting the candidate generator
+          # cannot strand combinations or cause duplicates in the selected sample.
+          draw <- max(0, min(total - nrow(sets) - nrow(candidates),
+                             2 * additional + 256 - nrow(candidates),
+                             .Machine$integer.max %/% k - nrow(candidates)))
+          if (draw > 0) candidates <- rbind(candidates, coverage_draw_cpp(sampler, draw))
+          candidate_space <- space(candidates)
+          pick <- .coverage_target_rows(candidate_space, sampled, ref_space, ref_distance, additional)
+          new <- candidates[pick, , drop = FALSE]
+          new_space <- candidate_space[pick, , drop = FALSE]
+          candidates <- candidates[-pick, , drop = FALSE]
+          rm(candidate_space)
+        }
+        sets <- rbind(sets, new)
+        sampled <- rbind(sampled, new_space)
+        participation <- participation + tabulate(new, nbins = N)
+        # Query only the new batch. This is equivalent to querying the full
+        # growing sample and makes the monotonicity of coverage explicit.
+        ref_distance <- if (budget >= total) rep(0, length(ref_distance))
+          else pmin(ref_distance, .coverage_nearest(new_space, ref_space))
+        metrics <- .coverage_metrics(ref_distance, tolerance)
+        improvement <- unname(metrics["coverage"] - previous)
+        stable <- if (!is.na(improvement) && abs(improvement) <= control$stability)
+          stable + 1L else 0L
+        history[[length(history) + 1L]] <- .coverage_history(k, nrow(sets), metrics,
+                                                            participation, improvement)
+        previous <- metrics["coverage"]
+        if (nrow(sets) >= total) {
+          termination <- "complete_enumeration"
+          break
+        }
+        if (metrics["coverage"] >= control$coverage &&
+            mean(participation > 0) >= control$site_coverage && stable >= control$patience) {
+          termination <- "coverage_convergence"
+          break
+        }
+        if (nrow(sets) >= limit) break
+        budget <- min(limit, ceiling(budget * control$growth))
+      }
+    }
+  })
+  exact <- nrow(sets) == total
+  if (exact) {
+    audit_result <- fresh_result <- .coverage_metrics(0, tolerance)
+    fresh <- sets
+  } else {
+    # Audit is first generated after stopping and cannot change the budget.
+    audit <- withr::with_seed(seeds[3L], coverage_reference_cpp(N, k, control$audit_sets))
+    audit_space <- space(audit)
+    audit_result <- evaluate(sampled, audit_space)
+    fresh <- withr::with_seed(seeds[4L],
+      coverage_draw_cpp(coverage_sampler_cpp(N, k, log_total), nrow(sets)))
+    fresh_result <- evaluate(space(fresh), audit_space)
+    if (termination == "coverage_convergence" && audit_result["coverage"] < control$coverage) {
+      termination <- "audit_coverage_failed"
+    }
+  }
+  rank <- if (transformed) {
+    design_env <- raw_environment[, scaling$retained, drop = FALSE]
+    pilot <- .coverage_regression(design_env, sets, audit, distance, tolerance, position, spread_only)
+    list(pilot = pilot, fresh = if (exact) pilot else
+      .coverage_regression(design_env, fresh, audit, distance, tolerance, position, spread_only))
+  }
+  list(sets = sets, weights = if (strategy == "uniform" || exact) rep(1, nrow(sets)) else NULL,
+       fresh_sets = fresh, fresh_weights = rep(1, nrow(fresh)), order = k, n_sets = nrow(sets),
+       total_combinations = total, coverage = unname(metrics["coverage"]),
+       audit_coverage = unname(audit_result["coverage"]), audit = audit_result,
+       fresh_audit = fresh_result, site_coverage = mean(participation > 0),
+       participation = participation, fresh_participation = tabulate(fresh, nbins = N),
+       history = do.call(rbind, history), exact = exact,
+       converged = termination %in% c("complete_enumeration", "coverage_convergence"),
+       termination = termination, regression = rank,
+       space = if (keep_space) sampled, audit_space = if (keep_space) audit_space)
+}
+
+.coverage_history <- function(k, count, metrics, participation, improvement) {
+  data.frame(order = k, n_sets = count, as.list(metrics), site_coverage = mean(participation > 0),
+    min_participation = min(participation), median_participation = stats::median(participation),
+    max_participation = max(participation), improvement = improvement, row.names = NULL)
+}
+
+#' Select combination budgets by environmental coverage
+#'
+#' Estimate how many groups represent environmental position and spread among
+#' the observed sites. At each order, compare a growing sample to independent
+#' uniformly drawn reference groups. Coverage is the fraction whose nearest
+#' sampled group falls within a root-mean-square distance on training-site
+#' standardised predictors. Position is the group mean. Spread is the mean
+#' pairwise absolute difference. The same site scales are used at every order.
+#'
+#' @inheritParams msgdum
+#' @param order One or more distinct zeta orders, at least two.
+#' @param coverage Target fraction of reference groups covered (default 0.95).
+#' @param tolerance Maximum RMS nearest-neighbour distance. The default 0.25
+#'   is provisional and should be calibrated for the application.
+#' @param site_coverage Required fraction of sites occurring in a sampled group.
+#' @param min_sets,max_sets Initial and maximum group counts. A small population
+#'   can be enumerated below the initial count. The initial count can be a
+#'   vector matching `order`.
+#' @param reference_sets,audit_sets Independent uniform draws with replacement
+#'   for stopping and for final auditing. Their counts default to 100,000 each.
+#' @param growth Factor by which the budget grows between checks.
+#' @param stability Maximum absolute coverage gain counted as stable.
+#' @param patience Number of consecutive stable gains required for convergence.
+#' @param exact_pairwise Enumerate all pairs whenever they fit the maximum budget.
+#' @param strategy `"uniform"` draws nested uniform samples without replacement.
+#'   `"space_filling"` targets distant reference configurations from finite
+#'   candidate pools as a coverage benchmark.
+#' @param transformed Also evaluate audit coverage, numerical rank and condition
+#'   number in the native regression basis using [msgdum_design()] and
+#'   [msgdum_position_design()]. Requires at least four distinct values per
+#'   retained predictor. Transformed distances omit the intercept.
+#' @param spread_only Omit position columns from transformed diagnostics for a
+#'   spread-only design. Raw-space coverage still considers position and spread.
+#' @returns A `multisite_sampling` object. Its `results` list has one entry per
+#'   order with the stopped sample (`sets`), independent same-size uniform
+#'   sample (`fresh_sets`), audit coverage for both, site participation,
+#'   stopping history, termination status and regression diagnostics.
+#'   Use `fresh_sets` and `fresh_weights` for uniform fixed-size estimation
+#'   conditional on the selected budget. Targeted samples carry no regression
+#'   weights unless enumerated. The object also contains training-site scaling.
+#' @section Assumptions and limitations:
+#' Coverage describes the observed environmental space. An independent audit
+#' can fail after reference-based convergence. It never changes the chosen
+#' budget. Adaptive stopping need not preserve equal inclusion probabilities.
+#' Coverage does not establish identifiability, power, or predictive convergence.
+#' Constant predictors are omitted from this diagnostic. Geographic spread,
+#' when requested, uses the training pair-distance mean and standard deviation.
+#' @examples
+#' x <- data.frame(pH = seq(5, 8, length.out = 15))
+#' design <- msgdum_sampling(x, order = c(2, 3), min_sets = 30,
+#'                           max_sets = 200, reference_sets = 100, seed = 12)
+#' summary(design)
+#' plot(design)
+#' @export
+msgdum_sampling <- function(environment, order = 2L, coverage = .95, tolerance = .25,
+    site_coverage = 1, min_sets = 3000L, max_sets = 1000000L,
+    reference_sets = 100000L, growth = 2, stability = .005, patience = 2L,
+    exact_pairwise = TRUE, seed = NULL, coordinates = NULL, lonlat = FALSE,
+    geographic = FALSE, strategy = c("uniform", "space_filling"),
+    transformed = TRUE, position = c("nonlinear", "linear"), spread_only = FALSE,
+    audit_sets = reference_sets) {
+  scaling <- .coverage_scaling(environment)
+  n <- nrow(scaling$environment)
+  if (!length(order) || anyDuplicated(order)) stop("Supply distinct orders.", call. = FALSE)
+  orders <- vapply(order, .zeta_order_integer, integer(1L), n = n, minimum = 2L)
+  if (!length(min_sets) || !length(min_sets) %in% c(1L, length(orders))) {
+    stop("Supply one min_sets value or one per order.", call. = FALSE)
+  }
+  strategy <- match.arg(strategy)
+  position <- match.arg(position)
+  .coverage_flag(transformed, "transformed")
+  .coverage_flag(spread_only, "spread_only")
+  .coverage_flag(geographic, "geographic")
+  .coverage_flag(lonlat, "lonlat")
+  xy <- .msgdum_coordinates(coordinates, n, lonlat)
+  if (geographic && is.null(xy)) stop("Supply coordinates for geographic spread.", call. = FALSE)
+  distance <- if (geographic) coords_dist(xy, lonlat)
+  geo_scale <- if (geographic) {
+    pairs <- stats::as.dist(distance)
+    spread <- stats::sd(pairs)
+    c(mean(pairs), if (is.finite(spread) && spread > 0) spread else 1)
+  }
+  minimum <- rep_len(min_sets, length(orders))
+  controls <- lapply(minimum, function(m) .coverage_controls(
+    coverage, tolerance, site_coverage, m, max_sets, reference_sets, growth, stability,
+    patience, exact_pairwise, audit_sets))
+  raw <- as.matrix(environment)
+  colnames(raw) <- names(scaling$retained)
+  draw <- function() Map(function(k, control) .coverage_order(scaling, k, control,
+    distance, geo_scale, strategy, transformed, position, spread_only, raw_environment = raw),
+    orders, controls)
+  results <- if (is.null(seed)) draw() else withr::with_seed(seed, draw())
+  names(results) <- as.character(orders)
+  structure(list(results = results, orders = orders, strategy = strategy, target = coverage,
+                 tolerance = tolerance, site_target = site_coverage, environmental_scaling = scaling,
+                 geographic_scaling = geo_scale, controls = controls, seed = seed), class = "multisite_sampling")
+}
+
+#' Representation of observed environmental space across site counts
+#'
+#' Draw nested random subsets of the observed sites in each repetition and
+#' measure how much of their standardised environmental space they represent.
+#' This diagnostic describes the observed sites and does not estimate
+#' statistical power or sample size for unsampled environments.
+#' @inheritParams msgdum_sampling
+#' @param sizes Site counts to test. By default uses up to 15 logarithmically
+#'   spaced counts between 10 (or the number of sites, if smaller) and all sites.
+#' @param repeats Number of independent site permutations.
+#' @returns A data frame of coverage and the 95th percentile and maximum
+#'   nearest-site distance per site count and repetition.
+#' @examples
+#' site_coverage_curve(data.frame(pH = 1:15), sizes = c(5, 15), repeats = 2, seed = 8)
+#' @export
+site_coverage_curve <- function(environment, sizes = NULL, tolerance = .25,
+                                repeats = 20L, seed = NULL) {
+  x <- .coverage_scaling(environment)$environment
+  n <- nrow(x)
+  repeats <- .set_design_integer(repeats, "repeats")
+  .coverage_scalar(tolerance, "tolerance", 0)
+  if (is.null(sizes)) sizes <- round(exp(seq(log(min(10L, n)), log(n), length.out = 15L)))
+  if (!is.numeric(sizes) || !length(sizes) || any(!is.finite(sizes) | sizes != floor(sizes))) {
+    stop("Supply whole site counts.", call. = FALSE)
+  }
+  sizes <- sort(unique(pmin(n, pmax(1L, sizes))))
+  draw <- function() do.call(rbind, lapply(seq_len(repeats), function(r) {
+    sites <- sample.int(n)
+    do.call(rbind, lapply(sizes, function(m) {
+      diagnostics <- .coverage_metrics(
+        .coverage_nearest(x[sites[seq_len(m)], , drop = FALSE], x), tolerance)
+      data.frame(replicate = r, n_sites = m, as.list(diagnostics[
+        c("coverage", "q95_distance", "max_distance")]), row.names = NULL)
+    }))
+  }))
+  if (is.null(seed)) draw() else withr::with_seed(seed, draw())
+}

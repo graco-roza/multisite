@@ -17,7 +17,9 @@ msgdum_components(
   strata = NULL,
   ridge = 0.001,
   architecture = c("coherent", "independent"),
-  model = c("additive", "spread_only")
+  model = c("additive", "spread_only"),
+  coverage = 0.95,
+  sampling_control = NULL
 )
 }
 \arguments{
@@ -43,10 +45,12 @@ even site representation. \code{"species"} oversamples groups sharing taxa
 and corrects for this using the sampler's weights. \code{"environmental"}
 uses the validated stratum-balanced sampler, improving coverage across a
 selected gradient while preserving the uniform marginal distribution.
-\code{"exact"} enumerates all groups and can require substantial memory.}
+\code{"exact"} enumerates all groups and can require substantial memory.
+\code{"auto"} estimates a budget with \code{\link[=msgdum_sampling]{msgdum_sampling()}} and fits using an
+independent uniform sample of that size.}
 
 \item{n_sets}{Number of groups to sample (default 3000). Ignored for
-\code{sampling = "exact"}.}
+\code{sampling = "exact"}. For \code{"auto"}, this is the initial budget.}
 
 \item{seed}{Optional random seed. Defaults to the current R random state.}
 
@@ -59,6 +63,14 @@ By default, use up to four quantile groups of the first predictor.}
 
 \item{model}{Use environmental spread and nonlinear position (\code{"additive"},
 the default), or spread alone (\code{"spread_only"}).}
+
+\item{coverage}{Reference coverage target for \code{sampling = "auto"}.}
+
+\item{sampling_control}{Optional named list of \code{\link[=msgdum_sampling]{msgdum_sampling()}} controls
+for \code{"auto"}: \code{tolerance}, \code{site_coverage}, \code{max_sets}, \code{reference_sets},
+\code{audit_sets}, \code{growth}, \code{stability}, \code{patience} and \code{exact_pairwise}.
+The fit retains the sampler status in \code{training$sampling_diagnostics} even
+when the budget cap or independent audit prevents convergence.}
 }
 \value{
 A fitted \code{msgdum} object. Its predictions contain shared

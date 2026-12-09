@@ -10,6 +10,57 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// coverage_sampler_cpp
+SEXP coverage_sampler_cpp(int n, int k, double log_total);
+RcppExport SEXP _multisite_coverage_sampler_cpp(SEXP nSEXP, SEXP kSEXP, SEXP log_totalSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type n(nSEXP);
+    Rcpp::traits::input_parameter< int >::type k(kSEXP);
+    Rcpp::traits::input_parameter< double >::type log_total(log_totalSEXP);
+    rcpp_result_gen = Rcpp::wrap(coverage_sampler_cpp(n, k, log_total));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coverage_draw_cpp
+IntegerMatrix coverage_draw_cpp(SEXP sampler, int size);
+RcppExport SEXP _multisite_coverage_draw_cpp(SEXP samplerSEXP, SEXP sizeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type sampler(samplerSEXP);
+    Rcpp::traits::input_parameter< int >::type size(sizeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coverage_draw_cpp(sampler, size));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coverage_reference_cpp
+IntegerMatrix coverage_reference_cpp(int n, int k, int size);
+RcppExport SEXP _multisite_coverage_reference_cpp(SEXP nSEXP, SEXP kSEXP, SEXP sizeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type n(nSEXP);
+    Rcpp::traits::input_parameter< int >::type k(kSEXP);
+    Rcpp::traits::input_parameter< int >::type size(sizeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coverage_reference_cpp(n, k, size));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coverage_enumerate_cpp
+IntegerMatrix coverage_enumerate_cpp(int n, int k, int size);
+RcppExport SEXP _multisite_coverage_enumerate_cpp(SEXP nSEXP, SEXP kSEXP, SEXP sizeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type n(nSEXP);
+    Rcpp::traits::input_parameter< int >::type k(kSEXP);
+    Rcpp::traits::input_parameter< int >::type size(sizeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coverage_enumerate_cpp(n, k, size));
+    return rcpp_result_gen;
+END_RCPP
+}
 // conditional_zeta_cpp
 List conditional_zeta_cpp(NumericMatrix x, int k, bool abundance, bool pairs, List include);
 RcppExport SEXP _multisite_conditional_zeta_cpp(SEXP xSEXP, SEXP kSEXP, SEXP abundanceSEXP, SEXP pairsSEXP, SEXP includeSEXP) {
@@ -173,6 +224,10 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_multisite_coverage_sampler_cpp", (DL_FUNC) &_multisite_coverage_sampler_cpp, 3},
+    {"_multisite_coverage_draw_cpp", (DL_FUNC) &_multisite_coverage_draw_cpp, 2},
+    {"_multisite_coverage_reference_cpp", (DL_FUNC) &_multisite_coverage_reference_cpp, 3},
+    {"_multisite_coverage_enumerate_cpp", (DL_FUNC) &_multisite_coverage_enumerate_cpp, 3},
     {"_multisite_conditional_zeta_cpp", (DL_FUNC) &_multisite_conditional_zeta_cpp, 5},
     {"_multisite_local_marginal_cpp", (DL_FUNC) &_multisite_local_marginal_cpp, 3},
     {"_multisite_path_kernels_cpp", (DL_FUNC) &_multisite_path_kernels_cpp, 6},

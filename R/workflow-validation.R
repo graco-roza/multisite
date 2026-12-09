@@ -21,7 +21,9 @@
 #'   strata, as in [msgdum()]. Defaults are inherited from the fitted model.
 #' @param validation_sampling Sampler for validation groups. Defaults to
 #'   `"random"` so alternative training samplers can be compared on the
-#'   same validation target.
+#'   same validation target. Adaptive sampling is available for training only.
+#' @param coverage,sampling_control Adaptive training controls from [msgdum()].
+#'   Defaults are inherited from the fitted model.
 #' @param validation_n_sets Validation budget. Defaults to `n_sets`.
 #' @param seed Optional random seed.
 #' @returns A `msgdum_cv` object containing fold-level `scores`,
@@ -38,13 +40,19 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
                       repeats = if (method == "repeated_random") 10L else 1L,
                       test_fraction = 0.3, sampling = model$settings$sampling,
                       n_sets = model$settings$n_sets, seed = NULL, strata = model$settings$strata,
-                      validation_sampling = "random", validation_n_sets = n_sets) {
+                      validation_sampling = "random", validation_n_sets = n_sets,
+                      coverage = if (is.null(model$settings$coverage)) .95 else model$settings$coverage,
+                      sampling_control = model$settings$sampling_control) {
   if (!inherits(model, "msgdum")) stop("Supply a model fitted with msgdum() or msgdum_components().", call. = FALSE)
-  x <- model$settings
+  x <- .msgdum_auto_settings(model$settings, coverage, sampling_control)
   method <- match.arg(method)
   repeats <- .set_design_integer(repeats, "repeats")
   sampling <- .msgdum_sampling(sampling)
   validation_sampling <- .msgdum_sampling(validation_sampling)
+  if (validation_sampling == "auto") {
+    stop("Adaptive sampling uses training sites only. Choose a fixed validation sampler.",
+         call. = FALSE)
+  }
   n_sets <- .set_design_integer(n_sets, "n_sets")
   validation_n_sets <- .set_design_integer(validation_n_sets, "validation_n_sets")
   n <- nrow(x$community)
@@ -77,12 +85,16 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
       score <- .msgdum_scores(train, prediction, test)
       list(score = data.frame(repeat_id = part$repeat_id, fold = part$fold, score,
                                converged = fit$converged),
-           predictions = data.frame(repeat_id = part$repeat_id, fold = part$fold, predictions))
+           predictions = data.frame(repeat_id = part$repeat_id, fold = part$fold, predictions),
+           sampling_diagnostics = train$sampling_diagnostics)
     })
-    structure(list(scores = do.call(rbind, lapply(results, "[[", "score")),
+    diagnostics <- if (sampling == "auto") {
+      list(sampling_diagnostics = lapply(results, "[[", "sampling_diagnostics"))
+    }
+    structure(c(list(scores = do.call(rbind, lapply(results, "[[", "score")),
                    predictions = do.call(rbind, lapply(results, "[[", "predictions")),
                    partitions = partitions, method = method, repeats = repeats,
-                   sampling = sampling, validation_sampling = validation_sampling),
+                   sampling = sampling, validation_sampling = validation_sampling), diagnostics),
               class = "msgdum_cv")
   }
   if (is.null(seed)) draw() else withr::with_seed(seed, draw())

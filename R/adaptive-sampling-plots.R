@@ -1,0 +1,116 @@
+#' Summarise and plot adaptive sampling diagnostics
+#'
+#' The default plot shows reference coverage, site representation and the
+#' 95th-percentile RMS reference distance over the growing budget. Points
+#' mark the selected budget. The space plot projects the sample and audit
+#' to one predictor, so it displays a slice of the joint diagnostic.
+#' @param object A result from [msgdum_sampling()].
+#' @param x A result from [msgdum_sampling()], or its summary for printing.
+#' @param type Plot budget history (`"coverage"`), environmental position and
+#'   spread (`"space"`) or pilot and fresh site counts (`"participation"`).
+#' @param predictor Name of the predictor to display in the space plot.
+#'   Defaults to the first variable predictor.
+#' @param max_points Maximum number of plotted groups per source and order in
+#'   the space plot. The display limit does not affect coverage calculations.
+#' @param ... Additional print arguments.
+#' @return A summary data frame or editable ggplot object.
+#' @name multisite-sampling-diagnostics
+NULL
+
+#' @rdname multisite-sampling-diagnostics
+#' @export
+summary.multisite_sampling <- function(object, ...) {
+  rows <- lapply(object$results, function(z) {
+    reg <- z$regression$fresh
+    data.frame(order = z$order, combinations = z$n_sets, possible = z$total_combinations,
+      coverage = z$coverage, audit_coverage = z$audit_coverage,
+      fresh_audit = unname(z$fresh_audit["coverage"]),
+      site_coverage = z$site_coverage, design_rank = if (is.null(reg$rank)) NA else reg$rank,
+      design_columns = if (is.null(reg$columns)) NA else reg$columns,
+      design_condition = if (is.null(reg$condition)) NA else reg$condition,
+      converged = z$converged, exact = z$exact, termination = z$termination)
+  })
+  out <- do.call(rbind, unname(rows))
+  structure(out, class = c("summary.multisite_sampling", "data.frame"), strategy = object$strategy)
+}
+
+#' @rdname multisite-sampling-diagnostics
+#' @export
+print.summary.multisite_sampling <- function(x, ...) {
+  cat("Environmental coverage sampling (", attr(x, "strategy"), ")\n", sep = "")
+  print(as.data.frame(x), row.names = FALSE, ...)
+  invisible(x)
+}
+
+#' @rdname multisite-sampling-diagnostics
+#' @export
+print.multisite_sampling <- function(x, ...) {
+  print(summary(x), ...)
+  invisible(x)
+}
+
+#' @rdname multisite-sampling-diagnostics
+#' @export
+plot.multisite_sampling <- function(x, type = c("coverage", "space", "participation"), ...,
+                                    predictor = NULL, max_points = 3000L) {
+  type <- match.arg(type)
+  if (type == "coverage") {
+    h <- do.call(rbind, unname(lapply(x$results, "[[", "history")))
+    metrics <- c("Environmental coverage" = "coverage",
+                 "Site representation" = "site_coverage",
+                 "95th percentile RMS distance" = "q95_distance")
+    d <- do.call(rbind, lapply(seq_along(metrics), function(i) {
+      data.frame(order = factor(h$order), n_sets = h$n_sets,
+                 metric = factor(names(metrics)[i], levels = names(metrics)),
+                 value = h[[metrics[i]]])
+    }))
+    targets <- data.frame(metric = factor(names(metrics), levels = names(metrics)),
+                          value = c(x$target, x$site_target, x$tolerance))
+    selected <- d[!duplicated(d[c("order", "metric")], fromLast = TRUE), , drop = FALSE]
+    growing <- d[d$order %in% names(which(table(h$order) > 1L)), , drop = FALSE]
+    return(ggplot2::ggplot(d, ggplot2::aes(.data$n_sets, .data$value, colour = .data$order)) +
+      ggplot2::geom_hline(data = targets, ggplot2::aes(yintercept = .data$value),
+                         colour = "grey55", linetype = "dashed") +
+      ggplot2::geom_line(data = growing, ggplot2::aes(group = .data$order), linewidth = .65) +
+      ggplot2::geom_point(data = selected, size = 2.4) +
+      ggplot2::scale_x_log10() +
+      ggplot2::facet_wrap(~metric, ncol = 1, scales = "free_y") +
+      ggplot2::labs(x = "Number of combinations (log scale)", y = NULL, colour = "Zeta order") +
+      .multisite_theme())
+  }
+  palette <- c(Pilot = "#226866", "Fresh uniform" = "#AE7336", Audit = "#92999E")
+  if (type == "participation") {
+    d <- do.call(rbind, lapply(x$results, function(z) {
+      data.frame(order = z$order, site = seq_along(z$participation),
+                 count = c(z$participation, z$fresh_participation),
+                 source = rep(c("Pilot", "Fresh uniform"), each = length(z$participation)))
+    }))
+    return(ggplot2::ggplot(d, ggplot2::aes(.data$site, .data$count, colour = .data$source)) +
+      ggplot2::geom_point(alpha = .55, size = 1.15) +
+      ggplot2::facet_wrap(~order, labeller = ggplot2::label_both, scales = "free_y") +
+      ggplot2::scale_colour_manual(values = palette) +
+      ggplot2::labs(x = "Site index", y = "Combinations containing site", colour = NULL) +
+      .multisite_theme())
+  }
+  predictors <- colnames(x$environmental_scaling$environment)
+  if (is.null(predictor)) predictor <- predictors[1L]
+  if (length(predictor) != 1L || !predictor %in% predictors) {
+    stop("Choose a variable environmental predictor from the sampling design.", call. = FALSE)
+  }
+  max_points <- .set_design_integer(max_points, "max_points")
+  select <- function(mat, k, source) {
+    if (is.null(mat)) return(NULL)
+    take <- unique(round(seq(1, nrow(mat), length.out = min(nrow(mat), max_points))))
+    data.frame(order = k, position = mat[take, paste0(predictor, "_position")],
+               spread = mat[take, paste0(predictor, "_spread")], source = source)
+  }
+  d <- do.call(rbind, lapply(x$results, function(z) rbind(
+    select(z$audit_space, z$order, "Audit"), select(z$space, z$order, "Pilot"))))
+  ggplot2::ggplot(d, ggplot2::aes(.data$position, .data$spread, colour = .data$source)) +
+    ggplot2::geom_point(alpha = .47, size = 1.1) +
+    ggplot2::facet_wrap(~order, labeller = ggplot2::label_both) +
+    ggplot2::scale_colour_manual(values = palette) +
+    ggplot2::labs(x = paste(predictor, "position (standardised)"),
+                  y = paste(predictor, "spread (standardised)"), colour = NULL) +
+    .multisite_theme()
+}

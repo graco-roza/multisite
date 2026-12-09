@@ -24,8 +24,16 @@
 #'   uses the validated stratum-balanced sampler, improving coverage across a
 #'   selected gradient while preserving the uniform marginal distribution.
 #'   `"exact"` enumerates all groups and can require substantial memory.
+#'   `"auto"` estimates a budget with [msgdum_sampling()] and fits using an
+#'   independent uniform sample of that size.
 #' @param n_sets Number of groups to sample (default 3000). Ignored for
-#'   `sampling = "exact"`.
+#'   `sampling = "exact"`. For `"auto"`, this is the initial budget.
+#' @param coverage Reference coverage target for `sampling = "auto"`.
+#' @param sampling_control Optional named list of [msgdum_sampling()] controls
+#'   for `"auto"`: `tolerance`, `site_coverage`, `max_sets`, `reference_sets`,
+#'   `audit_sets`, `growth`, `stability`, `patience` and `exact_pairwise`.
+#'   The fit retains the sampler status in `training$sampling_diagnostics` even
+#'   when the budget cap or independent audit prevents convergence.
 #' @param seed Optional random seed. Defaults to the current R random state.
 #' @param strata Optional site-level stratum labels for environmental sampling.
 #'   By default, use up to four quantile groups of the first predictor.
@@ -46,9 +54,11 @@ msgdum <- function(community, environment, order = 2L,
                    type = c("abundance", "incidence"), coordinates = NULL,
                    lonlat = FALSE, geographic = FALSE,
                    sampling = "random", n_sets = 3000L, seed = NULL, strata = NULL,
-                   position = c("nonlinear", "linear"), ridge = 0.001) {
+                   position = c("nonlinear", "linear"), ridge = 0.001,
+                   coverage = .95, sampling_control = NULL) {
   x <- .msgdum_input(community, environment, coordinates, lonlat, geographic,
                      order, sampling, n_sets, strata, ridge)
+  x <- .msgdum_auto_settings(x, coverage, sampling_control)
   x$type <- match.arg(type)
   x$position <- match.arg(position)
   .msgdum_run(x, seed)
@@ -74,9 +84,11 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
                               lonlat = FALSE, geographic = FALSE, sampling = "random",
                               n_sets = 3000L, seed = NULL, strata = NULL, ridge = 0.001,
                               architecture = c("coherent", "independent"),
-                              model = c("additive", "spread_only")) {
+                              model = c("additive", "spread_only"), coverage = .95,
+                              sampling_control = NULL) {
   x <- .msgdum_input(community, environment, coordinates, lonlat, geographic,
                      order, sampling, n_sets, strata, ridge)
+  x <- .msgdum_auto_settings(x, coverage, sampling_control)
   x$type <- "abundance"
   x$architecture <- match.arg(architecture)
   x$model <- match.arg(model)
@@ -84,7 +96,7 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
 }
 
 .msgdum_sampling <- function(sampling) {
-  match.arg(sampling, c("random", "balanced", "species", "environmental", "exact"))
+  match.arg(sampling, c("random", "balanced", "species", "environmental", "exact", "auto"))
 }
 
 .msgdum_coordinates <- function(coordinates, n, lonlat = FALSE) {
@@ -144,6 +156,34 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
   list(idx = idx, weights = rep(1, nrow(idx)))
 }
 
+.msgdum_auto_settings <- function(x, coverage, sampling_control) {
+  valid <- setdiff(names(formals(.coverage_controls)), c("coverage", "min_sets"))
+  if (!is.null(sampling_control) &&
+      (!is.list(sampling_control) || anyDuplicated(names(sampling_control)) ||
+       length(names(sampling_control)) != length(sampling_control) ||
+       any(!names(sampling_control) %in% valid))) {
+    stop("Supply named adaptive sampling controls from msgdum().", call. = FALSE)
+  }
+  x$coverage <- .coverage_fraction(coverage, "coverage")
+  x$sampling_control <- sampling_control
+  x
+}
+
+.msgdum_adaptive_sets <- function(x, environment, xy, n_sets) {
+  args <- c(list(environment = environment, order = x$order, coverage = x$coverage,
+                 min_sets = n_sets, coordinates = xy, lonlat = x$lonlat,
+                 geographic = !is.null(xy),
+                 position = if (is.null(x$architecture)) x$position else "nonlinear",
+                 spread_only = identical(x$model, "spread_only")), x$sampling_control)
+  design <- do.call(msgdum_sampling, args)
+  result <- design$results[[1L]]
+  list(idx = result$fresh_sets, weights = result$fresh_weights,
+       predictors = names(design$environmental_scaling$retained)[design$environmental_scaling$retained],
+       diagnostics = result[c("order", "n_sets", "exact", "coverage", "audit", "fresh_audit",
+                              "participation", "fresh_participation", "site_coverage", "history",
+                              "termination", "converged", "regression")])
+}
+
 .msgdum_prepare <- function(x, sites, sampling, n_sets, reference = NULL) {
   community <- x$community[sites, , drop = FALSE]
   environment <- x$environment[sites, , drop = FALSE]
@@ -154,21 +194,32 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
     breaks <- unique(stats::quantile(first, seq(0, 1, .25), names = FALSE))
     strata <- if (length(breaks) > 1L) cut(first, breaks, include.lowest = TRUE) else rep(1L, length(first))
   }
-  sets <- .msgdum_sets(community, x$order, sampling, n_sets, strata)
+  sets <- if (sampling == "auto") {
+    .msgdum_adaptive_sets(x, environment, xy, n_sets)
+  } else {
+    .msgdum_sets(community, x$order, sampling, n_sets, strata)
+  }
+  retained <- sets$predictors
+  if (!is.null(reference)) {
+    basis <- if (is.null(x$architecture)) reference$environment_basis else reference$reference$environment_basis
+    retained <- names(basis$center)
+  }
+  if (!is.null(retained)) environment <- environment[, retained, drop = FALSE]
+  diagnostics <- if (sampling == "auto") list(sampling_diagnostics = sets$diagnostics)
   if (!is.null(x$architecture)) {
     design <- msgdum_component_design(environment, sets$idx, model = x$model,
                  coordinates = xy, reference = reference, lonlat = x$lonlat)
-    return(list(design = design, response = msgdum_component_response(community, sets$idx),
-                weights = sets$weights))
+    return(c(list(design = design, response = msgdum_component_response(community, sets$idx),
+                  weights = sets$weights), diagnostics))
   }
   response <- msgdum_response(community, sets$idx, if (x$type == "abundance") "relative" else "total")
   idx <- sets$idx[response$keep, , drop = FALSE]
   distance <- if (!is.null(xy)) coords_dist(xy, x$lonlat)
   base <- msgdum_design(environment, idx, dist_matrix = distance, ref = reference,
                       dist_range = if (!is.null(distance) && is.null(reference)) .pair_distance_range(distance))
-  list(base = base, design = msgdum_position_design(base, environment, x$position),
-       response = response$y[response$keep], trials = response$trials[response$keep],
-       weights = sets$weights[response$keep])
+  c(list(base = base, design = msgdum_position_design(base, environment, x$position),
+         response = response$y[response$keep], trials = response$trials[response$keep],
+         weights = sets$weights[response$keep]), diagnostics)
 }
 
 .msgdum_fit <- function(x, prepared) {
@@ -230,7 +281,8 @@ summary.msgdum <- function(object, ...) {
                  sites = nrow(x$community), groups = length(object$training$weights),
                  sampling = x$sampling, architecture = x$architecture,
                  converged = object$engine$converged,
-                 metrics = .msgdum_scores(object$training, stats::predict(object))),
+                 metrics = .msgdum_scores(object$training, stats::predict(object)),
+                 sampling_diagnostics = object$training$sampling_diagnostics),
             class = "summary_msgdum")
 }
 
@@ -239,6 +291,12 @@ print.summary_msgdum <- function(x, ...) {
   cat("Multisite GDUM, order ", x$order, "\n", x$sites, " sites, ", x$groups,
       " groups (", x$sampling, " sampling)\n", sep = "")
   cat("Predictors:", paste(x$predictors, collapse = ", "), "\n")
+  if (!is.null(x$sampling_diagnostics)) {
+    d <- x$sampling_diagnostics
+    cat("Adaptive budget:", d$termination, " | pilot audit:",
+        format(d$audit[["coverage"]], digits = 3), " | fitting sample audit:",
+        format(d$fresh_audit[["coverage"]], digits = 3), "\n")
+  }
   cat("Converged:", if (x$converged) "yes" else "no", "\n\n")
   cat("Training fit\n")
   print(x$metrics, row.names = FALSE, ...)

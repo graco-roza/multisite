@@ -15,7 +15,9 @@ msgdum_cv(
   seed = NULL,
   strata = model$settings$strata,
   validation_sampling = "random",
-  validation_n_sets = n_sets
+  validation_n_sets = n_sets,
+  coverage = if (is.null(model$settings$coverage)) 0.95 else model$settings$coverage,
+  sampling_control = model$settings$sampling_control
 )
 }
 \arguments{
@@ -44,9 +46,12 @@ strata, as in \code{\link[=msgdum]{msgdum()}}. Defaults are inherited from the f
 
 \item{validation_sampling}{Sampler for validation groups. Defaults to
 \code{"random"} so alternative training samplers can be compared on the
-same validation target.}
+same validation target. Adaptive sampling is available for training only.}
 
 \item{validation_n_sets}{Validation budget. Defaults to \code{n_sets}.}
+
+\item{coverage, sampling_control}{Adaptive training controls from \code{\link[=msgdum]{msgdum()}}.
+Defaults are inherited from the fitted model.}
 }
 \value{
 A \code{msgdum_cv} object containing fold-level \code{scores},

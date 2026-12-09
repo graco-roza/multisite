@@ -1,0 +1,155 @@
+#include <Rcpp.h>
+#include <R_ext/Random.h>
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <numeric>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+using namespace Rcpp;
+
+namespace {
+using Rank = std::uint64_t;
+constexpr Rank rank_limit = Rank(1) << 53;
+
+struct SetHash {
+  std::size_t operator()(const std::vector<int>& sites) const {
+    std::size_t hash = 0;
+    for (int site : sites) {
+      hash ^= std::hash<int>{}(site) + 0x9e3779b9 + (hash << 6) + (hash >> 2);
+    }
+    return hash;
+  }
+};
+
+void uniform_set(int n, int k, std::vector<int>& sites) {
+  // Floyd's algorithm needs only k random indices, including for large n.
+  sites.clear();
+  for (int j = n - k; j < n; ++j) {
+    int selected = static_cast<int>(R_unif_index(static_cast<double>(j) + 1));
+    sites.push_back(std::find(sites.begin(), sites.end(), selected) == sites.end() ?
+                    selected : j);
+  }
+  std::sort(sites.begin(), sites.end());
+}
+
+class UniqueSets {
+  int n, k, width;
+  Rank remaining = 0;
+  bool ranked;
+  std::vector<Rank> binomial;
+  std::unordered_map<Rank, Rank> swaps;
+  std::unordered_set<std::vector<int>, SetHash> seen;
+
+  Rank count(int a, int b) const {
+    return binomial[static_cast<std::size_t>(a) * (width + 1) + b];
+  }
+
+  Rank value_at(Rank index) const {
+    auto entry = swaps.find(index);
+    return entry == swaps.end() ? index : entry->second;
+  }
+
+  void decode(Rank rank, std::vector<int>& sites) const {
+    int upper = n - 1;
+    for (int j = width; j >= 1; --j) {
+      int lower = j - 1;
+      while (lower < upper) {
+        int mid = lower + (upper - lower + 1) / 2;
+        if (count(mid, j) <= rank) lower = mid;
+        else upper = mid - 1;
+      }
+      sites[j - 1] = lower;
+      rank -= count(lower, j);
+      upper = lower - 1;
+    }
+  }
+
+public:
+  UniqueSets(int n_, int k_, double log_total) : n(n_), k(k_),
+    width(std::min(k, n-k)), ranked(log_total <= std::log(static_cast<double>(rank_limit))) {
+    if (ranked) {
+      binomial.resize((static_cast<std::size_t>(n) + 1) * (width + 1));
+      for (int a = 0; a <= n; ++a) {
+        binomial[static_cast<std::size_t>(a) * (width + 1)] = 1;
+        for (int b = 1; b <= std::min(a, width); ++b) {
+          binomial[static_cast<std::size_t>(a) * (width + 1) + b] =
+            std::min(rank_limit + 1, count(a - 1, b - 1) + count(a - 1, b));
+        }
+      }
+      remaining = count(n, width);
+      ranked = remaining <= rank_limit;
+    }
+  }
+
+  IntegerMatrix draw(int requested) {
+    int rows = ranked ? static_cast<int>(std::min<Rank>(requested, remaining)) : requested;
+    IntegerMatrix out(no_init(rows, k));
+    std::vector<int> sites(ranked ? width : k);
+    for (int i = 0; i < rows; ++i) {
+      if ((i & 8191) == 0) checkUserInterrupt();
+      if (ranked) {
+        Rank selected = static_cast<Rank>(R_unif_index(static_cast<double>(remaining)));
+        Rank rank = value_at(selected);
+        --remaining;
+        if (selected != remaining) swaps[selected] = value_at(remaining);
+        swaps.erase(remaining);
+        decode(rank, sites);
+      } else {
+        do { uniform_set(n, k, sites); } while (!seen.insert(sites).second);
+      }
+      if (!ranked || width == k) {
+        for (int j = 0; j < k; ++j) out(i, j) = sites[j] + 1;
+      } else {
+        int excluded = 0, selected = 0;
+        for (int j = 0; j < n; ++j) {
+          if (excluded < width && sites[excluded] == j) ++excluded;
+          else out(i, selected++) = j + 1;
+        }
+      }
+    }
+    return out;
+  }
+};
+}
+
+// [[Rcpp::export]]
+SEXP coverage_sampler_cpp(int n, int k, double log_total) {
+  return XPtr<UniqueSets>(new UniqueSets(n, k, log_total), true);
+}
+
+// [[Rcpp::export]]
+IntegerMatrix coverage_draw_cpp(SEXP sampler, int size) {
+  return XPtr<UniqueSets>(sampler)->draw(size);
+}
+
+// [[Rcpp::export]]
+IntegerMatrix coverage_reference_cpp(int n, int k, int size) {
+  IntegerMatrix out(no_init(size, k));
+  std::vector<int> sites(k);
+  for (int i = 0; i < size; ++i) {
+    if ((i & 8191) == 0) checkUserInterrupt();
+    uniform_set(n, k, sites);
+    for (int j = 0; j < k; ++j) out(i, j) = sites[j] + 1;
+  }
+  return out;
+}
+
+// [[Rcpp::export]]
+IntegerMatrix coverage_enumerate_cpp(int n, int k, int size) {
+  IntegerMatrix out(no_init(size, k));
+  std::vector<int> sites(k);
+  std::iota(sites.begin(), sites.end(), 1);
+  for (int i = 0; i < size; ++i) {
+    if ((i & 8191) == 0) checkUserInterrupt();
+    for (int j = 0; j < k; ++j) out(i, j) = sites[j];
+    int last = k - 1;
+    while (last >= 0 && sites[last] == n - k + last + 1) --last;
+    if (last < 0) break;
+    ++sites[last];
+    for (int j = last + 1; j < k; ++j) sites[j] = sites[j - 1] + 1;
+  }
+  return out;
+}

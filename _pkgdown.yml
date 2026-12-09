@@ -119,6 +119,9 @@ reference:
 - title: Advanced sampling and diagnostics
   desc: Design site sets, assess support and assess cross-validation.
   contents:
+  - msgdum_sampling
+  - multisite-sampling-diagnostics
+  - site_coverage_curve
   - sample_sets
   - sample_sets_balanced
   - sample_sets_stratified
