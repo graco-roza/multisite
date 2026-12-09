@@ -4,7 +4,7 @@ x[1, ] <- x[1, ] + 1L
 P <- (x > 0) * 1
 
 test_that("presence zeta equals brute-force enumeration", {
-  cur <- zeta_curve(x, kmax = 6)
+  cur <- .zeta_curve(x, kmax = 6)
   for (k in 1:6) {
     cm <- utils::combn(nrow(P), k)
     brute <- mean(apply(cm, 2, function(i) sum(colSums(P[i, , drop = FALSE]) == k)))
@@ -14,7 +14,7 @@ test_that("presence zeta equals brute-force enumeration", {
 
 test_that("abundance zeta equals brute-force enumeration of summed minimum relative abundance", {
   Q <- x / rowSums(x)
-  cur <- zeta_curve(x, kmax = 6, type = "abundance")
+  cur <- .zeta_curve(x, kmax = 6, type = "abundance")
   for (k in 1:6) {
     cm <- utils::combn(nrow(Q), k)
     brute <- mean(apply(cm, 2, function(i) sum(apply(Q[i, , drop = FALSE], 2, min))))
@@ -39,20 +39,20 @@ test_that("species weights sum to one, are zero above occupancy, and match enume
 })
 
 test_that("dominance matrix marks the smallest set reaching the cumulative share", {
-  D <- dominance_matrix(x, 0.8)
+  D <- zeta_dominance_matrix(x, 0.8)
   for (i in 1:nrow(x)) {
     v <- x[i, ]
     sel <- D[i, ] == 1
     expect_gte(sum(v[sel]) / sum(v), 0.8 - 1e-12)
     if (sum(sel) > 1) expect_lt((sum(v[sel]) - min(v[sel])) / sum(v), 0.8 + 1e-12)
   }
-  expect_equal(dominance_matrix(x, 1)[x > 0], rep(1L, sum(x > 0)))
+  expect_equal(zeta_dominance_matrix(x, 1)[x > 0], rep(1L, sum(x > 0)))
 })
 
 test_that("zeta_break returns an order within the curve", {
   set.seed(2)
   big <- matrix(rbinom(3000, 1, rep(c(0.05, 0.3, 0.9), each = 1000)), 100, 30)
-  kb <- zeta_break(zeta_curve(big))
+  kb <- zeta_break(.zeta_curve(big))
   expect_true(is.integer(kb) && kb >= 2 && kb <= 80)
 })
 
@@ -65,7 +65,7 @@ test_that("set components satisfy the partition identities", {
 })
 
 test_that("pairs reproduce the Baselga and Podani-Legendre components", {
-  pp <- pair_partition(x)
+  pp <- zeta_pair_partition(x)
   idx <- as.matrix(pp[, c("i", "j")])
   storage.mode(idx) <- "integer"
   z <- zeta_sets(x, idx)

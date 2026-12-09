@@ -11,7 +11,7 @@
 
 .order_information <- function(design, fit, w) {
   X <- .order_terms(design, fit)
-  mu <- ugdm_predict(fit, design)
+  mu <- msgdum_predict(fit, design)
   w <- w / sum(w)
   H <- crossprod(X * sqrt(w * mu * (1 - mu)))
   ev <- eigen(H, symmetric = TRUE, only.values = TRUE)$values
@@ -76,7 +76,7 @@
 #' calibrated for large order-to-site ratios, spatial dependence, or active
 #' monotonicity constraints.
 #'
-#' @param design,y,trials,sampling_weights,free_sign As in [ugdm_fit()].
+#' @param design,y,trials,sampling_weights,free_sign As in [msgdum_fit()].
 #' @param ndraw Number of Gaussian site multiplier draws. Use zero to omit draws.
 #' @param seed Optional seed for multiplier draws.
 #' @param sites Eligible site indices. Defaults to every site in `design`.
@@ -89,7 +89,7 @@
 #'   Position effects are per
 #'   training-standardised unit; spread heights use the common spline bounds.
 #' @noRd
-ugdm_site_uncertainty <- function(design, y, trials, sampling_weights = NULL,
+msgdum_site_uncertainty <- function(design, y, trials, sampling_weights = NULL,
                                   free_sign = FALSE, ndraw = 399L, seed = NULL,
                                   sites = seq_len(design$n)) {
   if (length(ndraw) != 1L || !is.finite(ndraw) || ndraw < 0 || ndraw != floor(ndraw)) {
@@ -104,7 +104,7 @@ ugdm_site_uncertainty <- function(design, y, trials, sampling_weights = NULL,
   k <- design$k
   weights <- if (is.null(sampling_weights)) rep(1, length(y)) else sampling_weights
   w <- .model_weights(length(y), trials, sampling_weights = weights)
-  fit <- ugdm_fit(design, y, trials, free_sign = free_sign, sampling_weights = weights)
+  fit <- msgdum_fit(design, y, trials, free_sign = free_sign, sampling_weights = weights)
   effect <- .order_effects(fit)
   inf <- .order_information(design, fit, w)
   deletes <- matrix(NA_real_, n, length(effect), dimnames = list(NULL, names(effect)))
@@ -118,7 +118,7 @@ ugdm_site_uncertainty <- function(design, y, trials, sampling_weights = NULL,
       deleted_ess[i] <- .kish(w[keep])
       if (sum(keep & w > 0) < inf$parameters) next
       d <- .subset_order_design(design, keep)
-      f <- ugdm_fit(d, y[keep], trials[keep], free_sign = free_sign, sampling_weights = weights[keep])
+      f <- msgdum_fit(d, y[keep], trials[keep], free_sign = free_sign, sampling_weights = weights[keep])
       info <- .order_information(d, f, w[keep])
       if (f$converged && is.finite(f$D2) && info$rank == info$parameters) {
         deletes[i, ] <- .order_effects(f)
@@ -172,17 +172,17 @@ ugdm_site_uncertainty <- function(design, y, trials, sampling_weights = NULL,
 
 .inference_fit <- function(comm, env, sets, component, working_weights, free_sign, groups = NULL, ref = NULL,
                            dist_matrix = NULL, dist_range = NULL) {
-  r <- ugdm_response(comm, sets$idx, component, working_weights = working_weights)
+  r <- msgdum_response(comm, sets$idx, component, working_weights = working_weights)
   keep <- r$keep
   if (!any(keep)) stop("No sampled sets have a defined response.")
-  d <- ugdm_design(env, sets$idx[keep, , drop = FALSE], dist_matrix, ref = ref, dist_range = dist_range)
+  d <- msgdum_design(env, sets$idx[keep, , drop = FALSE], dist_matrix, ref = ref, dist_range = dist_range)
   w <- sets$sampling_weights[keep]
   y <- r$y[keep]
   tr <- r$trials[keep]
-  f <- ugdm_fit(d, y, tr, free_sign = free_sign, sampling_weights = w)
-  imp <- ugdm_importance(f, d, sampling_weights = w, trials = tr)
+  f <- msgdum_fit(d, y, tr, free_sign = free_sign, sampling_weights = w)
+  imp <- msgdum_variance_importance(f, d, sampling_weights = w, trials = tr)
   shp <- if (is.null(groups)) numeric() else
-    ugdm_shapley(d, y, tr, groups, free_sign = free_sign, sampling_weights = w)
+    msgdum_shapley(d, y, tr, groups, free_sign = free_sign, sampling_weights = w)
   names(imp) <- paste0("importance.", names(imp))
   if (length(shp)) names(shp) <- paste0("shapley.", names(shp))
   list(fit = f, design = d, y = y, trials = tr, weights = w,

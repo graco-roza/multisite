@@ -35,7 +35,7 @@
 #' @returns A fitted `msgdum` object. Use [summary()], [plot()],
 #'   [msgdum_cv()] and [msgdum_importance()]. The `engine` member stores the
 #'   low-level fit for reproducibility.
-#' @seealso [ugdm_position_design()], [ugdm_fit_position()]
+#' @seealso [msgdum_position_design()], [msgdum_fit_position()]
 #' @examples
 #' data(amazon_fish)
 #' model <- msgdum(amazon_fish$community, amazon_fish$environment)
@@ -65,7 +65,7 @@ msgdum <- function(community, environment, order = 2L,
 #'   the default), or spread alone (`"spread_only"`).
 #' @returns A fitted `msgdum` object. Its predictions contain shared
 #'   composition, total dissimilarity, and the two dissimilarity components.
-#' @seealso [ugdm_fit_components()], [zeta_partition()]
+#' @seealso [msgdum_fit_components()], [zeta_partition()]
 #' @examples
 #' data(amazon_fish)
 #' summary(msgdum_components(amazon_fish$community, amazon_fish$environment))
@@ -156,27 +156,27 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
   }
   sets <- .msgdum_sets(community, x$order, sampling, n_sets, strata)
   if (!is.null(x$architecture)) {
-    design <- ugdm_component_design(environment, sets$idx, model = x$model,
+    design <- msgdum_component_design(environment, sets$idx, model = x$model,
                  coordinates = xy, reference = reference, lonlat = x$lonlat)
-    return(list(design = design, response = ugdm_component_response(community, sets$idx),
+    return(list(design = design, response = msgdum_component_response(community, sets$idx),
                 weights = sets$weights))
   }
-  response <- ugdm_response(community, sets$idx, if (x$type == "abundance") "relative" else "total")
+  response <- msgdum_response(community, sets$idx, if (x$type == "abundance") "relative" else "total")
   idx <- sets$idx[response$keep, , drop = FALSE]
   distance <- if (!is.null(xy)) coords_dist(xy, x$lonlat)
-  base <- ugdm_design(environment, idx, dist_matrix = distance, ref = reference,
+  base <- msgdum_design(environment, idx, dist_matrix = distance, ref = reference,
                       dist_range = if (!is.null(distance) && is.null(reference)) .pair_distance_range(distance))
-  list(base = base, design = ugdm_position_design(base, environment, x$position),
+  list(base = base, design = msgdum_position_design(base, environment, x$position),
        response = response$y[response$keep], trials = response$trials[response$keep],
        weights = sets$weights[response$keep])
 }
 
 .msgdum_fit <- function(x, prepared) {
   if (!is.null(x$architecture)) {
-    ugdm_fit_components(prepared$design, prepared$response, architecture = x$architecture,
+    msgdum_fit_components(prepared$design, prepared$response, architecture = x$architecture,
                         ridge = x$ridge, sampling_weights = prepared$weights)
   } else {
-    ugdm_fit_position(prepared$design, prepared$response, trials = prepared$trials,
+    msgdum_fit_position(prepared$design, prepared$response, trials = prepared$trials,
                       ridge = x$ridge, sampling_weights = prepared$weights)
   }
 }
@@ -196,9 +196,9 @@ predict.msgdum <- function(object, newdata = NULL, ...) {
          call. = FALSE)
   }
   if (is.null(object$settings$architecture)) {
-    ugdm_predict(object$engine, object$training$design)
+    msgdum_predict(object$engine, object$training$design)
   } else {
-    ugdm_predict_components(object$engine, object$training$design)
+    msgdum_predict_components(object$engine, object$training$design)
   }
 }
 

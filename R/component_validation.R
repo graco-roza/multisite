@@ -40,7 +40,7 @@
 #' cells must contain the declared number of distinct site sets and sites.
 #' This is a display and extrapolation diagnostic. It does not establish
 #' overlap of all predictors jointly or turn reused sites into independent data.
-#' @param fit,design As in [ugdm_predict_components()].
+#' @param fit,design As in [msgdum_predict_components()].
 #' @param bins Number of equal-width bins along each axis.
 #' @param min_sets,min_sites Minimum distinct training combinations and sites per cell.
 #' @return Per-row support and a list of per-predictor support tables.
@@ -56,11 +56,11 @@
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_component_design(env, idx)
-#' r <- ugdm_component_response(x, idx)
-#' fit <- ugdm_fit_components(d, r)
-#' str(ugdm_component_support(fit, d, bins = 3, min_sets = 2, min_sites = 3))
-ugdm_component_support <- function(fit, design, bins = 8L, min_sets = 8L, min_sites = 12L) {
+#' d <- msgdum_component_design(env, idx)
+#' r <- msgdum_component_response(x, idx)
+#' fit <- msgdum_fit_components(d, r)
+#' str(msgdum_component_support(fit, d, bins = 3, min_sets = 2, min_sites = 3))
+msgdum_component_support <- function(fit, design, bins = 8L, min_sets = 8L, min_sites = 12L) {
   .component_prediction_matrix(fit, design)
   bins <- .set_design_integer(bins, "bins", 1L, 100L)
   min_sets <- .set_design_integer(min_sets, "min_sets", 1L)
@@ -84,9 +84,9 @@ ugdm_component_support <- function(fit, design, bins = 8L, min_sets = 8L, min_si
 #' position cell. Other predictors and within-set configurations follow their
 #' distribution among those sets. The surface is a conditional predictive
 #' display. Empty or unsupported cells have missing predictions.
-#' @param fit,design As in [ugdm_predict_components()].
+#' @param fit,design As in [msgdum_predict_components()].
 #' @param predictor Name of the displayed environmental predictor.
-#' @param bins,min_sets,min_sites As in [ugdm_component_support()].
+#' @param bins,min_sets,min_sites As in [msgdum_component_support()].
 #' @return Grid with raw position and spread, support counts and predictions.
 #' @export
 #'
@@ -100,21 +100,21 @@ ugdm_component_support <- function(fit, design, bins = 8L, min_sets = 8L, min_si
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_component_design(env, idx)
-#' r <- ugdm_component_response(x, idx)
-#' fit <- ugdm_fit_components(d, r)
-#' ugdm_component_surface(fit, d, "pH", bins = 3, min_sets = 2, min_sites = 3)
-ugdm_component_surface <- function(fit, design, predictor, bins = 8L,
+#' d <- msgdum_component_design(env, idx)
+#' r <- msgdum_component_response(x, idx)
+#' fit <- msgdum_fit_components(d, r)
+#' msgdum_component_surface(fit, d, "pH", bins = 3, min_sets = 2, min_sites = 3)
+msgdum_component_surface <- function(fit, design, predictor, bins = 8L,
                                    min_sets = 8L, min_sites = 12L) {
   if (length(predictor) != 1L || !predictor %in% fit$vars) stop("Choose one fitted predictor.")
-  supported <- ugdm_component_support(fit, design, bins, min_sets, min_sites)
+  supported <- msgdum_component_support(fit, design, bins, min_sets, min_sites)
   cell <- supported$by_predictor[[predictor]]
   train <- .component_support_cells(fit$support, predictor, bins)
   centers <- function(r) r[1L] + (seq_len(bins) - .5) * diff(r) / bins
   out <- data.frame(position = rep(centers(train$position_range), each = bins),
     spread = rep(centers(train$spread_range), times = bins),
     training_sets = train$sets, training_sites = train$sites)
-  pred <- ugdm_predict_components(fit, design)
+  pred <- msgdum_predict_components(fit, design)
   rows <- split(which(supported$supported), cell$cell[supported$supported])
   out$evaluated_sets <- integer(nrow(out))
   at <- as.integer(names(rows))
@@ -132,7 +132,7 @@ ugdm_component_surface <- function(fit, design, predictor, bins = 8L,
 #' Reports unpenalised scaled design and information rank, condition and
 #' active constraints for each fitted part. For the coherent share, only rows
 #' with positive total contribute.
-#' @param fit,design As in [ugdm_predict_components()].
+#' @param fit,design As in [msgdum_predict_components()].
 #' @param response Training responses.
 #' @return A list of stage diagnostics and the identification status of the share.
 #' @export
@@ -147,11 +147,11 @@ ugdm_component_surface <- function(fit, design, predictor, bins = 8L,
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_component_design(env, idx)
-#' r <- ugdm_component_response(x, idx)
-#' fit <- ugdm_fit_components(d, r)
-#' ugdm_component_diagnostics(fit, d, r)$stages
-ugdm_component_diagnostics <- function(fit, design, response) {
+#' d <- msgdum_component_design(env, idx)
+#' r <- msgdum_component_response(x, idx)
+#' fit <- msgdum_fit_components(d, r)
+#' msgdum_component_diagnostics(fit, d, r)$stages
+msgdum_component_diagnostics <- function(fit, design, response) {
   .component_match_response(design, response)
   X <- .component_prediction_matrix(fit, design)
   if (!identical(fit$sets, design$idx)) stop("Supply the original training design.")
@@ -199,19 +199,19 @@ ugdm_component_diagnostics <- function(fit, design, response) {
 }
 
 #' Assess component predictions on independent site sets
-#' @param fit,design As in [ugdm_predict_components()].
+#' @param fit,design As in [msgdum_predict_components()].
 #' @param response Evaluation response.
 #' @param training_response Response used to fit the model for null predictions.
 #' @param mask Restrict assessment to rows supported for every predictor.
-#' @param ... Support settings for [ugdm_component_support()].
+#' @param ... Support settings for [msgdum_component_support()].
 #' @return Component RMSE, calibration bias and slope, deviance and explained deviance
 #'   relative to the training component means. Closure error is reported separately.
 #' @noRd
-ugdm_assess_components <- function(fit, design, response, training_response, mask = FALSE, ...) {
+msgdum_assess_components <- function(fit, design, response, training_response, mask = FALSE, ...) {
   .component_match_response(design, response)
   if (!inherits(training_response, "ugdm_component_response") ||
       !identical(attr(training_response, "sets"), fit$sets)) stop("Supply the original training response.")
-  pred <- ugdm_predict_components(fit, design, mask = mask, ...)
+  pred <- msgdum_predict_components(fit, design, mask = mask, ...)
   keep <- is.finite(pred$total)
   means <- colSums(training_response * (fit$weights / sum(fit$weights)))
   metrics <- .component_assessment(response[keep, , drop = FALSE], pred[keep, ], means,
@@ -226,15 +226,15 @@ ugdm_assess_components <- function(fit, design, response, training_response, mas
 #' estimates its basis exclusively on training sites. All models share
 #' sampled sets within a fold. Fold-level scores are descriptive, especially
 #' with few spatial blocks.
-#' @param community,environment,coordinates As in [ugdm_component_design()]
-#'   and [ugdm_component_response()]. Coordinates are required to construct
+#' @param community,environment,coordinates As in [msgdum_component_design()]
+#'   and [msgdum_component_response()]. Coordinates are required to construct
 #'   folds when fold labels are absent.
 #' @param order Number of distinct sites in a set.
 #' @param fold Optional site-level validation-block labels.
 #' @param blocks Number of coordinate clusters when fold labels are absent.
 #' @param models,architectures Component model and architecture choices.
 #' @param combinations Training and held-out combinations per fold.
-#' @param ridge,monotone_total As in [ugdm_fit_components()].
+#' @param ridge,monotone_total As in [msgdum_fit_components()].
 #' @param geographic Include a distance predictor in addition to spatial folds.
 #' @param lonlat Use great-circle distance for geographic coordinates.
 #' @param seed Optional random seed.
@@ -251,9 +251,9 @@ ugdm_assess_components <- function(fit, design, response, training_response, mas
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' fold <- rep(1:3, length.out = nrow(x))
-#' head(ugdm_validate_components(x, env, fold = fold, architectures = "coherent",
+#' head(msgdum_validate_components(x, env, fold = fold, architectures = "coherent",
 #'                               combinations = 40, seed = 12))
-ugdm_validate_components <- function(community, environment, coordinates = NULL, order = 2L,
+msgdum_validate_components <- function(community, environment, coordinates = NULL, order = 2L,
     fold = NULL, blocks = 4L, models = c("spread_only", "additive"),
     architectures = c("independent", "coherent"), combinations = 1000L,
     ridge = .001, monotone_total = TRUE,
@@ -289,19 +289,19 @@ ugdm_validate_components <- function(community, environment, coordinates = NULL,
     test <- which(fold == b)
     i <- sample_sets(length(train), order, combinations)
     j <- sample_sets(length(test), order, combinations)
-    y <- ugdm_component_response(x[train, , drop = FALSE], i)
-    v <- ugdm_component_response(x[test, , drop = FALSE], j)
+    y <- msgdum_component_response(x[train, , drop = FALSE], i)
+    v <- msgdum_component_response(x[test, , drop = FALSE], j)
     coords <- function(z) if (geographic) xy[z, , drop = FALSE] else NULL
     do.call(rbind, lapply(models, function(m) {
-      d <- ugdm_component_design(env[train, , drop = FALSE], i, m, coords(train), lonlat = lonlat)
-      heldout <- ugdm_component_design(env[test, , drop = FALSE], j,
+      d <- msgdum_component_design(env[train, , drop = FALSE], i, m, coords(train), lonlat = lonlat)
+      heldout <- msgdum_component_design(env[test, , drop = FALSE], j,
         coordinates = coords(test), reference = d, lonlat = lonlat)
       do.call(rbind, lapply(architectures, function(a) {
         t <- proc.time()[["elapsed"]]
-        fit <- ugdm_fit_components(d, y, a, ridge, monotone_total)
+        fit <- msgdum_fit_components(d, y, a, ridge, monotone_total)
         seconds <- proc.time()[["elapsed"]] - t
-        out <- ugdm_assess_components(fit, heldout, v, y)
-        support <- ugdm_assess_components(fit, heldout, v, y, mask = TRUE)
+        out <- msgdum_assess_components(fit, heldout, v, y)
+        support <- msgdum_assess_components(fit, heldout, v, y, mask = TRUE)
         data.frame(fold = b, order, model = m, architecture = a, sites_train = length(train),
           sites_test = length(test), converged = fit$converged, out$metrics,
           supported_D2 = support$metrics$D2, supported_fraction = support$evaluated_fraction,

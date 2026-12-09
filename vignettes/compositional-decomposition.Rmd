@@ -13,31 +13,20 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-## Ecological question
+Two streams may differ because one contains fishes absent from the other. They may also contain the same fishes in different proportions. These differences can occur together. Partitioning dissimilarity shows how much each contributes as we bring more sites into the comparison.
 
-As a group of streams grows, do differences increasingly reflect which fishes are present, or uneven abundance of fishes found throughout the group?
-
-## Required data
-
-Use a site-by-taxon table of nonnegative abundances with a positive total at every site. Counts are converted to within-site proportions.
-
-## Analysis
+Consider groups of two and three Amazonian streams. For each group, the partition uses the relative abundance of every taxon at each site. Every site therefore needs at least one recorded individual.
 
 ```{r}
 library(multisite)
 data(amazon_fish)
 parts <- zeta_partition(amazon_fish$community, order = 2:3)
-parts
 ```
-
-## Figure
 
 ```{r decomposition, fig.alt="Stacked bars at orders two and three show lower shared composition and greater occupancy-associated dissimilarity at order three."}
 plot(parts)
 ```
 
-## Ecological interpretation
+Each bar accounts for all composition at that order. The shared fraction is the relative abundance held in common by every stream in the group. Occupancy-associated dissimilarity comes from taxa absent from at least one stream. Abundance heterogeneity comes from unequal proportions among taxa found throughout the group.
 
-Each bar sums to one. Shared composition is the relative abundance shared across every site in the group. Occupancy-associated dissimilarity captures taxa missing from at least one group member. Abundance heterogeneity captures differences in relative abundance among taxa found throughout the group.
-
-From pairs to groups of three, the fraction associated with occupancy increases from about 0.29 to 0.43. Abundance heterogeneity increases from about 0.37 to 0.39. These are patterns in the observed communities. The [environmental modelling article](environmental-modelling.html) shows how to relate the components to habitat.
+Adding a third stream increases the occupancy-associated fraction from about 0.29 to 0.43. Abundance heterogeneity increases from about 0.37 to 0.39. In these data, most of the decline in shared composition between these two orders is associated with which fishes occur in each stream. The next step is to ask [how the components relate to habitat](environmental-modelling.html).

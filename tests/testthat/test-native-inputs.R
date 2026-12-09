@@ -1,12 +1,12 @@
 test_that("a distance matrix must be finite and match the site domain", {
   env <- data.frame(pH = 1:6)
   idx <- sample_sets(6, 2)
-  expect_error(ugdm_design(env, idx, dist_matrix = 1:6), "sites-by-sites")
-  expect_error(ugdm_design(env, idx, dist_matrix = matrix(0, 6, 5)), "sites-by-sites")
-  expect_error(ugdm_design(env, idx, dist_matrix = matrix(Inf, 6, 6)), "finite numeric")
+  expect_error(msgdum_design(env, idx, dist_matrix = 1:6), "sites-by-sites")
+  expect_error(msgdum_design(env, idx, dist_matrix = matrix(0, 6, 5)), "sites-by-sites")
+  expect_error(msgdum_design(env, idx, dist_matrix = matrix(Inf, 6, 6)), "finite numeric")
   distance <- dist(seq_len(6))
-  expect_equal(ugdm_design(env, idx, dist_matrix = distance)$Xdist,
-               ugdm_design(env, idx, dist_matrix = as.matrix(distance))$Xdist)
+  expect_equal(msgdum_design(env, idx, dist_matrix = distance)$Xdist,
+               msgdum_design(env, idx, dist_matrix = as.matrix(distance))$Xdist)
 })
 
 test_that("set summaries reject indices outside the native matrix domain", {

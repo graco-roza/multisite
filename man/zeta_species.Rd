@@ -32,5 +32,5 @@ data(amazon_fish)
 plot(zeta_species(amazon_fish$community, order = 3))
 }
 \seealso{
-\code{\link[=expected_species_contributions]{expected_species_contributions()}}, \code{\link[=zeta_diversity]{zeta_diversity()}}
+\code{\link[=zeta_diversity]{zeta_diversity()}}, \code{\link[=zeta_species_sets]{zeta_species_sets()}}
 }

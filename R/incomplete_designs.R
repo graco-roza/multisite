@@ -150,7 +150,7 @@ sample_sets_matched <- function(n, k, groups = 100L, sets_per_group = n %/% k, s
 #' Negative eigenvalues are reported and preserved.
 #'
 #' @param scores Numeric kernel values, one row per matched set.
-#' @param matched Matched sets from [sample_sets_matched()].
+#' @param matched Matched sets from `sample_sets_matched()`.
 #' @param hessian Optional positive-definite symmetric Hessian for
 #'   sandwich propagation to a regular interior parameter estimate.
 #' @return Kernel covariance matrices, within and total covariance,
@@ -197,7 +197,7 @@ u_matched_covariance <- function(scores, matched, hessian = NULL) {
 #' @param kernel Function mapping an integer matrix of sets to one numeric
 #'   kernel row per set.
 #' @param pairs_per_overlap Number of independently drawn pairs per overlap.
-#' @param hessian Optional Hessian as in [u_matched_covariance()].
+#' @param hessian Optional Hessian as in `u_matched_covariance()`.
 #' @return Overlap probabilities, covariance contrasts relative to zero
 #'   overlap, complete covariance, and optional sandwich covariance.
 #'   Estimates can have negative eigenvalues.

@@ -46,8 +46,8 @@
 #' @examples
 #' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
-#' conditional_zeta(x, 3, "relative", include = c(1, 2))
-conditional_zeta <- function(x, k, type = c("incidence", "relative"), include = NULL, pairs = FALSE) {
+#' zeta_conditional(x, 3, "relative", include = c(1, 2))
+zeta_conditional <- function(x, k, type = c("incidence", "relative"), include = NULL, pairs = FALSE) {
   type <- match.arg(type)
   x <- .conditional_community(x, type == "relative")
   n <- nrow(x)
@@ -81,8 +81,8 @@ conditional_zeta <- function(x, k, type = c("incidence", "relative"), include = 
 #' Uses exact relative-abundance or unnormalised incidence dissimilarity.
 #' The latter is mean site richness minus shared richness.
 #'
-#' @inheritParams conditional_zeta
-#' @return The same structure as [conditional_zeta()], with expected
+#' @inheritParams zeta_conditional
+#' @return The same structure as [zeta_conditional()], with expected
 #'   dissimilarities in place of expected shared composition and a
 #'   `shared` element containing the original zeta expectations.
 #' @export
@@ -94,12 +94,12 @@ conditional_zeta <- function(x, k, type = c("incidence", "relative"), include = 
 #' @examples
 #' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
-#' conditional_zeta_dissimilarity(x, 3, "relative")
-conditional_zeta_dissimilarity <- function(x, k, type = c("incidence", "relative"),
+#' zeta_conditional_dissimilarity(x, 3, "relative")
+zeta_conditional_dissimilarity <- function(x, k, type = c("incidence", "relative"),
                                            include = NULL, pairs = FALSE) {
   type <- match.arg(type)
   x <- .conditional_community(x)
-  shared <- conditional_zeta(x, k, type, include, pairs)
+  shared <- zeta_conditional(x, k, type, include, pairs)
   out <- shared
   if (type == "relative") {
     for (term in names(shared)) out[[term]] <- pmax(1 - shared[[term]], 0)
@@ -163,7 +163,7 @@ conditional_zeta_dissimilarity <- function(x, k, type = c("incidence", "relative
 #'   (averaged ties). LCZD is undefined for a zero total or missing conditional
 #'   estimates. In the exact version each site's expected dissimilarity is the
 #'   mean over all sets containing it.
-#' @export
+#' @noRd
 #'
 #' @section Assumptions and limitations:
 #'   If D_i is the expected dissimilarity conditional on site i, LCZD is D_i / sum_j D_j. The centred column subtracts the overall expected dissimilarity. In the sampled richness-normalised case, sparse site coverage can make local estimates undefined.
@@ -172,8 +172,8 @@ conditional_zeta_dissimilarity <- function(x, k, type = c("incidence", "relative
 #' @examples
 #' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
-#' zeta_lczd(x, 2:3)
-zeta_lczd <- function(x, k, type = c("relative", "incidence", "normalised"),
+#' .lczd(x, 2:3)
+.lczd <- function(x, k, type = c("relative", "incidence", "normalised"),
                       idx = NULL, sampling_weights = NULL) {
   type <- match.arg(type)
   x <- .conditional_community(x)
@@ -183,7 +183,7 @@ zeta_lczd <- function(x, k, type = c("relative", "incidence", "normalised"),
   if (type != "normalised") {
     if (!is.null(idx) || !is.null(sampling_weights)) stop("Sample arguments are used only with normalised incidence.")
     return(do.call(rbind, lapply(k, function(order) {
-      z <- conditional_zeta_dissimilarity(x, order, type)
+      z <- zeta_conditional_dissimilarity(x, order, type)
       .lczd_summary(site, order, z$shared$site, z$site, z$mean)
     })))
   }

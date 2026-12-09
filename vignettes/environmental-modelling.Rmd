@@ -13,43 +13,40 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-## Ecological question
+Fish communities may differ because streams occupy different parts of a habitat gradient or because the habitat varies widely within a group of streams. MS-GDUM separates these ideas. Environmental position tells us where the group lies along a gradient. Environmental spread tells us how far apart its members are. Two pairs can have similar mean litter cover even if one pair contains two similar streams and the other spans a large difference in cover.
 
-Does fish dissimilarity vary with where stream groups sit along habitat gradients or how far apart the members of each group are on those gradients?
-
-## Required data
-
-Supply a site-by-taxon table and an environmental table ordered by the same sites. Here the predictors are organic matter and coarse litter cover. Order two evaluates pairs. Abundance uses relative abundances within sites.
-
-## Analysis
+The fish and habitat tables have the same site order. We use organic matter and coarse litter cover to model relative-abundance dissimilarity among stream pairs.
 
 ```{r}
 library(multisite)
 data(amazon_fish)
 community <- amazon_fish$community
 environment <- amazon_fish$environment
+
 model <- msgdum(community, environment, order = 2, type = "abundance")
 summary(model)
-importance <- msgdum_importance(model)
-components <- msgdum_components(community, environment, order = 2)
 ```
-
-## Figures
 
 ```{r environment-effects, fig.height=5.5, fig.alt="Separate fitted terms show how the contributions of environmental spread and position vary along the organic matter and coarse litter gradients."}
 plot(model)
 ```
 
+For both predictors, wider differences between streams are associated with greater fitted dissimilarity. The position curves show how the contribution varies with the average habitat of the pair. Each curve is drawn from observed groups and shows the term's contribution on the model's link scale.
+
 ```{r predictor-importance, fig.alt="Coarse litter contributes more training explained deviance than organic matter in this fit."}
+importance <- msgdum_importance(model)
 plot(importance)
 ```
 
+Coarse litter accounts for more of the explained deviance than organic matter in these fitted groups. This comparison describes the fit to these streams. The [cross-validation chapter](sampling-validation.html) asks how well the associations transfer to new ones.
+
+## Which part of dissimilarity is associated with habitat?
+
+The component model fits total dissimilarity and separates its predictions into occupancy-associated dissimilarity and abundance heterogeneity. This lets us see whether the same predictors capture variation in both components.
+
 ```{r component-predictions, fig.height=3.8, fig.alt="Three observed-versus-predicted scatterplots show total, occupancy-associated and abundance-heterogeneity dissimilarity."}
+components <- msgdum_components(community, environment, order = 2)
 plot(components)
 ```
 
-## Ecological interpretation
-
-Spread describes how different the stream habitat values are within a pair. Position describes the mean habitat value of the pair. Each curve summarises its own model contribution over observed groups. The vertical scale is logit dissimilarity, so changes on this scale are not changes in percentage points.
-
-Coarse litter contributes more explained deviance than organic matter for these fitted pairs. Training importance measures how much the predictors help explain variation in this fit. Assess performance on new sites with [cross-validation](sampling-validation.html). The component predictions show which part of dissimilarity the fitted model is capturing.
+The abundance-heterogeneity predictions occupy a narrow range relative to the observations. The occupancy-associated predictions follow more of the observed variation. Use the [advanced methods](fitting-validation.html) for the fit and its limitations.

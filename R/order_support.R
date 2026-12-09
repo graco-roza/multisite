@@ -44,7 +44,7 @@ zeta_order_support <- function(x, orders = seq_len(nrow(x)), abundance = TRUE) {
   }
   ab <- function(k) {
     if (!isTRUE(abundance)) return(c(NA_real_, NA_real_))
-    w <- expected_species_contributions(x, k, "relative")$expected_minimum
+    w <- .zeta_species_expected(x, k, "relative")$expected_minimum
     total <- sum(w)
     c(total, if (total > 0) 1 / sum((w / total)^2) else NA_real_)
   }

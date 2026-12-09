@@ -4,7 +4,7 @@
       !identical(vapply(paths, function(a) ncol(a$idx), integer(1), USE.NAMES = FALSE), orders)) {
     stop("Paths must follow all requested orders in order.")
   }
-  path_data <- ugdm_path_data(x, env, paths, dist_matrix, ref)
+  path_data <- msgdum_path_data(x, env, paths, dist_matrix, ref)
   lapply(path_data, function(a) {
     d <- a$design
     if (is.null(design_matrix)) {
@@ -92,12 +92,12 @@
 #' @param weighting Constant working weights, or mean richness for incidence.
 #' @param controls Any subset of inclusion and response. Use an empty vector
 #'   to evaluate raw Horvitz--Thompson scores without a pilot.
-#' @param dist_matrix,ref As in \code{\link{ugdm_path_data}}.
+#' @param dist_matrix,ref As in \code{\link{msgdum_path_data}}.
 #' @param design_matrix Optional function from one order element of
-#'   \code{\link{ugdm_path_data}} to a numerical model matrix.
+#'   \code{\link{msgdum_path_data}} to a numerical model matrix.
 #' @return A plan for evaluating independent production paths.
 #' @noRd
-ugdm_global_score_plan <- function(x, env, orders, pilot_paths = NULL, theta = NULL,
+msgdum_global_score_plan <- function(x, env, orders, pilot_paths = NULL, theta = NULL,
     type = c("relative", "incidence"), weighting = c("constant", "richness"),
     controls = c("inclusion", "response"), dist_matrix = NULL, ref = NULL, design_matrix = NULL) {
   type <- match.arg(type)
@@ -115,7 +115,7 @@ ugdm_global_score_plan <- function(x, env, orders, pilot_paths = NULL, theta = N
     stop("All-empty sets have undefined incidence response under constant working weights.")
   }
   if (!is.null(design_matrix) && !is.function(design_matrix)) stop("design_matrix must be a function.")
-  if (is.null(ref)) ref <- ugdm_design(env, cbind(seq_len(n - 1L), seq.int(2L, n)),
+  if (is.null(ref)) ref <- msgdum_design(env, cbind(seq_len(n - 1L), seq.int(2L, n)),
     dist_matrix, dist_range = if (!is.null(dist_matrix)) .pair_distance_range(dist_matrix))
   get_data <- function(paths) .global_score_data(x, env, paths, orders, type, weighting, controls,
                                                 dist_matrix, ref, design_matrix)
@@ -127,7 +127,7 @@ ugdm_global_score_plan <- function(x, env, orders, pilot_paths = NULL, theta = N
     expected <- lapply(orders, function(k) {
       mu <- matrix(1, n, length(controls), dimnames = list(NULL, controls))
       if ("response" %in% controls) {
-        mu[, "response"] <- conditional_zeta_dissimilarity(x, k, type)$site
+        mu[, "response"] <- zeta_conditional_dissimilarity(x, k, type)$site
       }
       k / n * mu
     })
@@ -147,7 +147,7 @@ ugdm_global_score_plan <- function(x, env, orders, pilot_paths = NULL, theta = N
 #' varies. Each site's conditional score receives equal weight in the
 #' returned unconditional score. Coupled paths preserve differences
 #' between orders.
-#' @param plan Plan from \code{\link{ugdm_global_score_plan}}.
+#' @param plan Plan from \code{\link{msgdum_global_score_plan}}.
 #' @param paths Production paths from \code{\link{sample_sets_coupled}}
 #'   independently sampled from the pilot.
 #' @param theta Numeric vector of coefficients across orders, or a list of
@@ -155,7 +155,7 @@ ugdm_global_score_plan <- function(x, env, orders, pilot_paths = NULL, theta = N
 #' @return Stacked conditional scores, unconditional score, and
 #'   sites-by-coefficients pseudovalues with pilot and production costs.
 #' @noRd
-ugdm_global_site_scores <- function(plan, paths, theta) {
+msgdum_global_site_scores <- function(plan, paths, theta) {
   blocks <- plan$data(paths)
   if (!is.null(plan$layout) && !identical(lapply(blocks, function(a) colnames(a$X)), plan$layout)) {
     stop("Pilot and production coefficient layouts must match.")

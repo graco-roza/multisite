@@ -47,14 +47,14 @@
 #' Computes genuine matched set-retention deletion ratios, centred
 #' versions, or inverse-inclusion estimates using the raw proposal ratios.
 #' Each agrees for complete uniform sampling with fixed model bases.
-#' @param design,y,trials,sampling_weights,distance As in [ugdm_fit_variant()].
+#' @param design,y,trials,sampling_weights,distance As in `msgdum_fit_variant()`.
 #' @param theta Intercept, spread and geographic slopes, then position slopes.
 #' @param position Scale of the supplied position slopes.
 #' @param method Deletion ratios, centred deletion ratios or raw inclusion correction.
 #' @return Full and deleted scores, site pseudovalues and numerical diagnostics.
 #'   Deleted scores always use ratio weights.
 #' @noRd
-ugdm_score_pseudovalues <- function(design, y, theta, trials = NULL,
+msgdum_score_pseudovalues <- function(design, y, theta, trials = NULL,
                                     sampling_weights = NULL, distance = !is.null(design$Xdist),
                                     position = c("mean", "sum"),
                                     method = c("deletion", "centered", "inclusion")) {
@@ -71,21 +71,21 @@ ugdm_score_pseudovalues <- function(design, y, theta, trials = NULL,
 #' @param estimate Full-sample estimates, one per deletion column.
 #' @param deletions Sites by estimates matrix of matched deletion fits.
 #' @param draws Number of Dirichlet draws without supplied weights.
-#' @param weights Optional sites by draws matrix, e.g. [site_weights()].
+#' @param weights Optional sites by draws matrix, e.g. [sample_site_weights()].
 #'   Columns are normalised to sum to one.
 #' @param centered Centre the draws at the full-sample estimate.
 #' @param seed Optional random seed.
 #' @return Bootstrap draws, pseudovalues and exact bootstrap and jackknife
 #'   covariance matrices. The draws approximate site-based uncertainty.
 #' @noRd
-ugdm_pseudovalue_bootstrap <- function(estimate, deletions, draws = 1000L, weights = NULL,
+msgdum_pseudovalue_bootstrap <- function(estimate, deletions, draws = 1000L, weights = NULL,
                                        centered = TRUE, seed = NULL) {
   a <- as.matrix(deletions)
   n <- nrow(a)
   if (n < 2L || length(estimate) != ncol(a) || any(!is.finite(c(estimate, a)))) {
     stop("Supply finite matched deletions for every estimate.")
   }
-  if (is.null(weights)) weights <- site_weights(n, .set_design_integer(draws, "draws"), seed)
+  if (is.null(weights)) weights <- sample_site_weights(n, .set_design_integer(draws, "draws"), seed)
   weights <- as.matrix(weights)
   if (nrow(weights) != n || !ncol(weights) || any(!is.finite(weights) | weights < 0) ||
       any(colSums(weights) <= 0)) stop("Invalid site weights.")
@@ -128,7 +128,7 @@ ugdm_pseudovalue_bootstrap <- function(estimate, deletions, draws = 1000L, weigh
 #' @return Log likelihood relative to uniform weights, estimated weights,
 #'   and an interior-solution diagnostic.
 #' @noRd
-ugdm_empirical_likelihood <- function(moments, method = c("EL", "ETEL"),
+msgdum_empirical_likelihood <- function(moments, method = c("EL", "ETEL"),
                                       adjusted = FALSE, certify = FALSE) {
   method <- match.arg(method)
   x <- as.matrix(moments)
@@ -207,7 +207,7 @@ ugdm_empirical_likelihood <- function(moments, method = c("EL", "ETEL"),
 #' @return Joint draws and normalised weights, point estimate and numerical
 #'   diagnostics (importance ESS, rejected likelihood fraction and timing).
 #' @noRd
-ugdm_jel <- function(data, prior_sd = 2, draws = 1500L, method = c("EL", "ETEL"),
+msgdum_jel <- function(data, prior_sd = 2, draws = 1500L, method = c("EL", "ETEL"),
                       score = c("centered", "deletion", "inclusion"), seed = NULL) {
   method <- match.arg(method)
   score <- match.arg(score)
@@ -255,7 +255,7 @@ ugdm_jel <- function(data, prior_sd = 2, draws = 1500L, method = c("EL", "ETEL")
     J <- do.call(cbind, lapply(seq_along(prep), function(j) {
       .site_score(prep[[j]], candidate[index[[j]]], score)$pseudovalues
     }))
-    ll <- ugdm_empirical_likelihood(J, method)$loglik
+    ll <- msgdum_empirical_likelihood(J, method)$loglik
     lp[i] <- ll + sum(stats::dnorm(candidate, sd = prior_sd, log = TRUE)) +
       (d + df) / 2 * log1p(sum(z[i, ]^2) / df)
   }

@@ -1,6 +1,12 @@
-# Component MS-GDUM workflow for Claude
+# Archived component MS-GDUM workflow
 
-Run the example from the repository root after installing the development package in an R library.
+This is a historical guide to the experimental interaction workflow. Its
+commands and results belong to the development snapshot that produced
+the archived analysis. For the current package, use the
+[environmental modelling chapter](https://graco-roza.github.io/multisite/articles/environmental-modelling.html)
+and the [function migration guide](../development/API.md).
+
+Run the example from the matching archived checkout after installing its development package in an R library.
 
 ```sh
 R CMD INSTALL .

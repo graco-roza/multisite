@@ -47,20 +47,20 @@
 #'
 #' @param comm,env Sites by species and sites by predictor data.
 #' @param coords,lonlat Optional coordinates and longitude/latitude flag as
-#'   in [zeta_orders()]. Distance uses common site-pair bounds.
+#'   in `zeta_orders()`. Distance uses common site-pair bounds.
 #' @param order Number of sites per set.
 #' @param fractions Candidate targeted mixture probabilities.
 #' @param M Number of sets per pilot fit.
 #' @param nrep Independent pilot fits per candidate.
-#' @param component,working_weights As in [ugdm_response()].
-#' @param free_sign As in [ugdm_fit()].
+#' @param component,working_weights As in [msgdum_response()].
+#' @param free_sign As in [msgdum_fit()].
 #' @param seed Pilot seed.
 #' @return Selected `alpha`, and candidate variance, CPU time, cost and
 #'   fit diagnostics. Unidentified or nonconverged candidates are ineligible.
 #'   The conventional sampler is used for exhaustive pairs or if the
 #'   pilot cannot estimate a positive variance for any candidate.
 #' @noRd
-ugdm_sampling_pilot <- function(comm, env, order, fractions = c(0, .1, .25, .5, .75, .9),
+msgdum_sampling_pilot <- function(comm, env, order, fractions = c(0, .1, .25, .5, .75, .9),
                                 M = 1000L, nrep = 8L, component = "turnover",
                                 working_weights = "default", free_sign = FALSE, seed = 1L,
                                 coords = NULL, lonlat = FALSE) {
@@ -116,11 +116,11 @@ ugdm_sampling_pilot <- function(comm, env, order, fractions = c(0, .1, .25, .5, 
       d <- .subset_order_design(f$design, keep)
       y <- f$y[keep]
       tr <- f$trials[keep]
-      fit <- ugdm_fit(d, y, tr, free_sign = free_sign, sampling_weights = w)
+      fit <- msgdum_fit(d, y, tr, free_sign = free_sign, sampling_weights = w)
       info <- .order_information(d, fit, .model_weights(length(y), tr, sampling_weights = w))
       if (info$rank < info$parameters || !fit$converged || !is.finite(fit$D2)) next
-      imp <- ugdm_importance(fit, d, trials = tr, sampling_weights = w)
-      shp <- if (!is.null(groups)) ugdm_shapley(d, y, tr, groups, free_sign = free_sign, sampling_weights = w)
+      imp <- msgdum_variance_importance(fit, d, trials = tr, sampling_weights = w)
+      shp <- if (!is.null(groups)) msgdum_shapley(d, y, tr, groups, free_sign = free_sign, sampling_weights = w)
       out[i, ] <- c(.order_effects(fit), imp, shp)
     }
   }
@@ -137,20 +137,20 @@ ugdm_sampling_pilot <- function(comm, env, order, fractions = c(0, .1, .25, .5, 
 #'
 #' @param comm,env Sites by species and sites by predictor data.
 #' @param coords,lonlat Optional coordinates and longitude/latitude flag as
-#'   in [zeta_orders()]. Distance uses common site-pair bounds.
+#'   in `zeta_orders()`. Distance uses common site-pair bounds.
 #' @param orders Increasingly ordered site-set sizes.
 #' @param budgets Numbers of combinations to evaluate per order.
 #' @param nrep Number of independent draws of the whole set sample at each budget.
 #' @param alpha A fixed targeted mixture probability, or `"adaptive"` to run
-#'   [ugdm_sampling_pilot()] independently by order.
+#'   `msgdum_sampling_pilot()` independently by order.
 #' @param pilot_M,pilot_nrep Sets and replicates for each adaptive-pilot candidate.
 #' @param reference_M Number of draws for the independent ecological reference.
 #' @param exact_limit Enumerate the ecological reference when this many sets suffice.
 #' @param mc_fraction Tolerated ratio of one-fit Monte Carlo SD to the paired
 #'   deletion SD. Must be positive. This is a user accuracy target.
-#' @param groups Optional groups for Shapley estimates as in [ugdm_shapley()].
-#' @param component,working_weights As in [ugdm_response()].
-#' @param free_sign As in [ugdm_fit()].
+#' @param groups Optional groups for Shapley estimates as in `msgdum_shapley()`.
+#' @param component,working_weights As in [msgdum_response()].
+#' @param free_sign As in [msgdum_fit()].
 #' @param seed Random seed.
 #' @param assess Optional names of effects to use in the stopping comparison.
 #'   The default assesses every returned spread, position, importance, and
@@ -185,7 +185,7 @@ zeta_order_precision <- function(comm, env, orders, budgets = c(500, 1000, 2000,
   for (j in seq_along(orders)) {
     k <- orders[j]
     if (adaptive) {
-      pilots[[j]] <- ugdm_sampling_pilot(p$comm, p$env, k, M = pilot_M, nrep = pilot_nrep,
+      pilots[[j]] <- msgdum_sampling_pilot(p$comm, p$env, k, M = pilot_M, nrep = pilot_nrep,
         component = component, working_weights = working_weights, free_sign = free_sign, seed = seed + j * 100000L, coords = coords, lonlat = lonlat)
     }
     fractions[j] <- if (adaptive) pilots[[j]]$alpha else alpha
@@ -249,6 +249,6 @@ zeta_order_precision <- function(comm, env, orders, budgets = c(500, 1000, 2000,
   }
   list(precision = do.call(rbind, precision), diagnostics = do.call(rbind, diagnostics),
        confirmed_budget = first, pilots = stats::setNames(pilots, orders),
-       retention_break = zeta_break(zeta_curve(p$comm, kmax = nrow(p$comm))),
+       retention_break = zeta_break(.zeta_curve(p$comm, kmax = nrow(p$comm))),
        mc_fraction = mc_fraction)
 }

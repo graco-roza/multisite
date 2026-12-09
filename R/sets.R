@@ -109,13 +109,13 @@ zeta_sets <- function(x, idx, abundance = NULL) {
 #' @examples
 #' set.seed(1)
 #' x <- matrix(rbinom(300, 1, 0.3), 30, 10)
-#' head(pair_partition(x))
+#' head(zeta_pair_partition(x))
 #'
 #' @section Assumptions and limitations:
 #'   Both sites must be comparable in sampling and taxonomy. Undefined terms arise when their richness denominator is zero. Enumerating all pairs requires quadratic storage.
 #' @references
 #'   Baselga, A. (2010). Partitioning the turnover and nestedness components of beta diversity. *Global Ecology and Biogeography* 19, 134–143. \doi{10.1111/j.1466-8238.2009.00490.x}.
-pair_partition <- function(x) {
+zeta_pair_partition <- function(x) {
   x <- .as_abundance(x)
   P <- (x > 0) * 1
   idx <- t(utils::combn(nrow(P), 2))
@@ -133,18 +133,18 @@ pair_partition <- function(x) {
 #' Sample sets of sites from a weighted distribution
 #'
 #' Draws `M` sets of `k` distinct sites with probability proportional to the product of the site weights
-#' (conditional Poisson sampling). This is the distribution that the set weights of [set_weights()] define over
+#' (conditional Poisson sampling). This is the distribution that the set weights of [sample_set_weights()] define over
 #' all sets, so every sampled set has the same weight and the effective number of sets equals `M`; weighting uniformly
 #' sampled sets instead concentrates the weight on a few sets at high orders.
 #'
-#' @param omega Positive site weights, for example one column of [site_weights()].
+#' @param omega Positive site weights, for example one column of [sample_site_weights()].
 #' @param k Number of sites per set.
 #' @param M Number of sets.
 #' @param seed Optional random seed.
 #' @return An integer matrix with `M` rows and `k` columns of site indices.
 #' @export
 #' @examples
-#' w <- site_weights(50, 1, seed = 1)[, 1]
+#' w <- sample_site_weights(50, 1, seed = 1)[, 1]
 #' idx <- sample_sets_weighted(w, k = 5, M = 100, seed = 1)
 #' dim(idx)
 #'

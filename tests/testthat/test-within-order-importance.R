@@ -3,17 +3,17 @@ test_that("within-order grouped attribution has the declared full total", {
   n <- 25L
   env <- data.frame(a = rnorm(n), b = rnorm(n))
   idx <- sample_sets(n, 3L, M = 250L)
-  base <- ugdm_design(env, idx)
-  d <- ugdm_position_design(base, env, "nonlinear")
+  base <- msgdum_design(env, idx)
+  d <- msgdum_position_design(base, env, "nonlinear")
   y <- plogis(-.7 + .25 * d$dir[, 1L] + .2 * d$pos[, 1L] +
                 rnorm(nrow(idx), sd = .13))
-  fit <- ugdm_fit_position(d, y, distance = FALSE, ridge = .001)
-  a <- ugdm_within_order_importance(fit, d, y)
+  fit <- msgdum_fit_position(d, y, distance = FALSE, ridge = .001)
+  a <- msgdum_within_order_importance(fit, d, y)
   expect_equal(sum(a$predictors$absolute), a$predictors$total, tolerance = 1e-7)
   expect_equal(sum(a$components$absolute), a$components$total, tolerance = 1e-7)
   expect_setequal(names(a$predictors$absolute), c("a", "b"))
   expect_setequal(names(a$components$absolute), c("spread", "position"))
-  b <- ugdm_within_order_importance(fit, d, y, evaluation = d, evaluation_y = y)
+  b <- msgdum_within_order_importance(fit, d, y, evaluation = d, evaluation_y = y)
   expect_equal(a$predictors$absolute, b$predictors$absolute, tolerance = 1e-7)
 })
 
@@ -23,21 +23,21 @@ test_that("held-out importance validates basis and penalty coordinates", {
   env <- data.frame(a = rnorm(n), b = rnorm(n))
   train <- seq_len(21L)
   idx <- t(combn(train, 2L))
-  ref <- ugdm_design(env, idx, basis_sites = train)
-  d <- ugdm_position_design(ref, env, "nonlinear")
+  ref <- msgdum_design(env, idx, basis_sites = train)
+  d <- msgdum_position_design(ref, env, "nonlinear")
   y <- plogis(-.7 + d$pos[, 1L] + .1 * d$pos[, 4L])
-  fit <- ugdm_fit_position(d, y, distance = FALSE, ridge = .001)
+  fit <- msgdum_fit_position(d, y, distance = FALSE, ridge = .001)
   ii <- t(combn(setdiff(seq_len(n), train), 2L))
-  held <- ugdm_position_design(ugdm_design(env, ii, ref = ref), env, "nonlinear")
-  validation <- ugdm_within_order_importance(fit, d, y, evaluation = held,
+  held <- msgdum_position_design(msgdum_design(env, ii, ref = ref), env, "nonlinear")
+  validation <- msgdum_within_order_importance(fit, d, y, evaluation = held,
     evaluation_y = plogis(-.7 - held$pos[, 1L]))
   expect_lt(validation$predictors$total, 0)
   expect_true(all(is.na(validation$predictors$relative)))
-  independent <- ugdm_position_design(ugdm_design(env, ii), env, "nonlinear")
-  expect_error(ugdm_within_order_importance(fit, d, y, evaluation = independent,
+  independent <- msgdum_position_design(msgdum_design(env, ii), env, "nonlinear")
+  expect_error(msgdum_within_order_importance(fit, d, y, evaluation = independent,
     evaluation_y = rep(.5, nrow(ii))), "training reference")
   fit$penalty[2L, 2L] <- 1
-  expect_error(ugdm_within_order_importance(fit, d, y), "coefficient coordinates")
+  expect_error(msgdum_within_order_importance(fit, d, y), "coefficient coordinates")
 })
 
 test_that("Owen values match sampled blocked orderings and cache each coalition", {

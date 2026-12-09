@@ -12,7 +12,7 @@
 #' @return Covariance estimates for the first and second Hoeffding
 #'   components, their sum, and the delete-one-site jackknife covariance.
 #' @noRd
-ugdm_pair_covariance <- function(scores, pairs, n) {
+msgdum_pair_covariance <- function(scores, pairs, n) {
   n <- .set_design_integer(n, "n", 4L)
   pairs <- .species_indices(pairs, n)
   scores <- as.matrix(scores)

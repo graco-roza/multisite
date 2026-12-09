@@ -8,7 +8,7 @@
 #' @param from,to Equal-length vectors of design row indices.
 #' @return A list of effect changes and the underlying design differences.
 #' @noRd
-ugdm_configuration_effects <- function(fit, design, from, to) {
+msgdum_configuration_effects <- function(fit, design, from, to) {
   if (!length(from) || length(from) != length(to) ||
       any(!is.finite(c(from, to)) | c(from, to) < 1 | c(from, to) > nrow(design$idx) |
           c(from, to) != floor(c(from, to)))) stop("Supply matched valid design row indices.")
@@ -19,7 +19,7 @@ ugdm_configuration_effects <- function(fit, design, from, to) {
     sum(!design$idx[to[i], ] %in% design$idx[from[i], ])
   }, integer(1))
   effects <- cbind(spread = drop(S %*% fit$beta), position = drop(P %*% fit$lambda))
-  eta <- ugdm_predict(fit, design, "link")[from]
+  eta <- msgdum_predict(fit, design, "link")[from]
   end <- stats::plogis(eta + rowSums(effects))
   start <- stats::plogis(eta)
   sp <- .5 * (stats::plogis(eta + effects[, 1L]) - start +
@@ -54,7 +54,7 @@ ugdm_configuration_effects <- function(fit, design, from, to) {
 #'   and independent confirmation. Numerical confirmation is separate from
 #'   ecological or statistical certification.
 #' @noRd
-ugdm_contrast_budget <- function(fit_once, samplers, pilots, tolerance,
+msgdum_contrast_budget <- function(fit_once, samplers, pilots, tolerance,
                                     ecological_se = NULL, calibrated = NULL, fraction = .2,
                                     nrep = 8L, max_budget = 50000L, seed = NULL) {
   nrep <- .set_design_integer(nrep, "nrep", 4L)
@@ -142,7 +142,7 @@ ugdm_contrast_budget <- function(fit_once, samplers, pilots, tolerance,
 #'   and independent numerical confirmation.
 #' @return Per-contrast status and highest passing order per axis and effect.
 #' @noRd
-ugdm_order_status <- function(order, label, ecological, estimable, numerical) {
+msgdum_order_status <- function(order, label, ecological, estimable, numerical) {
   n <- length(order)
   if (!n || anyNA(order) || anyNA(label) ||
       any(lengths(list(label, ecological, estimable, numerical)) != n) ||

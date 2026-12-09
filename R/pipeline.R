@@ -19,12 +19,12 @@
 #' @param groups Optional named list of predictor groups for the Shapley decomposition.
 #' @param min_share Legacy minimum estimated sharing fraction used only in
 #'   automatic order selection. To assess numerical precision separately from
-#'   the ecological breakpoint, use [zeta_order_precision()] with explicit orders.
+#'   the ecological breakpoint, use `zeta_order_precision()` with explicit orders.
 #' @param seed Random seed.
 #' @param cores Number of cores for the draws.
 #' @param paired If `TRUE` (default) the same site weights are used at every order within a draw; if `FALSE` each order uses independent draws (for comparison only).
-#' @param free_sign Allow directional effects of either sign (see [ugdm_fit()]). The default (`NULL`) constrains them to be non-negative, as in the pairwise GDUM; setting `TRUE` is advisable for the nestedness and abundance-gradient components, for which there is no expectation about the direction of richness or abundance gradients along environmental gradients.
-#' @param weighting `"direct"` (default) samples, for every draw, `M` sets of sites with probability proportional to the product of the site weights ([sample_sets_weighted()]), so that all sets have the same weight; `"product"` samples sets uniformly once and weights them by that product ([set_weights()]), which concentrates the weight on a few sets at high orders (the effective number of sets falls to a small fraction of `M`) and inflates the deviance explained. At order 2 with all pairs available, the pairs are always weighted.
+#' @param free_sign Allow directional effects of either sign (see [msgdum_fit()]). The default (`NULL`) constrains them to be non-negative, as in the pairwise GDUM; setting `TRUE` is advisable for the nestedness and abundance-gradient components, for which there is no expectation about the direction of richness or abundance gradients along environmental gradients.
+#' @param weighting `"direct"` (default) samples, for every draw, `M` sets of sites with probability proportional to the product of the site weights ([sample_sets_weighted()]), so that all sets have the same weight; `"product"` samples sets uniformly once and weights them by that product ([sample_set_weights()]), which concentrates the weight on a few sets at high orders (the effective number of sets falls to a small fraction of `M`) and inflates the deviance explained. At order 2 with all pairs available, the pairs are always weighted.
 #' @param sampling `"conventional"` (default) or `"species"` for the mixture
 #'   in [sample_sets_species()]. Exhaustive pairs are always included when feasible.
 #' @param alpha Targeted mixture probability for species-informed sampling.
@@ -32,8 +32,8 @@
 #'   `k5`), or `"adaptive"` to select the fraction by an independent pilot
 #'   for each order. Adaptive selection requires `sampling = "species"`.
 #' @param pilot_M,pilot_nrep Pilot budget and replicate count per fraction
-#'   when `alpha = "adaptive"`. See [ugdm_sampling_pilot()].
-#' @param working_weights Response weighting mode from [ugdm_response()].
+#'   when `alpha = "adaptive"`. See `msgdum_sampling_pilot()`.
+#' @param working_weights Response weighting mode from [msgdum_response()].
 #' @return An object of class `zeta_orders` with point fits, paired draws and
 #'   sampling diagnostics. The diagnostics count retained draws and retained
 #'   draws with shared species, and report Kish effective sample size based
@@ -64,7 +64,7 @@ zeta_orders <- function(comm, env, coords = NULL, lonlat = FALSE, component = "t
   n <- nrow(comm)
   if (n < 2L) stop("At least two sites are required.")
   if (nrow(env) != n) stop("`comm` and `env` must have the same number of sites.")
-  cur <- zeta_curve(comm, kmax = max(2L, min(n - 1L, 80L)), type = "presence")
+  cur <- .zeta_curve(comm, kmax = max(2L, min(n - 1L, 80L)), type = "presence")
   kb <- zeta_break(cur)
   P <- (comm > 0) * 1L
   storage.mode(P) <- "integer"
@@ -83,7 +83,7 @@ zeta_orders <- function(comm, env, coords = NULL, lonlat = FALSE, component = "t
   pilots <- stats::setNames(vector("list", length(orders)), keys)
   if (adaptive) {
     for (j in seq_along(orders)) {
-      pilots[[j]] <- ugdm_sampling_pilot(comm, env, orders[j], M = pilot_M, nrep = pilot_nrep,
+      pilots[[j]] <- msgdum_sampling_pilot(comm, env, orders[j], M = pilot_M, nrep = pilot_nrep,
         component = component, working_weights = working_weights, free_sign = fs,
         seed = seed + 100000L * j, coords = coords, lonlat = lonlat)
     }
@@ -97,7 +97,7 @@ zeta_orders <- function(comm, env, coords = NULL, lonlat = FALSE, component = "t
     alpha_by_order <- alpha[keys]
   }
   if (sampling == "conventional") alpha_by_order[] <- 0
-  W <- site_weights(n, ndraw, seed)
+  W <- sample_site_weights(n, ndraw, seed)
   terms <- c(colnames(env), if (!is.null(dm)) "distance")
   imp <- array(NA_real_, c(ndraw, length(orders), length(terms)), dimnames = list(NULL, paste0("k", orders), terms))
   shp <- if (!is.null(groups)) array(NA_real_, c(ndraw, length(orders), length(groups)), dimnames = list(NULL, paste0("k", orders), names(groups))) else NULL
@@ -113,27 +113,27 @@ zeta_orders <- function(comm, env, coords = NULL, lonlat = FALSE, component = "t
   for (oi in seq_along(orders)) {
     k <- orders[oi]
     fraction <- alpha_by_order[[oi]]
-    Wo <- if (paired) W else site_weights(n, ndraw, seed + 1000 * oi)
+    Wo <- if (paired) W else sample_site_weights(n, ndraw, seed + 1000 * oi)
     direct <- weighting == "direct" && !(k == 2 && choose(n, 2) <= M)
     sets0 <- .model_sets(P, k, M, sampling, fraction, seed = seed + k)
-    r0 <- ugdm_response(comm, sets0$idx, component, working_weights = working_weights)
+    r0 <- msgdum_response(comm, sets0$idx, component, working_weights = working_weights)
     if (!any(r0$keep)) stop("No sets have a defined response at order ", k, ".")
     idx0 <- sets0$idx[r0$keep, , drop = FALSE]
     sw0 <- sets0$sampling_weights[r0$keep]
     y0 <- r0$y[r0$keep]
     tr0 <- r0$trials[r0$keep]
-    des0 <- ugdm_design(env, idx0, dm, dist_range = dr)
-    point[[paste0("k", k)]] <- ugdm_fit(des0, y0, tr0, free_sign = fs, sampling_weights = sw0)
+    des0 <- msgdum_design(env, idx0, dm, dist_range = dr)
+    point[[paste0("k", k)]] <- msgdum_fit(des0, y0, tr0, free_sign = fs, sampling_weights = sw0)
     point_diagnostic[oi, ] <- .sampling_diagnostics(sets0, r0$keep, sw0)
     one <- function(b) {
       if (direct) {
         sets <- .model_sets(P, k, M, sampling, fraction, Wo[, b])
-        rb <- ugdm_response(comm, sets$idx, component, working_weights = working_weights)
+        rb <- msgdum_response(comm, sets$idx, component, working_weights = working_weights)
         if (!any(rb$keep)) return(NULL)
         sw <- sets$sampling_weights[rb$keep]
         y <- rb$y[rb$keep]
         tr <- rb$trials[rb$keep]
-        des <- suppressWarnings(ugdm_design(env, sets$idx[rb$keep, , drop = FALSE], dm, ref = des0))
+        des <- suppressWarnings(msgdum_design(env, sets$idx[rb$keep, , drop = FALSE], dm, ref = des0))
         diag <- .sampling_diagnostics(sets, rb$keep, sw)
       } else {
         y <- y0
@@ -142,13 +142,13 @@ zeta_orders <- function(comm, env, coords = NULL, lonlat = FALSE, component = "t
         sw <- .product_sampling_weights(Wo[, b], idx0, sw0)
         diag <- .sampling_diagnostics(sets0, r0$keep, sw)
       }
-      f <- tryCatch(ugdm_fit(des, y, tr, free_sign = fs, sampling_weights = sw), error = function(e) NULL)
+      f <- tryCatch(msgdum_fit(des, y, tr, free_sign = fs, sampling_weights = sw), error = function(e) NULL)
       if (is.null(f)) return(NULL)
-      list(imp = tryCatch(ugdm_importance(f, des, trials = tr, sampling_weights = sw), error = function(e) NULL),
+      list(imp = tryCatch(msgdum_variance_importance(f, des, trials = tr, sampling_weights = sw), error = function(e) NULL),
            d2 = f$D2, hgt = c(f$height, if (f$has_distance) c(distance = f$dist_height)), lam = f$lambda,
            diagnostics = diag,
            shp = if (!is.null(groups)) tryCatch(
-             ugdm_shapley(des, y, tr, groups, free_sign = fs, sampling_weights = sw),
+             msgdum_shapley(des, y, tr, groups, free_sign = fs, sampling_weights = sw),
              error = function(e) NULL))
     }
     res <- if (cores > 1) parallel::mclapply(seq_len(ndraw), one, mc.cores = cores) else lapply(seq_len(ndraw), one)

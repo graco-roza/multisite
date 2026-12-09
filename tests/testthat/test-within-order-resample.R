@@ -6,18 +6,18 @@ test_that("within-order draws use a common null and coherent predictor rankings"
     .5 * d$pos[, 1] + .25 * rowMeans(matrix(site_noise[d$idx], nrow(d$idx))))
   site_noise <- rnorm(n)
   idx <- sample_sets(n, 3L, M = 340)
-  base <- ugdm_design(env, idx)
-  d <- ugdm_position_design(base, env, "nonlinear")
+  base <- msgdum_design(env, idx)
+  d <- msgdum_position_design(base, env, "nonlinear")
   y <- make_y(d)
-  fit <- ugdm_fit_position(d, y, distance = FALSE, ridge = .002)
+  fit <- msgdum_fit_position(d, y, distance = FALSE, ridge = .002)
   build <- function(idx, sites) {
-    dd <- ugdm_position_design(ugdm_design(env[sites, ], idx, ref = base),
+    dd <- msgdum_position_design(msgdum_design(env[sites, ], idx, ref = base),
                                   env[sites, ], "nonlinear")
     list(design = dd, y = make_y(dd))
   }
   methods <- c("bayesian_bootstrap", "gaussian_gmm", "multiplier", "site_bootstrap")
   for (m in methods) {
-    z <- ugdm_within_order_resample(fit, d, y, evaluation = d, evaluation_y = y,
+    z <- msgdum_within_order_resample(fit, d, y, evaluation = d, evaluation_y = y,
       method = m, draws = 9L, M = 340L, build = build, threshold = .03, seed = 918L)
     expect_true(all(z$valid), info = paste(m, paste(z$errors, collapse = " ")))
     expect_equal(sum(z$predictors$p_leading), 1)
@@ -26,7 +26,7 @@ test_that("within-order draws use a common null and coherent predictor rankings"
     expect_lte(z$differences$p_practical, z$differences$p_greater)
   }
   broken <- function(idx, sites) stop("response unavailable")
-  bad <- ugdm_within_order_resample(fit, d, y, draws = 2L, build = broken)
+  bad <- msgdum_within_order_resample(fit, d, y, draws = 2L, build = broken)
   expect_false(any(bad$valid))
   expect_equal(bad$errors, rep("response unavailable", 2L))
   expect_true(all(is.na(bad$predictors$median)))

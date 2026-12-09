@@ -27,7 +27,7 @@
 #' @returns A `msgdum_cv` object containing fold-level `scores`,
 #'   observed and predicted values, and training and validation site IDs
 #'   for each fit. Use [plot()] for scores or observed-versus-predicted values.
-#' @seealso [ugdm_site_partitions()], [ugdm_validate_components()]
+#' @seealso [msgdum_site_partitions()], [msgdum_validate_components()]
 #' @examples
 #' data(amazon_fish)
 #' model <- msgdum(amazon_fish$community, amazon_fish$environment)
@@ -64,11 +64,11 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
         .msgdum_prepare(x, part$test, validation_sampling, validation_n_sets, reference = ref))
       fit <- .msgdum_fit(x, train)
       if (is.null(x$architecture)) {
-        prediction <- ugdm_predict(fit, test$design)
+        prediction <- msgdum_predict(fit, test$design)
         predictions <- data.frame(component = "total", observed = test$response,
                                    predicted = prediction, weight = test$weights)
       } else {
-        prediction <- ugdm_predict_components(fit, test$design)
+        prediction <- msgdum_predict_components(fit, test$design)
         predictions <- do.call(rbind, lapply(colnames(test$response), function(name) {
           data.frame(component = name, observed = test$response[, name],
                      predicted = prediction[[name]], weight = test$weights)
@@ -117,7 +117,7 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
              call. = FALSE)
       }
     }
-    labels <- ugdm_site_partitions(n, blocks = folds, repetitions = repeats, coords = xy)
+    labels <- msgdum_site_partitions(n, blocks = folds, repetitions = repeats, coords = xy)
   } else {
     if (length(folds) != n || anyNA(folds) || length(unique(folds)) < 2L || repeats != 1L) {
       stop("Use at least two fold labels, one per site, and repeats = 1 for a custom partition.",
@@ -144,7 +144,7 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
 #' @returns A `msgdum_importance` object with a `predictors` table,
 #'   contributions separated into spread and position in `terms`, and
 #'   calculation `diagnostics`. Use [plot()] to display predictor totals.
-#' @seealso [ugdm_within_order_importance()], [ugdm_component_importance()]
+#' @seealso [msgdum_within_order_importance()], [msgdum_component_importance()]
 #' @examples
 #' data(amazon_fish)
 #' model <- msgdum(amazon_fish$community, amazon_fish$environment)
@@ -155,14 +155,14 @@ msgdum_importance <- function(model, permutations = 200L, seed = NULL) {
   training <- model$training
   calculate <- function() {
     if (is.null(model$settings$architecture)) {
-      result <- ugdm_within_order_importance(model$engine, training$design, training$response,
+      result <- msgdum_within_order_importance(model$engine, training$design, training$response,
         trials = training$trials, sampling_weights = training$weights,
         permutations = permutations, exact_max = 4L, failure = "warn")
       predictors <- data.frame(predictor = names(result$predictors$absolute),
                                absolute = unname(result$predictors$absolute),
                                response = "total")
     } else {
-      result <- ugdm_component_importance(model$engine, training$design, training$response,
+      result <- msgdum_component_importance(model$engine, training$design, training$response,
         permutations = permutations, evaluation_sampling_weights = training$weights)
       predictors <- result$predictors
     }

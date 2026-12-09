@@ -24,8 +24,8 @@
 #'
 #' The pre-fit flags identify provable degeneracy and otherwise indicate
 #' candidates for model checking. They do not establish ecological inference
-#' or set a transferable threshold. Use [ugdm_validate_components()] or
-#' [ugdm_validate()] to check performance on held-out sites.
+#' or set a transferable threshold. Use [msgdum_validate_components()] or
+#' [msgdum_validate()] to check performance on held-out sites.
 #' Numerical standard errors quantify combination integration on fixed sites.
 #'
 #' @param community Numeric sites by species matrix. Every site must have
@@ -283,7 +283,7 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
   }
   X <- NULL
   if (!is.null(env$basis)) {
-    basis <- ugdm_design(env$eligible, idx, env$distance, ref = env$basis)
+    basis <- msgdum_design(env$eligible, idx, env$distance, ref = env$basis)
     positions <- vapply(seq_len(ncol(env$position_sites)), function(j) {
       rowMeans(matrix(env$position_sites[idx, j], nrow(idx)))
     }, numeric(nrow(idx)))
@@ -359,7 +359,7 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
                              ncol = 1L, dimnames = list(c("square", "overlap"), NULL))
   }
   if (any(eligible)) {
-    out$basis <- ugdm_design(out$eligible, matrix(c(1L, 2L), 1L), distance,
+    out$basis <- msgdum_design(out$eligible, matrix(c(1L, 2L), 1L), distance,
                             dist_range = if (is.null(distance)) NULL else .pair_distance_range(distance))
     e <- .environment_for_moments(out$eligible, out$basis)
     out$position_sites <- do.call(cbind, lapply(seq_len(ncol(e$z)), function(j) {

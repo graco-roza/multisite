@@ -83,41 +83,37 @@ reference:
   contents:
   - multisite-package
   - zeta_decompose
-  - zeta_curve
   - zeta_weights
-  - species_contributions
-  - expected_species_contributions
-  - dominance_matrix
-  - rarity_species_pool
+  - zeta_species_sets
+  - zeta_dominance_matrix
+  - zeta_rarity_pool
   - zeta_break
 - title: Advanced compositional decomposition
   desc: Shared abundance and partitions of variation in composition.
   contents:
-  - ugdm_component_response
+  - msgdum_component_response
   - zeta_sets
-  - pair_partition
+  - zeta_pair_partition
 - title: Advanced local distinctiveness
   desc: Site contributions and conditional retention across orders.
   contents:
-  - zeta_lczd
-  - zeta_local_retention
-  - conditional_zeta
-  - conditional_zeta_dissimilarity
+  - zeta_conditional
+  - zeta_conditional_dissimilarity
 - title: Advanced environmental modelling
   desc: Additive models, predictions and predictive attribution.
   contents:
-  - ugdm_response
-  - ugdm_design
-  - ugdm_fit
-  - ugdm_position_design
-  - ugdm_fit_position
-  - ugdm_predict
-  - ugdm_position_contrast
-  - ugdm_within_order_importance
-  - ugdm_component_design
-  - ugdm_fit_components
-  - ugdm_predict_components
-  - ugdm_component_importance
+  - msgdum_response
+  - msgdum_design
+  - msgdum_fit
+  - msgdum_position_design
+  - msgdum_fit_position
+  - msgdum_predict
+  - msgdum_position_contrast
+  - msgdum_within_order_importance
+  - msgdum_component_design
+  - msgdum_fit_components
+  - msgdum_predict_components
+  - msgdum_component_importance
 - title: Advanced sampling and diagnostics
   desc: Design site sets, assess support and assess cross-validation.
   contents:
@@ -127,18 +123,18 @@ reference:
   - coords_dist
   - zeta_order_information
   - plot.zeta_order_information
-  - ugdm_component_support
-  - ugdm_component_surface
-  - ugdm_validate
-  - ugdm_validate_components
-  - ugdm_site_partitions
-  - ugdm_select_penalties
-  - ugdm_position_diagnostics
-  - ugdm_component_diagnostics
+  - msgdum_component_support
+  - msgdum_component_surface
+  - msgdum_validate
+  - msgdum_validate_components
+  - msgdum_site_partitions
+  - msgdum_select_penalties
+  - msgdum_position_diagnostics
+  - msgdum_component_diagnostics
   - sample_sets_species
   - sample_sets_weighted
-  - set_weights
-  - site_weights
+  - sample_set_weights
+  - sample_site_weights
   - simulate_metacommunity
 news:
   cran_dates: false

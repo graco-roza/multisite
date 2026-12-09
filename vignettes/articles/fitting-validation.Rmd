@@ -14,7 +14,7 @@ position terms in addition to the linear term.
 The intercept is unconstrained, spread and optional geographic
 coefficients are nonnegative, and position coefficients are
 unconstrained. The default ridge penalty is 0.001. The low-level
-`ugdm_fit_position()` also accepts curvature penalties, controls
+`msgdum_fit_position()` also accepts curvature penalties, controls
 for the null spaces of those penalties, and a spread-only fit. Choose
 penalties before evaluating prediction quality, or tune them within the
 training data only. Working likelihood weights represent the established
@@ -25,10 +25,10 @@ target-to-proposal ratios and are applied separately.
 library(multisite)
 data(amazon_fish)
 groups <- sample_sets(nrow(amazon_fish$community), 2)
-design <- ugdm_design(amazon_fish$environment, groups)
-design <- ugdm_position_design(design, amazon_fish$environment, "nonlinear")
-response <- ugdm_response(amazon_fish$community, groups, "relative")
-fit <- ugdm_fit_position(design, response$y, response$trials, ridge = 0.001)
+design <- msgdum_design(amazon_fish$environment, groups)
+design <- msgdum_position_design(design, amazon_fish$environment, "nonlinear")
+response <- msgdum_response(amazon_fish$community, groups, "relative")
+fit <- msgdum_fit_position(design, response$y, response$trials, ridge = 0.001)
 fit$converged
 ```
 

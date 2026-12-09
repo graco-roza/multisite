@@ -22,7 +22,7 @@
 #'   heterogeneity require information in both fitted stages.
 #' @return Response, sharing, design and precision diagnostics with status.
 #' @noRd
-ugdm_within_order_diagnostic <- function(fit, design, y, integration, draws,
+msgdum_within_order_diagnostic <- function(fit, design, y, integration, draws,
     heldout_D2, sharing = NULL, min_response_sd, min_heldout_D2, max_mc_se,
     max_width, max_condition, calibrated = FALSE, sampling_weights = NULL,
     component = c("total", "occupancy", "heterogeneity")) {
@@ -90,7 +90,7 @@ ugdm_within_order_diagnostic <- function(fit, design, y, integration, draws,
       working_information(mu, weights * if (stage == "share") fit$share_trials else 1)
     }, numeric(2L))
     c(rank = min(values[1L, ]), condition = max(values[2L, ]))
-  } else working_information(ugdm_predict(fit, design), weights)
+  } else working_information(msgdum_predict(fit, design), weights)
   rank <- information[["rank"]]
   condition <- information[["condition"]]
   sd <- weighted_sd(y)

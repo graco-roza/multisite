@@ -128,7 +128,7 @@
 #'   moment covariance, and numerical diagnostics. The Gaussian approximation
 #'   includes the specified prior. The sandwich covariance omits it.
 #' @noRd
-ugdm_bayes_gmm <- function(data, pilot = data, site_scores = NULL, prior_sd = 2,
+msgdum_bayes_gmm <- function(data, pilot = data, site_scores = NULL, prior_sd = 2,
     integration = c("gaussian", "mcmc"), draws = 1000L, warmup = 700L,
     chains = 4L, project = FALSE, tolerance = 1e-9, seed = NULL,
     design_matrix = NULL, bounded = NULL, moment_covariance = NULL, penalty = NULL) {
@@ -268,7 +268,7 @@ ugdm_bayes_gmm <- function(data, pilot = data, site_scores = NULL, prior_sd = 2,
 #' sandwich Gaussian increments onto the tangent cone for the specified
 #' active face. These are sampling increments for basic intervals. They
 #' differ from projected posterior draws and have an explicitly chosen face.
-#' @param fit Result of [ugdm_bayes_gmm()].
+#' @param fit Result of `msgdum_bayes_gmm()`.
 #' @param bounded Indices of nonnegative coefficients.
 #' @param active Active face, a subset of bounded. By default uses the face of
 #'   the projected root. Supply integer(0) for an interior comparator.
@@ -276,7 +276,7 @@ ugdm_bayes_gmm <- function(data, pilot = data, site_scores = NULL, prior_sd = 2,
 #' @param seed Optional random seed.
 #' @return Projected estimate, active indices, and centred sampling increments.
 #' @noRd
-ugdm_gmm_tangent <- function(fit, bounded, active = NULL, draws = 1000L, seed = NULL) {
+msgdum_gmm_tangent <- function(fit, bounded, active = NULL, draws = 1000L, seed = NULL) {
   theta <- fit$estimate
   H <- fit$derivative
   V <- fit$sandwich_covariance

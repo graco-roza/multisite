@@ -5,17 +5,17 @@
 #' site-level cubic spline (a single polynomial segment with linear
 #' continuation outside the training bounds; nonlinear position). Spread
 #' columns are the position-independent I-spline spread columns of
-#' [ugdm_design()]. Coefficients of the linear and nonlinear position terms
+#' [msgdum_design()]. Coefficients of the linear and nonlinear position terms
 #' are unrestricted. Zero nonlinear position coefficients recover the
 #' original model. The I-spline spread terms of a single predictor can
 #' already produce different effects for the same raw spread at different
 #' positions, so position terms should be interpreted as an addition to,
 #' not a replacement of, the spread curves.
 #'
-#' @param design An object from [ugdm_design()], with site rows matching `env`.
+#' @param design An object from [msgdum_design()], with site rows matching `env`.
 #' @param env Numeric site predictors in the same row order as `design`.
 #' @param position Linear or nonlinear local environmental position.
-#' @return Design for [ugdm_fit_position()].
+#' @return Design for [msgdum_fit_position()].
 #' @export
 #'
 #' @section Assumptions and limitations:
@@ -28,9 +28,9 @@
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
+#' d <- msgdum_position_design(msgdum_design(env, idx), env, "nonlinear")
 #' head(d$pos)
-ugdm_position_design <- function(design, env, position = c("linear", "nonlinear")) {
+msgdum_position_design <- function(design, env, position = c("linear", "nonlinear")) {
   position <- match.arg(position)
   if (!is.null(design$spread_width)) stop("Supply the original environmental I-spline design.")
   details <- .environment_for_moments(env, design)
@@ -63,7 +63,7 @@ ugdm_position_design <- function(design, env, position = c("linear", "nonlinear"
     pos <- do.call(cbind, blocks)
   }
   structure(list(dir = design$Xdir, pos = pos, base = design$Xdir, geo = design$Xdist,
-    curvature = ugdm_curvature_penalty(design), position_curvature = 1 / half^3,
+    curvature = msgdum_curvature_penalty(design), position_curvature = 1 / half^3,
     position = position, outside = raw_u < 0 | raw_u > 1,
     mean_position = mean_z, position_variance = pmax(variance, 0), order = k,
     basis = design$environment_basis, dist_basis = design$dist_basis, dist_range = design$dist_range,
@@ -145,7 +145,7 @@ ugdm_position_design <- function(design, env, position = c("linear", "nonlinear"
 #' that bases, links, constraints and penalties are identical to the position
 #' model.
 #'
-#' @param design Design from [ugdm_position_design()].
+#' @param design Design from [msgdum_position_design()].
 #' @param y Numeric dissimilarity in `[0, 1]`, one value per design row.
 #' @param trials Nonnegative working trial weights. Zero weights exclude rows.
 #' @param sampling_weights Optional nonnegative target-to-proposal weights.
@@ -161,7 +161,7 @@ ugdm_position_design <- function(design, env, position = c("linear", "nonlinear"
 #' @param spread_only Fit without environmental position terms.
 #' @return A fit with named coefficients (`coef`), working deviance explained
 #'   (`D2`), a `converged` flag, and penalty and term metadata for prediction
-#'   with [ugdm_predict()] or attribution with [ugdm_within_order_importance()].
+#'   with [msgdum_predict()] or attribution with [msgdum_within_order_importance()].
 #' @export
 #'
 #' @section Assumptions and limitations:
@@ -174,11 +174,11 @@ ugdm_position_design <- function(design, env, position = c("linear", "nonlinear"
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
-#' r <- ugdm_response(x, idx, "relative")
-#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+#' d <- msgdum_position_design(msgdum_design(env, idx), env, "nonlinear")
+#' r <- msgdum_response(x, idx, "relative")
+#' fit <- msgdum_fit_position(d, r$y, r$trials, ridge = .002)
 #' fit$D2
-ugdm_fit_position <- function(design, y, trials = rep(1, length(y)),
+msgdum_fit_position <- function(design, y, trials = rep(1, length(y)),
                               sampling_weights = NULL, distance = TRUE,
                               spread_smooth = 0, position_smooth = 0, ridge = 0,
                               penalty_scale = c("native", "range"),
@@ -247,7 +247,7 @@ ugdm_fit_position <- function(design, y, trials = rep(1, length(y)),
 
 #' Position-model contrasts on the link and dissimilarity scales
 #'
-#' @param fit A fit from [ugdm_fit_position()].
+#' @param fit A fit from [msgdum_fit_position()].
 #' @param design Evaluation design using the fitting reference basis.
 #' @param weights Contrast matrix with one column per environmental set.
 #'   For a two-by-two comparison, specify e.g. `c(1,-1,-1,1)`. The
@@ -265,18 +265,18 @@ ugdm_fit_position <- function(design, y, trials = rep(1, length(y)),
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
-#' r <- ugdm_response(x, idx, "relative")
-#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
+#' d <- msgdum_position_design(msgdum_design(env, idx), env, "nonlinear")
+#' r <- msgdum_response(x, idx, "relative")
+#' fit <- msgdum_fit_position(d, r$y, r$trials, ridge = .002)
 #' w <- numeric(nrow(idx))
 #' w[c(1, 2)] <- c(-1, 1)
-#' ugdm_position_contrast(fit, d, w)
-ugdm_position_contrast <- function(fit, design, weights) {
+#' msgdum_position_contrast(fit, d, w)
+msgdum_position_contrast <- function(fit, design, weights) {
   W <- if (is.null(dim(weights))) matrix(weights, 1L) else as.matrix(weights)
   if (!is.numeric(W) || ncol(W) != nrow(design$idx) || any(!is.finite(W))) {
     stop("Supply finite contrast weights with one column per design row.")
   }
-  eta <- ugdm_predict(fit, design, "link")
+  eta <- msgdum_predict(fit, design, "link")
   data.frame(link = drop(W %*% eta), response = drop(W %*% stats::plogis(eta)))
 }
 
@@ -290,7 +290,7 @@ ugdm_position_contrast <- function(fit, design, weights) {
 #' only, position only) under the same penalty.
 #'
 #' @param fit,design Matching fit and design.
-#' @param y,trials,sampling_weights As in [ugdm_fit_position()].
+#' @param y,trials,sampling_weights As in [msgdum_fit_position()].
 #' @param contrasts Optional finite matrix of link-scale coefficient contrasts
 #'   for reporting projection into weak working-information directions.
 #' @return Rank, scaled condition, active constraints, predictor support and
@@ -307,15 +307,15 @@ ugdm_position_contrast <- function(fit, design, weights) {
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
-#' r <- ugdm_response(x, idx, "relative")
-#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
-#' ugdm_position_diagnostics(fit, d, r$y, r$trials)$rank
-ugdm_position_diagnostics <- function(fit, design, y, trials = rep(1, length(y)),
+#' d <- msgdum_position_design(msgdum_design(env, idx), env, "nonlinear")
+#' r <- msgdum_response(x, idx, "relative")
+#' fit <- msgdum_fit_position(d, r$y, r$trials, ridge = .002)
+#' msgdum_position_diagnostics(fit, d, r$y, r$trials)$rank
+msgdum_position_diagnostics <- function(fit, design, y, trials = rep(1, length(y)),
                                       sampling_weights = NULL, contrasts = NULL) {
   w <- .model_weights(length(y), trials, sampling_weights = sampling_weights)
   a <- .position_layout(design, fit$has_distance)
-  mu <- ugdm_predict(fit, design)
+  mu <- msgdum_predict(fit, design)
   v <- sqrt(w * mu * (1 - mu) / sum(w))
   Xw <- a$X * v
   scale <- sqrt(colSums(Xw^2))
@@ -393,15 +393,15 @@ ugdm_position_diagnostics <- function(fit, design, y, trials = rep(1, length(y))
 #' @param order Order of the GDUM response.
 #' @param response Function accepting an index matrix with original site
 #'   numbers. Return a numeric response or a list with `y`, optionally
-#'   `trials` and `keep`, as in [ugdm_response()].
+#'   `trials` and `keep`, as in [msgdum_response()].
 #' @param penalties Data frame with candidate rows and columns
 #'   `spread_smooth`, `position_smooth` and `ridge`. Optionally include
 #'   `spread_null` and `position_null`.
-#' @param position As in [ugdm_position_design()].
+#' @param position As in [msgdum_position_design()].
 #' @param dist_matrix Optional site distance matrix.
 #' @param M Combinations per training and per held-out fold.
 #' @param seed Optional seed for combination sampling.
-#' @param penalty_scale As in [ugdm_fit_position()].
+#' @param penalty_scale As in [msgdum_fit_position()].
 #' @param warm_start Reuse the preceding converged fit along the regularisation path.
 #' @return Candidate scores, fold scores, fold-omission choices and the
 #'   index of the selected row. Ties follow the supplied candidate order.
@@ -419,9 +419,9 @@ ugdm_position_diagnostics <- function(fit, design, y, trials = rep(1, length(y))
 #' fold <- rep(1:3, length.out = nrow(x))
 #' candidates <- data.frame(spread_smooth = 0, position_smooth = c(0, .002),
 #'                          ridge = .002)
-#' response <- function(sets) ugdm_response(x, sets, "relative")
-#' ugdm_select_penalties(env, fold, 2, response, candidates, M = 40, seed = 12)$selected
-ugdm_select_penalties <- function(env, folds, order, response, penalties,
+#' response <- function(sets) msgdum_response(x, sets, "relative")
+#' msgdum_select_penalties(env, fold, 2, response, candidates, M = 40, seed = 12)$selected
+msgdum_select_penalties <- function(env, folds, order, response, penalties,
                                   position = "nonlinear",
                                   dist_matrix = NULL, M = 1000L, seed = NULL,
                                   penalty_scale = c("native", "range"),
@@ -482,9 +482,9 @@ ugdm_select_penalties <- function(env, folds, order, response, penalties,
           any(!is.finite(values$y[keep]) | values$y[keep] < 0 | values$y[keep] > 1)) {
         stop("The response function supplied no valid rows or invalid fractional responses.")
       }
-      design <- ugdm_design(env, idx[keep, , drop = FALSE], dist_matrix, ref = ref,
+      design <- msgdum_design(env, idx[keep, , drop = FALSE], dist_matrix, ref = ref,
                             basis_sites = train, dist_range = distance)
-      list(design = ugdm_position_design(design, env, position),
+      list(design = msgdum_position_design(design, env, position),
            ref = design, y = values$y[keep], w = .model_weights(sum(keep), w[keep]))
     }
     a <- define(sample(train))
@@ -495,11 +495,11 @@ ugdm_select_penalties <- function(env, folds, order, response, penalties,
     for (j in path) {
       args <- c(list(design = a$design, y = a$y, trials = a$w, penalty_scale = penalty_scale),
                 as.list(penalties[j, fields, drop = FALSE]))
-      f <- do.call(ugdm_fit_position, c(args, list(start = current)))
-      if (!f$converged && !is.null(current)) f <- do.call(ugdm_fit_position, args)
+      f <- do.call(msgdum_fit_position, c(args, list(start = current)))
+      if (!f$converged && !is.null(current)) f <- do.call(msgdum_fit_position, args)
       if (!f$converged) next
       if (warm_start) current <- f
-      out[j] <- .binom_dev(b$y, ugdm_predict(f, b$design), b$w / sum(b$w))
+      out[j] <- .binom_dev(b$y, msgdum_predict(f, b$design), b$w / sum(b$w))
     }
     out
   })

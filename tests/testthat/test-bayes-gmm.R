@@ -12,7 +12,7 @@ test_that("frozen moments give the sandwich and a prior-adjusted Gaussian approx
     list(design = design, y = y)
   }
   a <- lapply(c(2L, 3L), make)
-  out <- ugdm_bayes_gmm(a, draws = 100L, seed = 13, project = TRUE)
+  out <- msgdum_bayes_gmm(a, draws = 100L, seed = 13, project = TRUE)
   V <- solve(out$derivative, out$omega) %*% solve(out$derivative) / n
   G <- solve(solve(V) + diag(1 / 4, 6L))
   expect_equal(unname(out$sandwich_covariance), unname(V), tolerance = 1e-8)
@@ -22,20 +22,20 @@ test_that("frozen moments give the sandwich and a prior-adjusted Gaussian approx
   expect_true(all(out$projected[, c(2L, 5L)] >= 0))
   expect_true(any(out$draws[, c(2L, 5L)] < 0))
   expect_true(any(abs(out$projected[, c(1L, 3L, 4L, 6L)] - out$draws[, c(1L, 3L, 4L, 6L)]) > 0))
-  expect_error(ugdm_bayes_gmm(a, site_scores = function(theta) matrix(1, n, length(theta))),
+  expect_error(msgdum_bayes_gmm(a, site_scores = function(theta) matrix(1, n, length(theta))),
     "zero or invalid marginal")
   J <- do.call(cbind, lapply(seq_along(a), function(j) {
-    ugdm_pool_scores(list(a[[j]]), out$pilot_estimate[(j - 1L) * 3L + seq_len(3L)], "centered")
+    msgdum_pool_scores(list(a[[j]]), out$pilot_estimate[(j - 1L) * 3L + seq_len(3L)], "centered")
   }))
-  same <- ugdm_bayes_gmm(a, site_scores = function(theta) J, draws = 100L, seed = 13)
+  same <- msgdum_bayes_gmm(a, site_scores = function(theta) J, draws = 100L, seed = 13)
   expect_equal(same$draws, out$draws)
   design_matrix <- function(a) cbind(intercept = 1, g = a$design$Xdir[, 1L],
                                     g.position = a$design$Xpos[, 1L] / a$design$k)
-  custom <- ugdm_bayes_gmm(a, design_matrix = design_matrix, draws = 100L, seed = 13)
+  custom <- msgdum_bayes_gmm(a, design_matrix = design_matrix, draws = 100L, seed = 13)
   expect_equal(custom$draws, out$draws)
-  expect_error(ugdm_bayes_gmm(a, design_matrix = design_matrix, project = TRUE),
+  expect_error(msgdum_bayes_gmm(a, design_matrix = design_matrix, project = TRUE),
     "Supply bounded")
-  nonlinear <- ugdm_bayes_gmm(a, integration = "mcmc", draws = 100L, warmup = 100L,
+  nonlinear <- msgdum_bayes_gmm(a, integration = "mcmc", draws = 100L, warmup = 100L,
     chains = 2L, seed = 20)
   expect_equal(dim(nonlinear$draws), c(200L, 6L))
   expect_true(all(is.finite(nonlinear$draws)))

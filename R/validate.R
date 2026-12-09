@@ -3,8 +3,8 @@
 #' Fitted dissimilarity (or linear predictor) of the sets of a design, as in the observed versus predicted
 #' plots of generalised dissimilarity models.
 #'
-#' @param fit An original or extended GDUM fit from \code{\link{ugdm_fit}} or
-#'   \code{\link{ugdm_fit_position}}.
+#' @param fit An original or extended GDUM fit from \code{\link{msgdum_fit}} or
+#'   \code{\link{msgdum_fit_position}}.
 #' @param design A matching original or extended design. Reuse the training
 #'   reference when constructing evaluation sets.
 #' @param type `"response"` (default; expected dissimilarity) or `"link"` (linear predictor, the "predicted ecological distance").
@@ -21,11 +21,11 @@
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
-#' r <- ugdm_response(x, idx, "relative")
-#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
-#' head(ugdm_predict(fit, d))
-ugdm_predict <- function(fit, design, type = c("response", "link")) {
+#' d <- msgdum_position_design(msgdum_design(env, idx), env, "nonlinear")
+#' r <- msgdum_response(x, idx, "relative")
+#' fit <- msgdum_fit_position(d, r$y, r$trials, ridge = .002)
+#' head(msgdum_predict(fit, d))
+msgdum_predict <- function(fit, design, type = c("response", "link")) {
   type <- match.arg(type)
   if (inherits(fit, "ugdm_position_fit")) return(.position_predict(fit, design, type))
   dm <- .design_matrix(design, fit$vars, fit$has_distance)
@@ -33,7 +33,11 @@ ugdm_predict <- function(fit, design, type = c("response", "link")) {
   if (type == "link") eta else stats::plogis(eta)
 }
 
-#' Evaluate a multi-site GDUM on held-out sites
+#' Repeated random cross-validation for the original MS-GDUM fit
+#'
+#' Use [msgdum_cv()] to validate a high-level fit. This advanced function
+#' uses the original [msgdum_fit()] engine and exposes response and
+#' evaluation weighting.
 #'
 #' Sets of sites share sites, so the fit to the sets used in a model overstates how well it predicts new data. This
 #' function repeatedly splits the sites into training and test sites, fits the model to sets of training sites, and
@@ -48,7 +52,7 @@ ugdm_predict <- function(fit, design, type = c("response", "link")) {
 #' @param coords Optional site coordinates.
 #' @param lonlat `TRUE` if `coords` are longitude and latitude.
 #' @param order Order (number of sites per set).
-#' @param component Response, see [ugdm_response()].
+#' @param component Response, see [msgdum_response()].
 #' @param test_frac Fraction of sites held out.
 #' @param M Number of sets for training, and for testing if `M_test` is omitted.
 #' @param nrep Number of random splits.
@@ -57,7 +61,7 @@ ugdm_predict <- function(fit, design, type = c("response", "link")) {
 #' @param sampling Training-set sampler, either `"conventional"` or
 #'   `"species"` (see [sample_sets_species()]).
 #' @param alpha Targeted mixture probability for species-informed sampling.
-#' @param working_weights Response weighting mode from [ugdm_response()].
+#' @param working_weights Response weighting mode from [msgdum_response()].
 #' @param test_sampling Held-out sampler. Use `"conventional"` to compare
 #'   fits on identical held-out sets for a given split and seed.
 #' @param M_test Number of held-out sets, defaulting to `M`.
@@ -71,14 +75,14 @@ ugdm_predict <- function(fit, design, type = c("response", "link")) {
 #' @export
 #' @examples
 #' sim <- simulate_metacommunity(n_sites = 80, n_species = 60, seed = 1)
-#' v <- ugdm_validate(sim$comm, sim$env, sim$coords, order = 3, M = 2000, nrep = 3)
+#' v <- msgdum_validate(sim$comm, sim$env, sim$coords, order = 3, M = 2000, nrep = 3)
 #' v$summary
 #'
 #' @section Assumptions and limitations:
 #'   Form validation sets entirely from held-out sites. Random partitions assess transfer within the sampled landscape under that split design. Use geographic blocks to examine spatial transfer.
 #' @references
 #'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
-ugdm_validate <- function(comm, env, coords = NULL, lonlat = FALSE, order = 2, component = "turnover",
+msgdum_validate <- function(comm, env, coords = NULL, lonlat = FALSE, order = 2, component = "turnover",
                           test_frac = 0.3, M = 1e4, nrep = 20, seed = 1, keep_predictions = FALSE,
                           sampling = c("conventional", "species"), alpha = 0.5,
                           working_weights = c("default", "constant"), test_sampling = sampling, M_test = M) {
@@ -102,7 +106,7 @@ ugdm_validate <- function(comm, env, coords = NULL, lonlat = FALSE, order = 2, c
     evaluate_sets <- function(sites, sampler, budget, draw_seed) {
       sets <- .model_sets(P[sites, , drop = FALSE], order, budget, sampler, alpha, seed = draw_seed)
       idx <- matrix(sites[sets$idx], ncol = order)
-      response <- ugdm_response(comm, idx, component, working_weights = working_weights)
+      response <- msgdum_response(comm, idx, component, working_weights = working_weights)
       keep <- response$keep
       if (!any(keep)) stop("No sets have a defined response in split ", r, ".")
       sw <- sets$sampling_weights[keep]
@@ -112,11 +116,11 @@ ugdm_validate <- function(comm, env, coords = NULL, lonlat = FALSE, order = 2, c
     tr <- evaluate_sets(train, sampling, M, NULL)
     te <- evaluate_sets(test, test_sampling, M_test, seed + nrep + r)
     dr <- if (!is.null(dm)) .pair_distance_range(dm[train, train, drop = FALSE]) else NULL
-    dtr <- suppressWarnings(ugdm_design(env, tr$idx, dm, dist_range = dr, basis_sites = train))
-    dte <- suppressWarnings(ugdm_design(env, te$idx, dm, ref = dtr))
-    fit <- ugdm_fit(dtr, tr$y, tr$trials, sampling_weights = tr$sw)
-    ptr <- ugdm_predict(fit, dtr)
-    pte <- ugdm_predict(fit, dte)
+    dtr <- suppressWarnings(msgdum_design(env, tr$idx, dm, dist_range = dr, basis_sites = train))
+    dte <- suppressWarnings(msgdum_design(env, te$idx, dm, ref = dtr))
+    fit <- msgdum_fit(dtr, tr$y, tr$trials, sampling_weights = tr$sw)
+    ptr <- msgdum_predict(fit, dtr)
+    pte <- msgdum_predict(fit, dte)
     wtr <- .model_weights(length(tr$y), tr$trials, sampling_weights = tr$sw)
     wte <- .model_weights(length(te$y), te$trials, sampling_weights = te$sw)
     p0 <- stats::weighted.mean(tr$y, wtr)
@@ -130,7 +134,7 @@ ugdm_validate <- function(comm, env, coords = NULL, lonlat = FALSE, order = 2, c
                             ess_train = unname(tr$diagnostics["ess"]), ess_test = unname(te$diagnostics["ess"]),
                             shared_train = unname(tr$diagnostics["n_shared"]), shared_test = unname(te$diagnostics["n_shared"]))
     if (keep_predictions && r == 1) {
-      preds <- data.frame(observed = te$y, predicted = pte, link = ugdm_predict(fit, dte, "link"),
+      preds <- data.frame(observed = te$y, predicted = pte, link = msgdum_predict(fit, dte, "link"),
                           trials = te$trials, sampling_weights = te$sw)
     }
   }
@@ -163,8 +167,8 @@ ugdm_validate <- function(comm, env, coords = NULL, lonlat = FALSE, order = 2, c
 #' @references
 #'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
 #' @examples
-#' head(ugdm_site_partitions(18, blocks = 3, repetitions = 2, seed = 4))
-ugdm_site_partitions <- function(n, blocks = 5L, repetitions = 10L,
+#' head(msgdum_site_partitions(18, blocks = 3, repetitions = 2, seed = 4))
+msgdum_site_partitions <- function(n, blocks = 5L, repetitions = 10L,
                                 coords = NULL, seed = NULL) {
   n <- .set_design_integer(n, "n", 2L)
   blocks <- .set_design_integer(blocks, "blocks", 2L, n)

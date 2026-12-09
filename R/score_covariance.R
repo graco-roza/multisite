@@ -35,7 +35,7 @@
 #'   before/after standardised spectra, adjustment diagnostics and numerical
 #'   standard errors across pools. Contrast covariances are returned if requested.
 #' @noRd
-ugdm_score_covariance <- function(pools, method = c("cross", "pooled", "average", "raw"),
+msgdum_score_covariance <- function(pools, method = c("cross", "pooled", "average", "raw"),
     regularization = c("none", "diagonal", "block", "eigen", "psd"),
     blocks = NULL, alpha = NULL, eigen_floor = NULL, contrasts = NULL) {
   method <- match.arg(method)

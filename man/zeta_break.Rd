@@ -7,7 +7,7 @@
 zeta_break(curve, level = 0.97)
 }
 \arguments{
-\item{curve}{A data frame from \code{\link[=zeta_curve]{zeta_curve()}}.}
+\item{curve}{A result from \code{\link[=zeta_diversity]{zeta_diversity()}}.}
 
 \item{level}{Fraction of the maximum retention rate (default 0.97).}
 }
@@ -27,7 +27,7 @@ This breakpoint is a descriptive summary of the observed curve. A flat, short or
 \examples{
 set.seed(1)
 x <- matrix(rbinom(2000, 1, runif(2000, 0.05, 0.9)), 100, 20)
-zeta_break(zeta_curve(x))
+zeta_break(zeta_diversity(x, max_order = 80))
 
 }
 \references{

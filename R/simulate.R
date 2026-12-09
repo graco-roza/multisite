@@ -92,14 +92,14 @@ simulate_metacommunity <- function(n_sites = 100, n_species = 100, breadth = 0.8
 #'   [simulate_metacommunity()] as `species`; the table of forms is returned as the attribute `forms`.
 #' @export
 #' @examples
-#' sp <- rarity_species_pool(100, dominant = 4, seed = 1)
+#' sp <- zeta_rarity_pool(100, dominant = 4, seed = 1)
 #' table(sp$form)
 #'
 #' @section Assumptions and limitations:
 #'   The occupancy and local-abundance thresholds affect the resulting pool. Interpret comparisons within a consistently defined taxonomic and sampling scope.
 #' @references
 #'   Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist* 184, 684–694. \doi{10.1086/678125}.
-rarity_species_pool <- function(n_species = 200, dominant = NULL, p_dominant = 0.7, range_radius = c(0.9, 0.3),
+zeta_rarity_pool <- function(n_species = 200, dominant = NULL, p_dominant = 0.7, range_radius = c(0.9, 0.3),
                                 breadths = c(1.6, 0.45), abundances = c(20, 3), seed = NULL) {
   if (!is.null(seed)) set.seed(seed)
   forms <- expand.grid(abundance = c("large", "small"), habitat = c("broad", "narrow"), range = c("large", "small"), stringsAsFactors = FALSE)[, c("range", "habitat", "abundance")]

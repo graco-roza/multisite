@@ -51,5 +51,5 @@ data(amazon_fish)
 plot(zeta_partition(amazon_fish$community, order = 2:3))
 }
 \seealso{
-\code{\link[=ugdm_component_response]{ugdm_component_response()}}, \code{\link[=msgdum_components]{msgdum_components()}}
+\code{\link[=msgdum_component_response]{msgdum_component_response()}}, \code{\link[=msgdum_components]{msgdum_components()}}
 }

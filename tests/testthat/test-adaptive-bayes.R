@@ -3,7 +3,7 @@ test_that("overlap strata recover each fixed-kernel covariance component", {
   pair <- t(combn(n, 2))
   z <- seq_len(n) / 5
   x <- cbind(rowMeans(matrix(z[pair], ncol = 2)), z[pair[, 1]] * z[pair[, 2]])
-  fit <- ugdm_pair_covariance(x, pair, n)
+  fit <- msgdum_pair_covariance(x, pair, n)
   overlap <- tcrossprod(vapply(seq_len(n), function(i) rowSums(pair == i), numeric(nrow(pair))))
   brute <- lapply(c(2, 1, 0), function(j) {
     take <- which(overlap == j, arr.ind = TRUE)
@@ -14,7 +14,7 @@ test_that("overlap strata recover each fixed-kernel covariance component", {
     tolerance = 1e-12)
   del <- t(vapply(seq_len(n), function(i) colMeans(x[rowSums(pair == i) == 0, ]), numeric(2)))
   expect_equal(fit$jackknife, stats::cov(del) * (n - 1)^2 / n)
-  expect_error(ugdm_pair_covariance(x, pair[c(2, 2:nrow(pair)), ], n), "unique")
+  expect_error(msgdum_pair_covariance(x, pair[c(2, 2:nrow(pair)), ], n), "unique")
 })
 
 test_that("penalised GMM aligns the score equation, derivative and stochastic covariance", {
@@ -31,7 +31,7 @@ test_that("penalised GMM aligns the score equation, derivative and stochastic co
   X <- cbind(1, spread, rowMeans(Z))
   K <- diag(c(0, .12, .2))
   omega <- diag(c(1, 2, 3))
-  out <- ugdm_bayes_gmm(a, penalty = list(K), prior_sd = Inf, draws = 25L,
+  out <- msgdum_bayes_gmm(a, penalty = list(K), prior_sd = Inf, draws = 25L,
     moment_covariance = function(theta) list(covariance = omega, raw = omega))
   mu <- plogis(drop(X %*% out$estimate))
   expect_lt(max(abs(crossprod(X, y - mu) / length(y) - K %*% out$estimate)), 1e-5)
@@ -40,9 +40,9 @@ test_that("penalised GMM aligns the score equation, derivative and stochastic co
   expect_equal(unname(out$gaussian_mean), unname(out$estimate), tolerance = 1e-10)
   expect_equal(out$gaussian_covariance, out$sandwich_covariance, ignore_attr = TRUE)
   expect_equal(out$covariance_diagnostics$raw, omega)
-  tangent <- ugdm_gmm_tangent(out, 2L, active = 2L, draws = 50L, seed = 12)
+  tangent <- msgdum_gmm_tangent(out, 2L, active = 2L, draws = 50L, seed = 12)
   expect_true(all(tangent$increments[, 2L] >= 0))
   expect_true(any(tangent$increments[, 2L] == 0))
-  interior <- ugdm_gmm_tangent(out, 2L, active = integer(), draws = 50L, seed = 12)
+  interior <- msgdum_gmm_tangent(out, 2L, active = integer(), draws = 50L, seed = 12)
   expect_true(any(interior$increments[, 2L] < 0))
 })

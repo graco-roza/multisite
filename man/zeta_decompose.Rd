@@ -25,7 +25,7 @@ the ratio of the abundance to the occurrence zeta is the occurrence-weighted mea
 }
 \section{Assumptions and limitations}{
 
-This function partitions shared abundance by species into sharing probability and conditional minimum. Use \code{\link[=ugdm_component_response]{ugdm_component_response()}} to partition relative-abundance dissimilarity.
+This function partitions shared abundance by species into sharing probability and conditional minimum. Use \code{\link[=msgdum_component_response]{msgdum_component_response()}} to partition relative-abundance dissimilarity.
 }
 
 \examples{

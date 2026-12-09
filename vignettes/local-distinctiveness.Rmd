@@ -13,39 +13,29 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-## Ecological question
+Regional summaries can conceal the few sites whose communities differ most from their neighbours. A local contribution to zeta dissimilarity, or LCZD, measures how much a site contributes to dissimilarity among groups that include it. Comparing orders lets us see whether the same sites remain distinctive as those groups grow.
 
-Which streams contribute most to compositional differences, and how much of a focal stream's fish community remains shared as its comparison group grows?
+Here we start with stream pairs and map the contributions using the coordinates in the same site order as the fish counts.
 
-## Required data
-
-Use a site-by-taxon abundance table with site IDs. A second table gives longitude and latitude in the same site order so the contributions can be mapped.
-
-## Analysis
-
-```{r}
+```{r distinctiveness-map, fig.alt="Stream locations coloured by relative-abundance LCZD, with elevated values at several eastern sites."}
 library(multisite)
 data(amazon_fish)
 distinctiveness <- lczd(
-  amazon_fish$community,
-  coordinates = amazon_fish$coordinates,
-  lonlat = TRUE
+  amazon_fish$community, order = 2,
+  coordinates = amazon_fish$coordinates, lonlat = TRUE
 )
-retention <- local_retention(amazon_fish$community, max_order = 6)
-```
-
-## Figures
-
-```{r distinctiveness-map, fig.alt="Stream locations coloured by relative-abundance LCZD, with elevated values at several eastern sites."}
 plot(distinctiveness)
 ```
 
+Several eastern sites have high contributions. Their fish communities tend to differ more from the other communities in pairs that include them. To revisit the same question for larger groups, change `order` to three or four.
+
+## Follow one stream as its comparison group grows
+
+Local retention starts with a focal community and follows how much of it is still shared as other streams are added. Plotting a few profiles makes it easier to see which sites lose sharing rapidly.
+
 ```{r local-profiles, fig.alt="Retained relative abundance falls as the comparison group grows. The profile for site UA091 falls especially quickly."}
+retention <- local_retention(amazon_fish$community, max_order = 6)
 plot(retention, sites = c("UA001", "UA002", "UA091"))
 ```
 
-## Ecological interpretation
-
-LCZD is a site's share of total conditional dissimilarity. A high-LCZD stream tends to be in groups whose communities differ more. Site UA091 has a high LCZD and retains less shared composition than the other two streams displayed.
-
-Local retention compares each stream with the same pool of other monitored streams. Changing that pool may change the result. See [the mathematical foundations](foundations.html) for the retention summary and its denominator.
+UA091 has high LCZD at order two and retains less shared composition than the other two streams displayed. Both summaries depend on the comparison pool. Including a different set of streams can change how distinctive UA091 appears.

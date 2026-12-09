@@ -14,7 +14,7 @@
 #' @param draws Positive paths per site, scalar or one per site.
 #' @param coupled Share the remaining sites' permutation across orders.
 #' @param seed Optional random seed.
-#' @return A list in the layout accepted by [ugdm_path_data()], with focal
+#' @return A list in the layout accepted by `msgdum_path_data()`, with focal
 #'   site indices, per-site draw counts and total set evaluations as attributes.
 #' @noRd
 sample_sets_conditioned <- function(n, orders, draws = 100L, coupled = TRUE, seed = NULL) {
@@ -59,7 +59,7 @@ sample_sets_conditioned <- function(n, orders, draws = 100L, coupled = TRUE, see
   focal <- attr(samples, "focal")
   n <- nrow(x)
   richness <- rowSums(x > 0)
-  path <- ugdm_path_data(x, env, samples, distance, ref)
+  path <- msgdum_path_data(x, env, samples, distance, ref)
   feature <- path[[1L]]$design
   variables <- if ("predictors" %in% controls) .environment_for_moments(env, feature) else NULL
   orders <- lapply(path, function(a) {
@@ -81,7 +81,7 @@ sample_sets_conditioned <- function(n, orders, draws = 100L, coupled = TRUE, see
     Z <- matrix(numeric(), length(y), 0L)
     known <- matrix(numeric(), n, 0L)
     if (length(intersect(controls, c("response", "focal_incidence")))) {
-      shared <- conditional_zeta_dissimilarity(x, d$k, type)
+      shared <- zeta_conditional_dissimilarity(x, d$k, type)
       if ("response" %in% controls) {
         Z <- cbind(Z, response = if (type == "relative") y else a$mean_richness - a$shared)
         known <- cbind(known, response = shared$site)
@@ -194,7 +194,7 @@ sample_sets_conditioned <- function(n, orders, draws = 100L, coupled = TRUE, see
 #' @param draws Production paths per site. In adaptive mode this is a scalar
 #'   average per site, with total budget nrow(x) * draws.
 #' @param theta Pilot parameter in the same convention as
-#'   [ugdm_conditioned_scores()]. Required for controls or adaptive allocation.
+#'   `msgdum_conditioned_scores()`. Required for controls or adaptive allocation.
 #' @param type Relative-abundance or mean-richness-normalised total incidence.
 #' @param weighting Unit working weights or mean richness for incidence.
 #' @param controls Any combination of "response", "predictors" and, for
@@ -205,14 +205,14 @@ sample_sets_conditioned <- function(n, orders, draws = 100L, coupled = TRUE, see
 #' @param minimum_draws Minimum paths per site for adaptive allocation.
 #' @param allocation_contrast Optional contrast matrix with one column per
 #'   stacked coefficient. The default uses all coordinates in original units.
-#' @param dist_matrix,ref As in [ugdm_path_data()].
+#' @param dist_matrix,ref As in `msgdum_path_data()`.
 #' @param design_matrix Optional function accepting one order element from
-#'   [ugdm_path_data()] and returning its numerical model matrix.
-#' @param coupled,seed As in [sample_sets_conditioned()].
-#' @return A fixed score plan for [ugdm_conditioned_scores()], including
+#'   `msgdum_path_data()` and returning its numerical model matrix.
+#' @param coupled,seed As in `sample_sets_conditioned()`.
+#' @return A fixed score plan for `msgdum_conditioned_scores()`, including
 #'   separate pilot and production costs.
 #' @noRd
-ugdm_conditioned_score_plan <- function(x, env, orders, draws = 100L, theta = NULL,
+msgdum_conditioned_score_plan <- function(x, env, orders, draws = 100L, theta = NULL,
     type = c("relative", "incidence"), weighting = c("constant", "richness"),
     controls = character(), pilot_draws = 40L, adaptive = FALSE, minimum_draws = 10L,
     allocation_contrast = NULL, dist_matrix = NULL, ref = NULL, design_matrix = NULL,
@@ -275,7 +275,7 @@ ugdm_conditioned_score_plan <- function(x, env, orders, draws = 100L, theta = NU
 #' pseudovalues. For a contrast, each order's amplified path scores enter
 #' the contrast before averaging over focal paths.
 #'
-#' @param plan A fixed integration plan from [ugdm_conditioned_score_plan()].
+#' @param plan A fixed integration plan from `msgdum_conditioned_score_plan()`.
 #' @param theta Concatenated or list of per-order coefficients in model-matrix
 #'   column order. The default uses intercept, spread, optional distance and
 #'   position in mean units.
@@ -284,7 +284,7 @@ ugdm_conditioned_score_plan <- function(x, env, orders, draws = 100L, theta = NU
 #' @return Global score, site conditional scores and pseudovalues, optional
 #'   site contrast, and counts including every focal site's draw.
 #' @noRd
-ugdm_conditioned_scores <- function(plan, theta, contrast = NULL) {
+msgdum_conditioned_scores <- function(plan, theta, contrast = NULL) {
   theta <- .conditioned_theta(theta, plan$orders)
   strata <- plan$strata
   rows <- lapply(seq_along(plan$orders), function(j) {

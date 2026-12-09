@@ -1,13 +1,13 @@
 test_that("within-order support requires calibrated intervals and separate numerical precision", {
   set.seed(14)
   env <- data.frame(a = runif(20), b = runif(20))
-  original <- ugdm_design(env, t(combn(20L, 2L)))
-  design <- ugdm_position_design(original, env, "nonlinear")
+  original <- msgdum_design(env, t(combn(20L, 2L)))
+  design <- msgdum_position_design(original, env, "nonlinear")
   y <- plogis(original$Xpos[, 1L] / 2)
-  fit <- ugdm_fit_position(design, y, ridge = 0.01)
+  fit <- msgdum_fit_position(design, y, ridge = 0.01)
   numeric <- cbind(a = c(.025, .03, .02), b = c(.01, .014, .008))
   ecological <- cbind(a = seq(.025, .035, len = 30), b = seq(.008, .012, len = 30))
-  check <- function(calibrated, mc, ...) ugdm_within_order_diagnostic(
+  check <- function(calibrated, mc, ...) msgdum_within_order_diagnostic(
     fit, design, y, numeric, ecological, heldout_D2 = .1,
     min_response_sd = .05, min_heldout_D2 = .01, max_mc_se = mc,
     max_width = .05, max_condition = 1e8, calibrated = calibrated, ...)

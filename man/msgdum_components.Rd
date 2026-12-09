@@ -74,5 +74,5 @@ data(amazon_fish)
 summary(msgdum_components(amazon_fish$community, amazon_fish$environment))
 }
 \seealso{
-\code{\link[=ugdm_fit_components]{ugdm_fit_components()}}, \code{\link[=zeta_partition]{zeta_partition()}}
+\code{\link[=msgdum_fit_components]{msgdum_fit_components()}}, \code{\link[=zeta_partition]{zeta_partition()}}
 }

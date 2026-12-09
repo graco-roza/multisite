@@ -35,5 +35,5 @@ data(amazon_fish)
 plot(local_retention(amazon_fish$community, max_order = 6))
 }
 \seealso{
-\code{\link[=zeta_local_retention]{zeta_local_retention()}}, \code{\link[=lczd]{lczd()}}
+\code{\link[=lczd]{lczd()}}, \code{\link[=zeta_conditional]{zeta_conditional()}}
 }

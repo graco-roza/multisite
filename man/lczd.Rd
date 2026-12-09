@@ -7,9 +7,11 @@
 lczd(
   community,
   order = 2L,
-  type = c("abundance", "incidence"),
+  type = c("abundance", "incidence", "normalised"),
   coordinates = NULL,
-  lonlat = FALSE
+  lonlat = FALSE,
+  idx = NULL,
+  sampling_weights = NULL
 )
 }
 \arguments{
@@ -19,12 +21,20 @@ Each site needs at least one recorded taxon.}
 \item{order}{One or more group sizes.}
 
 \item{type}{Use exact relative-abundance (\code{"abundance"}, default) or
-unnormalised incidence dissimilarity (\code{"incidence"}).}
+unnormalised incidence dissimilarity (\code{"incidence"}). Use
+\code{"normalised"} for richness-normalised incidence with supplied groups.}
 
 \item{coordinates}{Optional matrix or data frame with two coordinate columns
 in site order, for spatial cross-validation or a geographic distance term.}
 
 \item{lonlat}{Whether coordinates are longitude and latitude in degrees.}
+
+\item{idx}{A matrix with one group of distinct site indices per row.
+Required only for richness-normalised incidence, which uses a single
+order. Use \code{\link[=sample_sets]{sample_sets()}} to construct the groups.}
+
+\item{sampling_weights}{Optional target-to-proposal weights for the
+supplied groups. By default all supplied groups receive equal weight.}
 }
 \value{
 A table of expected shared composition, dissimilarity, LCZD and
@@ -43,5 +53,5 @@ distinctiveness <- lczd(amazon_fish$community, coordinates = amazon_fish$coordin
 plot(distinctiveness)
 }
 \seealso{
-\code{\link[=zeta_lczd]{zeta_lczd()}}, \code{\link[=local_retention]{local_retention()}}
+\code{\link[=local_retention]{local_retention()}}, \code{\link[=zeta_conditional_dissimilarity]{zeta_conditional_dissimilarity()}}
 }

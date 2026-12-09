@@ -44,7 +44,7 @@ It predicts $H=Dh$ and $O=D(1-h)$.
 Let $D_{i,k}$ be the expectation of $1-C$ conditional on $i\in K$.
 LCZD is $D_{i,k}/\sum_j D_{j,k}$. The incidence option uses the difference
 between mean group richness and shared richness, in richness units. The
-richness-normalised incidence option in `zeta_lczd()` instead averages
+richness-normalised incidence option in `lczd(type = "normalised")` instead averages
 group-specific ratios. Its target depends on the specified group sample.
 
 Local retention averages shared composition over groups containing the

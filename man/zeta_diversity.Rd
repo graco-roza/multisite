@@ -7,7 +7,8 @@
 zeta_diversity(
   community,
   max_order = min(10L, nrow(community)),
-  type = c("incidence", "abundance")
+  type = c("incidence", "abundance", "dominance"),
+  p = 0.8
 )
 }
 \arguments{
@@ -17,7 +18,11 @@ Each site needs at least one recorded taxon.}
 \item{max_order}{Largest order to calculate. Defaults to the smaller of
 10 and the number of sites.}
 
-\item{type}{Use site incidence (default) or relative abundance.}
+\item{type}{Use site incidence (default), relative abundance, or shared
+incidence of locally dominant taxa (\code{"dominance"}).}
+
+\item{p}{Cumulative relative-abundance threshold for local dominance.
+Defaults to 0.8 and applies only to \code{type = "dominance"}.}
 }
 \value{
 A table with order (\code{k}), shared composition (\code{zeta}) and the
@@ -34,5 +39,5 @@ data(amazon_fish)
 plot(zeta_diversity(amazon_fish$community, max_order = 6))
 }
 \seealso{
-\code{\link[=zeta_curve]{zeta_curve()}}, \code{\link[=zeta_species]{zeta_species()}}
+\code{\link[=zeta_species]{zeta_species()}}, \code{\link[=zeta_dominance_matrix]{zeta_dominance_matrix()}}
 }

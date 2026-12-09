@@ -6,9 +6,9 @@ test_that("at order 2 the model reproduces the published pairwise GDUM", {
   sim <- simulate_metacommunity(40, 50, seed = 8)
   P <- (sim$comm > 0) * 1
   idx <- sample_sets(40, 2)
-  d <- ugdm_design(sim$env, idx)
-  r <- ugdm_response(sim$comm, idx, "turnover")
-  mine <- ugdm_fit(d, r$y, r$trials)
+  d <- msgdum_design(sim$env, idx)
+  r <- msgdum_response(sim$comm, idx, "turnover")
+  mine <- msgdum_fit(d, r$y, r$trials)
   a <- rowSums(P[idx[, 1], ] * P[idx[, 2], ])
   rich <- rowSums(P)
   mn <- pmin(rich[idx[, 1]] - a, rich[idx[, 2]] - a)

@@ -1,43 +1,45 @@
-# Public interface review
+# Function names in multisite
 
-Baseline `principal/additive-msgdum` at `1ddbdb8`. Every former export and registered S3 method is accounted for below.
+The main entry points are `zeta_diversity()`, `zeta_species()`,
+`zeta_partition()`, `lczd()`, `local_retention()`, `msgdum()`,
+`msgdum_cv()`, `msgdum_importance()` and `msgdum_components()`.
 
-The public functions retain their names and signatures. Compatibility tools are documented under their corresponding family. Private functions remain covered by the inherited test suite. Experimental inference remains available for development through the preserved branch history.
+## Migrating scripts
 
-## Multisite diversity
+| Former name | Current name |
+| --- | --- |
+| `ugdm_*` | `msgdum_*` for the low-level design, fitting, prediction and diagnostic functions |
+| `zeta_lczd(x, k, type = "relative")` | `lczd(x, order = k, type = "abundance")` |
+| `zeta_local_retention(x, type = "occurrence", max_order = k)` | `local_retention(x, max_order = k, type = "incidence")` |
+| `zeta_curve(x, kmax = k, type = "presence")` | `zeta_diversity(x, max_order = k, type = "incidence")` |
+| `expected_species_contributions(x, k, type = "relative")` | `zeta_species(x, order = k, type = "abundance")` |
+| `species_contributions()` | `zeta_species_sets()` |
+| `conditional_zeta()`, `conditional_zeta_dissimilarity()` | `zeta_conditional()`, `zeta_conditional_dissimilarity()` |
+| `dominance_matrix()`, `rarity_species_pool()` | `zeta_dominance_matrix()`, `zeta_rarity_pool()` |
+| `pair_partition()` | `zeta_pair_partition()` |
+| `set_weights()`, `site_weights()` | `sample_set_weights()`, `sample_site_weights()` |
 
-`zeta_decompose()`, `zeta_curve()`, `zeta_weights()`, `species_contributions()`, `expected_species_contributions()`, `dominance_matrix()`, `rarity_species_pool()`, `zeta_break()`.
+Specify `max_order` when reproducing a decline curve because the introductory
+interface defaults to ten orders or the number of sites, whichever is smaller.
+`zeta_diversity(type = "dominance", p = 0.8)` retains the local-dominance
+analysis. `lczd(type = "normalised", idx = groups, sampling_weights = weights)`
+retains richness-normalised incidence for a supplied group sample.
 
-## Compositional decomposition
+## Advanced work
 
-`ugdm_component_response()`, `zeta_sets()`, `pair_partition()`.
+Use `msgdum_fit_position()` for explicit penalties, working weights or the
+matched spread-only comparator. `msgdum_within_order_importance()` accepts
+an evaluation design. `msgdum_validate()` retains the original fitter and
+controls for response and group weighting, while `msgdum_cv()` validates a
+fit from the high-level interface. The reference index groups tools for
+finding and resolving inadequate environmental support.
 
-## Local distinctiveness
+The internal variance-based importance estimator has the name
+`msgdum_variance_importance()`. The public `msgdum_importance()` uses
+explained-deviance attribution. Internal estimators for exploratory
+inference remain covered by the inherited tests.
 
-`zeta_lczd()`, `zeta_local_retention()`, `conditional_zeta()`, `conditional_zeta_dissimilarity()`.
-
-## Environmental modelling
-
-`ugdm_response()`, `ugdm_design()`, `ugdm_fit()`, `ugdm_position_design()`, `ugdm_fit_position()`, `ugdm_predict()`, `ugdm_position_contrast()`, `ugdm_within_order_importance()`, `ugdm_component_design()`, `ugdm_fit_components()`, `ugdm_predict_components()`, `ugdm_component_importance()`.
-
-## Sampling and diagnostics
-
-`sample_sets()`, `sample_sets_balanced()`, `sample_sets_stratified()`, `coords_dist()`, `zeta_order_information()`, `plot.zeta_order_information()`, `ugdm_component_support()`, `ugdm_component_surface()`, `ugdm_validate()`, `ugdm_validate_components()`, `ugdm_site_partitions()`, `ugdm_select_penalties()`, `ugdm_position_diagnostics()`, `ugdm_component_diagnostics()`, `sample_sets_species()`, `sample_sets_weighted()`, `set_weights()`, `site_weights()`, `simulate_metacommunity()`.
-
-## Compatibility tools
-
-`dominance_matrix()`, `rarity_species_pool()`, `zeta_break()`, `sample_sets_species()`, `sample_sets_weighted()`, `set_weights()`, `site_weights()`, `simulate_metacommunity()`.
-
-## Internal utilities and historical workflows
-
-`compare_orders()`, `sample_sets_conditioned()`, `sample_sets_coupled()`, `sample_sets_matched()`, `ugdm_configuration_effects()`, `ugdm_crossproducts()`, `ugdm_curvature_penalty()`, `ugdm_fit_analytical()`, `ugdm_fit_variant()`, `ugdm_local_distinctiveness()`, `ugdm_model_design()`, `ugdm_order_limits()`, `ugdm_order_status()`, `ugdm_path_data()`, `ugdm_sampling_pilot()`, `ugdm_shapley()`, `ugdm_variant_diagnostics()`, `ugdm_assess_components()`, `zeta_order_precision()`, `zeta_order_support()`, `zeta_orders()`, `zeta_temporal_retention()`.
-
-## Experimental inference
-
-`u_matched_covariance()`, `u_overlap_covariance()`, `ugdm_bayes_gmm()`, `ugdm_conditioned_score_plan()`, `ugdm_conditioned_scores()`, `ugdm_contrast_budget()`, `ugdm_empirical_likelihood()`, `ugdm_global_score_plan()`, `ugdm_global_site_scores()`, `ugdm_gmm_tangent()`, `ugdm_importance()`, `ugdm_jel()`, `ugdm_jel_refined()`, `ugdm_pair_covariance()`, `ugdm_pool_scores()`, `ugdm_pseudovalue_bootstrap()`, `ugdm_pseudovalue_noise()`, `ugdm_score_covariance()`, `ugdm_score_pseudovalues()`, `ugdm_site_uncertainty()`, `ugdm_within_order_diagnostic()`, `ugdm_within_order_resample()`.
-
-## Registered display methods
-
-`plot.zeta_order_information()`, `print.ugdm_fit()`, `print.zeta_orders()`.
-
-Private inferential functions include covariance and score estimators, empirical likelihood, posterior and bootstrap routines, and inferential within-order diagnostics. Use the public held-out predictive metrics and descriptive attribution for the manuscript workflows.
+Saved low-level fit and design objects retain their class identifiers.
+The frozen-results check resolves the old and current names inside its
+own environment. For the original analysis scripts and pinned software
+version, see [manuscript reproduction](../manuscript-reproduction/README.md).

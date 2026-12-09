@@ -26,8 +26,8 @@
 #' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
 #' idx <- sample_sets(nrow(x), 2)
-#' head(species_contributions(x, idx, "relative")$dissimilarity)
-species_contributions <- function(x, idx, type = c("presence", "relative", "absolute")) {
+#' head(zeta_species_sets(x, idx, "relative")$dissimilarity)
+zeta_species_sets <- function(x, idx, type = c("presence", "relative", "absolute")) {
   type <- match.arg(type)
   x <- .as_abundance(x)
   idx <- .species_indices(idx, nrow(x))
@@ -71,7 +71,7 @@ species_contributions <- function(x, idx, type = c("presence", "relative", "abso
 #' incidence, the contribution is marginal occurrence minus the probability
 #' of sharing the species. It is in richness units. The expected contribution
 #' to richness-normalised incidence dissimilarity is a separate quantity
-#' obtained by averaging the set-level ratios from [species_contributions()].
+#' obtained by averaging the set-level ratios from [zeta_species_sets()].
 #' For relative abundance the contribution is mean site relative abundance
 #' minus the expected minimum relative abundance. Its sum is expected
 #' relative-abundance dissimilarity.
@@ -83,7 +83,7 @@ species_contributions <- function(x, idx, type = c("presence", "relative", "abso
 #' @return A data frame with species names, marginal means, sharing
 #'   probabilities, conditional mean minima (`NA` when no set can share the
 #'   species), expected minima and expected dissimilarity contributions.
-#' @export
+#' @noRd
 #'
 #' @section Assumptions and limitations:
 #'   The expectation is over the observed sites as a finite population. Unequal site weights and detectability corrections require a different estimand.
@@ -92,8 +92,8 @@ species_contributions <- function(x, idx, type = c("presence", "relative", "abso
 #' @examples
 #' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
-#' expected_species_contributions(x, 3, "relative")
-expected_species_contributions <- function(x, k, type = c("presence", "relative")) {
+#' .zeta_species_expected(x, 3, "relative")
+.zeta_species_expected <- function(x, k, type = c("presence", "relative")) {
   type <- match.arg(type)
   x <- .as_abundance(x)
   n <- nrow(x)

@@ -10,7 +10,7 @@
 #' Coalitions share the declared penalty, coefficient bounds and evaluation
 #' sets. Held-out gains can be negative. The intercept-only reference is
 #' estimated on the training sets, including for held-out evaluation.
-#' @param fit Fitted [ugdm_fit_position()] model.
+#' @param fit Fitted [msgdum_fit_position()] model.
 #' @param design Its training design.
 #' @param y,trials,sampling_weights Training response and weights.
 #' @param evaluation Optional held-out design using the training basis.
@@ -41,11 +41,11 @@
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_position_design(ugdm_design(env, idx), env, "nonlinear")
-#' r <- ugdm_response(x, idx, "relative")
-#' fit <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
-#' ugdm_within_order_importance(fit, d, r$y, r$trials)$hierarchy
-ugdm_within_order_importance <- function(fit, design, y, trials = rep(1, length(y)),
+#' d <- msgdum_position_design(msgdum_design(env, idx), env, "nonlinear")
+#' r <- msgdum_response(x, idx, "relative")
+#' fit <- msgdum_fit_position(d, r$y, r$trials, ridge = .002)
+#' msgdum_within_order_importance(fit, d, r$y, r$trials)$hierarchy
+msgdum_within_order_importance <- function(fit, design, y, trials = rep(1, length(y)),
     sampling_weights = NULL, evaluation = NULL, evaluation_y = NULL,
     evaluation_trials = NULL, evaluation_sampling_weights = NULL,
     permutations = 1000L, seed = NULL, min_D2 = 1e-4,

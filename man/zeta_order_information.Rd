@@ -88,8 +88,8 @@ returned in the \code{environment_detail} attribute.
 
 The pre-fit flags identify provable degeneracy and otherwise indicate
 candidates for model checking. They do not establish ecological inference
-or set a transferable threshold. Use \code{\link[=ugdm_validate_components]{ugdm_validate_components()}} or
-\code{\link[=ugdm_validate]{ugdm_validate()}} to check performance on held-out sites.
+or set a transferable threshold. Use \code{\link[=msgdum_validate_components]{msgdum_validate_components()}} or
+\code{\link[=msgdum_validate]{msgdum_validate()}} to check performance on held-out sites.
 Numerical standard errors quantify combination integration on fixed sites.
 }
 \section{Assumptions and limitations}{

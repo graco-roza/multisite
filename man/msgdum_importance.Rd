@@ -31,5 +31,5 @@ model <- msgdum(amazon_fish$community, amazon_fish$environment)
 plot(msgdum_importance(model))
 }
 \seealso{
-\code{\link[=ugdm_within_order_importance]{ugdm_within_order_importance()}}, \code{\link[=ugdm_component_importance]{ugdm_component_importance()}}
+\code{\link[=msgdum_within_order_importance]{msgdum_within_order_importance()}}, \code{\link[=msgdum_component_importance]{msgdum_component_importance()}}
 }

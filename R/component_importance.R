@@ -13,7 +13,7 @@
 #' @param evaluation_sampling_weights Optional target-to-proposal weights
 #'   for the evaluation groups. Defaults to equal evaluation weights.
 #' @param resolution Full hierarchy or predictor-only coalitions.
-#' @param permutations,exact_max,seed,min_D2 As in [ugdm_within_order_importance()].
+#' @param permutations,exact_max,seed,min_D2 As in [msgdum_within_order_importance()].
 #' @return Predictor allocations, a predictor-term hierarchy and failed coalition
 #'   identifiers. Standard errors describe permutation sampling only.
 #' @export
@@ -28,11 +28,11 @@
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_component_design(env, idx)
-#' r <- ugdm_component_response(x, idx)
-#' fit <- ugdm_fit_components(d, r)
-#' ugdm_component_importance(fit, d, r)$hierarchy
-ugdm_component_importance <- function(fit, design, response, evaluation = NULL,
+#' d <- msgdum_component_design(env, idx)
+#' r <- msgdum_component_response(x, idx)
+#' fit <- msgdum_fit_components(d, r)
+#' msgdum_component_importance(fit, d, r)$hierarchy
+msgdum_component_importance <- function(fit, design, response, evaluation = NULL,
     evaluation_response = NULL, resolution = c("hierarchy", "predictor"),
     permutations = 200L, exact_max = 4L, seed = NULL, min_D2 = 1e-4, evaluation_sampling_weights = NULL) {
   resolution <- match.arg(resolution)

@@ -32,13 +32,13 @@
 #'
 #' @param x Sites by species matrix in the same order as `env`.
 #' @param env Original sites by environmental predictors used in the design.
-#' @param design A design from [ugdm_design()] with a stored environmental basis.
+#' @param design A design from [msgdum_design()] with a stored environmental basis.
 #' @param type `"relative"` for unit-weight relative-abundance dissimilarity
 #'   or `"incidence"` for mean-richness-weighted total incidence dissimilarity.
 #' @return List of named `response` and `predictor` moment vectors in
 #'   intercept, spread (including any distance columns), and position order.
 #' @noRd
-ugdm_crossproducts <- function(x, env, design, type = c("relative", "incidence")) {
+msgdum_crossproducts <- function(x, env, design, type = c("relative", "incidence")) {
   type <- match.arg(type)
   e <- .environment_for_moments(env, design)
   spread_basis <- if (is.null(design$spread_width)) e$spline else e$z
@@ -46,7 +46,7 @@ ugdm_crossproducts <- function(x, env, design, type = c("relative", "incidence")
   x <- .conditional_community(x)
   n <- nrow(x)
   if (n != design$n) stop("The community matrix and design must have the same sites.")
-  z <- conditional_zeta_dissimilarity(x, k, type, pairs = TRUE)
+  z <- zeta_conditional_dissimilarity(x, k, type, pairs = TRUE)
   response <- .environment_moments(e$z, spread_basis, k, z$mean, z$site, z$pair[lower.tri(z$pair)])
   if (type == "incidence") {
     predictor <- .environment_moments(e$z, spread_basis, k,
@@ -97,19 +97,19 @@ ugdm_crossproducts <- function(x, env, design, type = c("relative", "incidence")
 #' variant. Returns the conventional fit if a strict compatibility
 #' certificate or optimisation fails, unless `fallback = FALSE`.
 #'
-#' @inheritParams ugdm_crossproducts
+#' @inheritParams msgdum_crossproducts
 #' @param sampling_weights Raw base-to-proposal probability ratios as
 #'   returned by [sample_sets_species()]. Use unit weights for uniform designs.
-#' @param free_sign As in [ugdm_fit()].
+#' @param free_sign As in [msgdum_fit()].
 #' @param method Exact linear term alone (`"hybrid"`) or an additional
 #'   intercept-centred control variate (`"control_variate"`).
 #' @param fallback Return the conventional fit when the hybrid fails.
-#' @param moments Optional cached moments from [ugdm_crossproducts()] for
+#' @param moments Optional cached moments from `msgdum_crossproducts()` for
 #'   exactly the same sites, order, predictor basis, and distance columns.
-#' @return A `ugdm_fit` object with an additional `analytical` diagnostic.
+#' @return A fitted MS-GDUM object with an additional `analytical` diagnostic.
 #'   Deviance summaries use the sampled sets and applied working weights.
 #' @noRd
-ugdm_fit_analytical <- function(x, env, design, type = c("relative", "incidence"),
+msgdum_fit_analytical <- function(x, env, design, type = c("relative", "incidence"),
                                 sampling_weights = NULL, free_sign = FALSE,
                                 method = c("hybrid", "control_variate"), fallback = TRUE,
                                 moments = NULL) {
@@ -120,22 +120,22 @@ ugdm_fit_analytical <- function(x, env, design, type = c("relative", "incidence"
   if (type == "relative" && any(!is.finite(rowSums(x)) | rowSums(x) <= 0)) {
     stop("Relative abundance requires positive finite site totals.")
   }
-  check <- suppressWarnings(ugdm_design(env, design$idx, ref = design))
-  if (!is.null(design$spread_width)) check <- ugdm_model_design(check, "B", env)
+  check <- suppressWarnings(msgdum_design(env, design$idx, ref = design))
+  if (!is.null(design$spread_width)) check <- msgdum_model_design(check, "B", env)
   if (!isTRUE(all.equal(check$Xdir, design$Xdir)) || !isTRUE(all.equal(check$Xpos, design$Xpos))) {
     stop("`env` and the environmental design columns differ.")
   }
-  response <- ugdm_response(x, design$idx, if (type == "relative") "relative" else "total")
+  response <- msgdum_response(x, design$idx, if (type == "relative") "relative" else "total")
   y <- response$y
   trials <- response$trials
   # Zero-richness incidence sets contribute zero to the weighted objective.
   trials[!response$keep] <- 0
   y[!response$keep] <- 0
   weights <- .model_weights(length(y), trials, sampling_weights = sampling_weights)
-  base <- ugdm_fit(design, y, trials, free_sign = free_sign, sampling_weights = sampling_weights)
+  base <- msgdum_fit(design, y, trials, free_sign = free_sign, sampling_weights = sampling_weights)
   w <- weights / length(y)
   X <- .order_terms(design, base)
-  if (is.null(moments)) moments <- ugdm_crossproducts(x, env, design, type)
+  if (is.null(moments)) moments <- msgdum_crossproducts(x, env, design, type)
   if (!identical(moments$type, type) || moments$order != design$k ||
       !identical(names(moments$response), colnames(X)) ||
       !identical(names(moments$predictor), colnames(X))) {
@@ -208,7 +208,7 @@ ugdm_fit_analytical <- function(x, env, design, type = c("relative", "incidence"
 #' values, with distance counted as spread.
 #'
 #' @param x Sites by species matrix.
-#' @param fit Model from [ugdm_fit()] or [ugdm_fit_analytical()].
+#' @param fit Model from [msgdum_fit()] or `msgdum_fit_analytical()`.
 #' @param design Set-level design used to obtain predictions.
 #' @param type Response used by the fit. For a richness-weighted incidence
 #'   fit use `"normalised"` to describe its response on the original scale.
@@ -218,16 +218,16 @@ ugdm_fit_analytical <- function(x, env, design, type = c("relative", "incidence"
 #'   conditional spread and position contributions and intercept baseline.
 #'   Unrepresented sites have missing conditional predictions.
 #' @noRd
-ugdm_local_distinctiveness <- function(x, fit, design, type = c("relative", "normalised"),
+msgdum_local_distinctiveness <- function(x, fit, design, type = c("relative", "normalised"),
                                        sampling_weights = NULL) {
   type <- match.arg(type)
   n <- nrow(x)
   if (n != design$n) stop("Community and design site counts differ.")
   idx <- design$idx
   w <- .model_weights(nrow(idx), sampling_weights = sampling_weights)
-  obs <- if (type == "relative") zeta_lczd(x, design$k, type) else
-    zeta_lczd(x, design$k, type, idx, w)
-  if (type == "normalised") w[!ugdm_response(x, idx, "total")$keep] <- 0
+  obs <- if (type == "relative") .lczd(x, design$k, type) else
+    .lczd(x, design$k, type, idx, w)
+  if (type == "normalised") w[!msgdum_response(x, idx, "total")$keep] <- 0
   d <- .design_matrix(design, fit$vars, fit$has_distance)
   a <- fit$intercept
   s <- drop(d$Xdir %*% fit$beta)

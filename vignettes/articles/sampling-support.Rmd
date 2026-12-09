@@ -45,7 +45,7 @@ over the groups represented in each cell.
 ```{r support, fig.width=7, fig.height=4.8, fig.alt="A grid shows supported organic matter positions and spreads. Cells outside observed support have no predictions."}
 library(ggplot2)
 components <- msgdum_components(amazon_fish$community, amazon_fish$environment)
-surface <- ugdm_component_surface(
+surface <- msgdum_component_surface(
   components$engine, components$training$design,
   predictor = "Organic matter", bins = 8,
   min_sets = 8, min_sites = 12

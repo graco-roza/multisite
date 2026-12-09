@@ -7,7 +7,7 @@
 sample_sets_weighted(omega, k, M = 10000, seed = NULL)
 }
 \arguments{
-\item{omega}{Positive site weights, for example one column of \code{\link[=site_weights]{site_weights()}}.}
+\item{omega}{Positive site weights, for example one column of \code{\link[=sample_site_weights]{sample_site_weights()}}.}
 
 \item{k}{Number of sites per set.}
 
@@ -20,7 +20,7 @@ An integer matrix with \code{M} rows and \code{k} columns of site indices.
 }
 \description{
 Draws \code{M} sets of \code{k} distinct sites with probability proportional to the product of the site weights
-(conditional Poisson sampling). This is the distribution that the set weights of \code{\link[=set_weights]{set_weights()}} define over
+(conditional Poisson sampling). This is the distribution that the set weights of \code{\link[=sample_set_weights]{sample_set_weights()}} define over
 all sets, so every sampled set has the same weight and the effective number of sets equals \code{M}; weighting uniformly
 sampled sets instead concentrates the weight on a few sets at high orders.
 }
@@ -30,7 +30,7 @@ With unequal weights, the estimand is the product-weighted distribution of sets.
 }
 
 \examples{
-w <- site_weights(50, 1, seed = 1)[, 1]
+w <- sample_site_weights(50, 1, seed = 1)[, 1]
 idx <- sample_sets_weighted(w, k = 5, M = 100, seed = 1)
 dim(idx)
 

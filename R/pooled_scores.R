@@ -43,7 +43,7 @@
 #' @param method Site score construction.
 #' @return A sites by coefficients matrix.
 #' @noRd
-ugdm_pool_scores <- function(pools, theta,
+msgdum_pool_scores <- function(pools, theta,
     method = c("conditional", "deletion", "centered", "inclusion")) {
   p <- .prepare_score_pools(pools)
   if (length(theta) != ncol(p[[1L]]$X) || any(!is.finite(theta))) stop("Incorrect coefficient layout.")
@@ -59,7 +59,7 @@ ugdm_pool_scores <- function(pools, theta,
 #' @return Numerical and average jackknife covariance, their diagonal ratios,
 #'   plus jackknife covariance of the mean pseudovalues.
 #' @noRd
-ugdm_pseudovalue_noise <- function(first, second) {
+msgdum_pseudovalue_noise <- function(first, second) {
   a <- as.matrix(first)
   b <- as.matrix(second)
   n <- nrow(a)

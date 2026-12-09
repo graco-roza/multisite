@@ -98,13 +98,13 @@ sample_sets_coupled <- function(x, orders, M = 10000L,
 #' sums and pairwise distance totals across nested prefixes. Orders without
 #' a common prefix (including exact orders) are evaluated separately.
 #' @param x,env Sites by species and sites by predictor matrices.
-#' @param samples Output of [sample_sets_coupled()].
+#' @param samples Output of `sample_sets_coupled()`.
 #' @param dist_matrix Optional site-by-site distance matrix.
-#' @param ref Optional fixed reference design from [ugdm_design()].
+#' @param ref Optional fixed reference design from [msgdum_design()].
 #' @return Per-order design, matched normalised incidence and relative
 #'   abundance responses, shared richness and raw sampling weights.
 #' @noRd
-ugdm_path_data <- function(x, env, samples, dist_matrix = NULL, ref = NULL) {
+msgdum_path_data <- function(x, env, samples, dist_matrix = NULL, ref = NULL) {
   x <- .conditional_community(x)
   n <- nrow(x)
   if (nrow(env) != n || !length(samples)) stop("Provide matching sites and a nonempty set sample.")
@@ -112,7 +112,7 @@ ugdm_path_data <- function(x, env, samples, dist_matrix = NULL, ref = NULL) {
       !is.numeric(dist_matrix) || any(!is.finite(dist_matrix)) || !isSymmetric(dist_matrix))) {
     stop("Supply a finite symmetric site-by-site distance matrix.")
   }
-  if (is.null(ref)) ref <- ugdm_design(env, cbind(seq_len(n - 1L), seq.int(2L, n)),
+  if (is.null(ref)) ref <- msgdum_design(env, cbind(seq_len(n - 1L), seq.int(2L, n)),
     dist_matrix, dist_range = if (!is.null(dist_matrix)) .pair_distance_range(dist_matrix))
   if (!is.null(dist_matrix) && is.null(ref$dist_basis)) stop("Reference requires a distance basis.")
   e <- .environment_for_moments(env, ref)

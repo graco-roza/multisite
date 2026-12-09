@@ -5,7 +5,7 @@ x <- rbind(A = c(7, 3, 0), B = c(4, 2, 4), C = c(1, 0, 9), D = c(5, 3, 2))
 k <- 3
 sets <- sample_sets(nrow(x), k)
 set <- sets[1, , drop = FALSE]
-parts <- drop(ugdm_component_response(x, set))
+parts <- drop(msgdum_component_response(x, set))
 composition <- c(1 - parts["total"], parts["occupancy"], parts["heterogeneity"])
 env <- c(5.3, 6.2, 7.1, 6.6)
 

@@ -64,7 +64,7 @@
 #'   zeta), and `loss` (site by loss order). Loss at order \eqn{k+1} is
 #'   \eqn{\zeta_k-\zeta_{k+1}}. The last column is right-censored mass
 #'   surviving through `max_order`.
-#' @export
+#' @noRd
 #'
 #' @section Assumptions and limitations:
 #'   Retention describes sharing as more sites are included. The final loss bin is censored at the chosen maximum order. It does not represent temporal survival.
@@ -73,8 +73,8 @@
 #' @examples
 #' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
-#' zeta_local_retention(x, "relative", max_order = 4)$summary
-zeta_local_retention <- function(x, type = c("occurrence", "relative"), max_order = NULL) {
+#' .local_retention(x, "relative", max_order = 4)$summary
+.local_retention <- function(x, type = c("occurrence", "relative"), max_order = NULL) {
   type <- match.arg(type)
   if (anyNA(x)) stop("Omit unobserved sites and supply complete abundance rows.")
   x <- .conditional_community(x, type == "relative")
@@ -177,7 +177,7 @@ zeta_temporal_retention <- function(occasions, season = NULL,
   }
   smallest <- min(vapply(occasions, nrow, integer(1)))
   k <- if (is.null(max_order)) smallest else .zeta_order_integer(max_order, smallest)
-  fits <- lapply(occasions, zeta_local_retention, type = type, max_order = k)
+  fits <- lapply(occasions, .local_retention, type = type, max_order = k)
   totals <- do.call(rbind, Map(function(s, a) data.frame(a$summary, season = s),
                                as.character(season), fits))
   seasonal_curve <- function(field, order, value) {

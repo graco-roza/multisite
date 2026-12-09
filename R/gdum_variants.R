@@ -3,13 +3,13 @@
 #' Model B uses mean pairwise absolute differences of standardised site
 #' predictors. Models A and C retain the existing environmental splines.
 #' The geographic spline is shared by all three designs.
-#' @param design Design from [ugdm_path_data()] or [ugdm_design()].
+#' @param design Design from `msgdum_path_data()` or [msgdum_design()].
 #' @param model Original spline A, linear spread B, or penalised spline C.
 #' @param env Original environment, needed for B if the design has no cached
 #'   linear spread columns.
-#' @return A design for [ugdm_fit_variant()] and [ugdm_predict()].
+#' @return A design for `msgdum_fit_variant()` and [msgdum_predict()].
 #' @noRd
-ugdm_model_design <- function(design, model = c("A", "B", "C"), env = NULL) {
+msgdum_model_design <- function(design, model = c("A", "B", "C"), env = NULL) {
   model <- match.arg(model)
   if (!is.null(design$spread_width)) {
     if (model == "B") return(design)
@@ -35,10 +35,10 @@ ugdm_model_design <- function(design, model = c("A", "B", "C"), env = NULL) {
 #' Returns the quadratic form for the integrated squared second derivative
 #' on each stored standardised environmental range. Two-point Gaussian
 #' quadrature is exact for the degree-two I-splines used by the design.
-#' @param design Original environmental spline design from [ugdm_design()].
+#' @param design Original environmental spline design from [msgdum_design()].
 #' @return Named list of positive semidefinite matrices, one per predictor.
 #' @noRd
-ugdm_curvature_penalty <- function(design) {
+msgdum_curvature_penalty <- function(design) {
   basis <- design$environment_basis$splines
   if (is.null(basis) || !is.null(design$spread_width)) stop("Supply an environmental I-spline design.")
   out <- lapply(basis, function(b) {
@@ -61,7 +61,7 @@ ugdm_curvature_penalty <- function(design) {
   p <- ncol(D) + ncol(d$Xpos)
   P <- diag(c(0, rep(ridge, p)), p + 1L)
   if (smooth > 0) {
-    blocks <- if (regularization == "curvature") ugdm_curvature_penalty(d) else
+    blocks <- if (regularization == "curvature") msgdum_curvature_penalty(d) else
       rep(list(crossprod(diff(diag(3L)))), length(d$vars))
     for (j in seq_along(d$vars)) {
       idx <- 1L + 3L * (j - 1L) + seq_len(3L)
@@ -120,17 +120,17 @@ ugdm_curvature_penalty <- function(design) {
 #' coefficients in sum units. The requested representation is also returned.
 #' Model C penalises adjacent coefficients or integrated curvature and
 #' optionally shrinks all slopes in canonical units.
-#' @param design Matching design from [ugdm_model_design()].
-#' @param y,trials,sampling_weights,distance,free_sign As in [ugdm_fit()].
+#' @param design Matching design from `msgdum_model_design()`.
+#' @param y,trials,sampling_weights,distance,free_sign As in [msgdum_fit()].
 #' @param model Original A, reduced B or regularised C.
 #' @param position Representation of the reported position coefficients.
 #' @param smooth,ridge Nonnegative strengths in the average working loss for C.
 #' @param start Optional fit with matching model and coefficient layout, for warm starts.
 #' @param regularization Environmental smoothness penalty for C. The
 #'   integrated curvature leaves linear functions unpenalised.
-#' @return A fit usable with [ugdm_predict()] on the matching variant design.
+#' @return A fit usable with [msgdum_predict()] on the matching variant design.
 #' @noRd
-ugdm_fit_variant <- function(design, y, trials = rep(1, length(y)),
+msgdum_fit_variant <- function(design, y, trials = rep(1, length(y)),
                               model = c("A", "B", "C"), position = c("sum", "mean"),
                               smooth = .001, ridge = .0001, sampling_weights = NULL,
                               distance = TRUE, free_sign = FALSE, start = NULL,
@@ -175,7 +175,7 @@ ugdm_fit_variant <- function(design, y, trials = rep(1, length(y)),
 #' Scaled information and spread-position allocations
 #' @param fit Fitted variant.
 #' @param design Matching variant design.
-#' @param y,trials,sampling_weights As in [ugdm_fit_variant()].
+#' @param y,trials,sampling_weights As in `msgdum_fit_variant()`.
 #' @param contrasts Optional rows of coefficient contrasts in canonical
 #'   mean-position units. Projection into near-null information directions
 #'   and local inverse curvature are reported per contrast.
@@ -183,12 +183,12 @@ ugdm_fit_variant <- function(design, y, trials = rep(1, length(y)),
 #'   deviance and two-block Shapley allocations. For C each coalition refits
 #'   the same restriction of the original penalty.
 #' @noRd
-ugdm_variant_diagnostics <- function(fit, design, y, trials = rep(1, length(y)),
+msgdum_variant_diagnostics <- function(fit, design, y, trials = rep(1, length(y)),
                                      sampling_weights = NULL, contrasts = NULL) {
   w <- .model_weights(length(y), trials, sampling_weights = sampling_weights)
   d <- .design_matrix(design, distance = fit$has_distance)
   X <- cbind(intercept = 1, d$Xdir, d$Xpos / design$k)
-  mu <- ugdm_predict(fit, design)
+  mu <- msgdum_predict(fit, design)
   info <- crossprod(X * sqrt(w * mu * (1 - mu) / sum(w)))
   scale <- sqrt(diag(info))
   scale[scale == 0] <- 1

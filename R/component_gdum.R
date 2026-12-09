@@ -17,8 +17,8 @@
 #' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
 #' idx <- sample_sets(nrow(x), 2)
-#' head(ugdm_component_response(x, idx))
-ugdm_component_response <- function(community, sets) {
+#' head(msgdum_component_response(x, idx))
+msgdum_component_response <- function(community, sets) {
   if (anyNA(community)) stop("Supply complete community observations.")
   q <- .conditional_community(community, relative = TRUE)
   idx <- .species_indices(sets, nrow(q))
@@ -36,13 +36,13 @@ ugdm_component_response <- function(community, sets) {
 #' at different positions; position terms are an addition to, not a
 #' replacement of, the spread curves.
 #' @param environment Numeric environmental data, one row per site.
-#' @param sets Site index matrix as in [ugdm_component_response()].
+#' @param sets Site index matrix as in [msgdum_component_response()].
 #' @param model Spread alone, or spread with additive nonlinear position.
 #'   Defaults to the reference model if supplied.
 #' @param coordinates Optional site coordinates for a geographic distance term.
 #' @param reference Optional training design or component fit. Reuses its basis.
 #' @param lonlat Use great-circle distance for longitude and latitude.
-#' @return An `ugdm_component_design` containing the position-model basis, set
+#' @return A component design containing the position-model basis, set
 #'   indices, predictor-wise `raw_position` and `raw_spread` matrices, and a
 #'   `reference` with the training basis and distance scales.
 #' @export
@@ -57,10 +57,10 @@ ugdm_component_response <- function(community, sets) {
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_component_design(env, idx)
-#' r <- ugdm_component_response(x, idx)
+#' d <- msgdum_component_design(env, idx)
+#' r <- msgdum_component_response(x, idx)
 #' head(d$raw_position)
-ugdm_component_design <- function(environment, sets,
+msgdum_component_design <- function(environment, sets,
     model = c("additive", "spread_only"), coordinates = NULL,
     reference = NULL, lonlat = FALSE) {
   if (!is.null(reference) && !inherits(reference, c("ugdm_component_fit", "ugdm_component_design"))) {
@@ -82,9 +82,9 @@ ugdm_component_design <- function(environment, sets,
   if (!is.null(reference) && xor(is.null(distance), is.null(reference$reference$dist_basis))) {
     stop("Training and evaluation must use the same geographic terms.")
   }
-  base <- ugdm_design(env, idx, dist_matrix = distance, ref = reference$reference,
+  base <- msgdum_design(env, idx, dist_matrix = distance, ref = reference$reference,
     dist_range = if (!is.null(distance)) .pair_distance_range(distance))
-  design <- ugdm_position_design(base, env, "nonlinear")
+  design <- msgdum_position_design(base, env, "nonlinear")
   design$model <- model
   design$reference <- base[c("environment_basis", "dist_basis", "dist_range")]
   values <- as.matrix(env)
@@ -169,15 +169,15 @@ ugdm_component_design <- function(environment, sets,
 #' Spread monotonicity is optional for total and unrestricted for the
 #' components or conditional share. The same ridge penalty applies to the
 #' spread-only and additive models, so they are comparable.
-#' @param design Component design from [ugdm_component_design()].
-#' @param response Aligned component response from [ugdm_component_response()].
+#' @param design Component design from [msgdum_component_design()].
+#' @param response Aligned component response from [msgdum_component_response()].
 #' @param architecture Fit independent marginal regressions or a coherent model.
 #' @param ridge Nonnegative main-effect ridge penalty.
 #' @param monotone_total Constrain the total model's directional coefficients.
 #' @param sampling_weights Optional uniform-target importance weights.
-#' @return An `ugdm_component_fit` with the fitted stages (`fits`), response
+#' @return A component fit with the fitted stages (`fits`), response
 #'   predictions, convergence flags, and the training reference needed by
-#'   [ugdm_predict_components()] and [ugdm_component_importance()].
+#'   [msgdum_predict_components()] and [msgdum_component_importance()].
 #' @export
 #'
 #' @section Assumptions and limitations:
@@ -190,11 +190,11 @@ ugdm_component_design <- function(environment, sets,
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_component_design(env, idx)
-#' r <- ugdm_component_response(x, idx)
-#' fit <- ugdm_fit_components(d, r)
+#' d <- msgdum_component_design(env, idx)
+#' r <- msgdum_component_response(x, idx)
+#' fit <- msgdum_fit_components(d, r)
 #' fit$converged
-ugdm_fit_components <- function(design, response, architecture = c("coherent", "independent"),
+msgdum_fit_components <- function(design, response, architecture = c("coherent", "independent"),
     ridge = .001, monotone_total = TRUE, sampling_weights = NULL) {
   architecture <- match.arg(architecture)
   .component_match_response(design, response)
@@ -245,7 +245,7 @@ ugdm_fit_components <- function(design, response, architecture = c("coherent", "
 #' @param design Matching new design built with the training reference.
 #' @param mask Replace predictions outside observed spread-position support
 #'   with missing values.
-#' @param ... Support settings for [ugdm_component_support()].
+#' @param ... Support settings for [msgdum_component_support()].
 #' @return A data frame with predicted shared composition, total dissimilarity,
 #'   occupancy, heterogeneity and the signed component closure error.
 #' @export
@@ -260,12 +260,12 @@ ugdm_fit_components <- function(design, response, architecture = c("coherent", "
 #' x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
 #'            flagellate = pmax(3 - i %% 8, 0))
 #' idx <- sample_sets(nrow(x), 2, M = 100, seed = 12)
-#' d <- ugdm_component_design(env, idx)
-#' r <- ugdm_component_response(x, idx)
-#' fit <- ugdm_fit_components(d, r)
-#' head(ugdm_predict_components(fit, d))
-ugdm_predict_components <- function(fit, design, mask = FALSE, ...) {
+#' d <- msgdum_component_design(env, idx)
+#' r <- msgdum_component_response(x, idx)
+#' fit <- msgdum_fit_components(d, r)
+#' head(msgdum_predict_components(fit, d))
+msgdum_predict_components <- function(fit, design, mask = FALSE, ...) {
   out <- .component_values(fit$fits, .component_prediction_matrix(fit, design), fit$architecture)
-  if (isTRUE(mask)) out[!ugdm_component_support(fit, design, ...)$supported, ] <- NA_real_
+  if (isTRUE(mask)) out[!msgdum_component_support(fit, design, ...)$supported, ] <- NA_real_
   out
 }

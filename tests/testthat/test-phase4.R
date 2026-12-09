@@ -14,7 +14,7 @@ test_that("sharing moments and bounds agree with exhaustive populations", {
       expect_equal(ans$richness_variance[k], mean((z - mean(z))^2), tolerance = 1e-10)
       expect_lte(ans$sharing_lower[k] - 1e-10, mean(z > 0))
       expect_gte(ans$sharing_upper[k] + 1e-10, mean(z > 0))
-      expect_equal(ans$abundance_zeta[k], conditional_zeta(comm, k, "relative")$mean, tolerance = 1e-10)
+      expect_equal(ans$abundance_zeta[k], zeta_conditional(comm, k, "relative")$mean, tolerance = 1e-10)
       if (sum(ps) > 0) {
         expect_equal(ans$effective_incidence_species[k], sum(ps)^2 / sum(ps^2), tolerance = 1e-10)
       } else expect_true(is.na(ans$effective_incidence_species[k]))
@@ -57,7 +57,7 @@ test_that("order limits require ecological stability and handle exhaustive and b
   set.seed(18)
   n <- 18L
   sim <- simulate_metacommunity(n, 30, abundance_mean = 2, seed = 8834)
-  ans <- ugdm_order_limits(sim$comm, sim$env["env1"], c(2, 3, n), "env1",
+  ans <- msgdum_order_limits(sim$comm, sim$env["env1"], c(2, 3, n), "env1",
     c(spread = .2, position = .5), .005, pilot_budgets = c(250, 1000), reference_M = 1000,
     max_budget = 3000, nrep = 4, min_delete_ess = 10, shapley = TRUE, seed = 333)
   expect_identical(ans$profile$pass, c(TRUE, TRUE, FALSE))
@@ -78,7 +78,7 @@ test_that("order limits require ecological stability and handle exhaustive and b
 test_that("undefined incidence becomes a diagnostic failure", {
   x <- matrix(0, 8, 3)
   env <- data.frame(g = seq_len(nrow(x)))
-  f <- ugdm_order_limits(x, env, 2L, "g", c(spread = .1, position = .3), .005,
+  f <- msgdum_order_limits(x, env, 2L, "g", c(spread = .1, position = .3), .005,
     pilot_budgets = c(16, 32), reference_M = 32, max_budget = 64, nrep = 4, seed = 21)
   expect_identical(f$profile$pass, FALSE)
   expect_equal(f$profile$response_defined, 0)

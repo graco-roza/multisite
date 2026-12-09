@@ -13,41 +13,38 @@ knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       comment = "#>")
 ```
 
-## Ecological question
+Zeta diversity traces how species with different levels of geographical commonness contribute to shared composition. When we compare two streams, any fish found in both contributes to sharing. When we compare eight, only fishes present in all eight contribute. Raising the order therefore shifts attention toward species that occur across more of the sampled network.
 
-How quickly does sharing decline as a group grows, and which fishes account for the shared composition?
-
-## Required data
-
-Use a site-by-taxon table. Incidence uses recorded presences. Relative abundance first expresses each taxon's count as a fraction of the site's total.
-
-## Analysis
+In the Amazonian stream data, each row records the taxa and their counts at one site. We can analyse those counts in two ways. Incidence gives every recorded taxon equal weight within a site. Relative abundance also reflects numerical dominance within sites.
 
 ```{r}
 library(multisite)
 data(amazon_fish)
 community <- amazon_fish$community
+
 incidence <- zeta_diversity(community, max_order = 8)
 abundance <- zeta_diversity(community, max_order = 8, type = "abundance")
-contributors <- zeta_species(community, order = 3)
 ```
-
-## Figures
 
 ```{r incidence-decline, fig.alt="The mean count of shared fish taxa declines as more streams are included."}
 plot(incidence)
 ```
 
+The incidence curve falls as larger groups share fewer taxa. To see how quickly sharing declines from one order to the next, plot retention. It measures the fraction of the previous order's shared composition that remains at the next order.
+
 ```{r abundance-retention, fig.alt="The fraction of relative abundance retained from one order to the next increases through order eight."}
 plot(abundance, type = "retention")
 ```
 
+Relative-abundance retention rises even as the amount shared continues to fall. Among the taxa that can still contribute at higher orders, a larger fraction of their shared abundance persists to the next order.
+
+## Which fishes account for the sharing?
+
+A widespread species can contribute little shared abundance if it is scarce at many sites. Species contributions let us distinguish this from a fish that is both widespread and abundant across the streams it occupies.
+
 ```{r taxon-contributions, fig.alt="Horizontal bars rank contributions to shared relative abundance at order three. Hyphessobrycon heterorhabdus has the largest contribution."}
+contributors <- zeta_species(community, order = 3)
 plot(contributors, top = 8)
 ```
 
-## Ecological interpretation
-
-The incidence curve shows how many taxa remain shared as the group grows. The abundance retention curve compares each value with the one at the previous order. A rising retention ratio can occur while total sharing continues to decline.
-
-At order three, *Hyphessobrycon heterorhabdus* contributes the most shared relative abundance. A large contribution depends both on how widely the fish occurs and on its relative abundance at the sites where it occurs. See [the mathematical foundations](foundations.html) for the exact calculations.
+*Hyphessobrycon heterorhabdus* contributes the most shared relative abundance among groups of three. Its contribution reflects both its occurrence across streams and the abundance that those streams have in common. See the [mathematical foundations](foundations.html) for the exact calculation.

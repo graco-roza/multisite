@@ -1,5 +1,8 @@
 # multisite 0.1.0
 
+* Standardises the environmental model functions under `msgdum_` and the diversity, decomposition and sampling tools under their corresponding families. `lczd()`, `local_retention()`, `zeta_diversity()` and `zeta_species()` incorporate the options from the superseded entry points.
+* Rewrites the six introductory chapters as an ecological handbook and compares prediction across zeta orders on matched site partitions.
+
 * Adds simple workflows for zeta diversity, species contributions, composition partitioning, LCZD, local retention and environmental modelling.
 * Fits, cross-validates and computes predictor importance with the validated model engines and site-group samplers. Species-informed sampling weights are applied automatically.
 * Adds editable ggplot figures and six tutorials using the same openly licensed Amazonian stream-fish dataset. Mathematical foundations, sampling and model fitting have separate technical articles.

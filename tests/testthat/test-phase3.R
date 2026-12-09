@@ -10,8 +10,8 @@ test_that("conditional zeta and dissimilarity agree with enumeration", {
       d <- if (kind == "incidence") rowMeans(matrix(rowSums(response)[idx], nrow(idx))) - z else 1 - z
       take <- function(a) apply(idx, 1, function(s) all(a %in% s))
       forced <- list(none = integer(), first = 1L, last = tail(seq_len(nrow(comm)), k))
-      result <- conditional_zeta(comm, k, kind, forced, pairs = k > 1)
-      dis <- conditional_zeta_dissimilarity(comm, k, kind, forced, pairs = k > 1)
+      result <- zeta_conditional(comm, k, kind, forced, pairs = k > 1)
+      dis <- zeta_conditional_dissimilarity(comm, k, kind, forced, pairs = k > 1)
       expect_equal(result$mean, mean(z), tolerance = 1e-10)
       expect_equal(mean(result$site), mean(z), tolerance = 1e-10)
       expect_equal(dis$mean, mean(d), tolerance = 1e-10)
@@ -31,28 +31,28 @@ test_that("conditional zeta and dissimilarity agree with enumeration", {
         expect_equal(result$pair[ij], apply(pair, 2, function(a) mean(z[take(a)])), tolerance = 1e-10)
         expect_equal(mean(result$pair[ij]), mean(z), tolerance = 1e-10)
       }
-      lc <- zeta_lczd(comm, k, kind)
+      lc <- .lczd(comm, k, kind)
       expect_equal(lc$expected_dissimilarity, dis$site, tolerance = 1e-10)
       if (mean(d) > 1e-12) expect_equal(sum(lc$LCZD), 1, tolerance = 1e-10)
       else expect_true(all(is.na(lc$LCZD)))
     }
   }
-  expect_error(conditional_zeta(rbind(x, 0), 3, "relative"), "positive")
-  expect_error(conditional_zeta(x, 3, include = c(1, 1)), "distinct")
+  expect_error(zeta_conditional(rbind(x, 0), 3, "relative"), "positive")
+  expect_error(zeta_conditional(x, 3, include = c(1, 1)), "distinct")
 })
 
 test_that("sampled normalised incidence averages set ratios", {
   x <- rbind(c(1,0,0), c(1,1,1), c(0,1,0), c(0,0,0))
   idx <- t(combn(4, 2))
   w <- seq_len(nrow(idx))
-  r <- ugdm_response(x, idx, "total")
-  lc <- zeta_lczd(x, 2, "normalised", idx, w)
+  r <- msgdum_response(x, idx, "total")
+  lc <- .lczd(x, 2, "normalised", idx, w)
   expect_equal(lc$expected_dissimilarity, vapply(seq_len(4), function(i) {
     has <- idx[,1] == i | idx[,2] == i
     weighted.mean(r$y[has], w[has])
   }, 0.0))
   expect_false(isTRUE(all.equal(lc$expected_dissimilarity,
-    conditional_zeta_dissimilarity(x, 2)$site / mean(rowSums(x)))))
+    zeta_conditional_dissimilarity(x, 2)$site / mean(rowSums(x)))))
 })
 
 test_that("analytical GDUM moments use the stored environmental basis and fit the same full objective", {
@@ -63,30 +63,30 @@ test_that("analytical GDUM moments use the stored environmental basis and fit th
   idx <- t(combn(n, 4))
   geo <- as.matrix(dist(matrix(rnorm(2 * n), n)))
   for (distance in list(NULL, geo)) {
-    design <- ugdm_design(env, idx, dist_matrix = distance)
+    design <- msgdum_design(env, idx, dist_matrix = distance)
     for (kind in c("incidence", "relative")) {
-      r <- ugdm_response(x, idx, if (kind == "relative") kind else "total")
-      ref <- ugdm_fit(design, r$y, r$trials)
+      r <- msgdum_response(x, idx, if (kind == "relative") kind else "total")
+      ref <- msgdum_fit(design, r$y, r$trials)
       X <- multisite:::.order_terms(design, ref)
-      m <- ugdm_crossproducts(x, env, design, kind)
+      m <- msgdum_crossproducts(x, env, design, kind)
       exact <- !is.na(m$response)
       expect_equal(m$response[exact], colMeans(X * r$y * r$trials)[exact], tolerance = 1e-10)
       expect_equal(m$predictor[exact], colMeans(X * r$trials)[exact], tolerance = 1e-10)
       expect_identical(unname(!exact), grepl("geo|dist", names(m$response)))
       for (method in c("hybrid", "control_variate")) {
-        f <- ugdm_fit_analytical(x, env, design, kind, method = method)
+        f <- msgdum_fit_analytical(x, env, design, kind, method = method)
         expect_identical(f$analytical$used, method, info = f$analytical$reason)
         expect_equal(f$deviance, ref$deviance, tolerance = 1e-7)
-        expect_lt(max(abs(ugdm_predict(f, design) - ugdm_predict(ref, design))), 1e-4)
+        expect_lt(max(abs(msgdum_predict(f, design) - msgdum_predict(ref, design))), 1e-4)
       }
-      local <- ugdm_local_distinctiveness(x, ref, design, if (kind == "relative") kind else "normalised")
+      local <- msgdum_local_distinctiveness(x, ref, design, if (kind == "relative") kind else "normalised")
       expect_equal(local$spread + local$position + local$baseline, local$predicted)
       expect_equal(local$observed - local$predicted, local$residual)
-      expect_equal(mean(local$predicted), mean(ugdm_predict(ref, design)))
+      expect_equal(mean(local$predicted), mean(msgdum_predict(ref, design)))
       m$response[1L] <- 3 * m$predictor[1L]
-      f <- ugdm_fit_analytical(x, env, design, kind, moments = m)
+      f <- msgdum_fit_analytical(x, env, design, kind, moments = m)
       expect_identical(f$analytical$used, "conventional")
-      expect_error(ugdm_fit_analytical(x, env, design, kind, moments = m, fallback = FALSE),
+      expect_error(msgdum_fit_analytical(x, env, design, kind, moments = m, fallback = FALSE),
                    "certificate")
     }
   }
@@ -139,16 +139,16 @@ test_that("raw proposal correction recovers the exhaustive weighted loss on a re
   env <- data.frame(g = rnorm(n))
   comm <- cbind(4, matrix(rpois(n * 8, rlnorm(n * 8)), n))
   all <- t(combn(n, 3))
-  r <- ugdm_response(comm, all, "total")
-  d <- ugdm_design(env, all)
-  target <- ugdm_fit(d, r$y, r$trials, free_sign = TRUE)
+  r <- msgdum_response(comm, all, "total")
+  d <- msgdum_design(env, all)
+  target <- msgdum_fit(d, r$y, r$trials, free_sign = TRUE)
   reps <- 1L + (apply(all, 1, sum) %% 5L)
   subset <- rep(seq_len(nrow(all)), reps)
   w <- length(subset) / (nrow(all) * reps[subset])
-  d_subset <- ugdm_design(env, all[subset, ], ref = d)
+  d_subset <- msgdum_design(env, all[subset, ], ref = d)
   for (method in c("hybrid", "control_variate")) {
-    h <- ugdm_fit_analytical(comm, env, d_subset, "incidence", w, free_sign = TRUE,
+    h <- msgdum_fit_analytical(comm, env, d_subset, "incidence", w, free_sign = TRUE,
                              method = method, fallback = FALSE)
-    expect_lt(max(abs(ugdm_predict(h, d) - ugdm_predict(target, d))), 1e-4)
+    expect_lt(max(abs(msgdum_predict(h, d) - msgdum_predict(target, d))), 1e-4)
   }
 })

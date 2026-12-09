@@ -49,7 +49,7 @@
   W <- sweep(ev$vectors, 2L, sqrt(pmax(ev$values, floor)), "*")
   log_density <- function(z, certify = FALSE) {
     theta <- point + drop(W %*% z)
-    el <- ugdm_empirical_likelihood(J(theta), method, adjusted = adjusted, certify = certify)
+    el <- msgdum_empirical_likelihood(J(theta), method, adjusted = adjusted, certify = certify)
     list(value = el$loglik + sum(stats::dnorm(theta, sd = prior_sd, log = TRUE)),
       status = if (el$ok) "valid" else el$reason)
   }
@@ -213,10 +213,10 @@
 #' Uses the exact same site empirical likelihood in mode search, adaptively
 #' proposed importance integration and independent random-walk MCMC.
 #' Importance adaptation uses a pilot discarded from the final estimates.
-#' @param data As in [ugdm_jel()]. An order may instead provide a list of
+#' @param data As in `msgdum_jel()`. An order may instead provide a list of
 #'   independent set pools on its fixed set of sites.
-#' @param prior_sd,method,seed As in [ugdm_jel()].
-#' @param score Site score construction as in [ugdm_pool_scores()].
+#' @param prior_sd,method,seed As in `msgdum_jel()`.
+#' @param score Site score construction as in `msgdum_pool_scores()`.
 #' @param integration Adaptive importance sampling or independent chains.
 #' @param draws Per-batch importance proposals or retained iterations per chain.
 #' @param batches Number of independent final importance batches.
@@ -236,7 +236,7 @@
 #'   curvature diagnostics and Monte Carlo diagnostics. A successful
 #'   computation does not establish ecological calibration.
 #' @noRd
-ugdm_jel_refined <- function(data, prior_sd = 2, method = c("EL", "ETEL"),
+msgdum_jel_refined <- function(data, prior_sd = 2, method = c("EL", "ETEL"),
     score = c("centered", "conditional", "deletion", "inclusion"),
     integration = c("adaptive", "mcmc"), draws = 1000L, batches = 2L,
     pilot = 200L, warmup = 700L, chains = 4L,

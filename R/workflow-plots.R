@@ -45,8 +45,9 @@ NULL
 plot.zeta_diversity <- function(x, type = c("decline", "retention"), ...) {
   type <- match.arg(type)
   quantity <- if (type == "decline") "zeta" else "retention"
-  axis <- if (type == "retention") "Retention ratio" else
-    if (attr(x, "representation") == "incidence") "Mean shared richness" else "Shared relative abundance"
+  axis <- if (type == "retention") "Retention ratio" else switch(attr(x, "representation"),
+    incidence = "Mean shared richness", abundance = "Shared relative abundance",
+    dominance = "Mean shared dominant richness")
   d <- x[is.finite(x[[quantity]]), , drop = FALSE]
   ggplot2::ggplot(d, ggplot2::aes(x = .data$k, y = .data[[quantity]])) +
     ggplot2::geom_line(colour = "#226866", linewidth = .8) +

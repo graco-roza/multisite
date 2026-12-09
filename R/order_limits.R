@@ -42,7 +42,7 @@
 
 .limit_fit <- function(p, sets, component, working_weights, free_sign, spec, shapley,
                        delete = FALSE) {
-  y <- ugdm_response(p$comm, sets$idx, component, working_weights = working_weights)
+  y <- msgdum_response(p$comm, sets$idx, component, working_weights = working_weights)
   keep <- y$keep & sets$sampling_weights > 0
   if (!any(keep)) {
     terms <- c("spread", "position", if (shapley) c("shapley_spread", "shapley_position"))
@@ -59,9 +59,9 @@
   }
   w <- sets$sampling_weights[keep]
   y <- list(y = y$y[keep], trials = y$trials[keep])
-  d <- ugdm_design(p$env, sets$idx[keep, , drop = FALSE], dist_matrix = p$dm,
+  d <- msgdum_design(p$env, sets$idx[keep, , drop = FALSE], dist_matrix = p$dm,
                    dist_range = p$dist_range, ref = p$basis)
-  f <- ugdm_fit(d, y$y, y$trials, free_sign = free_sign, sampling_weights = w)
+  f <- msgdum_fit(d, y$y, y$trials, free_sign = free_sign, sampling_weights = w)
   ww <- w * y$trials
   info <- .order_information(d, f, ww)
   v <- function(x, w) {
@@ -88,7 +88,7 @@
       use[rows[[as.character(i)]]] <- FALSE
       if (sum(use) < info$parameters) next
       dd <- .subset_order_design(d, use)
-      ff <- ugdm_fit(dd, y$y[use], y$trials[use], free_sign = free_sign, sampling_weights = w[use])
+      ff <- msgdum_fit(dd, y$y[use], y$trials[use], free_sign = free_sign, sampling_weights = w[use])
       ii <- .order_information(dd, ff, ww[use])
       if (ff$converged && ii$rank == ii$parameters && is.finite(ff$D2)) {
         de[i, ] <- .limit_effects(ff, dd, y$y[use], ww[use], spec, free_sign, shapley)
@@ -160,8 +160,8 @@
 #' @param exact_limit Maximum population size permitting enumeration.
 #' @param mass_draws Minimum fresh stratum probability pilot draws per
 #'   stratified sample. The pilot uses at least as many draws as the fit.
-#' @param component,working_weights As in [ugdm_response()].
-#' @param free_sign As in [ugdm_fit()].
+#' @param component,working_weights As in [msgdum_response()].
+#' @param free_sign As in [msgdum_fit()].
 #' @param dist_matrix Optional site-by-site geographic distance matrix.
 #' @param seed Optional seed covering all independent set draws.
 #' @return Exact ecological support and a grid of model diagnostics and
@@ -169,7 +169,7 @@
 #'   confirmation results. The retention breakpoint and maximum passing
 #'   tested order are returned separately. The latter can be missing.
 #' @noRd
-ugdm_order_limits <- function(comm, env, orders, predictor, max_ecological_se, min_response_sd,
+msgdum_order_limits <- function(comm, env, orders, predictor, max_ecological_se, min_response_sd,
                               sampler = c("conventional", "species", "site", "stratified"),
                               alpha = .5, pilot_budgets = c(1000L, 4000L), reference_M = 10000L,
                               max_budget = 50000L, nrep = 10L, epsilon = .25, ecological_noise = .35,
@@ -214,7 +214,7 @@ ugdm_order_limits <- function(comm, env, orders, predictor, max_ecological_se, m
     p$dist_range <- .pair_distance_range(dist_matrix)
   }
   if (!is.null(seed)) set.seed(seed)
-  p$basis <- ugdm_design(p$env, cbind(seq_len(n - 1L), seq.int(2L, n)),
+  p$basis <- msgdum_design(p$env, cbind(seq_len(n - 1L), seq.int(2L, n)),
                          dist_matrix = p$dm, dist_range = p$dist_range)
   spec <- .limit_effect_spec(p$env, p$basis, predictor)
   support <- zeta_order_support(p$comm, orders, abundance = all(rowSums(p$comm) > 0))
@@ -349,6 +349,6 @@ ugdm_order_limits <- function(comm, env, orders, predictor, max_ecological_se, m
   list(profile = profile, precision = do.call(rbind, verification), pilots = do.call(rbind, keys),
        effects = do.call(rbind, lapply(reference, function(r) r$a$effects)),
        deletes = lapply(reference, function(r) list(first = r$a$delete, second = r$b$delete)),
-       retention_break = zeta_break(zeta_curve(p$comm, kmax = n)),
+       retention_break = zeta_break(.zeta_curve(p$comm, kmax = n)),
        highest_supported_order = if (any(profile$pass)) max(profile$order[profile$pass]) else NA_integer_)
 }

@@ -5,11 +5,11 @@ test_that("order information reproduces exhaustive compositional moments", {
   variance <- function(y) mean((y - mean(y))^2)
   exact <- lapply(c(4L, 2L, 6L), function(k) {
     idx <- t(combn(nrow(x), k))
-    z <- species_contributions(x, idx, "relative")
+    z <- zeta_species_sets(x, idx, "relative")
     occ <- rowSums(z$dissimilarity * (z$similarity == 0))
     het <- rowSums(z$dissimilarity * (z$similarity > 0))
-    expect_equal(occ + het, ugdm_response(x, idx, "relative")$y)
-    y <- cbind(ugdm_response(x, idx, "total")$y, z$response, occ, het)
+    expect_equal(occ + het, msgdum_response(x, idx, "relative")$y)
+    y <- cbind(msgdum_response(x, idx, "total")$y, z$response, occ, het)
     rows <- f[f$order == k, ]
     expect_equal(rows$response_mean, unname(colMeans(y)), tolerance = 1e-13)
     expect_equal(rows$sharing_probability, rep(mean(zeta_sets(x, idx)$shared > 0), 4L))
@@ -51,8 +51,8 @@ test_that("position and mean pairwise spread variance have exact finite-site for
   dist <- coords_dist(coord)
   for (k in 2:6) {
     idx <- t(combn(nrow(x), k))
-    base <- ugdm_design(env, idx, dist)
-    actual <- ugdm_position_design(base, env, "nonlinear")
+    base <- msgdum_design(env, idx, dist)
+    actual <- msgdum_position_design(base, env, "nonlinear")
     d <- detail[detail$order == k, ]
     expect_equal(d$position_variance, unname(apply(actual$mean_position, 2, pop)))
     expect_equal(d$quadratic_variance, unname(apply(actual$pos[, c(2,5), drop=FALSE], 2, pop)))

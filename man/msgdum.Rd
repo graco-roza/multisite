@@ -79,5 +79,5 @@ summary(model)
 plot(model)
 }
 \seealso{
-\code{\link[=ugdm_position_design]{ugdm_position_design()}}, \code{\link[=ugdm_fit_position]{ugdm_fit_position()}}
+\code{\link[=msgdum_position_design]{msgdum_position_design()}}, \code{\link[=msgdum_fit_position]{msgdum_fit_position()}}
 }

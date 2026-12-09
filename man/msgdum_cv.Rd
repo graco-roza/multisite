@@ -65,5 +65,5 @@ cv <- msgdum_cv(model, folds = 5, seed = 12)
 plot(cv)
 }
 \seealso{
-\code{\link[=ugdm_site_partitions]{ugdm_site_partitions()}}, \code{\link[=ugdm_validate_components]{ugdm_validate_components()}}
+\code{\link[=msgdum_site_partitions]{msgdum_site_partitions()}}, \code{\link[=msgdum_validate_components]{msgdum_validate_components()}}
 }

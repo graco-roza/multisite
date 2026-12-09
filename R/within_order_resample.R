@@ -99,7 +99,7 @@
 #' it is a local approximation to the perturbed constrained loss.
 #'
 #' @param fit,design,y,trials,sampling_weights,evaluation,evaluation_y,evaluation_trials,evaluation_sampling_weights
-#'   As in \code{\link{ugdm_within_order_importance}}. Score methods evaluate
+#'   As in \code{\link{msgdum_within_order_importance}}. Score methods evaluate
 #'   on fixed sets, using training sets when no separate evaluation is supplied.
 #' @param method Direct Bayesian bootstrap, Gaussian GMM approximation,
 #'   Rademacher multiplier approximation, or full site resampling.
@@ -114,7 +114,7 @@
 #' @param threshold Nonnegative minimum practical difference in absolute
 #'   explained-deviance units.
 #' @param seed Optional seed. Per-draw seeds make serial and forked runs match.
-#' @param permutations,exact_max,min_D2 As in \code{\link{ugdm_within_order_importance}}.
+#' @param permutations,exact_max,min_D2 As in \code{\link{msgdum_within_order_importance}}.
 #' @param workers Number of fork workers on supporting platforms.
 #' @param score_pools Optional list of independent score pools. Each element
 #'   supplies design, y, optional trials and
@@ -133,7 +133,7 @@
 #' @return Draw matrices, conditional importance intervals and ranking
 #'   probabilities, fit failures, elapsed time and score diagnostics.
 #' @noRd
-ugdm_within_order_resample <- function(fit, design, y, trials = rep(1, length(y)),
+msgdum_within_order_resample <- function(fit, design, y, trials = rep(1, length(y)),
     sampling_weights = NULL, evaluation = NULL, evaluation_y = NULL,
     evaluation_trials = NULL, evaluation_sampling_weights = NULL,
     method = c("bayesian_bootstrap", "gaussian_gmm", "multiplier", "site_bootstrap"),
@@ -206,7 +206,7 @@ ugdm_within_order_resample <- function(fit, design, y, trials = rep(1, length(y)
       refits <- 0L
       if (exact) {
         sites <- if (method == "site_bootstrap") sample.int(n, n, replace = TRUE) else seq_len(n)
-        weights <- if (method == "bayesian_bootstrap") site_weights(G, 1L)[groups] else rep(1, n)
+        weights <- if (method == "bayesian_bootstrap") sample_site_weights(G, 1L)[groups] else rep(1, n)
         idx <- sample_sets_weighted(weights, k, M)
         a <- build(idx, sites)
         q <- .within_importance_setup(fit, a$design, a$y,
