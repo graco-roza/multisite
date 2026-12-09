@@ -1,5 +1,7 @@
 # multisite 0.1.0
 
+* Checks compositional closure at set and summary level, adds component trajectories, and uses a common component palette.
+
 * Adds first-order rescaling and the established `zetadiv` richness normalisations to `zeta_diversity()`. Retains the exact raw defaults and distinguishes enumerated from sampled normalised orders.
 
 * Bundles `epa_lakes`, the manuscript’s primary EPA National Lakes Assessment 2017 macroinvertebrate data, and uses it throughout the handbook.

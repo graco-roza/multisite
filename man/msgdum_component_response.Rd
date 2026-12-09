@@ -13,7 +13,8 @@ msgdum_component_response(community, sets)
 }
 \value{
 A response matrix with \code{total}, \code{occupancy} and \code{heterogeneity}
-columns and the original set indices.
+columns and the original set indices. Independent component sums are
+checked to within \code{1e-10} before closing the partition.
 }
 \description{
 Occupancy sums mean site proportions for taxa absent from any member of

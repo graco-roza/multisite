@@ -39,7 +39,10 @@ environmental predictors.}
 \value{
 A table of mean shared composition (\code{C}), occupancy-associated
 dissimilarity (\code{O}) and abundance heterogeneity (\code{H}) by order.
-Use \code{\link[=plot]{plot()}} for stacked bars.
+Use \code{\link[=plot]{plot()}} for stacked bars or \code{plot(x, type = "dissimilarity")} for
+the trajectories of occupancy-associated, abundance-heterogeneity and
+total dissimilarity. The three independently calculated means are checked
+against a closure tolerance of \code{1e-10} before closing the partition.
 }
 \description{
 Summarise shared composition, occupancy-associated dissimilarity and

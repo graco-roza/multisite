@@ -153,7 +153,7 @@ NumericMatrix mean_pair_isp_cpp(NumericMatrix B, NumericVector z, IntegerMatrix 
 // [[Rcpp::export]]
 NumericMatrix relative_partition_cpp(const NumericMatrix& q, const IntegerMatrix& idx) {
   const int k = idx.ncol();
-  NumericMatrix result(idx.nrow(), 2);
+  NumericMatrix result(idx.nrow(), 3);
   for (int r = 0; r < idx.nrow(); ++r) {
     for (int s = 0; s < q.ncol(); ++s) {
       double minimum = q(idx(r, 0) - 1, s);
@@ -164,8 +164,9 @@ NumericMatrix relative_partition_cpp(const NumericMatrix& q, const IntegerMatrix
         sum += value;
       }
       const double mean = sum / k;
-      if (minimum == 0) result(r, 0) += mean;
-      else result(r, 1) += std::max(0.0, mean - minimum);
+      result(r, 0) += minimum;
+      if (minimum == 0) result(r, 1) += mean;
+      else result(r, 2) += std::max(0.0, mean - minimum);
     }
   }
   return result;

@@ -12,7 +12,9 @@
 #' @param x Output from [zeta_diversity()], [zeta_species()], [zeta_partition()],
 #'   [lczd()], [local_retention()], [msgdum()], [msgdum_cv()] or [msgdum_importance()].
 #' @param type What to plot. For diversity use `"decline"` or `"retention"`.
-#'   For species use `"shared"` or `"dissimilarity"`. For a model use
+#'   For species use `"shared"` or `"dissimilarity"`. For a partition use
+#'   `"composition"` for stacked bars (default) or `"dissimilarity"` for
+#'   component trajectories and dashed total dissimilarity. For a model use
 #'   `"effects"` or `"observed"` (default for component models). For
 #'   cross-validation use `"scores"` or `"observed"`.
 #' @param top Maximum number of taxa to show (default 12).
@@ -30,15 +32,26 @@ NULL
 
 #' @importFrom rlang .data
 .multisite_theme <- function() {
-  ggplot2::theme_minimal(base_size = 12) +
-    ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
-                   panel.grid.major.x = ggplot2::element_blank(),
-                   plot.title.position = "plot",
+  ggplot2::theme_classic(base_size = 12) +
+    ggplot2::theme(plot.title.position = "plot",
                    plot.background = ggplot2::element_rect(fill = "white", colour = NA),
                    strip.text = ggplot2::element_text(face = "bold", colour = "#164B38"),
                    axis.title = ggplot2::element_text(colour = "#263A33"),
                    legend.position = "bottom")
 }
+
+.component_colours <- c(
+  "Shared composition" = "#C5C9CD",
+  "Occupancy-associated" = "#D5AC64",
+  "Abundance heterogeneity" = "#5083B1",
+  "Total dissimilarity" = "#252525"
+)
+
+.component_labels <- c(shared = "Shared composition", occupancy = "Occupancy-associated",
+                       heterogeneity = "Abundance heterogeneity", total = "Total dissimilarity")
+
+.component_plot_colours <- stats::setNames(unname(.component_colours[.component_labels]),
+                                           names(.component_labels))
 
 #' @rdname multisite-plots
 #' @export
@@ -81,16 +94,33 @@ plot.zeta_species <- function(x, type = c("shared", "dissimilarity"), top = 12L,
 
 #' @rdname multisite-plots
 #' @export
-plot.zeta_partition <- function(x, ...) {
-  labels <- c("Shared composition", "Occupancy-associated dissimilarity", "Abundance heterogeneity")
+plot.zeta_partition <- function(x, ..., type = c("composition", "dissimilarity")) {
+  type <- match.arg(type)
+  composition <- type == "composition"
+  labels <- .component_labels[if (composition) c("shared", "occupancy", "heterogeneity") else
+    c("occupancy", "heterogeneity", "total")]
   d <- data.frame(order = rep(x$order, 3L),
-                  component = factor(rep(labels, each = nrow(x)), levels = labels),
-                  fraction = c(x$C, x$O, x$H))
-  ggplot2::ggplot(d, ggplot2::aes(x = factor(.data$order), y = .data$fraction, fill = .data$component)) +
-    ggplot2::geom_col(width = .68, position = ggplot2::position_stack(reverse = TRUE)) +
-    ggplot2::scale_fill_manual(values = c("#226866", "#AE7336", "#A9BD96")) +
-    ggplot2::labs(x = "Zeta order", y = "Proportion of composition", fill = NULL) +
-    ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2)) + .multisite_theme()
+                  component = factor(rep(unname(labels), each = nrow(x)), levels = labels),
+                  fraction = if (composition) c(x$C, x$O, x$H) else c(x$O, x$H, x$O + x$H))
+  if (composition) {
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = factor(.data$order), y = .data$fraction, fill = .data$component)) +
+      ggplot2::geom_col(width = .68, position = ggplot2::position_stack(reverse = TRUE)) +
+      ggplot2::scale_fill_manual(values = .component_colours) +
+      ggplot2::labs(y = "Proportion of composition", fill = NULL) +
+      ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2))
+  } else {
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$order, y = .data$fraction, colour = .data$component)) +
+      ggplot2::geom_line(ggplot2::aes(linetype = .data$component), linewidth = .8) +
+      ggplot2::geom_point(size = 2) +
+      ggplot2::scale_x_continuous(breaks = sort(unique(x$order))) +
+      ggplot2::scale_colour_manual(values = .component_colours) +
+      ggplot2::scale_linetype_manual(values = stats::setNames(c("solid", "solid", "dashed"), labels)) +
+      ggplot2::labs(y = "Dissimilarity", colour = NULL, linetype = NULL)
+  }
+  p + ggplot2::scale_y_continuous(labels = scales::label_percent(),
+                                  expand = ggplot2::expansion(mult = c(0, .02))) +
+    ggplot2::coord_cartesian(ylim = c(0, 1)) +
+    ggplot2::labs(x = "Zeta order") + .multisite_theme()
 }
 
 #' @rdname multisite-plots
@@ -137,17 +167,17 @@ plot.local_retention <- function(x, sites = NULL, ...) {
 }
 
 .msgdum_component_labels <- function() {
-  ggplot2::as_labeller(c(total = "Total dissimilarity", occupancy = "Occupancy-associated",
-                        heterogeneity = "Abundance heterogeneity"))
+  ggplot2::as_labeller(.component_labels)
 }
 
 .msgdum_observed_plot <- function(d, title) {
   p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$observed, y = .data$predicted)) +
     ggplot2::geom_abline(linetype = "dashed", colour = "grey50") +
-    ggplot2::geom_point(colour = "#226866", alpha = .35, size = 1.65) +
+    ggplot2::geom_point(ggplot2::aes(colour = .data$component), alpha = .35, size = 1.65) +
+    ggplot2::scale_colour_manual(values = .component_plot_colours, guide = "none") +
     ggplot2::coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
-    ggplot2::scale_x_continuous(breaks = c(0, .5, 1)) +
-    ggplot2::scale_y_continuous(breaks = c(0, .5, 1)) +
+    ggplot2::scale_x_continuous(breaks = c(0, .5, 1), labels = scales::label_percent()) +
+    ggplot2::scale_y_continuous(breaks = c(0, .5, 1), labels = scales::label_percent()) +
     ggplot2::labs(x = "Observed dissimilarity", y = "Predicted dissimilarity", title = title)
   if (length(unique(d$component)) > 1L) {
     p <- p + ggplot2::facet_wrap(~component, labeller = .msgdum_component_labels())
@@ -175,12 +205,13 @@ plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...) {
   d <- .msgdum_effects(x, bins, min_sets)
   if (!nrow(d)) stop("No environmental bins met min_sets. Use fewer bins or plot observed values.", call. = FALSE)
   lines <- d[duplicated(d$segment) | duplicated(d$segment, fromLast = TRUE), , drop = FALSE]
-  ggplot2::ggplot(d, ggplot2::aes(x = .data$gradient, y = .data$contribution, colour = .data$term)) +
+  ggplot2::ggplot(d, ggplot2::aes(x = .data$gradient, y = .data$contribution, linetype = .data$term)) +
     ggplot2::geom_hline(yintercept = 0, linewidth = .35, colour = "grey70") +
-    ggplot2::geom_line(data = lines, ggplot2::aes(group = .data$segment), linewidth = .8) +
-    ggplot2::geom_point(size = 1.75) +
+    ggplot2::geom_line(data = lines, ggplot2::aes(group = .data$segment), linewidth = .8,
+                       colour = .component_plot_colours[["total"]]) +
+    ggplot2::geom_point(size = 1.75, colour = .component_plot_colours[["total"]]) +
     ggplot2::facet_wrap(ggplot2::vars(.data$predictor, .data$term), scales = "free_x", ncol = 2) +
-    ggplot2::scale_colour_manual(values = c("Position" = "#226866", "Spread" = "#AE7336"), guide = "none") +
+    ggplot2::scale_linetype_manual(values = c("Position" = "solid", "Spread" = "longdash"), guide = "none") +
     ggplot2::labs(x = "Site-group mean (position) or mean pairwise difference (spread)",
                   y = "Contribution to logit dissimilarity") + .multisite_theme()
 }
@@ -253,7 +284,8 @@ plot.msgdum_importance <- function(x, ...) {
   d$predictor <- stats::reorder(factor(d$predictor), d$absolute)
   p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$absolute, y = .data$predictor)) +
     ggplot2::geom_vline(xintercept = 0, linewidth = .35, colour = "grey60") +
-    ggplot2::geom_col(fill = "#226866", width = .72) +
+    ggplot2::geom_col(ggplot2::aes(fill = .data$response), width = .72) +
+    ggplot2::scale_fill_manual(values = .component_plot_colours, guide = "none") +
     ggplot2::labs(x = "Contribution to explained deviance", y = NULL)
   if (length(unique(d$response)) > 1L) {
     p <- p + ggplot2::facet_wrap(~response, labeller = .msgdum_component_labels())

@@ -148,7 +148,10 @@ zeta_species <- function(community, order = 2L, type = c("abundance", "incidence
 #'   environmental predictors.
 #' @returns A table of mean shared composition (`C`), occupancy-associated
 #'   dissimilarity (`O`) and abundance heterogeneity (`H`) by order.
-#'   Use [plot()] for stacked bars.
+#'   Use [plot()] for stacked bars or `plot(x, type = "dissimilarity")` for
+#'   the trajectories of occupancy-associated, abundance-heterogeneity and
+#'   total dissimilarity. The three independently calculated means are checked
+#'   against a closure tolerance of `1e-10` before closing the partition.
 #' @seealso [msgdum_component_response()], [msgdum_components()]
 #' @examples
 #' data(epa_lakes)
@@ -157,16 +160,16 @@ zeta_species <- function(community, order = 2L, type = c("abundance", "incidence
 zeta_partition <- function(community, order = 2L, sampling = "exact",
                            n_sets = 3000L, seed = NULL, strata = NULL) {
   community <- .conditional_community(community)
+  q <- .conditional_community(community, relative = TRUE)
   sampling <- .msgdum_sampling(sampling)
   n_sets <- .set_design_integer(n_sets, "n_sets")
   order <- vapply(order, .zeta_order_integer, integer(1L), n = nrow(community), minimum = 2L)
   if (!length(order) || anyDuplicated(order)) stop("Supply distinct orders.", call. = FALSE)
   partition <- function() do.call(rbind, lapply(order, function(k) {
     sets <- .msgdum_sets(community, k, sampling, n_sets, strata)
-    d <- msgdum_component_response(community, sets$idx)
-    means <- colSums(d * (sets$weights / sum(sets$weights)))
-    data.frame(order = k, C = 1 - means[["total"]], O = means[["occupancy"]],
-               H = means[["heterogeneity"]], n_sets = nrow(sets$idx))
+    parts <- .relative_partition(q, sets$idx, weights = sets$weights)
+    data.frame(order = k, C = parts[, "C"], O = parts[, "O"],
+               H = parts[, "H"], n_sets = nrow(sets$idx), row.names = NULL)
   }))
   out <- if (is.null(seed)) partition() else withr::with_seed(seed, partition())
   structure(out, class = c("zeta_partition", class(out)))

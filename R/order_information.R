@@ -274,10 +274,10 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
     out[, "incidence"] <- 1 - shared / rowMeans(matrix(richness[idx], nrow(idx)))
   }
   if (any(c("occupancy", "heterogeneity") %in% types)) {
-    parts <- relative_partition_cpp(q, idx)
-    if ("occupancy" %in% types) out[, "occupancy"] <- parts[, 1L]
-    if ("heterogeneity" %in% types) out[, "heterogeneity"] <- parts[, 2L]
-    if ("relative" %in% types) out[, "relative"] <- rowSums(parts)
+    parts <- .relative_partition(q, idx)
+    if ("occupancy" %in% types) out[, "occupancy"] <- parts[, "O"]
+    if ("heterogeneity" %in% types) out[, "heterogeneity"] <- parts[, "H"]
+    if ("relative" %in% types) out[, "relative"] <- 1 - parts[, "C"]
   } else if ("relative" %in% types) {
     out[, "relative"] <- pmax(0, 1 - min_abundance_cpp(q, idx))
   }
@@ -422,7 +422,7 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
 #' Plot the zeta order information profile
 #' @param x A profile from [zeta_order_information()].
 #' @param ... Reserved for future use.
-#' @return The input, invisibly.
+#' @return An editable ggplot object.
 #' @export
 #'
 #' @section Assumptions and limitations:
@@ -436,54 +436,81 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
 #' plot(info)
 plot.zeta_order_information <- function(x, ...) {
   has_env <- any(is.finite(x$position_variance))
-  old <- graphics::par(mfrow = if (has_env) c(3L, 3L) else c(2L, 3L),
-                       mar = c(3.8, 3.8, 2.1, .8), mgp = c(2.4, .7, 0))
-  on.exit(graphics::par(old))
   profile <- x[order(x$order, x$response), ]
   baseline <- profile[!duplicated(profile$order), ]
-  palette <- c("#226B8A", "#9A4D24", "#58734D", "#75568B", "#505050")
-  panel <- function(order, columns, title, ylab) {
-    y <- as.matrix(columns)
-    limits <- range(y[is.finite(y)], 0)
-    if (diff(limits) == 0) limits <- limits + c(0, 1)
-    colors <- palette[seq_len(ncol(y))]
-    graphics::matplot(order, y, type = "o", lty = 1, pch = seq_len(ncol(y)),
-                      cex = .55, col = colors, ylim = limits, xlab = "Zeta order",
-                      ylab = ylab, main = title, cex.main = .95)
-    if (ncol(y) > 1L) graphics::legend("topright", colnames(y), bty = "n",
-      cex = .63, col = colors, lty = 1, pch = seq_len(ncol(y)))
+  panel <- function(order, columns, label) {
+    series <- colnames(columns)
+    data.frame(order = rep(order, length(series)), value = as.vector(columns),
+               series = rep(series, each = length(order)), panel = label)
   }
-  orders <- unique(profile$order)
-  response <- unique(profile$response)
-  by_response <- function(metric) {
-    cols <- lapply(response, function(type) profile[[metric]][profile$response == type])
-    do.call(cbind, stats::setNames(cols, response))
+  response_labels <- c(incidence = "Incidence dissimilarity",
+                       .component_labels[c("occupancy", "heterogeneity")],
+                       relative = .component_labels[["total"]])
+  response_panel <- function(metric, label) {
+    data.frame(order = profile$order, value = profile[[metric]],
+               series = unname(response_labels[profile$response]), panel = label)
   }
-  panel(baseline$order, cbind(Incidence = baseline$incidence_zeta,
-    Abundance = baseline$abundance_zeta), "Mean shared composition", "Zeta")
-  panel(baseline$order, cbind(Incidence = baseline$incidence_retention,
-    Abundance = baseline$abundance_retention, Sharing = baseline$sharing_probability),
-    "Retention and sharing", "Fraction")
-  panel(baseline$order, cbind(Incidence = baseline$effective_incidence_species,
-    Abundance = baseline$effective_abundance_species), "Contributing species", "Effective number")
-  panel(orders, by_response("response_variance"), "Compositional variation", "Response variance")
-  panel(orders, by_response("relative_information"), "Relative information", "Variance / pairwise variance")
-  if (has_env) for (j in seq_along(response)) {
-    candidate <- profile[profile$response == response[j] & profile$candidate, "order"]
-    if (length(candidate)) graphics::rug(candidate, col = palette[j], ticksize = .02 * j)
-  }
-  panel(orders, by_response("variance_se"), "Numerical uncertainty", "Variance estimate SE")
+  relative_panel <- "Relative information\nVariance / pairwise variance"
+  panels <- list(
+    panel(baseline$order, cbind(Incidence = baseline$incidence_zeta,
+      Abundance = baseline$abundance_zeta), "Mean shared composition\nZeta"),
+    panel(baseline$order, cbind(Incidence = baseline$incidence_retention,
+      Abundance = baseline$abundance_retention, Sharing = baseline$sharing_probability),
+      "Retention and sharing\nFraction"),
+    panel(baseline$order, cbind(Incidence = baseline$effective_incidence_species,
+      Abundance = baseline$effective_abundance_species), "Contributing taxa\nEffective number"),
+    response_panel("response_variance", "Compositional variation\nResponse variance"),
+    response_panel("relative_information", relative_panel),
+    response_panel("variance_se", "Numerical uncertainty\nVariance estimate SE")
+  )
   if (has_env) {
-    panel(baseline$order, cbind(Position = baseline$position_variance,
-      Spread = baseline$spread_variance, `Nonlinear position` = baseline$nonlinear_position_variance,
-      `Spline spread` = baseline$spline_spread_variance), "Environmental information", "Variance")
-    panel(baseline$order, cbind(Observed = baseline$design_rank, Full = baseline$design_columns),
-      "Joint support", "Centred design rank")
-    condition <- log10(baseline$design_condition)
+    condition <- baseline$design_condition
     deficient <- is.infinite(condition)
-    condition[deficient] <- max(1, condition[!deficient & is.finite(condition)]) + 1
-    panel(baseline$order, condition, "Conditioning", "Log10 scaled condition")
-    if (any(deficient)) graphics::points(baseline$order[deficient], condition[deficient], pch = 4)
+    condition[deficient] <- max(1, condition[is.finite(condition)]) + 1
+    condition_panel <- "Conditioning\nLog10 scaled condition"
+    panels <- c(panels, list(
+      panel(baseline$order, cbind(Position = baseline$position_variance,
+        Spread = baseline$spread_variance, `Nonlinear position` = baseline$nonlinear_position_variance,
+        `Spline spread` = baseline$spline_spread_variance), "Environmental information\nVariance"),
+      panel(baseline$order, cbind(Observed = baseline$design_rank, Full = baseline$design_columns),
+        "Joint support\nCentred design rank"),
+      panel(baseline$order, cbind(Condition = log10(condition)), condition_panel)
+    ))
   }
-  invisible(x)
+  d <- do.call(rbind, panels)
+  facets <- unique(d$panel)
+  d$panel <- factor(d$panel, levels = facets)
+  colour <- c(.component_colours, Incidence = "#226B8A", Abundance = "#9A4D24",
+    Sharing = "#58734D", `Incidence dissimilarity` = "#75568B", Position = "#226866",
+    Spread = "#A45730", `Nonlinear position` = "#685686", `Spline spread` = "#58734D",
+    Observed = "#226866", Full = "#646464", Condition = "#646464")
+  shown <- d[is.finite(d$value), , drop = FALSE]
+  series_key <- interaction(d$panel, d$series, drop = TRUE)
+  points_per_series <- table(series_key[is.finite(d$value)])
+  lines <- d[series_key %in% names(points_per_series)[points_per_series > 1L], , drop = FALSE]
+  p <- ggplot2::ggplot(shown, ggplot2::aes(x = .data$order, y = .data$value, colour = .data$series)) +
+    ggplot2::geom_blank(data = data.frame(order = min(d$order), value = 0,
+      panel = factor(facets, levels = facets)), ggplot2::aes(x = .data$order, y = .data$value),
+      inherit.aes = FALSE) +
+    ggplot2::geom_line(data = lines, linewidth = .5, na.rm = TRUE) +
+    ggplot2::geom_point(size = 1.15) +
+    ggplot2::facet_wrap(~panel, scales = "free_y", ncol = 3, drop = FALSE) +
+    ggplot2::scale_colour_manual(values = colour, breaks = setdiff(names(colour), "Condition")) +
+    ggplot2::labs(x = "Zeta order", y = NULL, colour = NULL) + .multisite_theme()
+  if (has_env) {
+    candidate <- profile[profile$candidate %in% TRUE, , drop = FALSE]
+    if (nrow(candidate)) {
+      candidate$series <- unname(response_labels[candidate$response])
+      candidate$panel <- factor(relative_panel, levels = facets)
+      p <- p + ggplot2::geom_rug(data = candidate, ggplot2::aes(x = .data$order, colour = .data$series),
+                               inherit.aes = FALSE, sides = "b")
+    }
+    if (any(deficient)) {
+      marker <- data.frame(order = baseline$order[deficient], value = log10(condition[deficient]),
+                           panel = factor(condition_panel, levels = facets))
+      p <- p + ggplot2::geom_point(data = marker, ggplot2::aes(x = .data$order, y = .data$value),
+                                inherit.aes = FALSE, shape = 4)
+    }
+  }
+  p
 }

@@ -16,7 +16,7 @@
 
 \method{plot}{zeta_species}(x, type = c("shared", "dissimilarity"), top = 12L, ...)
 
-\method{plot}{zeta_partition}(x, ...)
+\method{plot}{zeta_partition}(x, ..., type = c("composition", "dissimilarity"))
 
 \method{plot}{lczd}(x, ...)
 
@@ -33,7 +33,9 @@
 \code{\link[=lczd]{lczd()}}, \code{\link[=local_retention]{local_retention()}}, \code{\link[=msgdum]{msgdum()}}, \code{\link[=msgdum_cv]{msgdum_cv()}} or \code{\link[=msgdum_importance]{msgdum_importance()}}.}
 
 \item{type}{What to plot. For diversity use \code{"decline"} or \code{"retention"}.
-For species use \code{"shared"} or \code{"dissimilarity"}. For a model use
+For species use \code{"shared"} or \code{"dissimilarity"}. For a partition use
+\code{"composition"} for stacked bars (default) or \code{"dissimilarity"} for
+component trajectories and dashed total dissimilarity. For a model use
 \code{"effects"} or \code{"observed"} (default for component models). For
 cross-validation use \code{"scores"} or \code{"observed"}.}
 

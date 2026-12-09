@@ -6,7 +6,8 @@
 #' @param community Nonnegative sites-by-species matrix with positive row totals.
 #' @param sets Integer matrix of distinct site indices, one set per row.
 #' @return A response matrix with `total`, `occupancy` and `heterogeneity`
-#'   columns and the original set indices.
+#'   columns and the original set indices. Independent component sums are
+#'   checked to within `1e-10` before closing the partition.
 #' @export
 #'
 #' @section Assumptions and limitations:
@@ -23,10 +24,32 @@ msgdum_component_response <- function(community, sets) {
   q <- .conditional_community(community, relative = TRUE)
   idx <- .species_indices(sets, nrow(q))
   storage.mode(idx) <- "integer"
+  parts <- .relative_partition(q, idx)
+  structure(cbind(total = 1 - parts[, "C"], occupancy = parts[, "O"],
+    heterogeneity = parts[, "H"]), sets = idx, class = c("ugdm_component_response", "matrix", "array"))
+}
+
+.relative_partition <- function(q, idx, weights = NULL) {
   parts <- relative_partition_cpp(q, idx)
-  parts <- parts / pmax(1, rowSums(parts))
-  structure(cbind(total = pmin(1, rowSums(parts)), occupancy = parts[, 1L],
-    heterogeneity = parts[, 2L]), sets = idx, class = c("ugdm_component_response", "matrix", "array"))
+  closed <- .close_composition(parts[, 1L], parts[, 2L], parts[, 3L])
+  if (is.null(weights)) return(closed)
+  means <- colSums(parts * (weights / sum(weights)))
+  .close_composition(means[[1L]], means[[2L]], means[[3L]])
+}
+
+.close_composition <- function(C, O, H) {
+  tolerance <- 1e-10
+  parts <- cbind(C, O, H)
+  residual <- 1 - (C + H)
+  if (any(!is.finite(parts)) || any(parts < -tolerance) ||
+      any(abs(rowSums(parts) - 1) > tolerance) || any(residual < -tolerance)) {
+    stop("Compositional partition contains invalid components or fails closure within 1e-10.",
+         call. = FALSE)
+  }
+  # Remove only boundary drift, preserving the shared fraction wherever possible.
+  C <- pmin(1, pmax(0, C))
+  H <- pmin(1 - C, pmax(0, H))
+  cbind(C = C, O = pmax(0, 1 - (C + H)), H = H)
 }
 
 #' Design for component-specific multisite GDUM

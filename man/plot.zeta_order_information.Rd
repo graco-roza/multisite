@@ -12,7 +12,7 @@
 \item{...}{Reserved for future use.}
 }
 \value{
-The input, invisibly.
+An editable ggplot object.
 }
 \description{
 Plot the zeta order information profile
