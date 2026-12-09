@@ -183,7 +183,7 @@ plot.zeta_partition <- function(x, ..., type = c("composition", "dissimilarity")
 .local_spatial_plot <- function(maps, lonlat = FALSE, tile_size = NULL) {
   maps <- .local_spatial_colours(maps)
   panel <- ifelse(nzchar(maps$representation),
-                  paste(maps$metric, maps$representation, sep = " · "), maps$metric)
+                  paste(maps$metric, maps$representation, sep = " \u00b7 "), maps$metric)
   maps$panel <- factor(panel, levels = unique(panel))
   maps$order_label <- factor(paste("Order", maps$order),
                              levels = paste("Order", sort(unique(maps$order))))

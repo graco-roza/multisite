@@ -16,8 +16,8 @@ Encoding: UTF-8
 Depends: R (>= 4.0.0)
 Imports: ggplot2 (>= 3.4.0), rlang, scales, withr, Rcpp (>= 1.0.0), nnls, splines2, stats, utils, parallel
 LinkingTo: Rcpp
-Suggests: testthat (>= 3.0.0), knitr, rmarkdown, patchwork, vegan
+Suggests: testthat (>= 3.0.0), knitr, quarto (>= 1.5.1), ragg, patchwork, vegan
 Roxygen: list(markdown = TRUE)
-VignetteBuilder: knitr
+VignetteBuilder: quarto
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0

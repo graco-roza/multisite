@@ -1,13 +1,14 @@
 ---
 title: "Modelling composition and environment"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Modelling composition and environment}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include=FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       fig.align = "center", out.width = "100%", collapse = TRUE,
                       comment = "#>")
@@ -18,6 +19,7 @@ Lake communities may differ because they occupy different parts of a nutrient gr
 We model relative-abundance dissimilarity against total phosphorus (`TP`), total nitrogen (`TN`) and chlorophyll-a (`Chla`). The concentrations span several orders of magnitude, so the example uses a log scale.
 
 ```{r}
+#| code-fold: false
 library(multisite)
 data(epa_lakes)
 community <- epa_lakes$community
@@ -26,13 +28,20 @@ model <- msgdum(community, environment, order = 2, seed = 13)
 summary(model)
 ```
 
-```{r environment-effects, fig.height=6.2, fig.alt="Separate position and spread curves for log-scale phosphorus, nitrogen and chlorophyll-a show their fitted contributions to lake dissimilarity."}
+```{r}
+#| label: environment-effects
+#| code-fold: false
+#| fig-height: 6.2
+#| fig-alt: "Separate position and spread curves for log-scale phosphorus, nitrogen and chlorophyll-a show their fitted contributions to lake dissimilarity."
 plot(model)
 ```
 
 The spread curves show how the fitted contribution changes as the difference between lakes grows. The position curves trace contributions along the average log concentration. Curves are drawn over contrasts supported by the sampled groups and show contributions on the model's link scale.
 
-```{r predictor-importance, fig.alt="Phosphorus and nitrogen receive similar shares of training explained deviance, and chlorophyll-a receives a smaller share."}
+```{r}
+#| label: predictor-importance
+#| code-fold: false
+#| fig-alt: "Phosphorus and nitrogen receive similar shares of training explained deviance, and chlorophyll-a receives a smaller share."
 importance <- msgdum_importance(model)
 plot(importance)
 ```
@@ -43,7 +52,11 @@ Phosphorus and nitrogen receive similar shares of explained deviance in the fit,
 
 The component model predicts both occupancy-associated dissimilarity and abundance heterogeneity. Their predictions add up to predicted total dissimilarity. A plot against observed values shows how well the fit captures variation in each component.
 
-```{r component-predictions, fig.width=8, fig.alt="Observed and fitted values for total dissimilarity, occupancy-associated dissimilarity and abundance heterogeneity among lake pairs."}
+```{r}
+#| label: component-predictions
+#| code-fold: false
+#| fig-width: 8
+#| fig-alt: "Observed and fitted values for total dissimilarity, occupancy-associated dissimilarity and abundance heterogeneity among lake pairs."
 components <- msgdum_components(community, environment, order = 2, seed = 13)
 plot(components, type = "observed")
 ```

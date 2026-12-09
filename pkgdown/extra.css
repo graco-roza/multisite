@@ -47,9 +47,18 @@ figcaption, .caption { color: var(--ms-muted); font-size: .94rem; }
 /* Keep long equations scrollable within a narrow article column. */
 main { min-width: 0; }
 .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
-.math.display, main p:has(> math[display="block"]) {
+.math.display, main p:has(math[display="block"]) {
   display: block;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+/* Quarto provides its own copy button for article code. */
+.code-copy-outer-scaffold .btn-copy-ex { display: none !important; }
+
+/* Fit paired Quarto figures to a narrow screen. */
+@media (max-width: 575px) {
+  .quarto-layout-row { flex-wrap: wrap; }
+  .quarto-layout-row > .quarto-layout-cell { flex-basis: 100% !important; }
 }

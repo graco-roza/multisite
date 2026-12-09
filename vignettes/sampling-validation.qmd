@@ -1,13 +1,14 @@
 ---
 title: "Cross-validating a multisite model"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Cross-validating a multisite model}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include=FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       fig.align = "center", out.width = "100%", collapse = TRUE,
                       comment = "#>")
@@ -18,6 +19,7 @@ An environmental model can describe differences among the lakes used to fit it a
 In five-fold cross-validation each lake appears in one validation fold per partition. Repeating the partition shows how sensitive the scores are to which lakes are grouped together. Here we use 1,000 randomly drawn groups for training and validation in each fold to keep the example quick.
 
 ```{r}
+#| code-fold: false
 library(multisite)
 data(epa_lakes)
 community <- epa_lakes$community
@@ -26,13 +28,19 @@ model <- msgdum(community, environment, order = 2, seed = 13)
 cv <- msgdum_cv(model, folds = 5, repeats = 3, n_sets = 1000, seed = 13)
 ```
 
-```{r cv-scores, fig.alt="Three boxplots show cross-validated explained deviance across five folds in each partition. Most scores are positive and one falls below zero."}
+```{r}
+#| label: cv-scores
+#| code-fold: false
+#| fig-alt: "Three boxplots show cross-validated explained deviance across five folds in each partition. Most scores are positive and one falls below zero."
 plot(cv)
 ```
 
 Most folds improve on predictions based on the training mean. A negative score means the model predicts that fold worse than this baseline. The scatterplot shows that predicted dissimilarity occupies a narrower range than observed dissimilarity.
 
-```{r cv-predictions, fig.alt="Cross-validated predictions occupy a narrower range than observed dissimilarities in lake pairs."}
+```{r}
+#| label: cv-predictions
+#| code-fold: false
+#| fig-alt: "Cross-validated predictions occupy a narrower range than observed dissimilarities in lake pairs."
 plot(cv, type = "observed")
 ```
 
@@ -41,6 +49,7 @@ plot(cv, type = "observed")
 As order rises, sharing depends on increasingly widespread taxa. Compare orders two and three by reusing the cross-validation seed to keep the same site partitions.
 
 ```{r}
+#| code-fold: false
 triples <- msgdum(community, environment, order = 3, seed = 13)
 cv_triples <- msgdum_cv(triples, folds = 5, repeats = 3, n_sets = 1000, seed = 13)
 c(pairs = median(cv$scores$D2), triples = median(cv_triples$scores$D2))
@@ -51,6 +60,7 @@ For this example the median cross-validated explained deviance rises from about 
 A separate question is whether the model transfers across space. As a teaching example, divide the lakes into three longitudinal bands. Spatial cross-validation leaves out each band in turn.
 
 ```{r}
+#| code-fold: false
 longitude <- epa_lakes$coordinates$longitude
 bands <- cut(longitude, breaks = c(-180, -100, -85, 0),
              labels = c("West", "Central", "East"))
@@ -58,4 +68,4 @@ spatial <- msgdum_cv(model, method = "spatial", folds = bands, n_sets = 1000, se
 spatial$scores
 ```
 
-In this split, the model improves on the baseline in all three bands, with the largest improvement in the east. These broad bands illustrate geographic transfer. Ecologically defined regions can be more suitable for a specific study. See [model fitting and validation](fitting-validation.html) for the distinction between spatial folds, k-fold cross-validation and repeated random splits.
+In this split, the model improves on the baseline in all three bands, with the largest improvement in the east. These broad bands illustrate geographic transfer. Ecologically defined regions can be more suitable for a specific study. See [model fitting and validation](https://graco-roza.github.io/multisite/articles/fitting-validation.html) for the distinction between spatial folds, k-fold cross-validation and repeated random splits.

@@ -1,13 +1,14 @@
 ---
 title: "Local distinctiveness and shared composition"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Local distinctiveness and shared composition}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include=FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   fig.width = 8,
   fig.height = 5,
@@ -15,8 +16,16 @@ knitr::opts_chunk$set(
   dpi = 180,
   message = FALSE
 )
-
+```
+```{r}
+#| code-fold: false
 library(multisite)
+```
+
+```{r}
+#| label: figure-setup
+#| code-fold: true
+#| code-summary: "Show figure code"
 library(ggplot2)
 library(patchwork)
 
@@ -55,6 +64,7 @@ the same species. Site 4 contains an additional species, whereas Site 5
 lacks Species 3.
 
 ```{r}
+#| code-fold: false
 community <- rbind(
   Site_1 = c(1, 1, 1, 0),
   Site_2 = c(1, 1, 1, 0),
@@ -77,7 +87,13 @@ marginal <- local_marginal(
 )
 ```
 
-```{r conceptual, echo=FALSE, fig.width=8, fig.height=6.5}
+```{r}
+#| label: fig-conceptual
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-width: 8
+#| fig-height: 6.5
+#| fig-cap: "Species occurrence, LCBD, focal retention and marginal loss in five hypothetical communities."
 site_cols <- c(
   Site_1 = grey,
   Site_2 = grey,
@@ -259,6 +275,7 @@ Colorado Island (BCI), Panama. The bundled dataset records 307 tree
 species across 1,250 quadrats, each 20 by 20 metres.
 
 ```{r}
+#| code-fold: false
 data(bci_1985)
 community <- bci_1985$community
 coordinates <- bci_1985$coordinates
@@ -291,6 +308,7 @@ incidence the loss is measured in shared species. For abundance it is
 measured as a fraction of relative abundance.
 
 ```{r}
+#| code-fold: false
 marginal <- local_marginal(community, order = orders, type = "abundance",
                            coordinates = coordinates)
 ```
@@ -303,7 +321,13 @@ contributions equal abundance LCZD. At higher orders, the measures
 use the same underlying shared composition but summarise different
 features of it.
 
-```{r bci-quadrat-profiles, echo=FALSE, fig.width=8, fig.height=9}
+```{r}
+#| label: fig-bci-quadrat-profiles
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-width: 8
+#| fig-height: 9
+#| fig-cap: "Relative contributions of individual BCI quadrats at orders 2–100. The dashed line marks equal contribution."
 profile_plot <- function(d, title, colour) {
 
   ggplot(d, aes(order, value, group = site)) +
@@ -363,7 +387,9 @@ equal contribution. The panels use independent vertical scales. LCZD
 profiles converge towards equal contributions as order increases,
 while relative marginal contributions continue to vary widely.
 
-```{r bci-maximum-order, include=FALSE}
+```{r}
+#| label: bci-maximum-order
+#| include: false
 max_incidence <- lczd(community, order = N, type = "incidence")
 max_abundance <- lczd(community, order = N, type = "abundance")
 max_marginal <- local_marginal(community, order = N, type = "abundance")
@@ -387,7 +413,13 @@ absence or through lower positive relative abundance in the focal
 quadrat. The two components sum to the regional decline in shared
 relative abundance between consecutive orders.
 
-```{r bci-components, echo=FALSE, fig.width=8, fig.height=4.5}
+```{r}
+#| label: fig-bci-components
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "Mean marginal loss of shared relative abundance, separated into its two components."
 regional <- aggregate(cbind(occupancy, heterogeneity) ~ order, marginal, mean)
 components <- rbind(
   data.frame(order = regional$order, loss = regional$occupancy,
@@ -416,7 +448,13 @@ actual LCZD shares are close to equal. The maps show where differences
 occur, while the quadrat profiles show how relative contributions
 change across orders.
 
-```{r bci-spatial, echo=FALSE, fig.width=9, fig.height=4.5, fig.cap="Spatial distribution of local compositional distinctiveness and marginal contributions across zeta orders. Colours indicate deviations from the mean within each panel. Geographical patterns can be compared among panels, but colours do not represent comparable absolute metric values."}
+```{r}
+#| label: fig-bci-spatial
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Spatial distribution of local compositional distinctiveness and marginal contributions across zeta orders. Colours indicate deviations from the mean within each panel. Geographical patterns can be compared among panels, but colours do not represent comparable absolute metric values."
 map_orders <- c(2, 20)
 i <- subset(incidence, order %in% map_orders)
 a <- subset(abundance, order %in% map_orders)
@@ -457,12 +495,19 @@ similar incidence and abundance LCBD. Q1 contains 73 species and Q2
 contains 28.
 
 ```{r}
+#| code-fold: false
 selected <- bci_1985$focal_sites
 ret_inc <- local_retention(community, type = "incidence")
 ret_abu <- local_retention(community, type = "abundance")
 ```
 
-```{r bci-focal-retention, echo=FALSE, fig.width=8, fig.height=4.5}
+```{r}
+#| label: fig-bci-focal-retention
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "Focal retention profiles for Q1 and Q2, with the regional median and central 90% of quadrats."
 focal_cols <- c(Q1 = blue, Q2 = red)
 focal_shapes <- c(Q1 = 1, Q2 = 17)
 richness <- rowSums(community > 0)
@@ -571,14 +616,19 @@ The dashed line represents the regional median. Only the first 100
 orders are displayed, but characteristic retention order is calculated
 across all 1,250 orders.
 
-```{r bci-retention-summary, echo=FALSE}
+```{r}
+#| label: bci-retention-check
+#| include: false
 stopifnot(
   ncol(ret_inc$profile) == N,
   ncol(ret_abu$profile) == N,
   isTRUE(all.equal(ret_inc$summary$T, unname(rowSums(ret_inc$profile)))),
   isTRUE(all.equal(ret_abu$summary$T, unname(rowSums(ret_abu$profile))))
 )
-
+```
+```{r}
+#| label: bci-retention-summary
+#| code-summary: "Show table code"
 focal_summary <- data.frame(
   Quadrat = names(selected),
   Richness = richness[unname(selected)],
@@ -608,7 +658,13 @@ Q1. However, their abundance retention profiles are nearly identical.
 The difference in retention therefore emerges primarily from species
 occurrence rather than the persistence of shared relative abundance.
 
-```{r bci-lcbd, echo=FALSE, fig.width=8, fig.height=4.5}
+```{r}
+#| label: fig-bci-lcbd
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "LCBD and characteristic retention order for incidence and abundance. Leader lines identify Q1 and Q2."
 lcbd <- function(x) {
   x <- vegan::decostand(x, method = "hellinger")
   ss <- rowSums(scale(x, scale = FALSE)^2)
@@ -759,8 +815,9 @@ p2 <- retention_scatter(
 p1 | p2
 ```
 
-LCBD summarises dissimilarity to a regional centroid using
-Hellinger-transformed composition. In BCI its association with
+LCBD summarises dissimilarity to a regional centroid. We apply the
+Hellinger transformation separately to the incidence and abundance
+matrices before calculating LCBD for each. In BCI its association with
 characteristic retention is positive for incidence and negative for
 abundance. The focal comparison illustrates why interpreting
 distinctiveness alongside retention can help. The quadrats have

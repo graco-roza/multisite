@@ -1,13 +1,14 @@
 ---
 title: "Decomposing compositional dissimilarity"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Decomposing compositional dissimilarity}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include=FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   fig.width = 7,
   fig.height = 4.5,
@@ -16,8 +17,16 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
-
+```
+```{r}
+#| code-fold: false
 library(multisite)
+```
+
+```{r}
+#| label: figure-setup
+#| code-fold: true
+#| code-summary: "Show figure code"
 library(ggplot2)
 
 component_colours <- multisite:::.component_colours
@@ -35,6 +44,7 @@ Consider two pairs of hypothetical communities.
 In the first pair, the communities share one taxon but contain different additional taxa. In the second pair, both communities contain exactly the same taxa, but their relative abundances differ.
 
 ```{r}
+#| code-fold: false
 community1 <- rbind(
   Site_A = c(50, 50, 0),
   Site_B = c(50, 0, 50)
@@ -55,6 +65,7 @@ community2
 Despite these contrasting compositional patterns, both pairs have the same Bray–Curtis dissimilarity.
 
 ```{r}
+#| code-fold: false
 vegan::vegdist(community1, method = "bray")
 vegan::vegdist(community2, method = "bray")
 ```
@@ -84,6 +95,7 @@ $$
 All three components are obtained simultaneously using `zeta_partition()`.
 
 ```{r}
+#| code-fold: false
 partition1 <- zeta_partition(community1, order = 2)
 partition2 <- zeta_partition(community2, order = 2)
 
@@ -93,7 +105,14 @@ partition2
 
 Both pairs share 50% of their relative abundance. However, the remaining 50% is entirely associated with occupancy in the first pair and abundance heterogeneity in the second.
 
-```{r conceptual-example, echo=FALSE, fig.width=8, fig.height=7, fig.alt="Two pairs differ either in their taxa or in their relative abundances. Both share half their composition, with the other half attributed entirely to occupancy or entirely to abundance heterogeneity."}
+```{r}
+#| label: fig-conceptual-example
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-width: 8
+#| fig-height: 7
+#| fig-alt: "Two pairs differ either in their taxa or in their relative abundances. Both share half their composition, with the other half attributed entirely to occupancy or entirely to abundance heterogeneity."
+#| fig-cap: "Compositional dissimilarity due to missing taxa or differences in their relative abundances."
 taxon_colours <- c(
   "Taxon 1" = "#438B79",
   "Taxon 2" = "#B7789B",
@@ -201,6 +220,7 @@ The same mathematical partition can be applied to groups containing more than tw
 We now examine the EPA lake macroinvertebrate communities introduced in the Getting Started tutorial.
 
 ```{r}
+#| code-fold: false
 data(epa_lakes)
 
 community <- epa_lakes$community
@@ -209,6 +229,7 @@ community <- epa_lakes$community
 By increasing the zeta order, we can investigate how occupancy-associated dissimilarity and abundance heterogeneity contribute to compositional variation across increasingly large groups of lakes.
 
 ```{r}
+#| code-fold: false
 partition <- zeta_partition(
   community,
   order = 2:8,
@@ -222,7 +243,10 @@ partition
 
 The number of possible site combinations increases rapidly with zeta order. Here, we randomly select 3,000 groups at each order to estimate the average contributions of the three compositional components.
 
-```{r regional-partition, fig.alt="Stacked bars show shared composition, occupancy-associated dissimilarity and abundance heterogeneity from zeta orders two to eight."}
+```{r}
+#| label: regional-partition
+#| code-fold: false
+#| fig-alt: "Stacked bars show shared composition, occupancy-associated dissimilarity and abundance heterogeneity from zeta orders two to eight."
 plot(partition)
 ```
 
@@ -238,7 +262,10 @@ This does not necessarily mean that widespread taxa become more homogeneous in t
 
 Although stacked bars show how the components account for total composition, examining their individual trajectories helps us understand how the two dissimilarity components change across orders.
 
-```{r component-trajectories, fig.alt="Occupancy-associated and total dissimilarity rise across orders while abundance heterogeneity falls. The dashed line shows total dissimilarity."}
+```{r}
+#| label: component-trajectories
+#| code-fold: false
+#| fig-alt: "Occupancy-associated and total dissimilarity rise across orders while abundance heterogeneity falls. The dashed line shows total dissimilarity."
 plot(partition, type = "dissimilarity")
 ```
 

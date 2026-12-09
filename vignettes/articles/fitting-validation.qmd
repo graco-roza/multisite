@@ -22,6 +22,7 @@ response definitions. Sampling weights represent the group sampler's
 target-to-proposal ratios and are applied separately.
 
 ```{r}
+#| code-fold: false
 library(multisite)
 data(epa_lakes)
 environment <- log10(epa_lakes$environment)

@@ -1,6 +1,9 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^vignettes/.*\.html$
+^vignettes/.*_files$
+^vignettes/\.quarto$
+^vignettes/.*\.quarto_ipynb$
 ^docs$
 ^\.github$
 ^_pkgdown\.yml$

@@ -25,6 +25,7 @@ Changing the number of draws affects numerical integration over the
 observed sites. It does not create independent site observations.
 
 ```{r}
+#| code-fold: false
 library(multisite)
 data(epa_lakes)
 environment <- log10(epa_lakes$environment)
@@ -43,7 +44,14 @@ examine position and spread jointly, use the low-level support grid.
 The example uses a uniform component fit so that the surface averages
 over the groups represented in each cell.
 
-```{r support, fig.width=7, fig.height=4.8, fig.alt="A grid shows supported log-phosphorus positions and spreads. Cells outside observed support have no predictions."}
+```{r}
+#| label: fig-support
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-width: 7
+#| fig-height: 4.8
+#| fig-alt: "A grid shows supported log-phosphorus positions and spreads. Cells outside observed support have no predictions."
+#| fig-cap: "Supported combinations of average log-phosphorus and its spread within site groups."
 library(ggplot2)
 components <- msgdum_components(epa_lakes$community, environment, seed = 13)
 surface <- msgdum_component_surface(

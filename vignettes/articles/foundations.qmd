@@ -31,9 +31,9 @@ $$
 C = \sum_s m_s,\qquad
 O = \sum_{s:m_s=0}\bar q_s,\qquad
 H = \sum_{s:m_s>0}(\bar q_s-m_s).
-$$
+$$ {#eq-compositional-partition}
 
-Thus $C+O+H=1$, and $O+H=1-C$. The default in
+In @eq-compositional-partition, $C+O+H=1$, and $O+H=1-C$. The default in
 `zeta_partition()` averages the validated group-level partition over all
 groups. The coherent component model fits total dissimilarity $D=O+H$
 and a heterogeneity fraction $h$ weighted by observed total dissimilarity.

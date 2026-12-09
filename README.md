@@ -16,13 +16,16 @@ if (!requireNamespace("remotes", quietly = TRUE)) {
 }
 remotes::install_github(
   "graco-roza/multisite",
-  ref = "multisite/initial-release"
+  ref = "multisite/initial-release",
+  build_vignettes = FALSE
 )
 library(multisite)
 packageVersion("multisite")
 ```
 
 To reproduce a specific version of the development build, replace the branch name in `ref` with the full Git commit SHA you used.
+
+The online tutorials are available independently of the installation. To build the vignettes locally, install the Quarto CLI (CI uses 1.9.37) and the suggested R packages, then set `build_vignettes = TRUE`. Open the installed vignettes with `browseVignettes("multisite")`.
 
 ### Install from a local checkout
 

@@ -1,0 +1,39 @@
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
+    code-tools: true
+    code-copy: true
+    toc: true
+    toc-depth: 2
+    fig-align: center
+    html-math-method: mathml
+    minimal: true
+    include-in-header:
+      text: |
+        <style>
+        .cell-output-display img, .quarto-layout-cell img {
+          max-width: 100%;
+          height: auto;
+        }
+        .cell-output-display:has(table), p:has(math[display="block"]) {
+          max-width: 100%;
+          overflow-x: auto;
+        }
+        .quarto-layout-cell {
+          min-width: 0;
+        }
+        @media (max-width: 575px) {
+          .quarto-layout-row {
+            flex-wrap: wrap;
+          }
+          .quarto-layout-row > .quarto-layout-cell {
+            flex-basis: 100% !important;
+          }
+        }
+        </style>
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    dev.args:
+      bg: transparent

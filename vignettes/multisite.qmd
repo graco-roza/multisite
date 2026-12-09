@@ -1,13 +1,14 @@
 ---
 title: "Getting started with multisite"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Getting started with multisite}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include=FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   fig.width = 7,
   fig.height = 4.5,
@@ -30,6 +31,7 @@ Throughout this tutorial, we use benthic macroinvertebrate communities from the 
 The dataset contains abundance records for 558 taxa across 1,077 lakes, together with environmental measurements and geographical coordinates.
 
 ```{r}
+#| code-fold: false
 library(multisite)
 data(epa_lakes)
 
@@ -49,6 +51,7 @@ Before calculating multisite diversity, it is useful to explore how taxa are dis
 We can describe geographical commonness as the proportion of lakes occupied by each taxon. Numerical dominance can be described as its mean relative abundance in the lakes where it occurs.
 
 ```{r}
+#| code-fold: false
 presence <- community > 0
 relative <- community / rowSums(community)
 
@@ -58,7 +61,12 @@ dominance <- colSums(relative) / colSums(presence)
 
 Plotting these two properties allows us to explore the occupancy–abundance relationship.
 
-```{r occupancy-abundance, fig.alt="Scatterplot of taxon occupancy and mean local relative abundance. Some taxa with low occupancy have high local abundance."}
+```{r}
+#| label: fig-occupancy-abundance
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-alt: "Scatterplot of taxon occupancy and mean local relative abundance. Some taxa with low occupancy have high local abundance."
+#| fig-cap: "Taxon occupancy and mean local relative abundance across the EPA lakes."
 plot(occupancy * 100, dominance,
      log = "y",
      pch = 19,
@@ -89,6 +97,7 @@ As the order increases, geographically restricted taxa become less likely to occ
 We can calculate zeta diversity using either incidence or relative abundance.
 
 ```{r}
+#| code-fold: false
 incidence <- zeta_diversity(
   community,
   max_order = 8,
@@ -104,13 +113,19 @@ abundance <- zeta_diversity(
 
 Incidence-based zeta diversity describes the average number of taxa shared across communities.
 
-```{r incidence-decline, fig.alt="Mean shared richness declines from about 38 taxa at order one to fewer than one at order eight."}
+```{r}
+#| label: incidence-decline
+#| code-fold: false
+#| fig-alt: "Mean shared richness declines from about 38 taxa at order one to fewer than one at order eight."
 plot(incidence)
 ```
 
 Abundance-based zeta diversity describes the average proportion of relative abundance shared across communities. For each taxon, shared abundance is determined by its minimum relative abundance across the selected sites.
 
-```{r abundance-decline, fig.alt="Shared relative abundance declines steeply as the number of lakes in each group increases."}
+```{r}
+#| label: abundance-decline
+#| code-fold: false
+#| fig-alt: "Shared relative abundance declines steeply as the number of lakes in each group increases."
 plot(abundance)
 ```
 
@@ -123,6 +138,7 @@ A widespread taxon may contribute substantially to incidence-based zeta diversit
 Incidence-based and abundance-based zeta diversity have different units. To compare their rates of decline, we can express both relative to their values at order one.
 
 ```{r}
+#| code-fold: false
 incidence_scaled <- zeta_diversity(
   community, max_order = 8, type = "incidence", rescale = TRUE
 )
@@ -131,7 +147,12 @@ abundance_scaled <- zeta_diversity(
 )
 ```
 
-```{r standardised-decline, fig.alt="Incidence and abundance both start at one after rescaling. Shared relative abundance declines faster than shared richness."}
+```{r}
+#| label: fig-standardised-decline
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-alt: "Incidence and abundance both start at one after rescaling. Shared relative abundance declines faster than shared richness."
+#| fig-cap: "Incidence and abundance zeta decline rescaled to their respective first-order values."
 plot(incidence_scaled$k, incidence_scaled$zeta,
      type = "b",
      pch = 19,
@@ -156,7 +177,7 @@ Differences between the curves reveal how incorporating relative abundance chang
 
 A faster decline in abundance-based zeta indicates that shared relative abundance decreases more rapidly than shared richness, relative to their respective starting values.
 
-Rescaling divides the entire curve by its first-order value. For a different question about how much of each group's richness is shared, `zeta_diversity()` also supports the incidence normalisations used in `zetadiv`. These divide shared richness by the mean, minimum or union richness within each group before averaging. See [`zeta_diversity()`](../reference/zeta_diversity.html) for the calculation and sampling options.
+Rescaling divides the entire curve by its first-order value. For a different question about how much of each group's richness is shared, `zeta_diversity()` also supports the incidence normalisations used in `zetadiv`. These divide shared richness by the mean, minimum or union richness within each group before averaging. See [`zeta_diversity()`](https://graco-roza.github.io/multisite/reference/zeta_diversity.html) for the calculation and sampling options.
 
 ## Which taxa contribute to shared composition?
 
@@ -167,6 +188,7 @@ The function `zeta_species()` calculates the exact expected contribution of each
 Here, we consider groups of four lakes.
 
 ```{r}
+#| code-fold: false
 inc_species <- zeta_species(
   community,
   order = 4,
@@ -182,7 +204,12 @@ abu_species <- zeta_species(
 
 We can visualise the taxa contributing most to shared composition under each representation.
 
-```{r species-contributions, fig.width=5.1, fig.show="hold", fig.align="default", out.width="49%", fig.alt=c("Bar chart of the ten taxa with the highest contributions to shared richness at order four.", "Bar chart of the ten taxa with the highest contributions to shared relative abundance at order four.")}
+```{r}
+#| label: species-contributions
+#| code-fold: false
+#| fig-width: 5.1
+#| layout-ncol: 2
+#| fig-alt: ["Bar chart of the ten taxa with the highest contributions to shared richness at order four.", "Bar chart of the ten taxa with the highest contributions to shared relative abundance at order four."]
 plot(inc_species, top = 10) + ggplot2::labs(title = "Incidence")
 plot(abu_species, top = 10) + ggplot2::labs(title = "Relative abundance")
 ```
@@ -192,6 +219,7 @@ The taxa contributing most to shared richness are not necessarily those contribu
 To investigate these differences, we express each taxon's contribution as a proportion of total zeta diversity.
 
 ```{r}
+#| code-fold: false
 wi <- inc_species$expected_minimum
 wa <- abu_species$expected_minimum
 
@@ -205,7 +233,12 @@ Positive differences identify taxa that contribute proportionally more to abunda
 
 We can now return to the occupancy–abundance relationship and visualise these differences directly.
 
-```{r contribution-differences, fig.alt="Occupancy and local abundance scatterplot. Red marks greater proportional contributions to abundance zeta, blue to incidence zeta, and larger points larger differences."}
+```{r}
+#| label: fig-contribution-differences
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-alt: "Occupancy and local abundance scatterplot. Red marks greater proportional contributions to abundance zeta, blue to incidence zeta, and larger points larger differences."
+#| fig-cap: "Differences between taxon contributions to incidence and abundance zeta."
 plot(occupancy * 100, dominance,
      log = "y",
      pch = 19,
