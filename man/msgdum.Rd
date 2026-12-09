@@ -86,7 +86,7 @@ pairs. Larger orders use groups of more than two sites.
 }
 \examples{
 data(epa_lakes)
-model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
+model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
 summary(model)
 plot(model)
 }

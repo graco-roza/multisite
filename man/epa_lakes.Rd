@@ -5,25 +5,24 @@
 \alias{epa_lakes}
 \title{Benthic macroinvertebrates in the 2017 National Lakes Assessment}
 \format{
-A named list with four tables in matching site order. The row
-names of each table are the original site identifiers.
+A named list of three tables and one factor in matching site
+order. The row names (or names) are the original site identifiers.
 \describe{
 \item{\code{community}}{Numeric matrix of 1,077 sites by 558 taxa. Entries
 are counts of individuals. Column labels preserve the manuscript's
 taxonomic resolution, which includes several ranks. Zero denotes
 no individuals recorded in the sample.}
-\item{\code{environment}}{Data frame with total phosphorus (\code{TP}), total
-nitrogen (\code{TN}) and chlorophyll-a (\code{Chla}). All three concentrations
-are in micrograms per litre (\eqn{\mu}g/L).}
-\item{\code{coordinates}}{Data frame with \code{longitude} and \code{latitude} in
-decimal degrees, in that order. Western longitudes are negative.}
-\item{\code{predictors}}{Data frame of further site predictors from the
-public NLA 2017 tables, on their original scales. Missing values
-(\code{NA}) mark measurements the EPA tables do not report or report only
-as below detection; 1,050 sites are complete.
+\item{\code{environment}}{Data frame of 19 site predictors on their
+original scales. The first three are the manuscript's nutrients;
+the rest come from the public NLA 2017 tables. Missing values (\code{NA})
+mark measurements the EPA tables do not report or report only as
+below detection; 1,050 sites are complete.
 \describe{
+\item{\code{TP}, \code{TN}, \code{Chla}}{Total phosphorus, total nitrogen and
+chlorophyll-a (\eqn{\mu}g/L). Complete and strictly positive.}
 \item{\code{pH}}{Laboratory pH (standard units).}
-\item{\code{conductivity}}{Specific conductance (\eqn{\mu}S/cm at 25 degrees Celsius).}
+\item{\code{conductivity}}{Specific conductance (\eqn{\mu}S/cm at 25
+degrees Celsius).}
 \item{\code{ANC}}{Acid neutralising capacity (\eqn{\mu}eq/L); can be
 negative in acidic lakes.}
 \item{\code{DOC}}{Dissolved organic carbon (mg/L).}
@@ -42,12 +41,14 @@ and mixed forest (41--43), and woody and herbaceous wetland
 temperature in the watershed (degrees Celsius).}
 \item{\code{precipitation}}{PRISM 1981--2010 mean annual precipitation
 in the watershed (mm).}
-\item{\code{ecoregion}}{Factor of the nine NARS aggregated ecoregions
-(\code{CPL} Coastal Plains, \code{NAP} Northern Appalachians, \code{NPL}
-Northern Plains, \code{SAP} Southern Appalachians, \code{SPL} Southern
-Plains, \code{TPL} Temperate Plains, \code{UMW} Upper Midwest, \code{WMT}
-Western Mountains, \code{XER} Xeric).}
 }}
+\item{\code{coordinates}}{Data frame with \code{longitude} and \code{latitude} in
+decimal degrees, in that order. Western longitudes are negative.}
+\item{\code{ecoregion}}{Named factor of the nine NARS aggregated ecoregions
+(\code{CPL} Coastal Plains, \code{NAP} Northern Appalachians, \code{NPL} Northern
+Plains, \code{SAP} Southern Appalachians, \code{SPL} Southern Plains, \code{TPL}
+Temperate Plains, \code{UMW} Upper Midwest, \code{WMT} Western Mountains, \code{XER}
+Xeric).}
 }
 }
 \source{
@@ -79,7 +80,7 @@ matrix includes only taxa recorded at least once in the retained sites.
 The packaged data preserve counts, concentrations and coordinates from
 the processed manuscript inputs. Chemistry values are on the original
 concentration scale. The models in the tutorials use \code{log10()} on a copy.
-The \code{predictors} table takes the first sampling visit, the visit used
+The public predictors take the first sampling visit, the visit used
 for the community and nutrient data, from the EPA water chemistry, site
 information, Secchi and landscape metrics tables. The water chemistry
 table reproduces the packaged \code{TP}, \code{TN} and \code{Chla} values exactly.
@@ -107,8 +108,9 @@ environment <- epa_lakes$environment
 coordinates <- epa_lakes$coordinates
 dim(community)
 summary(environment)
-summary(epa_lakes$predictors)
-complete <- complete.cases(epa_lakes$predictors)
-table(epa_lakes$predictors$ecoregion[complete])
+complete <- complete.cases(environment)
+table(epa_lakes$ecoregion[complete])
+# The tutorials model the three nutrients on a log scale:
+nutrients <- log10(environment[c("TP", "TN", "Chla")])
 }
 \keyword{datasets}

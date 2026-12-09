@@ -36,7 +36,7 @@ library(multisite)
 data(epa_lakes)
 
 community <- epa_lakes$community
-environment <- epa_lakes$environment
+environment <- epa_lakes$environment[c("TP", "TN", "Chla")]
 coordinates <- epa_lakes$coordinates
 
 dim(community)

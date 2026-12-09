@@ -32,7 +32,7 @@
 #' @seealso [msgdum_site_partitions()], [msgdum_validate_components()]
 #' @examples
 #' data(epa_lakes)
-#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
+#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
 #' cv <- msgdum_cv(model, folds = 5, seed = 12)
 #' plot(cv)
 #' @export
@@ -159,7 +159,7 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
 #' @seealso [msgdum_within_order_importance()], [msgdum_component_importance()]
 #' @examples
 #' data(epa_lakes)
-#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
+#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
 #' plot(msgdum_importance(model))
 #' @export
 msgdum_importance <- function(model, permutations = 200L, seed = NULL) {

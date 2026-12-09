@@ -27,7 +27,7 @@ measures association with the response.
 }
 \examples{
 data(epa_lakes)
-model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
+model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
 plot(msgdum_importance(model))
 }
 \seealso{

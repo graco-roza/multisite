@@ -32,25 +32,24 @@
 #' other partners. These sites are the shared lake pool used for the principal
 #' macroinvertebrate analyses in the multisite manuscript.
 #'
-#' @format A named list with four tables in matching site order. The row
-#'   names of each table are the original site identifiers.
+#' @format A named list of three tables and one factor in matching site
+#'   order. The row names (or names) are the original site identifiers.
 #'   \describe{
 #'     \item{`community`}{Numeric matrix of 1,077 sites by 558 taxa. Entries
 #'       are counts of individuals. Column labels preserve the manuscript's
 #'       taxonomic resolution, which includes several ranks. Zero denotes
 #'       no individuals recorded in the sample.}
-#'     \item{`environment`}{Data frame with total phosphorus (`TP`), total
-#'       nitrogen (`TN`) and chlorophyll-a (`Chla`). All three concentrations
-#'       are in micrograms per litre (\eqn{\mu}g/L).}
-#'     \item{`coordinates`}{Data frame with `longitude` and `latitude` in
-#'       decimal degrees, in that order. Western longitudes are negative.}
-#'     \item{`predictors`}{Data frame of further site predictors from the
-#'       public NLA 2017 tables, on their original scales. Missing values
-#'       (`NA`) mark measurements the EPA tables do not report or report only
-#'       as below detection; 1,050 sites are complete.
+#'     \item{`environment`}{Data frame of 19 site predictors on their
+#'       original scales. The first three are the manuscript's nutrients;
+#'       the rest come from the public NLA 2017 tables. Missing values (`NA`)
+#'       mark measurements the EPA tables do not report or report only as
+#'       below detection; 1,050 sites are complete.
 #'       \describe{
+#'         \item{`TP`, `TN`, `Chla`}{Total phosphorus, total nitrogen and
+#'           chlorophyll-a (\eqn{\mu}g/L). Complete and strictly positive.}
 #'         \item{`pH`}{Laboratory pH (standard units).}
-#'         \item{`conductivity`}{Specific conductance (\eqn{\mu}S/cm at 25 degrees Celsius).}
+#'         \item{`conductivity`}{Specific conductance (\eqn{\mu}S/cm at 25
+#'           degrees Celsius).}
 #'         \item{`ANC`}{Acid neutralising capacity (\eqn{\mu}eq/L); can be
 #'           negative in acidic lakes.}
 #'         \item{`DOC`}{Dissolved organic carbon (mg/L).}
@@ -69,12 +68,14 @@
 #'           temperature in the watershed (degrees Celsius).}
 #'         \item{`precipitation`}{PRISM 1981--2010 mean annual precipitation
 #'           in the watershed (mm).}
-#'         \item{`ecoregion`}{Factor of the nine NARS aggregated ecoregions
-#'           (`CPL` Coastal Plains, `NAP` Northern Appalachians, `NPL`
-#'           Northern Plains, `SAP` Southern Appalachians, `SPL` Southern
-#'           Plains, `TPL` Temperate Plains, `UMW` Upper Midwest, `WMT`
-#'           Western Mountains, `XER` Xeric).}
 #'       }}
+#'     \item{`coordinates`}{Data frame with `longitude` and `latitude` in
+#'       decimal degrees, in that order. Western longitudes are negative.}
+#'     \item{`ecoregion`}{Named factor of the nine NARS aggregated ecoregions
+#'       (`CPL` Coastal Plains, `NAP` Northern Appalachians, `NPL` Northern
+#'       Plains, `SAP` Southern Appalachians, `SPL` Southern Plains, `TPL`
+#'       Temperate Plains, `UMW` Upper Midwest, `WMT` Western Mountains, `XER`
+#'       Xeric).}
 #'   }
 #'
 #' @details The manuscript processing matched the data by site identifier,
@@ -86,7 +87,7 @@
 #'   The packaged data preserve counts, concentrations and coordinates from
 #'   the processed manuscript inputs. Chemistry values are on the original
 #'   concentration scale. The models in the tutorials use `log10()` on a copy.
-#'   The `predictors` table takes the first sampling visit, the visit used
+#'   The public predictors take the first sampling visit, the visit used
 #'   for the community and nutrient data, from the EPA water chemistry, site
 #'   information, Secchi and landscape metrics tables. The water chemistry
 #'   table reproduces the packaged `TP`, `TN` and `Chla` values exactly.
@@ -119,9 +120,10 @@
 #' coordinates <- epa_lakes$coordinates
 #' dim(community)
 #' summary(environment)
-#' summary(epa_lakes$predictors)
-#' complete <- complete.cases(epa_lakes$predictors)
-#' table(epa_lakes$predictors$ecoregion[complete])
+#' complete <- complete.cases(environment)
+#' table(epa_lakes$ecoregion[complete])
+#' # The tutorials model the three nutrients on a log scale:
+#' nutrients <- log10(environment[c("TP", "TN", "Chla")])
 "epa_lakes"
 
 #' Barro Colorado Island tree communities in 1985

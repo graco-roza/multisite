@@ -23,7 +23,7 @@ We model relative-abundance dissimilarity against total phosphorus (`TP`), total
 library(multisite)
 data(epa_lakes)
 community <- epa_lakes$community
-environment <- log10(epa_lakes$environment)
+environment <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
 model <- msgdum(community, environment, order = 2, seed = 13)
 summary(model)
 ```

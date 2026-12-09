@@ -65,7 +65,7 @@ predictions with the training mean and can be negative.
 }
 \examples{
 data(epa_lakes)
-model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
+model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
 cv <- msgdum_cv(model, folds = 5, seed = 12)
 plot(cv)
 }

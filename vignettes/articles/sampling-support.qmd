@@ -28,7 +28,7 @@ observed sites. It does not create independent site observations.
 #| code-fold: false
 library(multisite)
 data(epa_lakes)
-environment <- log10(epa_lakes$environment)
+environment <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
 model <- msgdum(
   epa_lakes$community, environment,
   order = 3, sampling = "environmental", n_sets = 1500, seed = 123

@@ -46,7 +46,7 @@
 #' @seealso [msgdum_position_design()], [msgdum_fit_position()]
 #' @examples
 #' data(epa_lakes)
-#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment), seed = 13)
+#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
 #' summary(model)
 #' plot(model)
 #' @export
@@ -78,7 +78,7 @@ msgdum <- function(community, environment, order = 2L,
 #' @seealso [msgdum_fit_components()], [zeta_partition()]
 #' @examples
 #' data(epa_lakes)
-#' summary(msgdum_components(epa_lakes$community, log10(epa_lakes$environment), seed = 13))
+#' summary(msgdum_components(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13))
 #' @export
 msgdum_components <- function(community, environment, order = 2L, coordinates = NULL,
                               lonlat = FALSE, geographic = FALSE, sampling = "random",

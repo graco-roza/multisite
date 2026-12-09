@@ -83,7 +83,7 @@ dissimilarity and abundance heterogeneity add to the predicted total.
 }
 \examples{
 data(epa_lakes)
-summary(msgdum_components(epa_lakes$community, log10(epa_lakes$environment), seed = 13))
+summary(msgdum_components(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13))
 }
 \seealso{
 \code{\link[=msgdum_fit_components]{msgdum_fit_components()}}, \code{\link[=zeta_partition]{zeta_partition()}}
