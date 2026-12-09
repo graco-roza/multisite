@@ -12,7 +12,7 @@ clock <- function(name, f) {
   value
 }
 for (k in c(2L, 3L, 8L)) {
-  z <- clock(paste("sampler", k), function() msgdum_sampling(e, k, min_sets = 3000,
+  z <- clock(paste("sampler", k), function() msgdum_sampling(e, k, repeats = 1L, min_sets = 3000,
     max_sets = 300000, reference_sets = 100000, exact_pairwise = TRUE,
     transformed = k == 3L, seed = 12))
   print(summary(z)); rm(z); gc()

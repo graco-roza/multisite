@@ -25,7 +25,11 @@ msgdum_sampling(
   transformed = TRUE,
   position = c("nonlinear", "linear"),
   spread_only = FALSE,
-  audit_sets = reference_sets
+  audit_sets = reference_sets,
+  repeats = 30L,
+  interval = 0.95,
+  uncertainty_budgets = NULL,
+  cores = 2L
 )
 }
 \arguments{
@@ -80,6 +84,22 @@ or \code{"linear"}.}
 
 \item{spread_only}{Omit position columns from transformed diagnostics for a
 spread-only design. Raw-space coverage still considers position and spread.}
+
+\item{repeats}{Number of independent uniform uncertainty repetitions.
+Defaults to 30. Use one to skip the uncertainty experiment. The primary
+adaptive result and independent regression sample are the same either way.
+Use one with \code{strategy = "space_filling"}.}
+
+\item{interval}{Central empirical interval across repetitions (default 0.95).}
+
+\item{uncertainty_budgets}{Optional positive integer reporting counts. By
+default use the full growth grid, including intermediate and exact pairwise
+budgets where feasible. Custom reporting counts leave the adaptive
+stopping checkpoints unchanged.}
+
+\item{cores}{Number of parallel worker processes for the uncertainty
+repetitions. Defaults to two. Use one for serial execution or when
+memory is limited. Seeded results agree across worker counts.}
 }
 \value{
 A \code{multisite_sampling} object. Its \code{results} list has one entry per
@@ -89,6 +109,9 @@ stopping history, termination status and regression diagnostics.
 Use \code{fresh_sets} and \code{fresh_weights} for uniform fixed-size estimation
 conditional on the selected budget. Targeted samples carry no regression
 weights unless enumerated. The object also contains training-site scaling.
+With repeated sampling, \code{uncertainty} contains repetition-level audit
+\code{history}, grouped summaries in \code{summary}, replicate stopping outcomes in
+\code{selection}, and budget and termination summaries in \code{selection_summary}.
 }
 \description{
 Estimate how many groups represent environmental position and spread among
@@ -104,6 +127,13 @@ Coverage describes the observed environmental space. An independent audit
 can fail after reference-based convergence. It never changes the chosen
 budget. Adaptive stopping need not preserve equal inclusion probabilities.
 Coverage does not establish identifiability, power, or predictive convergence.
+Empirical intervals describe combination-sampling variability conditional on
+a common independent audit. The Monte Carlo standard error (\code{mcse}) describes
+precision of the estimated mean across repetitions. The history fields
+\code{audit_mcse}, \code{audit_lower} and \code{audit_upper} separately describe finite-audit
+uncertainty for each fixed sample using binomial Wilson limits. Exact
+enumeration has known coverage and needs no audit. Selected-budget quantiles
+include capped runs and describe realised computational budgets.
 Constant predictors are omitted from this diagnostic. Geographic spread,
 when requested, uses the training pair-distance mean and standard deviation.
 }
@@ -111,7 +141,7 @@ when requested, uses the training pair-distance mean and standard deviation.
 \examples{
 x <- data.frame(pH = seq(5, 8, length.out = 15))
 design <- msgdum_sampling(x, order = c(2, 3), min_sets = 30,
-                          max_sets = 200, reference_sets = 100, seed = 12)
+                          max_sets = 200, reference_sets = 100, repeats = 1, seed = 12)
 summary(design)
 plot(design)
 }

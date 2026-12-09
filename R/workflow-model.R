@@ -171,7 +171,7 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
 
 .msgdum_adaptive_sets <- function(x, environment, xy, n_sets) {
   args <- c(list(environment = environment, order = x$order, coverage = x$coverage,
-                 min_sets = n_sets, coordinates = xy, lonlat = x$lonlat,
+                 min_sets = n_sets, repeats = 1L, coordinates = xy, lonlat = x$lonlat,
                  geographic = !is.null(xy),
                  position = if (is.null(x$architecture)) x$position else "nonlinear",
                  spread_only = identical(x$model, "spread_only")), x$sampling_control)

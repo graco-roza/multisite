@@ -104,7 +104,7 @@ if (stage == "plan") {
     carry_min <- min(previous, limits)
     sample_one <- function(strategy, minimum) {
       begin <- proc.time()[["elapsed"]]
-      result <- msgdum_sampling(environment, k, min_sets = minimum, max_sets = limits,
+      result <- msgdum_sampling(environment, k, repeats = 1L, min_sets = minimum, max_sets = limits,
         reference_sets = reference_n, strategy = strategy, seed = s + 4L,
         transformed = FALSE)$results[[1L]]
       list(result = result, elapsed = proc.time()[["elapsed"]] - begin)

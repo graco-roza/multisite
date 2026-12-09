@@ -24,3 +24,7 @@ The runner uses POSIX `wait4()` to record elapsed time and process peak resident
 - Predictor importance is the reduction in validation explained deviance under five site-level permutations of one predictor at a time. Every comparison uses the same permutations, which keeps the evaluation paired. Coefficient stability and spline-contribution stability are RMS differences relative to the 300,000-group fit (or the full population if smaller) in that split and order. Spline contributions are evaluated on a common 500-row subset of the validation design. The coherent model's total and heterogeneity-share coefficients are on their respective link scales.
 
 The initial [performance pilot](performance-pilot.csv) used one 754-site training split on Apple Silicon. The process took 33.15 seconds and peaked at 1,278,377,984 bytes of resident memory. These timings guided the worker limit for the full benchmark. The pilot used native component predictor attribution to measure its cost. The full benchmark uses the paired validation permutation diagnostic described above.
+
+[Repeated sampling uncertainty](uncertainty/README.md) provides the
+30-repetition diagnostic and EPA benchmark. Use `repeats = 1L` to
+reproduce the single-pilot selections in the five-split comparison.

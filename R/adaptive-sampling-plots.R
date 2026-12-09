@@ -4,6 +4,12 @@
 #' 95th-percentile RMS reference distance over the growing budget. Points
 #' mark the selected budget. The space plot projects the sample and audit
 #' to one predictor, so it displays a slice of the joint diagnostic.
+#' With repeated sampling, the default plot shows audit coverage, minimum
+#' site participation and the 95th-percentile RMS audit distance. Lines are
+#' Monte Carlo means, ribbons are empirical intervals across repetitions
+#' conditional on the common audit, and points mark median selected budgets.
+#' The summary includes realised budget intervals and cap and audit-failure
+#' rates when repetitions are available.
 #' @param object A result from [msgdum_sampling()].
 #' @param x A result from [msgdum_sampling()], or its summary for printing.
 #' @param type Plot budget history (`"coverage"`), environmental position and
@@ -31,6 +37,11 @@ summary.multisite_sampling <- function(object, ...) {
       converged = z$converged, exact = z$exact, termination = z$termination)
   })
   out <- do.call(rbind, unname(rows))
+  if (!is.null(object$uncertainty)) {
+    selection <- object$uncertainty$selection_summary
+    pick <- match(out$order, selection$order)
+    out <- cbind(out, selection[pick, setdiff(names(selection), "order"), drop = FALSE])
+  }
   structure(out, class = c("summary.multisite_sampling", "data.frame"), strategy = object$strategy)
 }
 
@@ -55,6 +66,7 @@ plot.multisite_sampling <- function(x, type = c("coverage", "space", "participat
                                     predictor = NULL, max_points = 3000L) {
   type <- match.arg(type)
   if (type == "coverage") {
+    if (!is.null(x$uncertainty)) return(.plot_sampling_uncertainty(x))
     h <- do.call(rbind, unname(lapply(x$results, "[[", "history")))
     metrics <- c("Environmental coverage" = "coverage",
                  "Site representation" = "site_coverage",
@@ -113,4 +125,60 @@ plot.multisite_sampling <- function(x, type = c("coverage", "space", "participat
     ggplot2::labs(x = paste(predictor, "position (standardised)"),
                   y = paste(predictor, "spread (standardised)"), colour = NULL) +
     .multisite_theme()
+}
+
+.plot_sampling_uncertainty <- function(x) {
+  metrics <- c(coverage = "Environmental coverage", min_participation = "Minimum site participation",
+               q95_distance = "95th percentile RMS distance")
+  u <- x$uncertainty
+  d <- u$summary[u$summary$metric %in% names(metrics), , drop = FALSE]
+  d$metric <- factor(d$metric, levels = names(metrics), labels = metrics)
+  d$order <- factor(d$order, levels = sort(unique(d$order)))
+  targets <- data.frame(metric = factor(metrics[c(1L, 3L)], levels = metrics),
+                        value = c(x$target, x$tolerance))
+  curves <- split(d, list(d$order, d$metric), drop = TRUE)
+  markers <- do.call(rbind, lapply(curves, function(group) {
+    k <- group$order[1L]
+    budget <- u$selection_summary$median_budget[
+      match(k, u$selection_summary$order)]
+    y <- if (nrow(group) == 1L) group$mean[1L] else
+      stats::approx(log(group$n_sets), group$mean, xout = log(budget), rule = 2)$y
+    data.frame(order = k, metric = group$metric[1L], n_sets = budget, mean = y)
+  }))
+  growing <- d[d$order %in% names(which(table(d$order) > length(metrics))), , drop = FALSE]
+  palette <- grDevices::colorRampPalette(c("#173F5F", "#32788E", "#65A88C", "#D5AC64"))(
+    nlevels(d$order))
+
+  # Each facet has its own y scale. Assign percent labels only to coverage.
+  facet <- ggplot2::ggproto(NULL, ggplot2::facet_wrap(~metric, ncol = 1, scales = "free_y"),
+    init_scales = function(self, layout, x_scale = NULL, y_scale = NULL, params) {
+      scales <- ggplot2::ggproto_parent(ggplot2::FacetWrap, self)$init_scales(
+        layout, x_scale, y_scale, params)
+      if (!is.null(scales$y)) {
+        for (i in unique(layout$SCALE_Y[layout$metric == metrics[1L]])) {
+          scales$y[[i]]$labels <- scales::label_percent()
+        }
+      }
+      scales
+    })
+
+  ggplot2::ggplot(d, ggplot2::aes(.data$n_sets, .data$mean, colour = .data$order, fill = .data$order)) +
+    ggplot2::geom_hline(data = targets, ggplot2::aes(yintercept = .data$value),
+                       linetype = "dashed", colour = "grey55", linewidth = .5) +
+    ggplot2::geom_ribbon(data = growing, ggplot2::aes(ymin = .data$lower, ymax = .data$upper),
+                        alpha = .18, colour = NA) +
+    ggplot2::geom_line(data = growing, linewidth = .85) +
+    ggplot2::geom_point(data = markers, size = 2.7) +
+    facet +
+    ggplot2::scale_x_log10(labels = scales::label_number(scale_cut = scales::cut_short_scale())) +
+    ggplot2::scale_colour_manual(values = palette) +
+    ggplot2::scale_fill_manual(values = palette) +
+    ggplot2::labs(x = "Number of combinations (log scale)", y = NULL,
+                  colour = "Zeta order", fill = "Zeta order",
+                  caption = paste0("Lines: Monte Carlo means. Ribbons: central ",
+                    scales::percent(u$interval), " empirical intervals.\n",
+                    "Points: median selected budgets.")) +
+    .multisite_theme() +
+    ggplot2::theme(strip.background = ggplot2::element_blank(),
+                   strip.text = ggplot2::element_text(face = "bold", hjust = 0))
 }

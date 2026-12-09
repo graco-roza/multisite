@@ -1,3 +1,5 @@
+msgdum_sampling_primary <- function(...) msgdum_sampling(..., repeats = 1L)
+
 test_that("coverage coordinates and complete enumeration match direct calculations", {
   x <- cbind(a = c(2, 4, 8, 11, 12, 19), constant = 1)
   sets <- t(combn(nrow(x), 3L))
@@ -6,7 +8,7 @@ test_that("coverage coordinates and complete enumeration match direct calculatio
   expect_equal(observed[, "a_position"], apply(sets, 1, function(i) mean(z[i])))
   expect_equal(observed[, "a_spread"], apply(sets, 1, function(i) mean(dist(z[i]))))
 
-  out <- msgdum_sampling(x, order = c(2, 3), min_sets = 30, max_sets = 50, seed = 12)
+  out <- msgdum_sampling_primary(x, order = c(2, 3), min_sets = 30, max_sets = 50, seed = 12)
   d <- out$results[["3"]]
   expect_identical(d$sets, sets)
   expect_identical(d$fresh_sets, sets)
@@ -38,7 +40,7 @@ test_that("combination streams prevent duplicates across batches and exhaust sma
 
 test_that("coverage histories are monotone and audit size cannot influence stopping", {
   e <- cbind(pH = sqrt(1:30), salinity = sin(1:30))
-  sampler <- function(audit_sets, strategy = "uniform") msgdum_sampling(e, 3,
+  sampler <- function(audit_sets, strategy = "uniform") msgdum_sampling_primary(e, 3,
     min_sets = 16, max_sets = 89, reference_sets = 70, tolerance = 1e-8,
     audit_sets = audit_sets, seed = 21, strategy = strategy, transformed = FALSE)
   set.seed(99)
@@ -67,11 +69,11 @@ test_that("coverage histories are monotone and audit size cannot influence stopp
 })
 
 test_that("audit failure preserves the selected budget and is explicit", {
-  testthat::local_mocked_bindings(
+  testthat::local_mocked_bindings(.package = "multisite",
     .coverage_nearest = function(sampled, reference) rep(if (nrow(reference) == 23) 1 else 0,
                                                        nrow(reference)))
   e <- cbind(x = 1:15)
-  out <- msgdum_sampling(e, 3, min_sets = 10, max_sets = 100, reference_sets = 13,
+  out <- msgdum_sampling_primary(e, 3, min_sets = 10, max_sets = 100, reference_sets = 13,
     audit_sets = 23, site_coverage = .01, patience = 1, transformed = FALSE, seed = 41)
   d <- out$results[[1L]]
   expect_equal(d$n_sets, 20)
@@ -82,20 +84,20 @@ test_that("audit failure preserves the selected budget and is explicit", {
 
 test_that("invalid adaptive inputs are rejected and plotting methods are editable", {
   x <- cbind(a = seq_len(10), b = sin(seq_len(10)))
-  expect_error(msgdum_sampling(x * 0), "No variable")
-  expect_error(msgdum_sampling(x + Inf), "finite numeric")
-  expect_error(msgdum_sampling(x, order = 2.5), "single integer")
-  expect_error(msgdum_sampling(x, order = c(2, 2)), "distinct")
-  expect_error(msgdum_sampling(x, min_sets = 130, max_sets = 100), "max_sets")
-  expect_error(msgdum_sampling(x, tolerance = 0), "tolerance")
-  expect_error(msgdum_sampling(x, site_coverage = 1.1), "site_coverage")
-  expect_error(msgdum_sampling(x, growth = 1), "growth")
-  expect_error(msgdum_sampling(x, geographic = TRUE), "coordinates")
+  expect_error(msgdum_sampling_primary(x * 0), "No variable")
+  expect_error(msgdum_sampling_primary(x + Inf), "finite numeric")
+  expect_error(msgdum_sampling_primary(x, order = 2.5), "single integer")
+  expect_error(msgdum_sampling_primary(x, order = c(2, 2)), "distinct")
+  expect_error(msgdum_sampling_primary(x, min_sets = 130, max_sets = 100), "max_sets")
+  expect_error(msgdum_sampling_primary(x, tolerance = 0), "tolerance")
+  expect_error(msgdum_sampling_primary(x, site_coverage = 1.1), "site_coverage")
+  expect_error(msgdum_sampling_primary(x, growth = 1), "growth")
+  expect_error(msgdum_sampling_primary(x, geographic = TRUE), "coordinates")
   expect_error(site_coverage_curve(x, sizes = 3.2), "whole")
   site <- site_coverage_curve(x, sizes = c(3, 10), repeats = 2, seed = 12)
   expect_true(all(site$coverage[site$n_sites == 10] == 1))
 
-  result <- msgdum_sampling(x, c(2, 3), min_sets = 15, max_sets = 30,
+  result <- msgdum_sampling_primary(x, c(2, 3), min_sets = 15, max_sets = 30,
                             reference_sets = 20, seed = 15)
   for (type in c("coverage", "space", "participation")) {
     figure <- plot(result, type = type)
@@ -111,7 +113,7 @@ test_that("auto fits use the independent sample and cross-validation uses traini
   fixed <- list(reference_sets = 40, max_sets = 90, exact_pairwise = FALSE, patience = 1)
   model <- msgdum(community, environment, order = 3, sampling = "auto",
                   n_sets = 25, sampling_control = fixed, seed = 9)
-  design <- do.call(msgdum_sampling, c(list(environment = environment, order = 3,
+  design <- do.call(msgdum_sampling_primary, c(list(environment = environment, order = 3,
                                            min_sets = 25, seed = 9), fixed))
   expect_identical(model$training$design$idx, design$results[[1L]]$fresh_sets)
   part <- c(rep("training", 15), rep("validation", 5))
@@ -137,7 +139,7 @@ test_that("auto fits use the independent sample and cross-validation uses traini
 test_that("geographic coverage reuses mean pairwise distances on the declared scale", {
   x <- data.frame(a = 1:6)
   xy <- cbind(longitude = c(1, 2, 4, 7, 8, 10), latitude = rep(52, 6))
-  out <- msgdum_sampling(x, order = 3, coordinates = xy, lonlat = TRUE,
+  out <- msgdum_sampling_primary(x, order = 3, coordinates = xy, lonlat = TRUE,
                          geographic = TRUE, min_sets = 30)
   result <- out$results[[1L]]
   distances <- coords_dist(xy, lonlat = TRUE)

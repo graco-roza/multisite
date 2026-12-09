@@ -102,6 +102,22 @@
   if (spread_only) a$X[, -a$pos, drop = FALSE] else a$X
 }
 
+.coverage_budget_grid <- function(minimum, maximum, total, growth = 2, budgets = NULL) {
+  limit <- min(maximum, total)
+  if (!is.null(budgets)) {
+    if (!is.numeric(budgets) || !length(budgets) ||
+        any(!is.finite(budgets) | budgets < 1 | budgets != floor(budgets))) {
+      stop("Supply positive integer budgets.", call. = FALSE)
+    }
+    return(sort(unique(pmin(budgets, limit))))
+  }
+  grid <- min(minimum, limit)
+  while (grid[length(grid)] < limit) {
+    grid <- c(grid, min(limit, ceiling(grid[length(grid)] * growth)))
+  }
+  grid
+}
+
 .coverage_regression <- function(environment, sets, audit, distance, tolerance, position,
                                  spread_only = FALSE) {
   if (nrow(environment) < 4L ||
@@ -287,6 +303,18 @@
 #'   number in the native regression basis using [msgdum_design()] and
 #'   [msgdum_position_design()]. Requires at least four distinct values per
 #'   retained predictor. Transformed distances omit the intercept.
+#' @param repeats Number of independent uniform uncertainty repetitions.
+#'   Defaults to 30. Use one to skip the uncertainty experiment. The primary
+#'   adaptive result and independent regression sample are the same either way.
+#'   Use one with `strategy = "space_filling"`.
+#' @param interval Central empirical interval across repetitions (default 0.95).
+#' @param uncertainty_budgets Optional positive integer reporting counts. By
+#'   default use the full growth grid, including intermediate and exact pairwise
+#'   budgets where feasible. Custom reporting counts leave the adaptive
+#'   stopping checkpoints unchanged.
+#' @param cores Number of parallel worker processes for the uncertainty
+#'   repetitions. Defaults to two. Use one for serial execution or when
+#'   memory is limited. Seeded results agree across worker counts.
 #' @param spread_only Omit position columns from transformed diagnostics for a
 #'   spread-only design. Raw-space coverage still considers position and spread.
 #' @returns A `multisite_sampling` object. Its `results` list has one entry per
@@ -296,17 +324,27 @@
 #'   Use `fresh_sets` and `fresh_weights` for uniform fixed-size estimation
 #'   conditional on the selected budget. Targeted samples carry no regression
 #'   weights unless enumerated. The object also contains training-site scaling.
+#'   With repeated sampling, `uncertainty` contains repetition-level audit
+#'   `history`, grouped summaries in `summary`, replicate stopping outcomes in
+#'   `selection`, and budget and termination summaries in `selection_summary`.
 #' @section Assumptions and limitations:
 #' Coverage describes the observed environmental space. An independent audit
 #' can fail after reference-based convergence. It never changes the chosen
 #' budget. Adaptive stopping need not preserve equal inclusion probabilities.
 #' Coverage does not establish identifiability, power, or predictive convergence.
+#' Empirical intervals describe combination-sampling variability conditional on
+#' a common independent audit. The Monte Carlo standard error (`mcse`) describes
+#' precision of the estimated mean across repetitions. The history fields
+#' `audit_mcse`, `audit_lower` and `audit_upper` separately describe finite-audit
+#' uncertainty for each fixed sample using binomial Wilson limits. Exact
+#' enumeration has known coverage and needs no audit. Selected-budget quantiles
+#' include capped runs and describe realised computational budgets.
 #' Constant predictors are omitted from this diagnostic. Geographic spread,
 #' when requested, uses the training pair-distance mean and standard deviation.
 #' @examples
 #' x <- data.frame(pH = seq(5, 8, length.out = 15))
 #' design <- msgdum_sampling(x, order = c(2, 3), min_sets = 30,
-#'                           max_sets = 200, reference_sets = 100, seed = 12)
+#'                           max_sets = 200, reference_sets = 100, repeats = 1, seed = 12)
 #' summary(design)
 #' plot(design)
 #' @export
@@ -316,7 +354,14 @@ msgdum_sampling <- function(environment, order = 2L, coverage = .95, tolerance =
     exact_pairwise = TRUE, seed = NULL, coordinates = NULL, lonlat = FALSE,
     geographic = FALSE, strategy = c("uniform", "space_filling"),
     transformed = TRUE, position = c("nonlinear", "linear"), spread_only = FALSE,
-    audit_sets = reference_sets) {
+    audit_sets = reference_sets, repeats = 30L, interval = .95,
+    uncertainty_budgets = NULL, cores = 2L) {
+  repeats <- .set_design_integer(repeats, "repeats", maximum = (.Machine$integer.max - 1L) %/% 2L)
+  cores <- .set_design_integer(cores, "cores")
+  if (!is.numeric(interval) || length(interval) != 1L || !is.finite(interval) ||
+      interval <= 0 || interval >= 1) {
+    stop("`interval` must be in (0, 1).", call. = FALSE)
+  }
   scaling <- .coverage_scaling(environment)
   n <- nrow(scaling$environment)
   if (!length(order) || anyDuplicated(order)) stop("Supply distinct orders.", call. = FALSE)
@@ -325,6 +370,13 @@ msgdum_sampling <- function(environment, order = 2L, coverage = .95, tolerance =
     stop("Supply one min_sets value or one per order.", call. = FALSE)
   }
   strategy <- match.arg(strategy)
+  if (repeats > 1L && strategy != "uniform") {
+    stop("Repeated uncertainty requires strategy = 'uniform'. Use repeats = 1 for space filling.",
+         call. = FALSE)
+  }
+  if (!is.null(uncertainty_budgets)) {
+    .coverage_budget_grid(1, 1, 1, budgets = uncertainty_budgets)
+  }
   position <- match.arg(position)
   .coverage_flag(transformed, "transformed")
   .coverage_flag(spread_only, "spread_only")
@@ -344,14 +396,21 @@ msgdum_sampling <- function(environment, order = 2L, coverage = .95, tolerance =
     patience, exact_pairwise, audit_sets))
   raw <- as.matrix(environment)
   colnames(raw) <- names(scaling$retained)
-  draw <- function() Map(function(k, control) .coverage_order(scaling, k, control,
-    distance, geo_scale, strategy, transformed, position, spread_only, raw_environment = raw),
-    orders, controls)
-  results <- if (is.null(seed)) draw() else withr::with_seed(seed, draw())
-  names(results) <- as.character(orders)
-  structure(list(results = results, orders = orders, strategy = strategy, target = coverage,
-                 tolerance = tolerance, site_target = site_coverage, environmental_scaling = scaling,
-                 geographic_scaling = geo_scale, controls = controls, seed = seed), class = "multisite_sampling")
+  draw <- function() {
+    results <- Map(function(k, control) .coverage_order(scaling, k, control,
+      distance, geo_scale, strategy, transformed, position, spread_only, raw_environment = raw),
+      orders, controls)
+    names(results) <- as.character(orders)
+    out <- list(results = results, orders = orders, strategy = strategy, target = coverage,
+      tolerance = tolerance, site_target = site_coverage, environmental_scaling = scaling,
+      geographic_scaling = geo_scale, controls = controls, seed = seed)
+    if (repeats > 1L) {
+      out$uncertainty <- withr::with_preserve_seed(.coverage_uncertainty(
+        scaling, orders, controls, repeats, interval, uncertainty_budgets, distance, geo_scale, cores))
+    }
+    structure(out, class = "multisite_sampling")
+  }
+  if (is.null(seed)) draw() else withr::with_seed(seed, draw())
 }
 
 #' Representation of observed environmental space across site counts

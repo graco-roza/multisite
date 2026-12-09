@@ -46,4 +46,10 @@ The default plot shows reference coverage, site representation and the
 95th-percentile RMS reference distance over the growing budget. Points
 mark the selected budget. The space plot projects the sample and audit
 to one predictor, so it displays a slice of the joint diagnostic.
+With repeated sampling, the default plot shows audit coverage, minimum
+site participation and the 95th-percentile RMS audit distance. Lines are
+Monte Carlo means, ribbons are empirical intervals across repetitions
+conditional on the common audit, and points mark median selected budgets.
+The summary includes realised budget intervals and cap and audit-failure
+rates when repetitions are available.
 }
