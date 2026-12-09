@@ -1,18 +1,43 @@
-# Initial CRAN submission preparation
+## Submission
 
-`multisite` 0.1.0 consolidates the additive ecological workflows from
-zetaGDUM. The package uses compiled code and includes six vignettes built around one
-redistributable teaching dataset. Runtime dependencies are listed under
-`Imports` in `DESCRIPTION`.
+This is the first submission of multisite (version 0.1.0).
 
-The optional cross-package comparison against gdmmTMB lives in the development
-repository. The distributed package and its ordinary tests use CRAN dependencies.
+## Test environments
 
-Before submission, add the results from current CRAN incoming checks and the
-Linux, Windows and macOS jobs. Check name availability again and attach the
-final contact and release metadata.
+<!-- Fill in after the final runs. Keep only the environments that actually ran. -->
 
-Local `R CMD check` on macOS arm64 with R 4.6.1 completed with
-0 errors, 0 warnings and 0 notes. The CRAN incoming title heuristic flags
-the requested title “Multisite Community Ecology” because it begins with the
-package name. All documented examples, vignettes and the PDF manual ran.
+* local: macOS (arm64), R 4.6.1
+* GitHub Actions: ubuntu-latest (R release, R devel)
+* GitHub Actions: windows-latest (R release)
+* GitHub Actions: macos-latest (R release)
+* win-builder: R devel, R release
+* macOS builder (mac.r-project.org): R release
+
+## R CMD check results
+
+<!-- Replace with the final counts from the runs above. -->
+
+0 errors | 0 warnings | 1 note (new submission)
+
+* This is a new submission.
+
+  The new-submission NOTE may also list words in DESCRIPTION as possibly
+  misspelled. Likely candidates are "multisite", "zeta" and "generalised"
+  (British spelling). These are correct technical terms.
+
+* The incoming checks may note that the title begins with the package name.
+  This is intended: "multisite" is the established ecological term for
+  analyses that span many sites at once (as in multisite dissimilarity and
+  multisite community ecology), so "Multisite Community Ecology" names the
+  field the package serves rather than repeating the package name.
+
+## Notes for the CRAN team
+
+* The package contains C++ code compiled through Rcpp. It does not set
+  `CXX_STD` or request a specific C++ standard.
+* The vignettes are written in Quarto (`VignetteBuilder: quarto`) and need
+  the Quarto command-line tool to rebuild.
+
+## Downstream dependencies
+
+There are currently no downstream dependencies.
