@@ -5,6 +5,10 @@ conditional_zeta_cpp <- function(x, k, abundance, pairs, include) {
     .Call(`_multisite_conditional_zeta_cpp`, x, k, abundance, pairs, include)
 }
 
+local_marginal_cpp <- function(x, orders, abundance) {
+    .Call(`_multisite_local_marginal_cpp`, x, orders, abundance)
+}
+
 path_kernels_cpp <- function(paths, counts, relative, spread_basis, position, distance) {
     .Call(`_multisite_path_kernels_cpp`, paths, counts, relative, spread_basis, position, distance)
 }

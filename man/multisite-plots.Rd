@@ -7,6 +7,7 @@
 \alias{plot.zeta_partition}
 \alias{plot.lczd}
 \alias{plot.local_retention}
+\alias{plot.local_marginal}
 \alias{plot.msgdum}
 \alias{plot.msgdum_cv}
 \alias{plot.msgdum_importance}
@@ -20,7 +21,9 @@
 
 \method{plot}{lczd}(x, ...)
 
-\method{plot}{local_retention}(x, sites = NULL, ...)
+\method{plot}{local_retention}(x, sites = NULL, ..., conditional = FALSE)
+
+\method{plot}{local_marginal}(x, type = NULL, sites = NULL, ...)
 
 \method{plot}{msgdum}(x, type = NULL, bins = 14L, min_sets = 5L, ...)
 
@@ -30,12 +33,16 @@
 }
 \arguments{
 \item{x}{Output from \code{\link[=zeta_diversity]{zeta_diversity()}}, \code{\link[=zeta_species]{zeta_species()}}, \code{\link[=zeta_partition]{zeta_partition()}},
-\code{\link[=lczd]{lczd()}}, \code{\link[=local_retention]{local_retention()}}, \code{\link[=msgdum]{msgdum()}}, \code{\link[=msgdum_cv]{msgdum_cv()}} or \code{\link[=msgdum_importance]{msgdum_importance()}}.}
+\code{\link[=lczd]{lczd()}}, \code{\link[=local_retention]{local_retention()}}, \code{\link[=local_marginal]{local_marginal()}}, \code{\link[=msgdum]{msgdum()}}, \code{\link[=msgdum_cv]{msgdum_cv()}}
+or \code{\link[=msgdum_importance]{msgdum_importance()}}.}
 
 \item{type}{What to plot. For diversity use \code{"decline"} or \code{"retention"}.
 For species use \code{"shared"} or \code{"dissimilarity"}. For a partition use
 \code{"composition"} for stacked bars (default) or \code{"dissimilarity"} for
-component trajectories and dashed total dissimilarity. For a model use
+component trajectories and dashed total dissimilarity. For marginal loss
+use \code{"sites"}, \code{"profile"}, \code{"components"} or \code{"map"}. The default is
+\code{"sites"} at a single order and \code{"profile"} for several orders. Maps
+require coordinates. For a model use
 \code{"effects"} or \code{"observed"} (default for component models). For
 cross-validation use \code{"scores"} or \code{"observed"}.}
 
@@ -43,7 +50,12 @@ cross-validation use \code{"scores"} or \code{"observed"}.}
 
 \item{top}{Maximum number of taxa to show (default 12).}
 
-\item{sites}{Site IDs for local retention. By default show every site.}
+\item{sites}{Site IDs for local retention or marginal loss. By default
+show every site.}
+
+\item{conditional}{For local retention, plot the ratio to pairwise
+retention from order two onwards. Defaults to \code{FALSE}. A profile with
+zero pairwise retention is undefined under this transformation.}
 
 \item{bins}{Number of bins for each environmental display (default 14).}
 

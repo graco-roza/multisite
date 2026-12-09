@@ -10,15 +10,23 @@
 #' displays a boxplot with individual scores superimposed.
 #'
 #' @param x Output from [zeta_diversity()], [zeta_species()], [zeta_partition()],
-#'   [lczd()], [local_retention()], [msgdum()], [msgdum_cv()] or [msgdum_importance()].
+#'   [lczd()], [local_retention()], [local_marginal()], [msgdum()], [msgdum_cv()]
+#'   or [msgdum_importance()].
 #' @param type What to plot. For diversity use `"decline"` or `"retention"`.
 #'   For species use `"shared"` or `"dissimilarity"`. For a partition use
 #'   `"composition"` for stacked bars (default) or `"dissimilarity"` for
-#'   component trajectories and dashed total dissimilarity. For a model use
+#'   component trajectories and dashed total dissimilarity. For marginal loss
+#'   use `"sites"`, `"profile"`, `"components"` or `"map"`. The default is
+#'   `"sites"` at a single order and `"profile"` for several orders. Maps
+#'   require coordinates. For a model use
 #'   `"effects"` or `"observed"` (default for component models). For
 #'   cross-validation use `"scores"` or `"observed"`.
 #' @param top Maximum number of taxa to show (default 12).
-#' @param sites Site IDs for local retention. By default show every site.
+#' @param sites Site IDs for local retention or marginal loss. By default
+#'   show every site.
+#' @param conditional For local retention, plot the ratio to pairwise
+#'   retention from order two onwards. Defaults to `FALSE`. A profile with
+#'   zero pairwise retention is undefined under this transformation.
 #' @param bins Number of bins for each environmental display (default 14).
 #' @param min_sets Minimum distinct positive-weight groups per plotted bin
 #'   (default five).
@@ -147,23 +155,99 @@ plot.lczd <- function(x, ...) {
 
 #' @rdname multisite-plots
 #' @export
-plot.local_retention <- function(x, sites = NULL, ...) {
+plot.local_retention <- function(x, sites = NULL, ..., conditional = FALSE) {
   ids <- x$summary$site
   if (is.null(sites)) sites <- ids
   at <- match(sites, ids)
   if (!length(at) || anyNA(at)) stop("Choose site IDs from the local retention summary.", call. = FALSE)
-  d <- data.frame(site = rep(as.character(sites), ncol(x$profile)),
-                  order = rep(seq_len(ncol(x$profile)), each = length(at)),
-                  shared = as.vector(x$profile[at, , drop = FALSE]))
+  orders <- seq_len(ncol(x$profile))
+  profile <- x$profile[at, , drop = FALSE]
+  if (conditional) {
+    if (length(orders) < 2L) stop("Conditional retention requires order two.", call. = FALSE)
+    pairwise <- profile[, 2L]
+    profile <- profile[, -1L, drop = FALSE] / ifelse(pairwise > 0, pairwise, NA_real_)
+    orders <- orders[-1L]
+  }
+  d <- data.frame(site = rep(as.character(sites), length(orders)),
+                  order = rep(orders, each = length(at)),
+                  shared = as.vector(profile))
   p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$order, y = .data$shared, group = .data$site))
-  if (length(at) <= 6L) {
-    p <- p + ggplot2::geom_line(ggplot2::aes(colour = .data$site), linewidth = .75) +
+  if (conditional && length(orders) == 1L) {
+    p <- p + ggplot2::geom_point(ggplot2::aes(colour = .data$site), na.rm = TRUE)
+  } else if (length(at) <= 6L) {
+    p <- p + ggplot2::geom_line(ggplot2::aes(colour = .data$site), linewidth = .75,
+                               na.rm = conditional) +
       ggplot2::scale_colour_manual(values = c("#226866", "#AE7336", "#557948", "#6F659A", "#346C93", "#8F4D59"))
   } else {
-    p <- p + ggplot2::geom_line(colour = "#226866", alpha = .3)
+    p <- p + ggplot2::geom_line(colour = "#226866", alpha = .3, na.rm = conditional)
   }
-  p + ggplot2::labs(x = "Zeta order", y = "Shared fraction of focal community", colour = "Site") +
+  axis <- if (conditional) "Retention relative to order two" else "Shared fraction of focal community"
+  p + ggplot2::labs(x = "Zeta order", y = axis, colour = "Site") +
     .multisite_theme()
+}
+
+#' @rdname multisite-plots
+#' @export
+plot.local_marginal <- function(x, type = NULL, sites = NULL, ...) {
+  if (!is.null(sites) && (!length(sites) || any(!sites %in% x$site))) {
+    stop("Choose site IDs from the marginal results.", call. = FALSE)
+  }
+  d <- if (is.null(sites)) x else x[x$site %in% sites, , drop = FALSE]
+  multiple <- length(unique(d$order)) > 1L
+  if (is.null(type)) type <- if (multiple) "profile" else "sites"
+  type <- match.arg(type, c("sites", "profile", "components", "map"))
+  abundance <- identical(attr(x, "representation"), "abundance")
+  axis <- if (abundance) "Marginal loss of relative abundance" else "Marginal loss of shared richness"
+  format <- if (abundance) scales::label_percent() else ggplot2::waiver()
+  palette <- stats::setNames(.component_plot_colours[c("occupancy", "heterogeneity", "total")],
+                            c("Occurrence-associated", "Abundance-associated", "Total marginal loss"))
+  total_colour <- palette[["Total marginal loss"]]
+  if (type == "map") {
+    if (!all(c("x", "y") %in% names(d))) stop("Supply coordinates to map marginal loss.", call. = FALSE)
+    lonlat <- isTRUE(attr(x, "lonlat"))
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$x, y = .data$y, colour = .data$marginal)) +
+      ggplot2::geom_point(size = 2.8) +
+      ggplot2::scale_colour_viridis_c(option = "cividis", end = .87, n.breaks = 3, labels = format) +
+      ggplot2::coord_fixed(ratio = if (lonlat) 1 / cos(mean(x$y) * pi / 180) else 1) +
+      ggplot2::labs(x = if (lonlat) "Longitude (degrees)" else "Easting",
+                    y = if (lonlat) "Latitude (degrees)" else "Northing", colour = axis)
+    if (multiple) p <- p + ggplot2::facet_wrap(~order, labeller = ggplot2::label_both)
+    return(p + .multisite_theme())
+  }
+  d$site <- stats::reorder(factor(d$site), d$marginal)
+  if (type == "sites") {
+    p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$marginal, y = .data$site)) +
+      ggplot2::geom_point(colour = total_colour) +
+      ggplot2::scale_x_continuous(labels = format) + ggplot2::labs(x = axis, y = "Site")
+    if (multiple) p <- p + ggplot2::facet_wrap(~order, labeller = ggplot2::label_both)
+    return(p + .multisite_theme())
+  }
+  if (type == "components") {
+    components <- names(palette)[1:2]
+    d <- rbind(transform(d, component = components[1L], marginal = occupancy),
+               transform(d, component = components[2L], marginal = heterogeneity))
+    d$component <- factor(d$component, levels = components)
+    if (!multiple) {
+      return(ggplot2::ggplot(d, ggplot2::aes(x = .data$marginal, y = .data$site, fill = .data$component)) +
+        ggplot2::geom_col() + ggplot2::scale_fill_manual(values = palette) +
+        ggplot2::scale_x_continuous(labels = format) +
+        ggplot2::labs(x = axis, y = "Site", fill = NULL) + .multisite_theme())
+    }
+  }
+  p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$order, y = .data$marginal, group = .data$site)) +
+    ggplot2::scale_y_continuous(labels = format) + ggplot2::labs(x = "Zeta order", y = axis, linetype = "Site")
+  paint <- if (type == "components") ggplot2::aes(colour = .data$component) else NULL
+  if (multiple) {
+    if (length(unique(d$site)) <= 6L) p <- p + ggplot2::aes(linetype = .data$site)
+    p <- if (type == "components") p + ggplot2::geom_line(paint, linewidth = .7, alpha = .65) else
+      p + ggplot2::geom_line(colour = total_colour, linewidth = .7, alpha = .65)
+  } else {
+    p <- p + ggplot2::geom_point(colour = total_colour)
+  }
+  if (type == "components") {
+    p <- p + ggplot2::facet_wrap(~component) + ggplot2::scale_colour_manual(values = palette, guide = "none")
+  }
+  p + .multisite_theme()
 }
 
 .msgdum_component_labels <- function() {

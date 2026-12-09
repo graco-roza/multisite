@@ -25,6 +25,19 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// local_marginal_cpp
+List local_marginal_cpp(const NumericMatrix& x, const IntegerVector& orders, bool abundance);
+RcppExport SEXP _multisite_local_marginal_cpp(SEXP xSEXP, SEXP ordersSEXP, SEXP abundanceSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const NumericMatrix& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< const IntegerVector& >::type orders(ordersSEXP);
+    Rcpp::traits::input_parameter< bool >::type abundance(abundanceSEXP);
+    rcpp_result_gen = Rcpp::wrap(local_marginal_cpp(x, orders, abundance));
+    return rcpp_result_gen;
+END_RCPP
+}
 // path_kernels_cpp
 Rcpp::List path_kernels_cpp(Rcpp::List paths, Rcpp::NumericMatrix counts, Rcpp::NumericMatrix relative, Rcpp::NumericMatrix spread_basis, Rcpp::NumericMatrix position, Rcpp::NumericMatrix distance);
 RcppExport SEXP _multisite_path_kernels_cpp(SEXP pathsSEXP, SEXP countsSEXP, SEXP relativeSEXP, SEXP spread_basisSEXP, SEXP positionSEXP, SEXP distanceSEXP) {
@@ -161,6 +174,7 @@ END_RCPP
 
 static const R_CallMethodDef CallEntries[] = {
     {"_multisite_conditional_zeta_cpp", (DL_FUNC) &_multisite_conditional_zeta_cpp, 5},
+    {"_multisite_local_marginal_cpp", (DL_FUNC) &_multisite_local_marginal_cpp, 3},
     {"_multisite_path_kernels_cpp", (DL_FUNC) &_multisite_path_kernels_cpp, 6},
     {"_multisite_score_inclusion_cpp", (DL_FUNC) &_multisite_score_inclusion_cpp, 5},
     {"_multisite_site_score_kernel_cpp", (DL_FUNC) &_multisite_site_score_kernel_cpp, 6},

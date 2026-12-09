@@ -5,6 +5,10 @@
 
 using namespace Rcpp;
 
+static double combination_probability(int eligible, int draws, double log_den) {
+  return eligible < draws ? 0 : std::exp(R::lchoose(eligible, draws) - log_den);
+}
+
 // Cumulative threshold values indexed by a site's positive abundance rank.
 // The incidence calculation uses the same representation with one threshold.
 // [[Rcpp::export]]
@@ -22,7 +26,7 @@ List conditional_zeta_cpp(NumericMatrix x, int k, bool abundance,
     prob[a].resize(n + 1, 0);
     const double den = R::lchoose(n - a, k - a);
     for (int o = k; o <= n; ++o) {
-      prob[a][o] = std::exp(R::lchoose(o - a, k - a) - den);
+      prob[a][o] = combination_probability(o - a, k - a, den);
     }
   }
   double mean = 0;
@@ -88,4 +92,62 @@ List conditional_zeta_cpp(NumericMatrix x, int k, bool abundance,
     }
   }
   return List::create(_["mean"] = mean, _["site"] = site, _["pair"] = pair, _["forced"] = forced);
+}
+
+// Sum threshold increments above each focal abundance, using the pool of
+// n - 1 other sites. Rank zero identifies an absence (occurrence loss).
+// [[Rcpp::export]]
+List local_marginal_cpp(const NumericMatrix& x, const IntegerVector& orders,
+                        bool abundance) {
+  const int n = x.nrow(), p = x.ncol(), m = orders.size();
+  NumericMatrix occurrence(n, m), heterogeneity(n, m);
+  std::vector<std::vector<double>> probabilities(m, std::vector<double>(n + 1, 0));
+  for (int j = 0; j < m; ++j) {
+    const int draws = orders[j] - 1;
+    const double log_den = R::lchoose(n - 1, draws);
+    // A threshold met by all n sites can never be above a focal site's value.
+    for (int eligible = draws; eligible < n; ++eligible) {
+      probabilities[j][eligible] = combination_probability(eligible, draws, log_den);
+    }
+  }
+  std::vector<int> rank(n), eligible;
+  std::vector<double> levels, increments, suffix;
+  std::vector<std::pair<double, int>> occupied;
+  occupied.reserve(n);
+  for (int s = 0; s < p; ++s) {
+    if (s % 32 == 0) checkUserInterrupt();
+    occupied.clear();
+    for (int i = 0; i < n; ++i) {
+      if (x(i, s) > 0) occupied.emplace_back(abundance ? x(i, s) : 1, i);
+    }
+    if (occupied.empty()) continue;
+    if (abundance) std::sort(occupied.begin(), occupied.end());
+    levels.assign(1, 0);
+    eligible.clear();
+    increments.clear();
+    std::fill(rank.begin(), rank.end(), 0);
+    const int occupied_count = occupied.size();
+    for (int i = 0; i < occupied_count; ++i) {
+      const double value = occupied[i].first;
+      if (value > levels.back()) {
+        increments.push_back(value - levels.back());
+        levels.push_back(value);
+        eligible.push_back(occupied_count - i);
+      }
+      rank[occupied[i].second] = levels.size() - 1;
+    }
+    const int thresholds = increments.size();
+    suffix.resize(thresholds + 1);
+    suffix[thresholds] = 0;
+    for (int j = 0; j < m; ++j) {
+      for (int t = thresholds - 1; t >= 0; --t) {
+        suffix[t] = suffix[t + 1] + increments[t] * probabilities[j][eligible[t]];
+      }
+      for (int i = 0; i < n; ++i) {
+        if (rank[i] == 0) occurrence(i, j) += suffix[0];
+        else heterogeneity(i, j) += suffix[rank[i]];
+      }
+    }
+  }
+  return List::create(_["occupancy"] = occurrence, _["heterogeneity"] = heterogeneity);
 }

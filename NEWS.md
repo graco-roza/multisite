@@ -1,5 +1,7 @@
 # multisite 0.1.0
 
+* Adds exact local marginal loss with occurrence- and abundance-associated components, along with conditional retention plots.
+
 * Checks compositional closure at set and summary level, adds component trajectories, and uses a common component palette.
 
 * Adds first-order rescaling and the established `zetadiv` richness normalisations to `zeta_diversity()`. Retains the exact raw defaults and distinguishes enumerated from sampled normalised orders.

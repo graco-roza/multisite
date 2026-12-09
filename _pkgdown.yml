@@ -73,6 +73,7 @@ reference:
   - zeta_partition
   - lczd
   - local_retention
+  - local_marginal
   - msgdum
   - msgdum_cv
   - msgdum_importance

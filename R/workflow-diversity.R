@@ -193,7 +193,7 @@ zeta_partition <- function(community, order = 2L, sampling = "exact",
 #' @returns A table of expected shared composition, dissimilarity, LCZD and
 #'   rank by site and order. The LCZD shares sum to one within an order with
 #'   nonzero dissimilarity. Use [plot()] to map or rank sites.
-#' @seealso [local_retention()], [zeta_conditional_dissimilarity()]
+#' @seealso [local_retention()], [local_marginal()], [zeta_conditional_dissimilarity()]
 #' @examples
 #' data(epa_lakes)
 #' distinctiveness <- lczd(epa_lakes$community, coordinates = epa_lakes$coordinates,
@@ -227,8 +227,9 @@ lczd <- function(community, order = 2L, type = c("abundance", "incidence", "norm
 #' @returns A `local_retention` object containing a site summary, retention
 #'   profile and retention loss. `T` sums retention across the orders used
 #'   and `T_full` gives the sum across all orders. Use [plot()] to display
-#'   selected sites or all profiles.
-#' @seealso [lczd()], [zeta_conditional()]
+#'   selected sites or all profiles. Set `conditional = TRUE` in [plot()] to
+#'   show retention relative to order two where pairwise retention is positive.
+#' @seealso [lczd()], [local_marginal()], [zeta_conditional()]
 #' @examples
 #' data(epa_lakes)
 #' retention <- local_retention(epa_lakes$community, max_order = 6)

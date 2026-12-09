@@ -53,5 +53,5 @@ distinctiveness <- lczd(epa_lakes$community, coordinates = epa_lakes$coordinates
 plot(distinctiveness)
 }
 \seealso{
-\code{\link[=local_retention]{local_retention()}}, \code{\link[=zeta_conditional_dissimilarity]{zeta_conditional_dissimilarity()}}
+\code{\link[=local_retention]{local_retention()}}, \code{\link[=local_marginal]{local_marginal()}}, \code{\link[=zeta_conditional_dissimilarity]{zeta_conditional_dissimilarity()}}
 }

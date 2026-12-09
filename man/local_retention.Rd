@@ -23,7 +23,8 @@ each focal site's richness.}
 A \code{local_retention} object containing a site summary, retention
 profile and retention loss. \code{T} sums retention across the orders used
 and \code{T_full} gives the sum across all orders. Use \code{\link[=plot]{plot()}} to display
-selected sites or all profiles.
+selected sites or all profiles. Set \code{conditional = TRUE} in \code{\link[=plot]{plot()}} to
+show retention relative to order two where pairwise retention is positive.
 }
 \description{
 Follow how much of a focal site's composition is shared as more sites
@@ -36,5 +37,5 @@ retention <- local_retention(epa_lakes$community, max_order = 6)
 plot(retention, sites = c("NLA17_NV-10018", "NLA17_GA-10001"))
 }
 \seealso{
-\code{\link[=lczd]{lczd()}}, \code{\link[=zeta_conditional]{zeta_conditional()}}
+\code{\link[=lczd]{lczd()}}, \code{\link[=local_marginal]{local_marginal()}}, \code{\link[=zeta_conditional]{zeta_conditional()}}
 }
