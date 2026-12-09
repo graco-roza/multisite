@@ -224,8 +224,8 @@ plot.local_marginal <- function(x, type = NULL, sites = NULL, ...) {
   }
   if (type == "components") {
     components <- names(palette)[1:2]
-    d <- rbind(transform(d, component = components[1L], marginal = occupancy),
-               transform(d, component = components[2L], marginal = heterogeneity))
+    d <- rbind(transform(d, component = components[1L], marginal = d$occupancy),
+               transform(d, component = components[2L], marginal = d$heterogeneity))
     d$component <- factor(d$component, levels = components)
     if (!multiple) {
       return(ggplot2::ggplot(d, ggplot2::aes(x = .data$marginal, y = .data$site, fill = .data$component)) +
