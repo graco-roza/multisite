@@ -8,27 +8,243 @@ vignette: >
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
-                      fig.align = "center", out.width = "100%", collapse = TRUE,
-                      comment = "#>")
+knitr::opts_chunk$set(
+  fig.width = 7,
+  fig.height = 4.5,
+  fig.align = "center",
+  dpi = 180,
+  dev.args = list(bg = "white"),
+  collapse = TRUE,
+  comment = "#>"
+)
 ```
 
-Two lakes can share many macroinvertebrate taxa and still differ in which taxa are abundant. Looking at larger groups asks how much of that shared composition persists across the survey.
+Ecological communities differ not only in which species they contain but also in how abundant those species are. Some species occur across many communities but remain locally scarce, whereas others are geographically restricted yet locally dominant. Understanding these complementary dimensions of commonness can help us understand how biodiversity is organised across landscapes.
 
-The [2017 National Lakes Assessment data](../reference/epa_lakes.html) provide counts for 558 benthic macroinvertebrate taxa at 1,077 sites, along with nutrient concentrations, chlorophyll-a and coordinates. The three tables already use the same site order. See [installation](../index.html#install-from-github) if you are setting up multisite for the first time.
+The `multisite` package provides tools to explore these patterns by comparing multiple communities simultaneously, moving beyond conventional pairwise comparisons.
+
+## Exploring lake macroinvertebrate communities
+
+Throughout this tutorial, we use benthic macroinvertebrate communities from the 2017 National Lakes Assessment conducted by the United States Environmental Protection Agency (EPA).
+
+The dataset contains abundance records for 558 taxa across 1,077 lakes, together with environmental measurements and geographical coordinates.
 
 ```{r}
 library(multisite)
 data(epa_lakes)
+
 community <- epa_lakes$community
 environment <- epa_lakes$environment
 coordinates <- epa_lakes$coordinates
+
+dim(community)
 ```
 
-The zeta order is the number of lakes considered together. At each order, abundance-based zeta averages the relative abundance shared across every lake in a group.
+The community matrix contains sites in rows and taxa in columns. Each entry represents the number of individuals recorded for a taxon at a given site.
 
-```{r first-decline, fig.alt="Shared relative abundance drops from one for a single lake to about 0.18 for pairs and below 0.01 for groups of six."}
-plot(zeta_diversity(community, max_order = 6, type = "abundance"))
+## Understanding geographical commonness and numerical dominance
+
+Before calculating multisite diversity, it is useful to explore how taxa are distributed across the sampled communities.
+
+We can describe geographical commonness as the proportion of lakes occupied by each taxon. Numerical dominance can be described as its mean relative abundance in the lakes where it occurs.
+
+```{r}
+presence <- community > 0
+relative <- community / rowSums(community)
+
+occupancy <- colMeans(presence)
+dominance <- colSums(relative) / colSums(presence)
 ```
 
-Pairs share about 18% of relative abundance on average. Groups of six share less than 1%, so taxa that occur across many lakes account for only a small fraction of the abundance those lakes have in common. The next chapter [compares occurrence and abundance](multisite-diversity.html) to understand this decline.
+Plotting these two properties allows us to explore the occupancy–abundance relationship.
+
+```{r occupancy-abundance, fig.alt="Scatterplot of taxon occupancy and mean local relative abundance. Some taxa with low occupancy have high local abundance."}
+plot(occupancy * 100, dominance,
+     log = "y",
+     pch = 19,
+     col = adjustcolor("black", 0.4),
+     xlab = "Occupancy (%)",
+     ylab = "Mean relative abundance where present")
+```
+
+Each point represents a taxon. Taxa towards the right occur in many lakes, whereas taxa towards the top are numerically dominant where they occur.
+
+Notice that several geographically restricted taxa can reach high local relative abundances. Similarly, widespread taxa differ considerably in their numerical dominance.
+
+Geographical commonness and numerical dominance therefore provide complementary information about the distribution of biodiversity.
+
+## From pairwise to multisite diversity
+
+Conventional beta diversity describes compositional differences between communities. Zeta diversity extends the analysis of shared composition to groups containing any number of communities.
+
+The number of sites considered simultaneously is referred to as the zeta order.
+
+- Order 1 describes individual communities.
+- Order 2 describes pairs of communities.
+- Order 3 describes groups of three communities.
+- Higher orders describe progressively larger groups.
+
+As the order increases, geographically restricted taxa become less likely to occur in every community. Higher orders therefore increasingly emphasise widespread taxa.
+
+We can calculate zeta diversity using either incidence or relative abundance.
+
+```{r}
+incidence <- zeta_diversity(
+  community,
+  max_order = 8,
+  type = "incidence"
+)
+
+abundance <- zeta_diversity(
+  community,
+  max_order = 8,
+  type = "abundance"
+)
+```
+
+Incidence-based zeta diversity describes the average number of taxa shared across communities.
+
+```{r incidence-decline, fig.alt="Mean shared richness declines from about 38 taxa at order one to fewer than one at order eight."}
+plot(incidence)
+```
+
+Abundance-based zeta diversity describes the average proportion of relative abundance shared across communities. For each taxon, shared abundance is determined by its minimum relative abundance across the selected sites.
+
+```{r abundance-decline, fig.alt="Shared relative abundance declines steeply as the number of lakes in each group increases."}
+plot(abundance)
+```
+
+Both measures decline as more lakes are considered simultaneously. However, they capture different aspects of compositional similarity.
+
+A widespread taxon may contribute substantially to incidence-based zeta diversity while contributing little to abundance-based zeta diversity if it is numerically scarce in many lakes.
+
+## Comparing incidence and abundance
+
+Incidence-based and abundance-based zeta diversity have different units. To compare their rates of decline, we can express both relative to their values at order one.
+
+```{r}
+incidence_scaled <- zeta_diversity(
+  community, max_order = 8, type = "incidence", rescale = TRUE
+)
+abundance_scaled <- zeta_diversity(
+  community, max_order = 8, type = "abundance", rescale = TRUE
+)
+```
+
+```{r standardised-decline, fig.alt="Incidence and abundance both start at one after rescaling. Shared relative abundance declines faster than shared richness."}
+plot(incidence_scaled$k, incidence_scaled$zeta,
+     type = "b",
+     pch = 19,
+     ylim = c(0, 1),
+     xlab = "Zeta order",
+     ylab = "Standardised zeta diversity")
+
+lines(abundance_scaled$k, abundance_scaled$zeta,
+      type = "b",
+      pch = 19,
+      col = "firebrick")
+
+legend("topright",
+       legend = c("Incidence", "Abundance"),
+       col = c("black", "firebrick"),
+       lty = 1,
+       pch = 19,
+       bty = "n")
+```
+
+Differences between the curves reveal how incorporating relative abundance changes the persistence of shared composition across increasingly large groups of communities.
+
+A faster decline in abundance-based zeta indicates that shared relative abundance decreases more rapidly than shared richness, relative to their respective starting values.
+
+Rescaling divides the entire curve by its first-order value. For a different question about how much of each group's richness is shared, `zeta_diversity()` also supports the incidence normalisations used in `zetadiv`. These divide shared richness by the mean, minimum or union richness within each group before averaging. See [`zeta_diversity()`](../reference/zeta_diversity.html) for the calculation and sampling options.
+
+## Which taxa contribute to shared composition?
+
+The differences between incidence-based and abundance-based zeta diversity become easier to understand when we examine individual taxa.
+
+The function `zeta_species()` calculates the exact expected contribution of each taxon to zeta diversity at a selected order.
+
+Here, we consider groups of four lakes.
+
+```{r}
+inc_species <- zeta_species(
+  community,
+  order = 4,
+  type = "incidence"
+)
+
+abu_species <- zeta_species(
+  community,
+  order = 4,
+  type = "abundance"
+)
+```
+
+We can visualise the taxa contributing most to shared composition under each representation.
+
+```{r species-contributions, fig.width=5.1, fig.show="hold", fig.align="default", out.width="49%", fig.alt=c("Bar chart of the ten taxa with the highest contributions to shared richness at order four.", "Bar chart of the ten taxa with the highest contributions to shared relative abundance at order four.")}
+plot(inc_species, top = 10) + ggplot2::labs(title = "Incidence")
+plot(abu_species, top = 10) + ggplot2::labs(title = "Relative abundance")
+```
+
+The taxa contributing most to shared richness are not necessarily those contributing most to shared relative abundance.
+
+To investigate these differences, we express each taxon's contribution as a proportion of total zeta diversity.
+
+```{r}
+wi <- inc_species$expected_minimum
+wa <- abu_species$expected_minimum
+
+wi <- wi / sum(wi)
+wa <- wa / sum(wa)
+
+difference <- wa - wi
+```
+
+Positive differences identify taxa that contribute proportionally more to abundance-based zeta diversity. Negative differences identify taxa that contribute proportionally more to incidence-based zeta diversity.
+
+We can now return to the occupancy–abundance relationship and visualise these differences directly.
+
+```{r contribution-differences, fig.alt="Occupancy and local abundance scatterplot. Red marks greater proportional contributions to abundance zeta, blue to incidence zeta, and larger points larger differences."}
+plot(occupancy * 100, dominance,
+     log = "y",
+     pch = 19,
+     col = ifelse(difference > 0,
+                  "firebrick", "steelblue"),
+     cex = 0.5 + 15 * sqrt(abs(difference)),
+     xlab = "Occupancy (%)",
+     ylab = "Mean relative abundance where present")
+
+legend("bottomright",
+       legend = c("Greater abundance contribution",
+                  "Greater incidence contribution"),
+       col = c("firebrick", "steelblue"),
+       pch = 19,
+       bty = "n")
+```
+
+Point size represents the magnitude of the difference between the two proportional contributions. Small points indicate taxa for which the two representations provide similar contributions.
+
+This figure connects the occupancy–abundance relationship directly to multisite diversity. Incidence-based zeta emphasises geographical commonness, whereas abundance-based zeta additionally accounts for numerical dominance and variation in relative abundance among occupied sites.
+
+Importantly, high mean local abundance does not necessarily translate into high shared abundance. A taxon must also maintain sufficient relative abundance across the communities being compared.
+
+## Beyond shared composition
+
+Understanding which taxa contribute to shared composition provides a foundation for exploring other aspects of multisite biodiversity.
+
+Communities can differ because taxa are absent from some sites or because their relative abundances vary among sites. [Compositional decomposition](compositional-decomposition.html) separates these contributions.
+
+Some communities may contribute disproportionately to regional compositional variation. [Local distinctiveness and retention](local-distinctiveness.html) allows us to investigate these communities across different orders.
+
+Finally, [environmental modelling](environmental-modelling.html) connects multisite compositional patterns to environmental conditions and differences among sites, while [cross-validation](sampling-validation.html) evaluates how well these relationships predict composition at new sites.
+
+## References
+
+Hui, C. & McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist*, 184, 684–694.
+
+Latombe, G., Hui, C. & McGeoch, M. A. (2017). Multi-site generalised dissimilarity modelling: using zeta diversity to differentiate drivers of turnover in rare and widespread species. *Methods in Ecology and Evolution*, 8, 431–442. https://doi.org/10.1111/2041-210X.12756.
+
+Latombe, G., McGeoch, M., Nipperess, D. & Hui, C. (2025). *zetadiv: Functions to Compute Compositional Turnover Using Zeta Diversity*. [R package](https://CRAN.R-project.org/package=zetadiv).
+
+U.S. Environmental Protection Agency. National Lakes Assessment 2017. Archived data. https://doi.org/10.23719/1529585.

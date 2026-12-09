@@ -1,6 +1,6 @@
 #' Describe how much composition sites share
 #'
-#' Calculate exact zeta decline and retention across orders. Order `k` is
+#' Calculate zeta decline and retention across orders. Order `k` is
 #' the number of sites in a group. Incidence zeta is mean shared richness.
 #' Abundance zeta sums shared within-site proportions across taxa.
 #' @inheritParams msgdum
@@ -10,20 +10,106 @@
 #'   Defaults to 0.8 and applies only to `type = "dominance"`.
 #' @param max_order Largest order to calculate. Defaults to the smaller of
 #'   10 and the number of sites.
+#' @param rescale Divide the curve by its first-order value. Defaults to
+#'   `FALSE`. Rescaling requires a positive first-order value and leaves
+#'   retention unchanged. A richness-normalised curve already starts at one
+#'   when at least one site contains taxa.
+#' @param normalize Richness normalisation for `type = "incidence"`. Defaults
+#'   to `"none"`. For each group, divide its shared richness by the mean
+#'   site richness (`"sorensen"`), minimum site richness (`"simpson"`), or
+#'   richness of the union (`"jaccard"`), then average the resulting ratios.
+#' @param n_sets For richness normalisation, maximum number of groups to
+#'   evaluate per order. The default (`NULL`) enumerates all groups. If the
+#'   number exceeds `n_sets`, draw that many uniform groups independently,
+#'   with distinct sites within each group. Orders within the budget are exact.
+#' @param seed Optional random seed for group sampling.
+#' @details Raw zeta uses exact analytical expectations, including when
+#'   `rescale = TRUE`. Richness-normalised incidence zeta requires evaluating
+#'   site groups. Enumeration is exact and can be costly at high orders.
+#'   Groups with zero denominators are omitted. An order with no defined
+#'   group similarities is `NA`.
 #' @returns A table with order (`k`), shared composition (`zeta`) and the
-#'   proportion retained from the previous order (`retention`). Use [plot()]
-#'   with `type = "decline"` or `type = "retention"`.
-#' @seealso [zeta_species()], [zeta_dominance_matrix()]
+#'   ratio to the preceding order (`retention`). Use [plot()] with
+#'   `type = "decline"` or `type = "retention"`. For richness normalisation,
+#'   the `calculation` attribute gives the method per order (`"exact"` or
+#'   `"sampled"`).
+#' @seealso [zeta_species()], [zeta_sets()], [zeta_dominance_matrix()]
+#' @references
+#' Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric
+#' that unifies incidence-based biodiversity patterns. *The American
+#' Naturalist* 184, 684–694. \doi{10.1086/678125}.
+#'
+#' Latombe, G., Hui, C. and McGeoch, M. A. (2017). Multi-site generalised
+#' dissimilarity modelling: using zeta diversity to differentiate drivers of
+#' turnover in rare and widespread species. *Methods in Ecology and Evolution*
+#' 8, 431–442. \doi{10.1111/2041-210X.12756}.
+#'
+#' Latombe, G., McGeoch, M., Nipperess, D. and Hui, C. (2025). *zetadiv:
+#' Functions to Compute Compositional Turnover Using Zeta Diversity*.
+#' R package. \url{https://CRAN.R-project.org/package=zetadiv}
 #' @examples
 #' data(epa_lakes)
-#' plot(zeta_diversity(epa_lakes$community, max_order = 6))
+#' plot(zeta_diversity(epa_lakes$community, max_order = 6, rescale = TRUE))
+#' zeta_diversity(epa_lakes$community, max_order = 3, normalize = "jaccard",
+#'                n_sets = 1000, seed = 12)
 #' @export
 zeta_diversity <- function(community, max_order = min(10L, nrow(community)),
-                           type = c("incidence", "abundance", "dominance"), p = 0.8) {
+                           type = c("incidence", "abundance", "dominance"), p = 0.8,
+                           rescale = FALSE,
+                           normalize = c("none", "sorensen", "simpson", "jaccard"),
+                           n_sets = NULL, seed = NULL) {
   type <- match.arg(type)
+  normalize <- match.arg(normalize)
+  if (!is.logical(rescale) || length(rescale) != 1L || is.na(rescale)) {
+    stop("`rescale` must be TRUE or FALSE.", call. = FALSE)
+  }
   k <- .zeta_order_integer(max_order, nrow(community))
-  z <- .zeta_curve(community, kmax = k, type = if (type == "incidence") "presence" else type, p = p)
+  if (normalize == "none") {
+    if (!is.null(n_sets)) stop("`n_sets` is only used for richness normalisation.", call. = FALSE)
+    z <- .zeta_curve(community, kmax = k, type = if (type == "incidence") "presence" else type, p = p)
+  } else {
+    if (type != "incidence") stop("Richness normalisation requires `type = \"incidence\"`.", call. = FALSE)
+    budget <- if (is.null(n_sets)) Inf else .set_design_integer(n_sets, "n_sets")
+    z <- .zeta_normalised_curve(community, k, normalize, budget, seed)
+    attr(z, "normalization") <- normalize
+  }
+  if (rescale) {
+    first <- z$zeta[1L]
+    if (!is.finite(first) || first <= 0) {
+      stop("Rescaling requires a positive first-order value.", call. = FALSE)
+    }
+    z$zeta <- z$zeta / first
+    attr(z, "rescaled") <- TRUE
+  }
   structure(z, class = c("zeta_diversity", class(z)), representation = type)
+}
+
+.zeta_normalised_curve <- function(community, k, normalize, budget, seed) {
+  presence <- (.conditional_community(community) > 0) * 1L
+  n <- nrow(presence)
+  orders <- seq_len(k)
+  sampled <- choose(n, orders) > budget & orders > 1L
+  if (any(!sampled & lchoose(n, orders) + log(orders) > log(.Machine$integer.max))) {
+    stop("Too many groups to enumerate. Supply an `n_sets` budget.", call. = FALSE)
+  }
+  absence <- if (normalize == "jaccard") 1L - presence
+  evaluate <- function(order) {
+    idx <- if (sampled[order]) sample_sets(n, order, M = budget) else t(utils::combn(n, order))
+    groups <- zeta_sets(presence, idx, abundance = FALSE)
+    similarity <- switch(normalize,
+      sorensen = groups$total,
+      simpson = groups$turnover,
+      jaccard = {
+        union <- ncol(presence) - shared_species_cpp(absence, idx)
+        ifelse(union > 0, groups$shared / union, NA_real_)
+      }
+    )
+    if (all(is.na(similarity))) NA_real_ else mean(similarity, na.rm = TRUE)
+  }
+  calculate <- function() vapply(orders, evaluate, numeric(1L))
+  z <- if (is.null(seed) || !any(sampled)) calculate() else withr::with_seed(seed, calculate())
+  structure(data.frame(k = orders, zeta = z, retention = c(NA_real_, z[-1L] / z[-k])),
+            calculation = ifelse(sampled, "sampled", "exact"))
 }
 
 #' Find the taxa contributing to shared composition

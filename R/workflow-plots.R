@@ -48,6 +48,15 @@ plot.zeta_diversity <- function(x, type = c("decline", "retention"), ...) {
   axis <- if (type == "retention") "Retention ratio" else switch(attr(x, "representation"),
     incidence = "Mean shared richness", abundance = "Shared relative abundance",
     dominance = "Mean shared dominant richness")
+  if (type == "decline") {
+    normalization <- attr(x, "normalization")
+    if (!is.null(normalization)) {
+      axis <- switch(normalization, sorensen = "S\u00f8rensen similarity",
+                     simpson = "Simpson similarity", jaccard = "Jaccard similarity")
+    } else if (isTRUE(attr(x, "rescaled"))) {
+      axis <- "Zeta relative to order one"
+    }
+  }
   d <- x[is.finite(x[[quantity]]), , drop = FALSE]
   ggplot2::ggplot(d, ggplot2::aes(x = .data$k, y = .data[[quantity]])) +
     ggplot2::geom_line(colour = "#226866", linewidth = .8) +

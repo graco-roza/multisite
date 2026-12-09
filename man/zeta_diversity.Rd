@@ -8,7 +8,11 @@ zeta_diversity(
   community,
   max_order = min(10L, nrow(community)),
   type = c("incidence", "abundance", "dominance"),
-  p = 0.8
+  p = 0.8,
+  rescale = FALSE,
+  normalize = c("none", "sorensen", "simpson", "jaccard"),
+  n_sets = NULL,
+  seed = NULL
 )
 }
 \arguments{
@@ -23,21 +27,63 @@ incidence of locally dominant taxa (\code{"dominance"}).}
 
 \item{p}{Cumulative relative-abundance threshold for local dominance.
 Defaults to 0.8 and applies only to \code{type = "dominance"}.}
+
+\item{rescale}{Divide the curve by its first-order value. Defaults to
+\code{FALSE}. Rescaling requires a positive first-order value and leaves
+retention unchanged. A richness-normalised curve already starts at one
+when at least one site contains taxa.}
+
+\item{normalize}{Richness normalisation for \code{type = "incidence"}. Defaults
+to \code{"none"}. For each group, divide its shared richness by the mean
+site richness (\code{"sorensen"}), minimum site richness (\code{"simpson"}), or
+richness of the union (\code{"jaccard"}), then average the resulting ratios.}
+
+\item{n_sets}{For richness normalisation, maximum number of groups to
+evaluate per order. The default (\code{NULL}) enumerates all groups. If the
+number exceeds \code{n_sets}, draw that many uniform groups independently,
+with distinct sites within each group. Orders within the budget are exact.}
+
+\item{seed}{Optional random seed for group sampling.}
 }
 \value{
 A table with order (\code{k}), shared composition (\code{zeta}) and the
-proportion retained from the previous order (\code{retention}). Use \code{\link[=plot]{plot()}}
-with \code{type = "decline"} or \code{type = "retention"}.
+ratio to the preceding order (\code{retention}). Use \code{\link[=plot]{plot()}} with
+\code{type = "decline"} or \code{type = "retention"}. For richness normalisation,
+the \code{calculation} attribute gives the method per order (\code{"exact"} or
+\code{"sampled"}).
 }
 \description{
-Calculate exact zeta decline and retention across orders. Order \code{k} is
+Calculate zeta decline and retention across orders. Order \code{k} is
 the number of sites in a group. Incidence zeta is mean shared richness.
 Abundance zeta sums shared within-site proportions across taxa.
 }
+\details{
+Raw zeta uses exact analytical expectations, including when
+\code{rescale = TRUE}. Richness-normalised incidence zeta requires evaluating
+site groups. Enumeration is exact and can be costly at high orders.
+Groups with zero denominators are omitted. An order with no defined
+group similarities is \code{NA}.
+}
 \examples{
 data(epa_lakes)
-plot(zeta_diversity(epa_lakes$community, max_order = 6))
+plot(zeta_diversity(epa_lakes$community, max_order = 6, rescale = TRUE))
+zeta_diversity(epa_lakes$community, max_order = 3, normalize = "jaccard",
+               n_sets = 1000, seed = 12)
+}
+\references{
+Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric
+that unifies incidence-based biodiversity patterns. \emph{The American
+Naturalist} 184, 684–694. \doi{10.1086/678125}.
+
+Latombe, G., Hui, C. and McGeoch, M. A. (2017). Multi-site generalised
+dissimilarity modelling: using zeta diversity to differentiate drivers of
+turnover in rare and widespread species. \emph{Methods in Ecology and Evolution}
+8, 431–442. \doi{10.1111/2041-210X.12756}.
+
+Latombe, G., McGeoch, M., Nipperess, D. and Hui, C. (2025). \emph{zetadiv:
+Functions to Compute Compositional Turnover Using Zeta Diversity}.
+R package. \url{https://CRAN.R-project.org/package=zetadiv}
 }
 \seealso{
-\code{\link[=zeta_species]{zeta_species()}}, \code{\link[=zeta_dominance_matrix]{zeta_dominance_matrix()}}
+\code{\link[=zeta_species]{zeta_species()}}, \code{\link[=zeta_sets]{zeta_sets()}}, \code{\link[=zeta_dominance_matrix]{zeta_dominance_matrix()}}
 }

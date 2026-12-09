@@ -120,3 +120,39 @@ test_that("the public namespace uses canonical names and keeps advanced LCZD opt
   expect_equal(zeta_diversity(x, max_order = 4, type = "dominance", p = .6)$zeta,
                .zeta_curve(x, 4, type = "dominance", p = .6)$zeta)
 })
+
+test_that("zeta rescaling leaves retention and raw defaults unchanged", {
+  x <- rbind(c(2, 1, 0), c(5, 1, 2), c(0, 3, 0))
+  for (type in c("incidence", "abundance", "dominance")) {
+    raw <- zeta_diversity(x, type = type)
+    scaled <- zeta_diversity(x, type = type, rescale = TRUE)
+    expect_equal(scaled$zeta, raw$zeta / raw$zeta[1L])
+    expect_identical(scaled$retention, raw$retention)
+  }
+  expect_error(zeta_diversity(x, rescale = NA), "TRUE or FALSE")
+  expect_error(zeta_diversity(0 * x, rescale = TRUE), "positive first-order")
+})
+
+test_that("richness normalisation averages group ratios and labels sampling", {
+  x <- rbind(c(2, 1, 0), c(5, 1, 2), c(2, 0, 0))
+  expected <- list(sorensen = c(mean(c(2 / 2.5, 1 / 1.5, 1 / 2)), 1 / 2),
+                   simpson = c(1, 1), jaccard = c(mean(c(2 / 3, 1 / 2, 1 / 3)), 1 / 3))
+  for (normalization in names(expected)) {
+    out <- zeta_diversity(x, normalize = normalization)
+    values <- c(1, expected[[normalization]])
+    expect_equal(out$zeta, values)
+    expect_equal(out$retention, c(NA_real_, values[-1] / values[-3]))
+    expect_identical(attr(out, "calculation"), rep("exact", 3L))
+    expect_equal(zeta_diversity(x, normalize = normalization, rescale = TRUE)$zeta, values)
+  }
+  sampled <- zeta_diversity(x, normalize = "jaccard", n_sets = 2L, seed = 31)
+  groups <- withr::with_seed(31, sample_sets(nrow(x), 2L, M = 2L))
+  similarity <- apply(groups, 1L, function(idx) {
+    occupancy <- colSums(x[idx, ] > 0)
+    sum(occupancy == 2L) / sum(occupancy > 0)
+  })
+  expect_equal(sampled$zeta, c(1, mean(similarity), 1 / 3))
+  expect_identical(attr(sampled, "calculation"), c("exact", "sampled", "exact"))
+  expect_equal(zeta_diversity(0 * x, normalize = "simpson")$zeta, rep(NA_real_, 3L))
+  expect_error(zeta_diversity(x, type = "abundance", normalize = "sorensen"), "requires")
+})

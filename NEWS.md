@@ -1,5 +1,7 @@
 # multisite 0.1.0
 
+* Adds first-order rescaling and the established `zetadiv` richness normalisations to `zeta_diversity()`. Retains the exact raw defaults and distinguishes enumerated from sampled normalised orders.
+
 * Bundles `epa_lakes`, the manuscript’s primary EPA National Lakes Assessment 2017 macroinvertebrate data, and uses it throughout the handbook.
 
 * Standardises the environmental model functions under `msgdum_` and the diversity, decomposition and sampling tools under their corresponding families. `lczd()`, `local_retention()`, `zeta_diversity()` and `zeta_species()` incorporate the options from the superseded entry points.
