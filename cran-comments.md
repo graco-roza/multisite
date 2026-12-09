@@ -17,13 +17,19 @@ This is the first submission of multisite (version 0.1.0).
 
 <!-- Replace with the final counts from the runs above. -->
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 1 note (new submission)
 
 * This is a new submission.
 
   The new-submission NOTE may also list words in DESCRIPTION as possibly
   misspelled. Likely candidates are "multisite", "zeta" and "generalised"
   (British spelling). These are correct technical terms.
+
+* The incoming checks may note that the title begins with the package name.
+  This is intended: "multisite" is the established ecological term for
+  analyses that span many sites at once (as in multisite dissimilarity and
+  multisite community ecology), so "Multisite Community Ecology" names the
+  field the package serves rather than repeating the package name.
 
 ## Notes for the CRAN team
 

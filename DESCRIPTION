@@ -1,6 +1,6 @@
 Package: multisite
 Type: Package
-Title: Quantify and Model Biodiversity Across Multiple Communities
+Title: Multisite Community Ecology
 Version: 0.1.0
 Authors@R: person("Caio", "Graco-Roza", email = "caio.roza@helsinki.fi", role = c("aut", "cre"))
 Description: A unified framework for quantifying, decomposing and modelling
