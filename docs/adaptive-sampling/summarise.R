@@ -139,7 +139,7 @@ ggsave(file.path(out, "epa-calibration.png"),
   width = 8, height = 5, dpi = 180, bg = "white")
 
 data(epa_lakes)
-sites <- site_coverage_curve(log10(epa_lakes$environment), seed = 115)
+sites <- site_coverage_curve(log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 115)
 write_result(sites, "epa-site-coverage")
 ggsave(file.path(out, "epa-site-coverage.png"),
   ggplot(sites, aes(n_sites, coverage, group = replicate)) +

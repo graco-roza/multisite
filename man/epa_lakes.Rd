@@ -5,14 +5,14 @@
 \alias{epa_lakes}
 \title{Benthic macroinvertebrates in the 2017 National Lakes Assessment}
 \format{
-A named list of three tables and one factor in matching site
-order. The row names (or names) are the original site identifiers.
+A named list of three tables in matching site
+order. The row names are the original site identifiers.
 \describe{
 \item{\code{community}}{Numeric matrix of 1,077 sites by 558 taxa. Entries
 are counts of individuals. Column labels preserve the manuscript's
 taxonomic resolution, which includes several ranks. Zero denotes
 no individuals recorded in the sample.}
-\item{\code{environment}}{Data frame of 19 site predictors on their
+\item{\code{environment}}{Data frame of 19 numeric site predictors and one ecoregion factor on their
 original scales. The first three are the manuscript's nutrients;
 the rest come from the public NLA 2017 tables. Missing values (\code{NA})
 mark measurements the EPA tables do not report or report only as
@@ -41,14 +41,14 @@ and mixed forest (41--43), and woody and herbaceous wetland
 temperature in the watershed (degrees Celsius).}
 \item{\code{precipitation}}{PRISM 1981--2010 mean annual precipitation
 in the watershed (mm).}
-}}
-\item{\code{coordinates}}{Data frame with \code{longitude} and \code{latitude} in
-decimal degrees, in that order. Western longitudes are negative.}
-\item{\code{ecoregion}}{Named factor of the nine NARS aggregated ecoregions
+\item{\code{ecoregion}}{Factor of the nine NARS aggregated ecoregions
 (\code{CPL} Coastal Plains, \code{NAP} Northern Appalachians, \code{NPL} Northern
 Plains, \code{SAP} Southern Appalachians, \code{SPL} Southern Plains, \code{TPL}
 Temperate Plains, \code{UMW} Upper Midwest, \code{WMT} Western Mountains, \code{XER}
 Xeric).}
+}}
+\item{\code{coordinates}}{Data frame with \code{longitude} and \code{latitude} in
+decimal degrees, in that order. Western longitudes are negative.}
 }
 }
 \source{
@@ -86,7 +86,8 @@ information, Secchi and landscape metrics tables. The water chemistry
 table reproduces the packaged \code{TP}, \code{TN} and \code{Chla} values exactly.
 Several predictors are strongly skewed; transform them (for example with
 \code{log10()} or \code{log1p()}) before modelling, and drop or impute incomplete
-sites, since the models require complete predictors.
+sites, since the models require complete numeric predictors. Select
+variables explicitly. Ecoregion can be used to group or stratify sites.
 The example data contain no survey weights and are intended for community
 comparisons among the retained lakes.
 }

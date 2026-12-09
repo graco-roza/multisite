@@ -110,11 +110,7 @@ stopifnot(!anyNA(predictors$ecoregion), all(predictors$lake_area > 0),
                 predictors[c("agriculture", "urban", "forest", "wetland")] <= 100.001,
               na.rm = TRUE))
 
-# The nutrients stay first; the public predictors follow in the same table.
-# The ecoregion factor is kept apart, like amazon_fish$basin, so the
-# environment table remains numeric.
-ecoregion <- setNames(predictors$ecoregion, ids)
-environment <- cbind(environment, predictors[setdiff(names(predictors), "ecoregion")])
-epa_lakes <- list(community = community, environment = environment,
-                 coordinates = coordinates, ecoregion = ecoregion)
+# Keep the original nutrients first and the ecoregion factor with the other predictors.
+environment <- cbind(environment, predictors)
+epa_lakes <- list(community = community, environment = environment, coordinates = coordinates)
 save(epa_lakes, file = "data/epa_lakes.rda", compress = "xz", version = 2L)

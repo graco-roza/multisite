@@ -3,11 +3,10 @@ test_that("the EPA lake data preserve the primary manuscript pool and site align
   utils::data("epa_lakes", package = "multisite", envir = examples)
   lakes <- examples$epa_lakes
 
-  expect_named(lakes, c("community", "environment", "coordinates", "ecoregion"))
+  expect_named(lakes, c("community", "environment", "coordinates"))
   expect_identical(dim(lakes$community), c(1077L, 558L))
   expect_identical(rownames(lakes$community), rownames(lakes$environment))
   expect_identical(rownames(lakes$community), rownames(lakes$coordinates))
-  expect_identical(rownames(lakes$community), names(lakes$ecoregion))
   expect_identical(names(lakes$environment)[1:3], c("TP", "TN", "Chla"))
   expect_named(lakes$coordinates, c("longitude", "latitude"))
   expect_false(anyDuplicated(rownames(lakes$community)) > 0L)
@@ -24,13 +23,13 @@ test_that("the EPA lake predictors keep their documented columns and ranges", {
   examples <- new.env(parent = emptyenv())
   utils::data("epa_lakes", package = "multisite", envir = examples)
   x <- examples$epa_lakes$environment
-  ecoregion <- examples$epa_lakes$ecoregion
+  ecoregion <- x$ecoregion
 
   expect_named(x, c("TP", "TN", "Chla", "pH", "conductivity", "ANC", "DOC", "colour", "turbidity",
                     "lake_area", "lake_depth", "elevation", "watershed_area",
                     "agriculture", "urban", "forest", "wetland",
-                    "air_temperature", "precipitation"))
-  expect_true(all(vapply(x, is.numeric, logical(1))))
+                    "air_temperature", "precipitation", "ecoregion"))
+  expect_true(all(vapply(x[names(x) != "ecoregion"], is.numeric, logical(1))))
   expect_s3_class(ecoregion, "factor")
   expect_length(levels(ecoregion), 9L)
   expect_false(anyNA(ecoregion) || anyNA(x$lake_area) || anyNA(x$elevation))

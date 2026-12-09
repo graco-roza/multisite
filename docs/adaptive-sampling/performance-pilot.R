@@ -1,6 +1,6 @@
 library(multisite)
 data(epa_lakes)
-e <- log10(epa_lakes$environment)
+e <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
 set.seed(119)
 train <- sample.int(nrow(e), round(.7*nrow(e)))
 e <- e[train, ]

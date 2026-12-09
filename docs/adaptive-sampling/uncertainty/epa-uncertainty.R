@@ -7,7 +7,7 @@ library(multisite)
 data(epa_lakes)
 
 elapsed <- system.time({
-  design <- msgdum_sampling(log10(epa_lakes$environment), order = c(2, 3, 5, 8),
+  design <- msgdum_sampling(log10(epa_lakes$environment[c("TP", "TN", "Chla")]), order = c(2, 3, 5, 8),
                             repeats = 30L, cores = cores, seed = 123)
 })
 u <- design$uncertainty

@@ -32,14 +32,14 @@
 #' other partners. These sites are the shared lake pool used for the principal
 #' macroinvertebrate analyses in the multisite manuscript.
 #'
-#' @format A named list of three tables and one factor in matching site
-#'   order. The row names (or names) are the original site identifiers.
+#' @format A named list of three tables in matching site
+#'   order. The row names are the original site identifiers.
 #'   \describe{
 #'     \item{`community`}{Numeric matrix of 1,077 sites by 558 taxa. Entries
 #'       are counts of individuals. Column labels preserve the manuscript's
 #'       taxonomic resolution, which includes several ranks. Zero denotes
 #'       no individuals recorded in the sample.}
-#'     \item{`environment`}{Data frame of 19 site predictors on their
+#'     \item{`environment`}{Data frame of 19 numeric site predictors and one ecoregion factor on their
 #'       original scales. The first three are the manuscript's nutrients;
 #'       the rest come from the public NLA 2017 tables. Missing values (`NA`)
 #'       mark measurements the EPA tables do not report or report only as
@@ -68,14 +68,14 @@
 #'           temperature in the watershed (degrees Celsius).}
 #'         \item{`precipitation`}{PRISM 1981--2010 mean annual precipitation
 #'           in the watershed (mm).}
+#'         \item{`ecoregion`}{Factor of the nine NARS aggregated ecoregions
+#'           (`CPL` Coastal Plains, `NAP` Northern Appalachians, `NPL` Northern
+#'           Plains, `SAP` Southern Appalachians, `SPL` Southern Plains, `TPL`
+#'           Temperate Plains, `UMW` Upper Midwest, `WMT` Western Mountains, `XER`
+#'           Xeric).}
 #'       }}
 #'     \item{`coordinates`}{Data frame with `longitude` and `latitude` in
 #'       decimal degrees, in that order. Western longitudes are negative.}
-#'     \item{`ecoregion`}{Named factor of the nine NARS aggregated ecoregions
-#'       (`CPL` Coastal Plains, `NAP` Northern Appalachians, `NPL` Northern
-#'       Plains, `SAP` Southern Appalachians, `SPL` Southern Plains, `TPL`
-#'       Temperate Plains, `UMW` Upper Midwest, `WMT` Western Mountains, `XER`
-#'       Xeric).}
 #'   }
 #'
 #' @details The manuscript processing matched the data by site identifier,
@@ -93,7 +93,8 @@
 #'   table reproduces the packaged `TP`, `TN` and `Chla` values exactly.
 #'   Several predictors are strongly skewed; transform them (for example with
 #'   `log10()` or `log1p()`) before modelling, and drop or impute incomplete
-#'   sites, since the models require complete predictors.
+#'   sites, since the models require complete numeric predictors. Select
+#'   variables explicitly. Ecoregion can be used to group or stratify sites.
 #'   The example data contain no survey weights and are intended for community
 #'   comparisons among the retained lakes.
 #'

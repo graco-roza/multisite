@@ -14,7 +14,7 @@ stopifnot(limits >= max(fixed))
 reference_n <- 100000L
 design_audit_n <- 2000L
 targets <- expand.grid(tolerance = c(.10, .25, .50), target = c(.90, .95, .99))
-env <- log10(epa_lakes$environment)
+env <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
 community <- epa_lakes$community
 site_split <- withr::with_seed(18457, replicate(5L,
   sort(sample.int(nrow(env), round(.7 * nrow(env)))), simplify = FALSE))
