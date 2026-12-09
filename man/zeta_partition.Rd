@@ -25,10 +25,12 @@ even site representation. \code{"species"} oversamples groups sharing taxa
 and corrects for this using the sampler's weights. \code{"environmental"}
 uses the validated stratum-balanced sampler, improving coverage across a
 selected gradient while preserving the uniform marginal distribution.
-\code{"exact"} enumerates all groups and can require substantial memory.}
+\code{"exact"} enumerates all groups and can require substantial memory.
+\code{"auto"} estimates a budget with \code{\link[=msgdum_sampling]{msgdum_sampling()}} and fits using an
+independent uniform sample of that size.}
 
 \item{n_sets}{Number of groups to sample (default 3000). Ignored for
-\code{sampling = "exact"}.}
+\code{sampling = "exact"}. For \code{"auto"}, this is the initial budget.}
 
 \item{seed}{Optional random seed. Defaults to the current R random state.}
 

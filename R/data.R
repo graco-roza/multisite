@@ -26,13 +26,13 @@
 
 #' Benthic macroinvertebrates in the 2017 National Lakes Assessment
 #'
-#' Benthic macroinvertebrate counts, lake-water chemistry and sampling locations
-#' from 1,077 sites in the conterminous United States. The survey was conducted
+#' Benthic macroinvertebrate counts, lake-water chemistry, lake and watershed
+#' predictors and sampling locations from 1,077 sites in the conterminous United States. The survey was conducted
 #' by the U.S. Environmental Protection Agency (EPA) with state, tribal and
 #' other partners. These sites are the shared lake pool used for the principal
 #' macroinvertebrate analyses in the multisite manuscript.
 #'
-#' @format A named list with three tables in matching site order. The row
+#' @format A named list with four tables in matching site order. The row
 #'   names of each table are the original site identifiers.
 #'   \describe{
 #'     \item{`community`}{Numeric matrix of 1,077 sites by 558 taxa. Entries
@@ -44,6 +44,37 @@
 #'       are in micrograms per litre (\eqn{\mu}g/L).}
 #'     \item{`coordinates`}{Data frame with `longitude` and `latitude` in
 #'       decimal degrees, in that order. Western longitudes are negative.}
+#'     \item{`predictors`}{Data frame of further site predictors from the
+#'       public NLA 2017 tables, on their original scales. Missing values
+#'       (`NA`) mark measurements the EPA tables do not report or report only
+#'       as below detection; 1,050 sites are complete.
+#'       \describe{
+#'         \item{`pH`}{Laboratory pH (standard units).}
+#'         \item{`conductivity`}{Specific conductance (\eqn{\mu}S/cm at 25 degrees Celsius).}
+#'         \item{`ANC`}{Acid neutralising capacity (\eqn{\mu}eq/L); can be
+#'           negative in acidic lakes.}
+#'         \item{`DOC`}{Dissolved organic carbon (mg/L).}
+#'         \item{`colour`}{True colour (platinum-cobalt units).}
+#'         \item{`turbidity`}{Turbidity (NTU).}
+#'         \item{`lake_area`}{Lake surface area from the NHD polygon (ha).}
+#'         \item{`lake_depth`}{Water depth at the index site (m).}
+#'         \item{`elevation`}{Lake elevation (m above sea level).}
+#'         \item{`watershed_area`}{Watershed area (km\eqn{^2}).}
+#'         \item{`agriculture`, `urban`, `forest`, `wetland`}{Percentage of
+#'           the watershed in NLCD 2011 cultivated crops and hay/pasture
+#'           (classes 81--82), developed land (21--24), deciduous, evergreen
+#'           and mixed forest (41--43), and woody and herbaceous wetland
+#'           (90, 95).}
+#'         \item{`air_temperature`}{PRISM 1981--2010 mean annual air
+#'           temperature in the watershed (degrees Celsius).}
+#'         \item{`precipitation`}{PRISM 1981--2010 mean annual precipitation
+#'           in the watershed (mm).}
+#'         \item{`ecoregion`}{Factor of the nine NARS aggregated ecoregions
+#'           (`CPL` Coastal Plains, `NAP` Northern Appalachians, `NPL`
+#'           Northern Plains, `SAP` Southern Appalachians, `SPL` Southern
+#'           Plains, `TPL` Temperate Plains, `UMW` Upper Midwest, `WMT`
+#'           Western Mountains, `XER` Xeric).}
+#'       }}
 #'   }
 #'
 #' @details The manuscript processing matched the data by site identifier,
@@ -55,6 +86,13 @@
 #'   The packaged data preserve counts, concentrations and coordinates from
 #'   the processed manuscript inputs. Chemistry values are on the original
 #'   concentration scale. The models in the tutorials use `log10()` on a copy.
+#'   The `predictors` table takes the first sampling visit, the visit used
+#'   for the community and nutrient data, from the EPA water chemistry, site
+#'   information, Secchi and landscape metrics tables. The water chemistry
+#'   table reproduces the packaged `TP`, `TN` and `Chla` values exactly.
+#'   Several predictors are strongly skewed; transform them (for example with
+#'   `log10()` or `log1p()`) before modelling, and drop or impute incomplete
+#'   sites, since the models require complete predictors.
 #'   The example data contain no survey weights and are intended for community
 #'   comparisons among the retained lakes.
 #'
@@ -69,7 +107,8 @@
 #'
 #' @source U.S. Environmental Protection Agency. National Aquatic Resource
 #'   Surveys. National Lakes Assessment 2017 Report. Archived Data. Benthic
-#'   Count, Water Chemistry/CHLA and Site Information data and metadata.
+#'   Count, Water Chemistry/CHLA, Site Information, Secchi and Landscape
+#'   Metrics data and metadata.
 #'   \doi{10.23719/1529585}.
 #'   Download the archive or individual tables from
 #'   \url{https://www.epa.gov/national-aquatic-resource-surveys/reports-and-data-national-lakes-assessment-2017}.
@@ -80,6 +119,9 @@
 #' coordinates <- epa_lakes$coordinates
 #' dim(community)
 #' summary(environment)
+#' summary(epa_lakes$predictors)
+#' complete <- complete.cases(epa_lakes$predictors)
+#' table(epa_lakes$predictors$ecoregion[complete])
 "epa_lakes"
 
 #' Barro Colorado Island tree communities in 1985

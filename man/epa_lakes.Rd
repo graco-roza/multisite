@@ -5,7 +5,7 @@
 \alias{epa_lakes}
 \title{Benthic macroinvertebrates in the 2017 National Lakes Assessment}
 \format{
-A named list with three tables in matching site order. The row
+A named list with four tables in matching site order. The row
 names of each table are the original site identifiers.
 \describe{
 \item{\code{community}}{Numeric matrix of 1,077 sites by 558 taxa. Entries
@@ -17,12 +17,44 @@ nitrogen (\code{TN}) and chlorophyll-a (\code{Chla}). All three concentrations
 are in micrograms per litre (\eqn{\mu}g/L).}
 \item{\code{coordinates}}{Data frame with \code{longitude} and \code{latitude} in
 decimal degrees, in that order. Western longitudes are negative.}
+\item{\code{predictors}}{Data frame of further site predictors from the
+public NLA 2017 tables, on their original scales. Missing values
+(\code{NA}) mark measurements the EPA tables do not report or report only
+as below detection; 1,050 sites are complete.
+\describe{
+\item{\code{pH}}{Laboratory pH (standard units).}
+\item{\code{conductivity}}{Specific conductance (\eqn{\mu}S/cm at 25 degrees Celsius).}
+\item{\code{ANC}}{Acid neutralising capacity (\eqn{\mu}eq/L); can be
+negative in acidic lakes.}
+\item{\code{DOC}}{Dissolved organic carbon (mg/L).}
+\item{\code{colour}}{True colour (platinum-cobalt units).}
+\item{\code{turbidity}}{Turbidity (NTU).}
+\item{\code{lake_area}}{Lake surface area from the NHD polygon (ha).}
+\item{\code{lake_depth}}{Water depth at the index site (m).}
+\item{\code{elevation}}{Lake elevation (m above sea level).}
+\item{\code{watershed_area}}{Watershed area (km\eqn{^2}).}
+\item{\code{agriculture}, \code{urban}, \code{forest}, \code{wetland}}{Percentage of
+the watershed in NLCD 2011 cultivated crops and hay/pasture
+(classes 81--82), developed land (21--24), deciduous, evergreen
+and mixed forest (41--43), and woody and herbaceous wetland
+(90, 95).}
+\item{\code{air_temperature}}{PRISM 1981--2010 mean annual air
+temperature in the watershed (degrees Celsius).}
+\item{\code{precipitation}}{PRISM 1981--2010 mean annual precipitation
+in the watershed (mm).}
+\item{\code{ecoregion}}{Factor of the nine NARS aggregated ecoregions
+(\code{CPL} Coastal Plains, \code{NAP} Northern Appalachians, \code{NPL}
+Northern Plains, \code{SAP} Southern Appalachians, \code{SPL} Southern
+Plains, \code{TPL} Temperate Plains, \code{UMW} Upper Midwest, \code{WMT}
+Western Mountains, \code{XER} Xeric).}
+}}
 }
 }
 \source{
 U.S. Environmental Protection Agency. National Aquatic Resource
 Surveys. National Lakes Assessment 2017 Report. Archived Data. Benthic
-Count, Water Chemistry/CHLA and Site Information data and metadata.
+Count, Water Chemistry/CHLA, Site Information, Secchi and Landscape
+Metrics data and metadata.
 \doi{10.23719/1529585}.
 Download the archive or individual tables from
 \url{https://www.epa.gov/national-aquatic-resource-surveys/reports-and-data-national-lakes-assessment-2017}.
@@ -31,8 +63,8 @@ Download the archive or individual tables from
 data(epa_lakes)
 }
 \description{
-Benthic macroinvertebrate counts, lake-water chemistry and sampling locations
-from 1,077 sites in the conterminous United States. The survey was conducted
+Benthic macroinvertebrate counts, lake-water chemistry, lake and watershed
+predictors and sampling locations from 1,077 sites in the conterminous United States. The survey was conducted
 by the U.S. Environmental Protection Agency (EPA) with state, tribal and
 other partners. These sites are the shared lake pool used for the principal
 macroinvertebrate analyses in the multisite manuscript.
@@ -47,6 +79,13 @@ matrix includes only taxa recorded at least once in the retained sites.
 The packaged data preserve counts, concentrations and coordinates from
 the processed manuscript inputs. Chemistry values are on the original
 concentration scale. The models in the tutorials use \code{log10()} on a copy.
+The \code{predictors} table takes the first sampling visit, the visit used
+for the community and nutrient data, from the EPA water chemistry, site
+information, Secchi and landscape metrics tables. The water chemistry
+table reproduces the packaged \code{TP}, \code{TN} and \code{Chla} values exactly.
+Several predictors are strongly skewed; transform them (for example with
+\code{log10()} or \code{log1p()}) before modelling, and drop or impute incomplete
+sites, since the models require complete predictors.
 The example data contain no survey weights and are intended for community
 comparisons among the retained lakes.
 }
@@ -68,5 +107,8 @@ environment <- epa_lakes$environment
 coordinates <- epa_lakes$coordinates
 dim(community)
 summary(environment)
+summary(epa_lakes$predictors)
+complete <- complete.cases(epa_lakes$predictors)
+table(epa_lakes$predictors$ecoregion[complete])
 }
 \keyword{datasets}
