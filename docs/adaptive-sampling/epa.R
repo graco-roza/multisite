@@ -123,10 +123,10 @@ if (stage == "plan") {
     plan <- rbind(base,
       data.frame(case = c("adaptive_fresh", "adaptive_stopped", "nondecreasing_fresh"),
         size = c(a$n_sets, a$n_sets, b$n_sets), engine = c("fresh", "stopped", "carry")),
-      data.frame(case = paste0("calibration_fresh_", fit_grid), size = fit_grid, engine = "calibration"))
-    plan$key <- paste(plan$engine, plan$size, sep = "-")
+      data.frame(case = sprintf("calibration_fresh_%.0f", fit_grid), size = fit_grid, engine = "calibration"))
+    plan$key <- sprintf("%s-%.0f", plan$engine, plan$size)
     # Enumeration represents the same population regardless of strategy.
-    plan$key[plan$size == total] <- paste0("fixed-", total)
+    plan$key[plan$size == total] <- sprintf("fixed-%.0f", total)
     plan$engine[plan$size == total] <- "fixed"
     plan$split <- split
     plan$order <- k
@@ -259,7 +259,7 @@ if (stage == "fit") {
   coef_data <- do.call(rbind, lapply(names(coefs), function(id) {
     data.frame(fit = id, term = names(coefs[[id]]), value = unname(coefs[[id]]))
   }))
-  # Compare spline contributions on the same supported validation
+  # Compare spline contributions on the same observed validation
   # configurations using a fixed set of 500 evaluation rows.
   indices <- unique(round(seq(1, nrow(Z), length.out = 500)))
   a <- multisite:::.position_layout(design, TRUE)
