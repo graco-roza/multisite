@@ -41,7 +41,8 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           install-quarto: false
-          extra-packages: any::rcmdcheck
+          # Quarto may miss the temporary build library on Windows.
+          extra-packages: ${{ runner.os == 'Windows' && 'any::rcmdcheck, local::.' || 'any::rcmdcheck' }}
           needs: check
       - uses: r-lib/actions/check-r-package@v2
         with:
