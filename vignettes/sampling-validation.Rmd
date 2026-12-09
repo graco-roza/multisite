@@ -1,73 +1,55 @@
 ---
-title: "Sampling, model validation and interpretation"
+title: "Cross-validating a multisite model"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Sampling, model validation and interpretation}
+  %\VignetteIndexEntry{Cross-validating a multisite model}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.25, dpi = 160,
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       fig.align = "center", out.width = "100%", collapse = TRUE,
                       comment = "#>")
-knitr::opts_chunk$set(dev = "png")
-forest <- "#164B38"
-teal <- "#226866"
-ochre <- "#9B622B"
-neutral <- "#7B8DA5"
 ```
 
-A community with $n$ sites has $\binom{n}{k}$ distinct sets at order $k$. Enumeration is often impractical at intermediate orders. Use uniform sets to target the finite observed pool. Species-informed or stratified sampling can improve integration of rare sharing events, with the supplied weights defining the target. Balanced sets can improve coverage but do not guarantee support for a particular environmental contrast.
+## Ecological question
+
+How well does the model predict dissimilarity for groups of streams that were not used to fit it?
+
+## Required data
+
+Use the fitted model. The same example also supplies basin labels for a spatial comparison. Each validation fold needs at least as many sites as the fitted order.
+
+## Analysis
 
 ```{r}
 library(multisite)
-i <- seq_len(32)
-env <- data.frame(pH = 5 + i / 10)
-x <- cbind(diatom = pmax(6 - i %% 9, 0), green = 1 + i %% 6,
-           flagellate = pmax(3 - i %% 8, 0))
-sets <- sample_sets(nrow(x), 3, M = 120, seed = 34)
-balanced <- sample_sets_balanced(nrow(x), 3, M = 120, design = "site",
-                                 seed = 34)
-range(tabulate(sets, nrow(x)))
-range(tabulate(balanced, nrow(x)))
+data(amazon_fish)
+model <- msgdum(amazon_fish$community, amazon_fish$environment)
+cv <- msgdum_cv(model, folds = 5, repeats = 4, seed = 13)
+cv$scores
 ```
 
-## Inspect orders and validate at held-out sites
-
-Sharing probability, response variation and environmental design geometry answer different questions. Model comparisons can be weak or undefined where the response becomes nearly constant or the design loses rank. Choose the grid and sampling objective before fitting.
+Use `method = "repeated_random"` to repeat independent 70/30 site splits. Each site belongs to one validation fold per partition under k-fold cross-validation. To assess transfer between basins, use one basin as the validation fold at a time.
 
 ```{r}
-info <- zeta_order_information(x, env, orders = 2:6, method = "sample",
-                               combinations = 250, seed = 8)
-info[c("order", "sharing_probability", "response_variance", "design_rank")]
+spatial <- msgdum_cv(model, method = "spatial", folds = amazon_fish$basin, seed = 13)
+spatial$scores
 ```
 
-Assign folds at site level. Within each fold, all members of a validation set come from held-out sites. Random partitions assess transfer within the sampled landscape. Spatial blocks probe a different transfer question. Training and evaluation sets are shared by the compared models within each fold.
+## Figures
 
-```{r validation, fig.alt="Paired additive and spread-only held-out D squared values by fold for total dissimilarity. A horizontal zero line marks the training-mean baseline."}
-fold <- ugdm_site_partitions(nrow(x), blocks = 4, repetitions = 1, seed = 10)[, 1]
-result <- ugdm_validate_components(x, env, order = 2, fold = fold,
-                                   architectures = "coherent",
-                                   combinations = 80, seed = 17)
-total <- subset(result, component == "total")
-total[c("fold", "model", "D2", "RMSE")]
-plot(NA_real_, NA_real_, xlim = c(.6, 4.4), ylim = range(c(0, total$D2), finite = TRUE),
-     xaxt = "n", xlab = "Held-out block", ylab = "Held-out D²")
-axis(1, at = 1:4)
-abline(h = 0, lty = 3, col = "grey55")
-for (j in seq_len(4)) {
-  block <- total[total$fold == j, ]
-  position <- j + ifelse(block$model == "additive", .12, -.12)
-  segments(min(position), block$D2[which.min(position)],
-           max(position), block$D2[which.max(position)], col = "grey65")
-  points(position, block$D2, pch = ifelse(block$model == "additive", 19, 17),
-         col = ifelse(block$model == "additive", forest, ochre), cex = 1.1)
-}
-legend("bottomleft", c("Additive", "Spread only"), col = c(forest, ochre),
-       pch = c(19, 17), bty = "n")
+```{r cv-scores, fig.alt="Boxplots and points show the distribution of cross-validated explained deviance across repeated five-fold partitions, including negative values."}
+plot(cv)
 ```
 
-The held-out $D^2$ compares model deviance with a training-mean reference and can be negative. Inspect fold-level variation, support and convergence. Repeated folds reuse sites and the fold scores alone do not provide calibrated inferential intervals. Use a separate outer evaluation after tuning.
+```{r cv-predictions, fig.alt="Observed and cross-validated predicted dissimilarities are scattered around a 1:1 line, with substantial prediction error."}
+plot(cv, type = "observed")
+```
 
-For the zeta-order perspective, see [McGeoch et al. (2019)](https://doi.org/10.1002/ecy.2832).
+## Ecological interpretation
+
+Predictions are made for groups whose members are all from the validation fold. Scores below zero mean the model predicted those groups worse than the training mean. Results vary among random folds, and both basin-transfer scores are negative in this example. The two predictors alone therefore provide little evidence of useful transfer between these basins.
+
+See [sampling and environmental support](sampling-support.html) for changing how groups are formed when all combinations would be too costly.

@@ -9,8 +9,8 @@ and `LICENSE`. `inst/CITATION` provides the installed R citation and
 Install R (at least 4.0), a C++ toolchain, Pandoc, and the dependencies:
 
 ```r
-install.packages(c("Rcpp", "nnls", "splines2", "testthat", "knitr",
-                   "rmarkdown", "pkgdown", "roxygen2"))
+install.packages(c("Rcpp", "nnls", "splines2", "ggplot2", "rlang", "withr",
+                   "testthat", "knitr", "rmarkdown", "pkgdown", "roxygen2"))
 ```
 
 ```sh
@@ -21,8 +21,7 @@ Rscript -e 'pkgdown::build_site(preview = FALSE)'
 ```
 
 Open `site/index.html` to preview the site. PDF reference manual checks require a
-TeX installation. For a minimal source installation, only Rcpp, nnls and
-splines2 are required in addition to the recommended R toolchain. The ordinary
+TeX installation. For a minimal source installation, install the packages listed in `Imports` in `DESCRIPTION`. The ordinary
 test suite uses no GitHub dependencies. To repeat the optional original pairwise
 comparison, install the reference implementation and run:
 

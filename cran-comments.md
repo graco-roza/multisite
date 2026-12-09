@@ -1,8 +1,9 @@
 # Initial CRAN submission preparation
 
 `multisite` 0.1.0 consolidates the additive ecological workflows from
-zetaGDUM. The package has three non-base runtime dependencies (Rcpp, nnls,
-splines2), uses compiled code and includes six small synthetic-data vignettes.
+zetaGDUM. The package uses compiled code and includes six vignettes built around one
+redistributable teaching dataset. Runtime dependencies are listed under
+`Imports` in `DESCRIPTION`.
 
 The optional cross-package comparison against gdmmTMB lives in the development
 repository. The distributed package and its ordinary tests use CRAN dependencies.

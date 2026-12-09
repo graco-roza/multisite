@@ -12,18 +12,18 @@ retention. Additive multisite generalised dissimilarity uniqueness models
 associate compositional dissimilarity with environmental spread and position.
 }
 \details{
-Use \code{\link[=zeta_curve]{zeta_curve()}} to compare orders, \code{\link[=ugdm_component_response]{ugdm_component_response()}} to
-partition relative-abundance dissimilarity, \code{\link[=zeta_lczd]{zeta_lczd()}} for local
-distinctiveness, \code{\link[=ugdm_fit_position]{ugdm_fit_position()}} for additive environmental models,
-and \code{\link[=zeta_order_information]{zeta_order_information()}} to inspect order-specific support.
+Start with \link{amazon_fish} for example data, \code{\link[=zeta_diversity]{zeta_diversity()}} to
+compare orders, \code{\link[=zeta_partition]{zeta_partition()}} to partition dissimilarity, \code{\link[=lczd]{lczd()}} for
+local distinctiveness, and \code{\link[=msgdum]{msgdum()}} and \code{\link[=msgdum_cv]{msgdum_cv()}} for environmental
+modelling and cross-validation.
 Site rows must align across community, environment and coordinate tables.
 }
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/graco-roza/zetaGDUM}
-  \item \url{https://graco-roza.github.io/zetaGDUM/}
-  \item Report bugs at \url{https://github.com/graco-roza/zetaGDUM/issues}
+  \item \url{https://github.com/graco-roza/multisite}
+  \item \url{https://graco-roza.github.io/multisite/}
+  \item Report bugs at \url{https://github.com/graco-roza/multisite/issues}
 }
 
 }

@@ -4,7 +4,7 @@
 
 A unified framework for quantifying, decomposing and modelling biodiversity across multiple ecological communities. Compare shared composition across orders, distinguish occupancy from relative abundance, quantify local distinctiveness, and model how dissimilarity varies with environmental position and spread.
 
-![Conceptual workflow showing a site-by-taxon table, a set of communities and its environmental spread and position.](man/figures/multisite-workflow.png)
+![Four ecological communities and four multisite analyses.](man/figures/multisite-hero.svg)
 
 ## Install from GitHub
 
@@ -29,7 +29,7 @@ To reproduce a specific version of the development build, replace the branch nam
 Install the runtime dependencies and run the source install from the repository root.
 
 ```r
-install.packages(c("Rcpp", "nnls", "splines2"))
+install.packages(c("Rcpp", "nnls", "splines2", "ggplot2", "rlang", "withr"))
 ```
 
 ```sh
@@ -46,27 +46,24 @@ Source installation needs R ≥ 4.0 and a working C/C++ toolchain. On Windows, i
 | [Compositional decomposition](https://graco-roza.github.io/multisite/articles/compositional-decomposition.html) | How much dissimilarity is associated with missing taxa or with abundance variation among shared taxa? |
 | [Local distinctiveness](https://graco-roza.github.io/multisite/articles/local-distinctiveness.html) | Which sites contribute most to dissimilarity and retain shared composition through higher orders? |
 | [Environmental modelling](https://graco-roza.github.io/multisite/articles/environmental-modelling.html) | How do environmental spread and position relate to predicted dissimilarity? |
-| [Sampling and diagnostics](https://graco-roza.github.io/multisite/articles/sampling-validation.html) | Which orders and configurations have support, and how well does the model predict at held-out sites? |
+| [Sampling and diagnostics](https://graco-roza.github.io/multisite/articles/sampling-validation.html) | How well does the model predict dissimilarity in cross-validation? |
 
 ## A first analysis
 
-Rows are sites and columns are taxa. Order is the number of distinct sites in a set. At order two, the incidence curve gives mean pairwise shared richness and the abundance curve gives mean shared relative abundance.
+The included example uses fish counts and habitat measurements from 72 Amazonian streams. Load the data, calculate shared composition, and relate dissimilarity to habitat.
 
 ```r
 library(multisite)
+data(amazon_fish)
 
-community <- rbind(
-  Lake_A = c(diatom = 7, green = 3, flagellate = 0),
-  Lake_B = c(diatom = 4, green = 2, flagellate = 4),
-  Lake_C = c(diatom = 1, green = 0, flagellate = 9),
-  Lake_D = c(diatom = 5, green = 3, flagellate = 2)
-)
+community <- amazon_fish$community
+environment <- amazon_fish$environment
 
-zeta_curve(community, kmax = 4, type = "presence")
-zeta_curve(community, kmax = 4, type = "abundance")
+plot(zeta_diversity(community, type = "abundance"))
 
-sets <- sample_sets(nrow(community), k = 3)
-ugdm_component_response(community, sets)
+model <- msgdum(community, environment, order = 2)
+summary(model)
+plot(model)
 ```
 
 Start with [the introductory tutorial](https://graco-roza.github.io/multisite/articles/multisite.html), browse the [function reference](https://graco-roza.github.io/multisite/reference/index.html), or read the [methodological publications](https://graco-roza.github.io/multisite/articles/publications.html). For software citation details use `citation("multisite")`. Source code and issues are on [GitHub](https://github.com/graco-roza/multisite).

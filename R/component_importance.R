@@ -10,6 +10,8 @@
 #' @param fit,design Training component fit and design.
 #' @param response Training component responses.
 #' @param evaluation,evaluation_response Optional independent design and responses.
+#' @param evaluation_sampling_weights Optional target-to-proposal weights
+#'   for the evaluation groups. Defaults to equal evaluation weights.
 #' @param resolution Full hierarchy or predictor-only coalitions.
 #' @param permutations,exact_max,seed,min_D2 As in [ugdm_within_order_importance()].
 #' @return Predictor allocations, a predictor-term hierarchy and failed coalition
@@ -32,7 +34,7 @@
 #' ugdm_component_importance(fit, d, r)$hierarchy
 ugdm_component_importance <- function(fit, design, response, evaluation = NULL,
     evaluation_response = NULL, resolution = c("hierarchy", "predictor"),
-    permutations = 200L, exact_max = 4L, seed = NULL, min_D2 = 1e-4) {
+    permutations = 200L, exact_max = 4L, seed = NULL, min_D2 = 1e-4, evaluation_sampling_weights = NULL) {
   resolution <- match.arg(resolution)
   .component_match_response(design, response)
   .component_prediction_matrix(fit, design)
@@ -57,7 +59,8 @@ ugdm_component_importance <- function(fit, design, response, evaluation = NULL,
   means <- colSums(response * (w / sum(w)))
   components <- names(means)
   n <- nrow(Z)
-  eval_w <- rep(1 / n, n)
+  eval_w <- .model_weights(n, sampling_weights = evaluation_sampling_weights)
+  eval_w <- eval_w / sum(eval_w)
   loss <- function(pred) vapply(components, function(p) {
     .binom_dev(evaluation_response[, p], pred[[p]], eval_w)
   }, numeric(1L))

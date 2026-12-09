@@ -1,72 +1,55 @@
 ---
-title: "Modelling environmental position and spread"
+title: "Modelling composition and environment"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Modelling environmental position and spread}
+  %\VignetteIndexEntry{Modelling composition and environment}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.25, dpi = 160,
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       fig.align = "center", out.width = "100%", collapse = TRUE,
                       comment = "#>")
-knitr::opts_chunk$set(dev = "png")
-forest <- "#164B38"
-teal <- "#226866"
-ochre <- "#9B622B"
-neutral <- "#7B8DA5"
 ```
 
-Additive multisite generalised dissimilarity uniqueness models (MS-GDUM) describe expected set-level dissimilarity. Spread is the mean pairwise difference between sites on monotone I-spline transformations of each predictor. Position is a mean of a site-level response to that predictor, either linear or nonlinear. For a set $A$, a conceptual form is
+## Ecological question
 
-$$
-\operatorname{logit}(E[D_A]) = \alpha +
-\sum_v \operatorname{mean}_{i<j\,\in\,A}|f_v(x_i)-f_v(x_j)| +
-\sum_v \operatorname{mean}_{i\,\in\,A}g_v(x_i).
-$$
+Does fish dissimilarity vary with where stream groups sit along habitat gradients or how far apart the members of each group are on those gradients?
 
-A geographic distance term can be added. With nonlinear spread bases, a fixed difference in raw predictor values can have a different fitted spread contribution depending on where the sites are along the predictor.
+## Required data
+
+Supply a site-by-taxon table and an environmental table ordered by the same sites. Here the predictors are organic matter and coarse litter cover. Order two evaluates pairs. Abundance uses relative abundances within sites.
+
+## Analysis
 
 ```{r}
 library(multisite)
-i <- seq_len(24)
-env <- data.frame(pH = 5 + i / 10)
-x <- cbind(diatom = 1 + i %% 7, green = pmax(i %% 6 - 1, 0),
-           flagellate = pmax(3 - i %% 8, 0))
-sets <- sample_sets(nrow(x), 2, M = 160, seed = 12)
-d <- ugdm_position_design(ugdm_design(env, sets), env, "nonlinear")
-r <- ugdm_response(x, sets, "relative")
-additive <- ugdm_fit_position(d, r$y, r$trials, ridge = .002)
-spread <- ugdm_fit_position(d, r$y, r$trials, ridge = .002, spread_only = TRUE)
-c(additive = additive$converged, spread = spread$converged)
-head(cbind(additive = ugdm_predict(additive, d), spread = ugdm_predict(spread, d)))
+data(amazon_fish)
+community <- amazon_fish$community
+environment <- amazon_fish$environment
+model <- msgdum(community, environment, order = 2, type = "abundance")
+summary(model)
+importance <- msgdum_importance(model)
+components <- msgdum_components(community, environment, order = 2)
 ```
 
-## Coherent component predictions
+## Figures
 
-The coherent model predicts total dissimilarity $D$ and the heterogeneity share $h$. Predicted heterogeneity is $Dh$ and occupancy-associated dissimilarity is $D(1-h)$. The share uses positive total dissimilarity as a working weight. Predictions sum to the fitted total.
-
-```{r support, fig.alt="The supported position and spread cells are shown in teal. Hollow grey cells contain too few observed sites or sets and have no displayed prediction."}
-cd <- ugdm_component_design(env, sets)
-cr <- ugdm_component_response(x, sets)
-fit <- ugdm_fit_components(cd, cr, architecture = "coherent")
-pred <- ugdm_predict_components(fit, cd)
-range(pred$closure_error)
-surface <- ugdm_component_surface(fit, cd, "pH", bins = 4,
-                                  min_sets = 3, min_sites = 4)
-ok <- is.finite(surface$total)
-plot(surface$position, surface$spread, type = "n", xlab = "Mean site pH",
-     ylab = "Mean pairwise pH difference")
-points(surface$position[!ok], surface$spread[!ok], col = "grey45", pch = 1, cex = 1.3)
-points(surface$position[ok], surface$spread[ok], col = teal, pch = 19,
-       cex = 1 + surface$total[ok] * 2)
-legend("topright", c("Supported", "Unsupported"), col = c(teal, "grey45"),
-       pch = c(19, 1), bty = "n")
+```{r environment-effects, fig.height=5.5, fig.alt="Separate fitted terms show how the contributions of environmental spread and position vary along the organic matter and coarse litter gradients."}
+plot(model)
 ```
 
-Use a training reference when constructing an evaluation design. Matched comparisons use the same basis, penalties and evaluation sets for both models. Check predictor geometry, stage convergence and whether a proposed contrast has adequate spread–position support.
+```{r predictor-importance, fig.alt="Coarse litter contributes more training explained deviance than organic matter in this fit."}
+plot(importance)
+```
 
-`ugdm_within_order_importance()` and `ugdm_component_importance()` allocate predictive gains over an intercept-only model. Predictor groups use Shapley allocation, and terms within a predictor use Owen allocation. Evaluate on independent sites where possible. Allocations can be negative, and correlated predictors can share predictive information. Their values do not identify causal effects.
+```{r component-predictions, fig.height=3.8, fig.alt="Three observed-versus-predicted scatterplots show total, occupancy-associated and abundance-heterogeneity dissimilarity."}
+plot(components)
+```
 
-MS-GDUM extends the pairwise GDUM of [Hernández-Carrasco et al. (2026)](https://doi.org/10.1111/ele.70338).
+## Ecological interpretation
+
+Spread describes how different the stream habitat values are within a pair. Position describes the mean habitat value of the pair. Each curve summarises its own model contribution over observed groups. The vertical scale is logit dissimilarity, so changes on this scale are not changes in percentage points.
+
+Coarse litter contributes more explained deviance than organic matter for these fitted pairs. Training importance measures how much the predictors help explain variation in this fit. Assess performance on new sites with [cross-validation](sampling-validation.html). The component predictions show which part of dissimilarity the fitted model is capturing.

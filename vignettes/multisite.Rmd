@@ -8,85 +8,44 @@ vignette: >
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.25, dpi = 160,
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       fig.align = "center", out.width = "100%", collapse = TRUE,
                       comment = "#>")
-knitr::opts_chunk$set(dev = "png")
-forest <- "#164B38"
-teal <- "#226866"
-ochre <- "#9B622B"
-neutral <- "#7B8DA5"
 ```
 
-## Install from GitHub
+## Ecological question
 
-Run these commands in R. Installing from source needs R 4.0 or later and a C++ toolchain for your platform.
+How much fish community composition is shared across Amazonian headwater streams?
+
+## Required data
+
+Use a table with one row per site and one column per taxon. Entries are counts and zeros indicate taxa that were not recorded at that site. The example contains counts from 72 streams, two habitat measurements and site coordinates.
+
+If you need to install multisite first, run these commands in R. Source installation requires a C++ toolchain.
 
 ```{r install, eval=FALSE}
-if (!requireNamespace("remotes", quietly = TRUE)) {
-  install.packages("remotes")
-}
-remotes::install_github(
-  "graco-roza/multisite",
-  ref = "multisite/initial-release"
-)
-library(multisite)
-packageVersion("multisite")
+if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
+remotes::install_github("graco-roza/multisite", ref = "multisite/initial-release")
 ```
 
-Record the Git commit and use its full SHA as `ref` for a reproducible installation.
-
-## Prepare a community table
-
-`multisite` works with a community table whose rows are sites and columns are taxa. A zeta order is the number of distinct sites in a set. Use one taxonomic resolution and sample units that are comparable across sites. The relative-abundance methods require a positive count total at every site.
+## Analysis
 
 ```{r}
 library(multisite)
-x <- rbind(
-  Lake_A = c(diatom = 7, green = 3, flagellate = 0, cyanobacterium = 1),
-  Lake_B = c(diatom = 4, green = 2, flagellate = 4, cyanobacterium = 0),
-  Lake_C = c(diatom = 1, green = 0, flagellate = 9, cyanobacterium = 2),
-  Lake_D = c(diatom = 5, green = 3, flagellate = 2, cyanobacterium = 0),
-  Lake_E = c(diatom = 3, green = 5, flagellate = 1, cyanobacterium = 0),
-  Lake_F = c(diatom = 2, green = 0, flagellate = 6, cyanobacterium = 1)
-)
+data(amazon_fish)
+community <- amazon_fish$community
+shared <- zeta_diversity(community, max_order = 6, type = "abundance")
+shared
 ```
 
-## From shared composition to local distinctiveness
+## Figure
 
-Incidence zeta averages the number of shared taxa. Abundance zeta averages the sum of each taxon's smallest relative abundance across the set. Both use the same orders but have different units, so compare the order-to-order retention ratios on a common scale.
-
-```{r retention, fig.alt="The incidence and relative-abundance retention ratios rise differently across orders two through six."}
-incidence <- zeta_curve(x, kmax = 6, type = "presence")
-abundance <- zeta_curve(x, kmax = 6, type = "abundance")
-
-plot(incidence$k[-1], incidence$retention[-1], type = "o", lwd = 2,
-     col = forest, pch = 19, ylim = c(0, 1), xlab = "Zeta order",
-     ylab = "Retention ratio")
-lines(abundance$k[-1], abundance$retention[-1], type = "o", lwd = 2,
-      col = ochre, pch = 17, lty = 2)
-legend("bottomright", c("Incidence", "Relative abundance"),
-       col = c(forest, ochre), pch = c(19, 17), lty = 1:2, bty = "n")
+```{r first-decline, fig.alt="Shared relative abundance declines from 1 at order one to about 0.05 at order six."}
+plot(shared)
 ```
 
-Calculate dissimilarity for every pair and find each site's share of expected dissimilarity at orders two and three.
+## Ecological interpretation
 
-```{r}
-sets <- sample_sets(nrow(x), 2)
-head(ugdm_component_response(x, sets))
-head(zeta_lczd(x, k = 2:3))
-```
+Order two compares pairs of streams. About a third of relative abundance is shared on average in pairs. About a twentieth is shared by groups of six. Larger groups bring together more communities, so fewer taxa and less of their abundance are shared across every member of the group.
 
-## Connect composition to environment
-
-To fit additive MS-GDUM, align a numeric environment table to the community rows. Expect environmental position to describe where a set occurs along a gradient, and spread to describe differences within that set. Specify the response and order before model comparison. Assess transfer using sites held out from fitting and inspect support before interpreting a contrast.
-
-| To quantify | Start with |
-| --- | --- |
-| Multisite diversity and the taxa that contribute | `zeta_curve()`, `expected_species_contributions()` |
-| Relative-abundance dissimilarity and its components | `ugdm_component_response()` |
-| Local distinctiveness and characteristic retention | `zeta_lczd()`, `zeta_local_retention()` |
-| Environmental position and spread | `ugdm_position_design()`, `ugdm_fit_position()` |
-| Order information and independent evaluation | `zeta_order_information()`, `ugdm_validate_components()` |
-
-See `citation("multisite")` for the software citation. Separate tutorials develop each workflow.
+Use the [articles](index.html) to find which taxa contribute, identify distinctive sites or relate dissimilarity to habitat.

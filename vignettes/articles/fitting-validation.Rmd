@@ -1,0 +1,57 @@
+---
+title: "Model fitting, optimisation and validation"
+---
+
+## Parameterisation and optimisation
+
+The additive model relates dissimilarity to a fractional-binomial
+response with a logit link. For each environmental predictor, spread is
+the mean absolute pairwise difference in fitted monotone I-spline values
+within $K$. Position is the mean of a site-level function over the
+members of $K$. The default high-level fit uses quadratic and cubic
+position terms in addition to the linear term.
+
+The intercept is unconstrained, spread and optional geographic
+coefficients are nonnegative, and position coefficients are
+unconstrained. The default ridge penalty is 0.001. The low-level
+`ugdm_fit_position()` also accepts curvature penalties, controls
+for the null spaces of those penalties, and a spread-only fit. Choose
+penalties before evaluating prediction quality, or tune them within the
+training data only. Working likelihood weights represent the established
+response definitions. Sampling weights represent the group sampler's
+target-to-proposal ratios and are applied separately.
+
+```{r}
+library(multisite)
+data(amazon_fish)
+groups <- sample_sets(nrow(amazon_fish$community), 2)
+design <- ugdm_design(amazon_fish$environment, groups)
+design <- ugdm_position_design(design, amazon_fish$environment, "nonlinear")
+response <- ugdm_response(amazon_fish$community, groups, "relative")
+fit <- ugdm_fit_position(design, response$y, response$trials, ridge = 0.001)
+fit$converged
+```
+
+## Cross-validation and importance
+
+Partition sites before constructing groups. Fit the basis and regression
+using only training sites. Cross-validated explained deviance is
+$1-D_{\mathrm{model}}/D_{\mathrm{null}}$, where both losses are evaluated
+on the validation groups and the null uses the weighted training mean.
+A score below zero indicates worse prediction than that baseline. A
+near-constant or unsupported response can leave the score undefined.
+
+In repeated random cross-validation each split draws a new validation
+subset. In k-fold cross-validation each site appears once in a
+validation fold per partition. Spatial cross-validation uses geographic
+blocks or supplied regional labels. These answer different questions
+about transfer within a landscape or into a new region. Fold scores
+remain dependent because folds can reuse training sites.
+
+Predictor importance allocates explained deviance to predictor groups by
+Shapley values. Owen values separate each predictor into spread and
+position contributions. The high-level workflow evaluates importance
+on fitted groups. The low-level functions accept a separate evaluation
+design. Allocations can be negative, and correlated predictors can share
+credit. Permutation error is numerical variation in the allocation.
+Independent uncertainty about ecological effects needs a separate design.

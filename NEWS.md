@@ -1,5 +1,9 @@
 # multisite 0.1.0
 
+* Adds simple workflows for zeta diversity, species contributions, composition partitioning, LCZD, local retention and environmental modelling.
+* Fits, cross-validates and computes predictor importance with the validated model engines and site-group samplers. Species-informed sampling weights are applied automatically.
+* Adds editable ggplot figures and six tutorials using the same openly licensed Amazonian stream-fish dataset. Mathematical foundations, sampling and model fitting have separate technical articles.
+
 * Consolidates the frozen zetaGDUM implementation at commit `1ddbdb8` under the package name `multisite`.
 * Documents exact incidence and abundance zeta, species contributions, relative-abundance dissimilarity, LCZD, local retention and additive MS-GDUM.
 * Includes the matched spread-only comparator, coherent component prediction and held-out predictive attribution.

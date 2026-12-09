@@ -1,0 +1,252 @@
+#' Fit a multisite model of environmental associations
+#'
+#' Model how differences in community composition relate to environmental
+#' position (where sites sit along a gradient) and environmental spread
+#' (how far apart they are on that gradient). An order of two uses site
+#' pairs. Larger orders use groups of more than two sites.
+#'
+#' @param community A numeric site-by-taxon table of nonnegative abundances.
+#'   Each site needs at least one recorded taxon.
+#' @param environment A numeric data frame or matrix with predictors in columns
+#'   and rows in the same site order as `community`.
+#' @param order Number of distinct sites in a group. Defaults to two.
+#' @param type `"abundance"` (default) uses relative-abundance dissimilarity.
+#'   `"incidence"` uses one minus shared richness divided by mean richness.
+#' @param coordinates Optional matrix or data frame with two coordinate columns
+#'   in site order, for spatial cross-validation or a geographic distance term.
+#' @param lonlat Whether coordinates are longitude and latitude in degrees.
+#' @param geographic Include geographic distance as a predictor. Defaults to
+#'   `FALSE`. Supply coordinates to enable it.
+#' @param sampling Site-group sampler. `"random"` (default) draws uniform groups
+#'   and enumerates all pairs when they fit the budget. `"balanced"` promotes
+#'   even site representation. `"species"` oversamples groups sharing taxa
+#'   and corrects for this using the sampler's weights. `"environmental"`
+#'   uses the validated stratum-balanced sampler, improving coverage across a
+#'   selected gradient while preserving the uniform marginal distribution.
+#'   `"exact"` enumerates all groups and can require substantial memory.
+#' @param n_sets Number of groups to sample (default 3000). Ignored for
+#'   `sampling = "exact"`.
+#' @param seed Optional random seed. Defaults to the current R random state.
+#' @param strata Optional site-level stratum labels for environmental sampling.
+#'   By default, use up to four quantile groups of the first predictor.
+#' @param position Environmental position response: `"nonlinear"` (default)
+#'   or `"linear"`.
+#' @param ridge Nonnegative regularisation strength. Defaults to 0.001.
+#' @returns A fitted `msgdum` object. Use [summary()], [plot()],
+#'   [msgdum_cv()] and [msgdum_importance()]. The `engine` member stores the
+#'   low-level fit for reproducibility.
+#' @seealso [ugdm_position_design()], [ugdm_fit_position()]
+#' @examples
+#' data(amazon_fish)
+#' model <- msgdum(amazon_fish$community, amazon_fish$environment)
+#' summary(model)
+#' plot(model)
+#' @export
+msgdum <- function(community, environment, order = 2L,
+                   type = c("abundance", "incidence"), coordinates = NULL,
+                   lonlat = FALSE, geographic = FALSE,
+                   sampling = "random", n_sets = 3000L, seed = NULL, strata = NULL,
+                   position = c("nonlinear", "linear"), ridge = 0.001) {
+  x <- .msgdum_input(community, environment, coordinates, lonlat, geographic,
+                     order, sampling, n_sets, strata, ridge)
+  x$type <- match.arg(type)
+  x$position <- match.arg(position)
+  .msgdum_run(x, seed)
+}
+
+#' Model the components of relative-abundance dissimilarity
+#'
+#' The default coherent fit predicts total dissimilarity and the share
+#' associated with abundance heterogeneity. Predicted occupancy-associated
+#' dissimilarity and abundance heterogeneity add to the predicted total.
+#' @inheritParams msgdum
+#' @param architecture `"coherent"` (default) or `"independent"` component fits.
+#' @param model Use environmental spread and nonlinear position (`"additive"`,
+#'   the default), or spread alone (`"spread_only"`).
+#' @returns A fitted `msgdum` object. Its predictions contain shared
+#'   composition, total dissimilarity, and the two dissimilarity components.
+#' @seealso [ugdm_fit_components()], [zeta_partition()]
+#' @examples
+#' data(amazon_fish)
+#' summary(msgdum_components(amazon_fish$community, amazon_fish$environment))
+#' @export
+msgdum_components <- function(community, environment, order = 2L, coordinates = NULL,
+                              lonlat = FALSE, geographic = FALSE, sampling = "random",
+                              n_sets = 3000L, seed = NULL, strata = NULL, ridge = 0.001,
+                              architecture = c("coherent", "independent"),
+                              model = c("additive", "spread_only")) {
+  x <- .msgdum_input(community, environment, coordinates, lonlat, geographic,
+                     order, sampling, n_sets, strata, ridge)
+  x$type <- "abundance"
+  x$architecture <- match.arg(architecture)
+  x$model <- match.arg(model)
+  .msgdum_run(x, seed)
+}
+
+.msgdum_sampling <- function(sampling) {
+  match.arg(sampling, c("random", "balanced", "species", "environmental", "exact"))
+}
+
+.msgdum_coordinates <- function(coordinates, n, lonlat = FALSE) {
+  if (is.null(coordinates)) return(NULL)
+  xy <- as.matrix(coordinates)
+  if (!is.numeric(xy) || !identical(dim(xy), c(n, 2L)) || any(!is.finite(xy))) {
+    stop("Supply two finite coordinate columns with one row per site.", call. = FALSE)
+  }
+  if (lonlat && (any(abs(xy[, 1L]) > 180) || any(abs(xy[, 2L]) > 90))) {
+    stop("Supply longitude and latitude in decimal degrees, in that order.", call. = FALSE)
+  }
+  xy
+}
+
+.msgdum_input <- function(community, environment, coordinates, lonlat, geographic,
+                          order, sampling, n_sets, strata, ridge) {
+  if (anyNA(community)) stop("Supply complete community data.", call. = FALSE)
+  community <- .conditional_community(community)
+  n <- nrow(community)
+  environment <- as.data.frame(environment)
+  if (nrow(environment) != n || !ncol(environment) || anyDuplicated(names(environment)) ||
+      !all(vapply(environment, function(z) is.numeric(z) && all(is.finite(z)), logical(1)))) {
+    stop("Supply named, finite numeric predictors with one row per community site.", call. = FALSE)
+  }
+  coordinates <- .msgdum_coordinates(coordinates, n, lonlat)
+  if (geographic && is.null(coordinates)) stop("Supply coordinates to model geographic distance.", call. = FALSE)
+  if (!is.null(strata) && (length(strata) != n || anyNA(strata))) {
+    stop("Supply one non-missing stratum label per site.", call. = FALSE)
+  }
+  if (any(rowSums(community) == 0)) stop("Every site must contain at least one taxon.", call. = FALSE)
+  if (length(ridge) != 1L || !is.numeric(ridge) || !is.finite(ridge) || ridge < 0) {
+    stop("Use a nonnegative ridge penalty.", call. = FALSE)
+  }
+  list(community = community, environment = environment, coordinates = coordinates,
+       lonlat = lonlat, geographic = geographic, order = .zeta_order_integer(order, n, 2L),
+       sampling = .msgdum_sampling(sampling), n_sets = .set_design_integer(n_sets, "n_sets"),
+       strata = strata, ridge = ridge)
+}
+
+.msgdum_sets <- function(x, k, sampling, n_sets, strata = NULL) {
+  n <- nrow(x)
+  if (sampling == "species") {
+    sets <- sample_sets_species(x, k, M = n_sets)
+    return(list(idx = sets$idx, weights = sets$sampling_weights))
+  }
+  idx <- switch(sampling,
+    random = sample_sets(n, k, M = n_sets),
+    balanced = sample_sets_balanced(n, k, M = n_sets, design = "site"),
+    environmental = sample_sets_balanced(n, k, M = n_sets, design = "environment", strata = strata),
+    exact = {
+      if (lchoose(n, k) + log(k) > log(.Machine$integer.max)) {
+        stop("There are too many groups to enumerate. Choose a sampling method.", call. = FALSE)
+      }
+      t(utils::combn(n, k))
+    }
+  )
+  list(idx = idx, weights = rep(1, nrow(idx)))
+}
+
+.msgdum_prepare <- function(x, sites, sampling, n_sets, reference = NULL) {
+  community <- x$community[sites, , drop = FALSE]
+  environment <- x$environment[sites, , drop = FALSE]
+  xy <- if (x$geographic) x$coordinates[sites, , drop = FALSE]
+  strata <- x$strata[sites]
+  if (is.null(strata) && sampling == "environmental") {
+    first <- environment[[1L]]
+    breaks <- unique(stats::quantile(first, seq(0, 1, .25), names = FALSE))
+    strata <- if (length(breaks) > 1L) cut(first, breaks, include.lowest = TRUE) else rep(1L, length(first))
+  }
+  sets <- .msgdum_sets(community, x$order, sampling, n_sets, strata)
+  if (!is.null(x$architecture)) {
+    design <- ugdm_component_design(environment, sets$idx, model = x$model,
+                 coordinates = xy, reference = reference, lonlat = x$lonlat)
+    return(list(design = design, response = ugdm_component_response(community, sets$idx),
+                weights = sets$weights))
+  }
+  response <- ugdm_response(community, sets$idx, if (x$type == "abundance") "relative" else "total")
+  idx <- sets$idx[response$keep, , drop = FALSE]
+  distance <- if (!is.null(xy)) coords_dist(xy, x$lonlat)
+  base <- ugdm_design(environment, idx, dist_matrix = distance, ref = reference,
+                      dist_range = if (!is.null(distance) && is.null(reference)) .pair_distance_range(distance))
+  list(base = base, design = ugdm_position_design(base, environment, x$position),
+       response = response$y[response$keep], trials = response$trials[response$keep],
+       weights = sets$weights[response$keep])
+}
+
+.msgdum_fit <- function(x, prepared) {
+  if (!is.null(x$architecture)) {
+    ugdm_fit_components(prepared$design, prepared$response, architecture = x$architecture,
+                        ridge = x$ridge, sampling_weights = prepared$weights)
+  } else {
+    ugdm_fit_position(prepared$design, prepared$response, trials = prepared$trials,
+                      ridge = x$ridge, sampling_weights = prepared$weights)
+  }
+}
+
+.msgdum_run <- function(x, seed) {
+  sites <- seq_len(nrow(x$community))
+  draw <- function() .msgdum_prepare(x, sites, x$sampling, x$n_sets)
+  prepared <- if (is.null(seed)) draw() else withr::with_seed(seed, draw())
+  engine <- .msgdum_fit(x, prepared)
+  structure(list(settings = x, engine = engine, training = prepared, seed = seed), class = "msgdum")
+}
+
+#' @export
+predict.msgdum <- function(object, newdata = NULL, ...) {
+  if (!is.null(newdata)) {
+    stop("predict() returns fitted group values. Use the low-level prediction functions for a new design.",
+         call. = FALSE)
+  }
+  if (is.null(object$settings$architecture)) {
+    ugdm_predict(object$engine, object$training$design)
+  } else {
+    ugdm_predict_components(object$engine, object$training$design)
+  }
+}
+
+.msgdum_scores <- function(training, predicted, evaluation = training) {
+  if (is.matrix(training$response)) {
+    w <- training$weights / sum(training$weights)
+    means <- colSums(training$response * w)
+    out <- .component_assessment(evaluation$response, predicted, means, evaluation$weights)
+    return(out[c("component", "D2", "RMSE")])
+  }
+  w_train <- .model_weights(length(training$response), training$trials, sampling_weights = training$weights)
+  w_eval <- .model_weights(length(evaluation$response), evaluation$trials, sampling_weights = evaluation$weights)
+  w_train <- w_train / sum(w_train)
+  w_eval <- w_eval / sum(w_eval)
+  y <- evaluation$response
+  mean_train <- sum(training$response * w_train)
+  null <- .binom_dev(y, rep(mean_train, length(y)), w_eval)
+  data.frame(component = "total",
+             D2 = if (null > 0 && !all(y[w_eval > 0] == mean_train)) {
+               1 - .binom_dev(y, predicted, w_eval) / null
+             } else NA_real_,
+             RMSE = sqrt(sum(w_eval * (y - predicted)^2)))
+}
+
+#' @export
+summary.msgdum <- function(object, ...) {
+  x <- object$settings
+  structure(list(order = x$order, type = x$type, predictors = names(x$environment),
+                 sites = nrow(x$community), groups = length(object$training$weights),
+                 sampling = x$sampling, architecture = x$architecture,
+                 converged = object$engine$converged,
+                 metrics = .msgdum_scores(object$training, stats::predict(object))),
+            class = "summary_msgdum")
+}
+
+#' @export
+print.summary_msgdum <- function(x, ...) {
+  cat("Multisite GDUM, order ", x$order, "\n", x$sites, " sites, ", x$groups,
+      " groups (", x$sampling, " sampling)\n", sep = "")
+  cat("Predictors:", paste(x$predictors, collapse = ", "), "\n")
+  cat("Converged:", if (x$converged) "yes" else "no", "\n\n")
+  cat("Training fit\n")
+  print(x$metrics, row.names = FALSE, ...)
+  invisible(x)
+}
+
+#' @export
+print.msgdum <- function(x, ...) {
+  print(summary(x), ...)
+  invisible(x)
+}

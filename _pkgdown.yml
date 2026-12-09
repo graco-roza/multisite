@@ -19,12 +19,21 @@ home:
   title: "multisite • Multisite Community Ecology"
 navbar:
   structure:
-    left: [intro, articles, reference, publications, news]
+    left: [intro, articles, advanced, reference, publications, news]
     right: [search, github]
   components:
     intro:
       text: Get started
       href: articles/multisite.html
+    advanced:
+      text: Advanced methods
+      menu:
+      - text: Mathematical foundations
+        href: articles/foundations.html
+      - text: Sampling and environmental support
+        href: articles/sampling-support.html
+      - text: Fitting, optimisation and validation
+        href: articles/fitting-validation.html
     publications:
       text: Publications
       href: articles/publications.html
@@ -37,8 +46,8 @@ navbar:
       href: https://github.com/graco-roza/multisite
       aria-label: GitHub
 articles:
-- title: Tutorials
-  navbar: Tutorials
+- title: Applications
+  navbar: Applications
   contents:
   - multisite
   - multisite-diversity
@@ -46,11 +55,30 @@ articles:
   - local-distinctiveness
   - environmental-modelling
   - sampling-validation
+- title: Advanced methods
+  contents:
+  - articles/foundations
+  - articles/sampling-support
+  - articles/fitting-validation
 - title: Publications
   contents:
   - articles/publications
 reference:
-- title: Multisite diversity
+- title: Core workflows
+  desc: Start with these functions to analyse a site-by-taxon table.
+  contents:
+  - amazon_fish
+  - zeta_diversity
+  - zeta_species
+  - zeta_partition
+  - lczd
+  - local_retention
+  - msgdum
+  - msgdum_cv
+  - msgdum_importance
+  - msgdum_components
+  - multisite-plots
+- title: Advanced diversity tools
   desc: Shared composition, retention ratios and species contributions.
   contents:
   - multisite-package
@@ -62,20 +90,20 @@ reference:
   - dominance_matrix
   - rarity_species_pool
   - zeta_break
-- title: Compositional decomposition
+- title: Advanced compositional decomposition
   desc: Shared abundance and partitions of variation in composition.
   contents:
   - ugdm_component_response
   - zeta_sets
   - pair_partition
-- title: Local distinctiveness
+- title: Advanced local distinctiveness
   desc: Site contributions and conditional retention across orders.
   contents:
   - zeta_lczd
   - zeta_local_retention
   - conditional_zeta
   - conditional_zeta_dissimilarity
-- title: Environmental modelling
+- title: Advanced environmental modelling
   desc: Additive models, predictions and predictive attribution.
   contents:
   - ugdm_response
@@ -90,8 +118,8 @@ reference:
   - ugdm_fit_components
   - ugdm_predict_components
   - ugdm_component_importance
-- title: Sampling and diagnostics
-  desc: Design site sets, assess support and validate at held-out sites.
+- title: Advanced sampling and diagnostics
+  desc: Design site sets, assess support and assess cross-validation.
   contents:
   - sample_sets
   - sample_sets_balanced

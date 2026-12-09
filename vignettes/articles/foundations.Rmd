@@ -1,0 +1,60 @@
+---
+title: "Mathematical foundations"
+---
+
+## Orders, sharing and contributions
+
+Let $N$ be the number of sites, $K$ a group of distinct sites and
+$k=|K|$ its zeta order. Write $S_i$ for the observed species richness at
+site $i$. For incidence, shared composition for $K$ is the number of
+species present in every site in the group. If species $s$ occurs at
+$o_s$ sites, its exact contribution to incidence zeta is
+
+$$
+P_s(k) = \frac{\binom{o_s}{k}}{\binom{N}{k}}.
+$$
+
+Incidence zeta is the sum of these probabilities over species. Abundance
+zeta uses relative abundance $q_{is}$ and averages the sum of the
+within-group minima. The expectation of each species' minimum is its
+sharing probability times its mean minimum among groups in which it is
+shared. `zeta_species()` uses the existing exact order-statistic formulas.
+Global retention at order $k>1$ is $\zeta_k/\zeta_{k-1}$, when the
+denominator is positive.
+
+## Relative-abundance partition
+
+For $K$, let $m_s=\min_{i\in K} q_{is}$ and
+$\bar q_s=k^{-1}\sum_{i\in K}q_{is}$. The partition is
+
+$$
+C = \sum_s m_s,\qquad
+O = \sum_{s:m_s=0}\bar q_s,\qquad
+H = \sum_{s:m_s>0}(\bar q_s-m_s).
+$$
+
+Thus $C+O+H=1$, and $O+H=1-C$. The default in
+`zeta_partition()` averages the validated group-level partition over all
+groups. The coherent component model fits total dissimilarity $D=O+H$
+and a heterogeneity fraction $h$ weighted by observed total dissimilarity.
+It predicts $H=Dh$ and $O=D(1-h)$.
+
+## Local distinctiveness and retention
+
+Let $D_{i,k}$ be the expectation of $1-C$ conditional on $i\in K$.
+LCZD is $D_{i,k}/\sum_j D_{j,k}$. The incidence option uses the difference
+between mean group richness and shared richness, in richness units. The
+richness-normalised incidence option in `zeta_lczd()` instead averages
+group-specific ratios. Its target depends on the specified group sample.
+
+Local retention averages shared composition over groups containing the
+focal site. Incidence uses focal richness $S_i$ as its denominator.
+Relative abundance uses minima of within-site proportions. $T$ sums
+the focal site's retention profile through the selected order.
+$T_+$ conditions on sharing at order two and is undefined when there
+is no sharing at that order. $T_\mathrm{full}$ uses all orders.
+
+Hui and McGeoch introduced incidence zeta. Legendre and De Cáceres
+explain the related variance-based approach to local distinctiveness.
+[Hui and McGeoch (2014)](https://doi.org/10.1086/678125),
+[Legendre and De Cáceres (2013)](https://doi.org/10.1111/ele.12141).

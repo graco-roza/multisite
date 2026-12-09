@@ -14,7 +14,8 @@ ugdm_component_importance(
   permutations = 200L,
   exact_max = 4L,
   seed = NULL,
-  min_D2 = 1e-04
+  min_D2 = 1e-04,
+  evaluation_sampling_weights = NULL
 )
 }
 \arguments{
@@ -27,6 +28,9 @@ ugdm_component_importance(
 \item{resolution}{Full hierarchy or predictor-only coalitions.}
 
 \item{permutations, exact_max, seed, min_D2}{As in \code{\link[=ugdm_within_order_importance]{ugdm_within_order_importance()}}.}
+
+\item{evaluation_sampling_weights}{Optional target-to-proposal weights
+for the evaluation groups. Defaults to equal evaluation weights.}
 }
 \value{
 Predictor allocations, a predictor-term hierarchy and failed coalition

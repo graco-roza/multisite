@@ -1,0 +1,67 @@
+---
+title: "Sampling and checking environmental support"
+---
+
+## Sampling targets
+
+All high-level samplers use distinct sites within a group of order $k$.
+Groups can recur in the same draw. Random sampling uses the validated
+uniform sampler, which enumerates order-two groups when their number fits
+the budget. Exact sampling enumerates every group at any selected order.
+Exact zeta curves, taxon contributions, LCZD and local retention avoid
+drawing groups altogether.
+
+| Sampler | Mechanism and target |
+| --- | --- |
+| `random` | Uniform groups. The default fit uses a budget of 3,000. |
+| `balanced` | Draws groups from shuffled site blocks. Representation of individual sites is more even and groups are dependent within a block. |
+| `species` | Mixes uniform draws with groups that share taxa, using the validated default mixture probability of 0.5. Target-to-proposal weights restore the uniform target in the model fit, evaluation and importance. |
+| `environmental` | Draws stratum counts under the uniform group law and cycles through sites within strata. Defaults to quartiles of the first training predictor, with tied boundaries collapsed. Use `strata` for pre-defined site labels. |
+| `exact` | Enumerates every group with equal weight. The number of groups grows as $\binom{N}{k}$, so memory can become limiting. |
+
+Environmental balancing promotes coverage within a chosen gradient. Check
+the actual position–spread combinations when interpreting a contrast.
+Changing the number of draws affects numerical integration over the
+observed sites. It does not create independent site observations.
+
+```{r}
+library(multisite)
+data(amazon_fish)
+model <- msgdum(
+  amazon_fish$community, amazon_fish$environment,
+  order = 3, sampling = "environmental", n_sets = 1500, seed = 123
+)
+summary(model)
+```
+
+## Inspect joint support within a predictor
+
+The high-level environmental curves use observed groups and omit bins
+with fewer than five distinct, positive-weight groups by default. To
+examine position and spread jointly, use the low-level support grid.
+The example uses a uniform component fit so that the surface averages
+over the groups represented in each cell.
+
+```{r support, fig.width=7, fig.height=4.8, fig.alt="A grid shows supported organic matter positions and spreads. Cells outside observed support have no predictions."}
+library(ggplot2)
+components <- msgdum_components(amazon_fish$community, amazon_fish$environment)
+surface <- ugdm_component_surface(
+  components$engine, components$training$design,
+  predictor = "Organic matter", bins = 8,
+  min_sets = 8, min_sites = 12
+)
+ggplot(surface, aes(position, spread, fill = total)) +
+  geom_tile(colour = "white") +
+  scale_fill_viridis_c(option = "cividis", na.value = "#E8EDE9") +
+  labs(
+    x = "Mean organic matter (%)",
+    y = "Mean pairwise difference (percentage points)",
+    fill = "Predicted\ndissimilarity"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+Pale cells lack sufficient distinct sites and groups for this display.
+Coverage varies across the grid, even when some ranges are well sampled
+in both dimensions. The support rule checks each predictor separately.
+Joint support across several correlated predictors needs further scrutiny.

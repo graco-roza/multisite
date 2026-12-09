@@ -1,50 +1,51 @@
 ---
-title: "Local compositional distinctiveness and retention"
+title: "Local distinctiveness and retention"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Local compositional distinctiveness and retention}
+  %\VignetteIndexEntry{Local distinctiveness and retention}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.25, dpi = 160,
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
                       fig.align = "center", out.width = "100%", collapse = TRUE,
                       comment = "#>")
-knitr::opts_chunk$set(dev = "png")
-forest <- "#164B38"
-teal <- "#226866"
-ochre <- "#9B622B"
-neutral <- "#7B8DA5"
 ```
 
-At order $k$, let $D_{i,k}$ be expected dissimilarity among sets that include site $i$. Its local contribution to zeta dissimilarity (LCZD) is $D_{i,k}/\sum_j D_{j,k}$. The contributions sum to one when there is compositional variation. Multiplying by the site count expresses distinctiveness relative to the equal-share value.
+## Ecological question
+
+Which streams contribute most to compositional differences, and how much of a focal stream's fish community remains shared as its comparison group grows?
+
+## Required data
+
+Use a site-by-taxon abundance table with site IDs. A second table gives longitude and latitude in the same site order so the contributions can be mapped.
+
+## Analysis
 
 ```{r}
 library(multisite)
-x <- cbind(diatom = c(10, 8, 3, 4, 7, 2, 1, 1),
-           green = c(0, 1, 7, 4, 2, 0, 0, 0),
-           flagellate = c(0, 4, 0, 1, 1, 8, 1, 9),
-           cyanobacterium = c(0, 0, 0, 0, 0, 0, 8, 1))
-rownames(x) <- paste("Lake", LETTERS[seq_len(nrow(x))])
-head(zeta_lczd(x, 2:4, type = "relative"))
+data(amazon_fish)
+distinctiveness <- lczd(
+  amazon_fish$community,
+  coordinates = amazon_fish$coordinates,
+  lonlat = TRUE
+)
+retention <- local_retention(amazon_fish$community, max_order = 6)
 ```
 
-Relative-abundance and unnormalised incidence LCZD use exact conditional expectations. Richness-normalised incidence averages a set-level ratio within each site and needs a sample of sets. Check that the sampled sets cover each site.
+## Figures
 
-## Local retention profiles
-
-A local retention profile tracks shared composition among sets containing a fixed focal site. Incidence uses the focal site's richness as denominator. Relative abundance starts with proportion one and sums minima at each order. Characteristic retention $T$ sums the profile through the chosen maximum order. $T_+$ conditions on survival through order two. Compare profiles at the same maximum order and with the same representation.
-
-```{r local-profiles, fig.alt="Retention profiles for lakes A, C and G. Lake G loses shared relative abundance most rapidly as the set order increases."}
-retained <- zeta_local_retention(x, type = "relative", max_order = 6)
-i <- c(1, 3, 7)
-matplot(1:6, t(retained$profile[i, ]), type = "o", pch = c(19, 17, 15),
-        lty = 1:3, lwd = 2, col = c(forest, ochre, teal), ylim = c(0, 1),
-        xlab = "Zeta order", ylab = "Conditional shared relative abundance")
-legend("topright", rownames(x)[i], col = c(forest, ochre, teal),
-       pch = c(19, 17, 15), lty = 1:3, bty = "n")
-retained$summary[i, ]
+```{r distinctiveness-map, fig.alt="Stream locations coloured by relative-abundance LCZD, with elevated values at several eastern sites."}
+plot(distinctiveness)
 ```
 
-Local contribution is conditional on the observed comparison pool. An unusual taxon can distinguish a site without being numerically dominant there. $T$ is truncated at the chosen maximum order, and $T_+$ is undefined if order-two sharing is zero or unavailable. For related variance-based local distinctiveness, see [Legendre and De Cáceres (2013)](https://doi.org/10.1111/ele.12141).
+```{r local-profiles, fig.alt="Retained relative abundance falls as the comparison group grows. The profile for site UA091 falls especially quickly."}
+plot(retention, sites = c("UA001", "UA002", "UA091"))
+```
+
+## Ecological interpretation
+
+LCZD is a site's share of total conditional dissimilarity. A high-LCZD stream tends to be in groups whose communities differ more. Site UA091 has a high LCZD and retains less shared composition than the other two streams displayed.
+
+Local retention compares each stream with the same pool of other monitored streams. Changing that pool may change the result. See [the mathematical foundations](foundations.html) for the retention summary and its denominator.
