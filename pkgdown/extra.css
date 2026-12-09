@@ -20,10 +20,12 @@ a:hover { color: var(--ms-ochre); }
 .template-home h1 { font-size: clamp(2.65rem, 7vw, 4.8rem); margin-bottom: .15em; letter-spacing: -.06em; }
 .template-home main > p:first-of-type { font-size: 1.25rem; color: var(--ms-forest); }
 .template-home main img { max-width: 100%; height: auto; }
-.template-home main img[src*="multisite-workflow"] {
-  border: 1px solid var(--ms-border);
-  border-radius: .65rem;
-  margin: 1.3rem 0 .4rem;
+.template-home .multisite-hero {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 1.5rem auto;
 }
 .template-home table th, .template-home table td { padding: .8rem .75rem; vertical-align: top; }
 .template-home table th { background: var(--ms-surface); }

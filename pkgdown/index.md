@@ -4,7 +4,7 @@
 
 A unified framework for quantifying, decomposing and modelling biodiversity across multiple ecological communities. Compare shared composition across orders, distinguish occupancy from relative abundance, quantify local distinctiveness, and model how dissimilarity varies with environmental position and spread.
 
-![Conceptual workflow showing a site-by-taxon table, a set of communities and its environmental spread and position.](reference/figures/multisite-workflow.png)
+<img class="multisite-hero" src="reference/figures/multisite-hero.svg" width="720" height="680" alt="Four ecological communities feed into four multisite analyses: diversity, decomposition, local distinctiveness and environmental modelling.">
 
 ## Install from GitHub
 
