@@ -24,15 +24,41 @@ struct SetHash {
   }
 };
 
-void uniform_set(int n, int k, std::vector<int>& sites) {
-  // Floyd's algorithm needs only k random indices, including for large n.
+void uniform_subset(int n, int size, std::vector<int>& sites) {
+  // Floyd's algorithm needs only one random index per selected site.
   sites.clear();
-  for (int j = n - k; j < n; ++j) {
-    int selected = static_cast<int>(R_unif_index(static_cast<double>(j) + 1));
-    sites.push_back(std::find(sites.begin(), sites.end(), selected) == sites.end() ?
-                    selected : j);
+  if (size <= 32) {
+    for (int j = n - size; j < n; ++j) {
+      int selected = static_cast<int>(R_unif_index(static_cast<double>(j) + 1));
+      sites.push_back(std::find(sites.begin(), sites.end(), selected) == sites.end() ?
+                      selected : j);
+    }
+  } else {
+    std::unordered_set<int> chosen;
+    chosen.reserve(size);
+    for (int j = n - size; j < n; ++j) {
+      int selected = static_cast<int>(R_unif_index(static_cast<double>(j) + 1));
+      if (!chosen.insert(selected).second) chosen.insert(j);
+    }
+    sites.assign(chosen.begin(), chosen.end());
   }
   std::sort(sites.begin(), sites.end());
+}
+
+void uniform_set(int n, int k, std::vector<int>& sites) {
+  if (k <= n / 2) {
+    uniform_subset(n, k, sites);
+  } else {
+    // At high orders it is cheaper to select the omitted sites.
+    std::vector<int> omitted;
+    uniform_subset(n, n - k, omitted);
+    sites.clear();
+    auto next = omitted.begin();
+    for (int j = 0; j < n; ++j) {
+      if (next != omitted.end() && *next == j) ++next;
+      else sites.push_back(j);
+    }
+  }
 }
 
 class UniqueSets {

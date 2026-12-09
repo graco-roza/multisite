@@ -146,3 +146,13 @@ test_that("geographic coverage reuses mean pairwise distances on the declared sc
   expect_equal(result$space[, "geographical_spread"], (spread - scale[1L]) / scale[2L])
   expect_equal(result$regression$fresh$columns, 10)
 })
+
+test_that("independent reference draws handle large subsets and complements", {
+  for (k in c(40L, 65L, 99L, 100L)) {
+    sets <- coverage_reference_cpp(100L, k, 6L)
+    expect_identical(dim(sets), c(6L, k))
+    expect_true(all(sets >= 1L & sets <= 100L))
+    expect_true(all(apply(sets, 1L, function(i) all(diff(i) > 0))))
+    if (k < 100L) expect_gt(nrow(unique(sets)), 1L)
+  }
+})
