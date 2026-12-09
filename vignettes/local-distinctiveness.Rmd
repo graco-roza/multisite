@@ -9,12 +9,8 @@ vignette: >
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
-  fig.width = 7.5,
-  fig.height = 4.5,
-  fig.align = "center",
-  dpi = 180,
-  collapse = TRUE,
-  comment = "#>"
+  fig.width = 7.5, fig.height = 4.5, fig.align = "center",
+  dpi = 180, collapse = TRUE, comment = "#>"
 )
 
 library(multisite)
@@ -22,47 +18,39 @@ library(ggplot2)
 
 theme_set(multisite:::.multisite_theme())
 
-representation_colours <- c(
-  "Incidence" = "#252525",
-  "Abundance" = "#B44C43"
-)
-
+representation_colours <- c(Incidence = "#252525", Abundance = "#B44C43")
 component_colours <- setNames(
   multisite:::.component_plot_colours[c("occupancy", "heterogeneity", "total")],
   c("Occurrence-associated", "Abundance-associated", "Total")
 )
-
 taxon_colours <- c(
-  "Taxon 1" = "#438B79",
-  "Taxon 2" = "#B7789B",
-  "Taxon 3" = "#8B9563",
-  "Taxon 4" = "#8075B5"
+  "Taxon 1" = "#438B79", "Taxon 2" = "#B7789B",
+  "Taxon 3" = "#8B9563", "Taxon 4" = "#8075B5"
+)
+site_colours <- c(
+  Site_1 = "#999999", Site_5 = "#8075B5",
+  Site_6 = "#5083B1", Site_7 = "#D5AC64"
+)
+selected_site_labels <- c(
+  Site_1 = "Site 1", Site_5 = "Site 5", Site_6 = "Site 6", Site_7 = "Site 7"
 )
 ```
 
-Communities differ in how their composition is represented
-throughout a metacommunity. Some contain species that rarely
-occur elsewhere, whereas others contain widespread species
-in unusual relative abundances.
+Communities can be compositionally distinctive for different reasons. Some contain species that rarely occur elsewhere, whereas others lack widespread species or contain them in unusual relative abundances.
 
-These differences influence how distinctive communities are,
-how much of their composition remains shared across groups
-of communities, and how strongly individual communities
-constrain shared composition.
+These differences determine not only how distinctive communities are, but also how their composition is represented throughout the metacommunity.
 
-The `multisite` package describes these properties using
-three related measures:
+The `multisite` package describes three related properties of individual communities:
 
-- Local contribution to zeta dissimilarity (LCZD).
-- Local retention.
-- Local marginal contribution to compositional loss.
+- **Local distinctiveness:** how dissimilar are groups containing a focal community?
+- **Local retention:** how much of the focal community's composition remains shared across increasingly large groups?
+- **Marginal contribution:** how much shared composition is lost when the focal community is included?
 
-All three measures can be calculated using species incidence
-or relative abundance.
+These properties distinguish communities that contain unusual composition from communities that constrain the composition shared by other communities.
 
 ## Community composition
 
-Consider six hypothetical communities containing four taxa.
+Consider seven hypothetical communities containing four taxa.
 
 ```{r}
 community <- rbind(
@@ -71,1463 +59,645 @@ community <- rbind(
   Site_3 = c(50, 30, 20,  0),
   Site_4 = c(45, 40, 15,  0),
   Site_5 = c(20, 15, 15, 50),
-  Site_6 = c(10, 10, 80,  0)
+  Site_6 = c(10, 10, 80,  0),
+  Site_7 = c(60, 40,  0,  0)
 )
-
 colnames(community) <- paste("Taxon", 1:4)
 ```
 
-```{r conceptual-composition, echo=FALSE, fig.alt="Stacked bars show similar composition at the first four sites, a unique dominant taxon at site five, and dominance of taxon three at site six."}
+```{r conceptual-composition, echo=FALSE, fig.alt="Seven stacked bars show community composition. Site 5 has a fourth taxon, Site 6 is dominated by Taxon 3, and Site 7 lacks Taxon 3."}
 composition <- data.frame(
-  Site = rep(
-    rownames(community),
-    each = ncol(community)
-  ),
-  Taxon = rep(
-    colnames(community),
-    nrow(community)
-  ),
-  Abundance = c(
-    t(community / rowSums(community))
-  )
+  Site = rep(rownames(community), each = ncol(community)),
+  Taxon = rep(colnames(community), nrow(community)),
+  Abundance = c(t(community / rowSums(community)))
 )
+composition$Site <- factor(composition$Site, levels = rev(rownames(community)))
 
-composition$Site <- factor(
-  composition$Site,
-  levels = rev(rownames(community))
-)
-
-ggplot(
-  composition,
-  aes(Site, Abundance, fill = Taxon)
-) +
-  geom_col(
-    width = 0.75,
-    colour = "white",
-    position = position_stack(reverse = TRUE)
-  ) +
+ggplot(composition, aes(Site, Abundance, fill = Taxon)) +
+  geom_col(width = 0.75, colour = "white", position = position_stack(reverse = TRUE)) +
   scale_fill_manual(values = taxon_colours) +
-  scale_y_continuous(
-    labels = scales::label_percent(),
-    expand = expansion(mult = c(0, 0.02))
-  ) +
+  scale_y_continuous(labels = scales::label_percent(), expand = expansion(mult = c(0, 0.02))) +
   coord_flip(ylim = c(0, 1)) +
-  labs(
-    x = NULL,
-    y = "Relative abundance",
-    fill = NULL
-  )
+  labs(x = NULL, y = "Relative abundance", fill = NULL)
 ```
 
-The first four sites contain the same taxa in similar
-relative abundances.
+Sites 1–4 contain the same taxa in similar relative abundances. The remaining communities illustrate three contrasting forms of compositional variation.
 
-Site 5 contains an additional taxon that accounts for half
-of its total abundance but is absent from every other site.
+Site 5 contains an additional taxon that accounts for half of its abundance but is absent from every other community.
 
-Site 6 contains the same taxa as Sites 1–4, but Taxon 3
-accounts for 80% of its abundance.
+Site 6 contains the same taxa as Sites 1–4, but Taxon 3 accounts for 80% of its abundance.
 
-Sites 5 and 6 are compositionally distinctive for different
-reasons. Site 5 contains a restricted and locally dominant
-taxon, whereas Site 6 contains widespread taxa in unusual
-relative abundances.
+Site 7 lacks Taxon 3, which occurs in every other community.
 
-## Local contribution to zeta dissimilarity
+Although all three communities differ from the representative communities, their differences have contrasting consequences for shared composition.
 
-LCZD measures the relative contribution of a focal
-community to the expected dissimilarity among groups
-containing that community.
+## Local distinctiveness
 
-For site $i$ and order $k$:
+The local contribution to zeta dissimilarity (LCZD) measures the relative contribution of a community to dissimilarity among groups containing that community.
+
+For focal community $i$ and order $k$:
 
 $$
-LCZD_i(k) =
-\frac{D_i(k)}
-{\sum_{j=1}^{N}D_j(k)}
+LCZD_i(k)=\frac{D_i(k)}{\sum_{j=1}^{N}D_j(k)}
 $$
 
-where $D_i(k)$ is the expected dissimilarity among groups
-of $k$ communities containing site $i$, and $N$ is the
-total number of communities.
+where $D_i(k)$ is the expected dissimilarity among groups of $k$ communities containing community $i$.
 
-At order two, the focal community is compared with every
-other community. At higher orders, it is considered within
-increasingly large groups.
+At order two, LCZD summarises the dissimilarity of a focal community to every other community. At higher orders, it describes the distinctiveness of groups containing that community.
 
 ```{r}
-incidence <- lczd(
-  community,
-  order = 2,
-  type = "incidence"
-)
-
-abundance <- lczd(
-  community,
-  order = 2,
-  type = "abundance"
-)
+incidence <- lczd(community, order = 2, type = "incidence")
+abundance <- lczd(community, order = 2, type = "abundance")
 ```
 
-```{r conceptual-lczd, echo=FALSE, fig.alt="Incidence identifies site five as most distinctive; abundance assigns higher relative distinctiveness to both sites five and six."}
+```{r conceptual-lczd, echo=FALSE, fig.alt="Grouped bars compare incidence and abundance LCZD. Sites 5 and 7 exceed the equal-contribution baseline for incidence, as does Site 6 for abundance."}
 distinctiveness <- rbind(
-  data.frame(
-    Site = incidence$site,
-    LCZD = incidence$LCZD,
-    Representation = "Incidence"
-  ),
-  data.frame(
-    Site = abundance$site,
-    LCZD = abundance$LCZD,
-    Representation = "Abundance"
-  )
+  data.frame(Site = incidence$site, LCZD = incidence$LCZD, Representation = "Incidence"),
+  data.frame(Site = abundance$site, LCZD = abundance$LCZD, Representation = "Abundance")
 )
 
-ggplot(
-  distinctiveness,
-  aes(Site, LCZD, fill = Representation)
-) +
-  geom_col(
-    position = position_dodge(width = 0.8),
-    width = 0.7
-  ) +
-  geom_hline(
-    yintercept = 1 / nrow(community),
-    linetype = "dashed",
-    colour = "grey50"
-  ) +
-  scale_fill_manual(
-    values = representation_colours
-  ) +
-  scale_y_continuous(
-    labels = scales::label_percent()
-  ) +
-  labs(
-    x = NULL,
-    y = "LCZD",
-    fill = NULL
-  )
+ggplot(distinctiveness, aes(Site, LCZD, fill = Representation)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.7) +
+  geom_hline(yintercept = 1 / nrow(community), linetype = "dashed", colour = "grey50") +
+  scale_fill_manual(values = representation_colours) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(x = NULL, y = "LCZD", fill = NULL)
 ```
 
-The dashed line represents equal contributions to
-regional dissimilarity.
+The dashed line represents equal contributions to compositional dissimilarity.
 
-Incidence-based LCZD identifies Site 5 as distinctive
-because it contains a taxon absent from every other site.
+Incidence-based LCZD identifies Sites 5 and 7 as distinctive. Site 5 contains an additional species, whereas Site 7 lacks a widespread species.
 
-Site 6 is indistinguishable from Sites 1–4 when only
-species occurrence is considered.
+Site 6 contains the same species as Sites 1–4 and is therefore indistinguishable from these communities when only incidence is considered.
 
-Abundance-based LCZD identifies both Sites 5 and 6 as
-distinctive. Although Site 6 contains only widespread
-taxa, their relative abundances differ considerably from
-those observed elsewhere.
+Abundance-based LCZD identifies Sites 5 and 6 as distinctive. Site 6 has unusual relative abundances, and Site 7 lies at the equal-contribution baseline under this representation.
+
+LCZD therefore identifies communities with unusual composition, regardless of whether their distinctiveness arises from additional species, missing species or differences in numerical dominance.
 
 ## Local retention
 
-Local retention describes the persistence of shared
-composition across orders.
+Local retention describes how much of a focal community's composition remains shared as additional communities are included.
 
-For incidence data, retention represents the expected
-proportion of the focal community's species list shared
-with the other communities in a group.
+For incidence data, retention represents the expected proportion of the focal species list shared across the group.
 
-For abundance data, retention represents the expected
-fraction of relative abundance shared across all
-communities in the group.
+For abundance data, retention represents the expected fraction of relative abundance shared across the group.
 
 ```{r}
-retention_incidence <- local_retention(
-  community,
-  type = "incidence"
-)
-
-retention_abundance <- local_retention(
-  community,
-  type = "abundance"
-)
+retention_incidence <- local_retention(community, type = "incidence")
+retention_abundance <- local_retention(community, type = "abundance")
 ```
 
-We compare Sites 1, 5 and 6.
+We compare a representative community with the three compositionally distinctive communities.
 
-```{r conceptual-retention, fig.width=8, fig.alt="Incidence retention is constant for sites one and six and drops to 75 percent for site five. Abundance retention declines with order for all three sites."}
-selected_sites <- c(
-  "Site_1",
-  "Site_5",
-  "Site_6"
-)
+```{r}
+selected_sites <- c("Site_1", "Site_5", "Site_6", "Site_7")
+p1 <- plot(retention_incidence, sites = selected_sites)
+p2 <- plot(retention_abundance, sites = selected_sites)
+```
 
-p1 <- plot(
-  retention_incidence,
-  sites = selected_sites
-) +
-  labs(title = "Incidence")
-
-p2 <- plot(
-  retention_abundance,
-  sites = selected_sites
-) +
-  labs(title = "Abundance")
+```{r conceptual-retention, echo=FALSE, fig.width=8, fig.alt="Site 7 retains its entire species list. Sites 1 and 6 have identical incidence profiles and different abundance profiles."}
+# Keep site colours consistent with the marginal profiles below.
+retention_panel <- function(profile_plot, title) {
+  ggplot(profile_plot$data, aes(order, shared, colour = site)) +
+    geom_line(linewidth = 0.8) +
+    scale_colour_manual(values = site_colours, breaks = selected_sites,
+                        labels = selected_site_labels) +
+    scale_x_continuous(breaks = seq_len(nrow(community))) +
+    labs(x = "Zeta order", y = "Shared fraction of focal community",
+         colour = "Site", title = title)
+}
 
 patchwork::wrap_plots(
-  p1, p2,
-  ncol = 2,
-  guides = "collect"
-) &
-  theme(legend.position = "bottom")
+  retention_panel(p1, "Incidence"),
+  retention_panel(p2, "Abundance"),
+  ncol = 2, guides = "collect"
+) & theme(legend.position = "bottom")
 ```
 
-Sites 1 and 6 retain their entire species lists because
-all their taxa occur throughout the metacommunity.
+Site 5 loses part of its species list immediately because its restricted taxon is absent from every other community.
 
-Site 5 retains only 75% of its species list at orders
-greater than one because its fourth taxon is absent
-from every other site.
+Sites 1 and 6 have identical incidence retention profiles because they contain the same species. Their abundance retention profiles differ because Site 6 contains these species in unusual relative abundances.
 
-Abundance retention reveals a different pattern. Site 6
-shares relatively little abundance with other communities
-despite retaining its entire species list.
+Site 7 retains its entire species list across all orders. Although this community lacks a widespread species, the species it does contain occur everywhere else.
 
-A community can therefore contain widespread species
-without being numerically representative of the
-metacommunity.
+This illustrates an important distinction. A community can be compositionally distinctive while retaining its entire species list across the metacommunity.
 
-For abundance data, focal dissimilarity at a given order
-is the complement of focal retention. LCZD expresses
-this dissimilarity relative to all communities, whereas
-the retention profile describes its variation across
-orders.
+Local retention describes the persistence of the composition present in the focal community. It does not measure the composition that the focal community lacks.
 
 ## Local marginal contributions
 
-LCZD identifies communities associated with high
-compositional dissimilarity. However, a community can
-belong to highly dissimilar groups without contributing
-much additional dissimilarity when it is included.
+Consider a group of communities that share a particular set of species and relative abundances.
 
-Consider a reference group $K$ containing $k-1$
-communities.
+Including an additional community may reduce this shared composition because the new community lacks some of these species or contains them at lower relative abundances.
 
-Its shared composition is:
+The local marginal contribution measures this reduction.
+
+Let $C(K)$ denote the shared composition of a group $K$:
 
 $$
-C(K)=\sum_{s=1}^{S}
-\min_{j\in K}q_{js}
+C(K)=\sum_{s=1}^{S}\min_{j\in K}q_{js}
 $$
 
-where $q_{js}$ is the relative abundance of species $s$
-in community $j$.
+where $q_{js}$ is the relative abundance of species $s$ in community $j$.
 
-The marginal loss associated with including focal
-community $i$ is:
+The marginal contribution of community $i$ is the expected loss of shared composition when it is included in a group of $k-1$ other communities:
 
 $$
-C(K)-C(K\cup\{i\})
+M_i(k)=\mathbb{E}_{K}\left[C(K)-C(K\cup\{i\})\right]
 $$
 
-Averaging across all reference groups that exclude
-the focal community gives its local marginal
-contribution:
+The reference groups exclude the focal community before it is added.
 
-$$
-M_i(k)=
-\mathbb{E}_{K}
-\left[C(K)-C(K\cup\{i\})\right]
-$$
-
-For incidence data, the same expression is calculated
-using binary occurrence instead of relative abundance.
-
-Marginal contributions are nonnegative because adding
-a community cannot increase shared composition.
+For incidence data, relative abundance is replaced by binary species occurrence, and marginal loss is expressed as the number of shared species lost.
 
 ```{r}
-marginal <- local_marginal(
-  community,
-  order = 2:6,
-  type = "abundance"
-)
-
-head(marginal)
+marginal_incidence <- local_marginal(community, order = 2:7, type = "incidence")
+marginal_abundance <- local_marginal(community, order = 2:7, type = "abundance")
+p1 <- plot(marginal_incidence, type = "profile", sites = selected_sites)
+p2 <- plot(marginal_abundance, type = "profile", sites = selected_sites)
 ```
 
-```{r conceptual-marginal, fig.alt="Raw marginal loss falls with order, and site six still has positive loss at the maximum order."}
-plot(
-  marginal,
-  type = "profile"
-)
-```
-
-At order two, abundance-based marginal loss is
-equivalent to mean pairwise Bray–Curtis dissimilarity
-calculated on relative abundances.
-
-Consequently, normalised abundance marginal contributions
-and abundance LCZD are identical at order two.
-
-At higher orders, the two measures address different
-properties of community composition.
-
-LCZD describes dissimilarity among groups containing
-a focal community. Marginal contribution describes the
-additional loss of shared composition when that
-community is included.
-
-## Marginal contributions at maximum order
-
-At the maximum order, all groups contain every
-community. LCZD therefore becomes identical across
-sites whenever total dissimilarity is nonzero.
-
-Marginal contributions need not converge to equal
-values.
-
-At order $N$, the marginal contribution is:
-
-$$
-M_i(N)=
-C(\mathcal{N}\setminus\{i\})-
-C(\mathcal{N})
-$$
-
-where $\mathcal{N}$ denotes the complete set of sites.
-
-This measures the shared composition that would be
-restored by excluding the focal community.
-
-```{r}
-maximum_lczd <- lczd(
-  community,
-  order = nrow(community),
-  type = "abundance"
-)
-
-maximum_marginal <- local_marginal(
-  community,
-  order = nrow(community),
-  type = "abundance"
-)
-
-data.frame(
-  Site = maximum_lczd$site,
-  LCZD = maximum_lczd$LCZD,
-  Marginal = maximum_marginal$marginal
-)
-```
-
-```{r conceptual-maximum, echo=FALSE, fig.width=8, fig.alt="LCZD is equal across all six sites at maximum order, but site six has positive marginal loss."}
-p1 <- ggplot(
-  maximum_lczd,
-  aes(site, LCZD)
-) +
-  geom_col(
-    fill = "#8075B5",
-    width = 0.7
-  ) +
-  scale_y_continuous(
-    labels = scales::label_percent()
-  ) +
-  labs(
-    x = NULL,
-    y = "LCZD",
-    title = "Group distinctiveness"
-  )
-
-p2 <- ggplot(
-  maximum_marginal,
-  aes(site, marginal)
-) +
-  geom_col(
-    fill = "#252525",
-    width = 0.7
-  ) +
-  scale_y_continuous(
-    labels = scales::label_percent()
-  ) +
-  labs(
-    x = NULL,
-    y = "Marginal loss",
-    title = "Incremental compositional loss"
-  )
+```{r conceptual-marginal, echo=FALSE, fig.width=8, fig.alt="In the incidence profile, Site 7 still removes a shared taxon at order seven. The abundance profiles show positive loss for Sites 6 and 7 at that order."}
+marginal_panel <- function(profile_plot, title, labels, axis) {
+  ggplot(profile_plot$data, aes(order, marginal, colour = site)) +
+    geom_line(linewidth = 0.8) +
+    scale_colour_manual(values = site_colours, breaks = selected_sites,
+                        labels = selected_site_labels) +
+    scale_x_continuous(breaks = 2:7) +
+    scale_y_continuous(labels = labels) +
+    labs(x = "Zeta order", y = axis, colour = "Site", title = title)
+}
 
 patchwork::wrap_plots(
-  p1, p2,
-  ncol = 2
-)
+  marginal_panel(p1, "Incidence", waiver(), "Marginal loss of shared richness"),
+  marginal_panel(p2, "Abundance", scales::label_percent(),
+                 "Marginal loss of relative abundance"),
+  ncol = 2, guides = "collect"
+) & theme(legend.position = "bottom")
 ```
 
-Although all sites have identical LCZD at the maximum
-order, Site 6 still contributes to marginal compositional
-loss.
+Site 5 contains a restricted species that contributes to its distinctiveness. However, the presence of this species does not reduce the species composition shared by other communities.
 
-Site 6 contains Taxa 1 and 2 at lower relative
-abundances than every other site. Excluding Site 6
-therefore increases the shared abundance of these taxa.
+Site 7 lacks Taxon 3. Including Site 7 removes this taxon from the shared species list whenever it is present in every reference community.
 
-Site 5 contains a taxon absent from every other site.
-This taxon makes Site 5 distinctive but cannot contribute
-to shared composition among the other sites.
+Site 7 therefore continues to contribute to incidence marginal loss at the maximum order, even though its own species list is retained across the entire metacommunity.
 
-Consequently, its presence does not generate marginal
-loss of that taxon when Site 5 is included.
+Site 6 does not generate marginal loss of Taxa 1–3 through their absence. Instead, it constrains shared relative abundance because Taxa 1 and 2 occur at low abundances.
 
-A community can be distinctive because it contains
-additional species without necessarily reducing the
-species composition shared by other communities.
+Local retention and marginal contribution consequently describe different aspects of the same community.
 
-## Sources of marginal compositional loss
+Retention describes how much of its own composition is shared. Marginal contribution describes how much shared composition it removes when included.
 
-Marginal compositional loss can arise through two
-different processes.
+## Sources of marginal loss
 
-A focal community may lack a species shared by the
-reference communities, or it may contain that species
-at a lower relative abundance.
-
-For species $s$, marginal loss is:
-
-$$
-\Delta_{is}(K)=
-\max\left(
-0,\min_{j\in K}q_{js}-q_{is}
-\right)
-$$
-
-Species absent from the focal community contribute
-to occurrence-associated marginal loss:
-
-$$
-M_i^O(k)=
-\mathbb{E}_{K}
-\left[
-\sum_{s:q_{is}=0}\Delta_{is}(K)
-\right]
-$$
-
-Species present in the focal community contribute
-to abundance-associated marginal loss:
-
-$$
-M_i^H(k)=
-\mathbb{E}_{K}
-\left[
-\sum_{s:q_{is}>0}\Delta_{is}(K)
-\right]
-$$
-
-The components are additive. With incidence, all marginal loss is
-occurrence-associated because a present taxon has value one:
+Marginal abundance loss can be separated into two additive components:
 
 $$
 M_i(k)=M_i^O(k)+M_i^H(k)
 $$
 
-To illustrate both components, consider an additional
-community that lacks Taxon 3 but contains Taxa 1 and 2.
+The occurrence-associated component, $M_i^O(k)$, measures shared relative abundance lost because the focal community lacks species shared by the reference group.
 
-```{r conceptual-components, fig.alt="Stacked bars separate occurrence-associated and abundance-associated marginal loss for seven sites at order three."}
-community_extended <- rbind(
-  community,
-  Site_7 = c(60, 40, 0, 0)
-)
+The abundance-associated component, $M_i^H(k)$, measures shared relative abundance lost because the focal community contains shared species at lower positive abundances.
 
-marginal_components <- local_marginal(
-  community_extended,
-  order = 3,
-  type = "abundance"
-)
-
-plot(
-  marginal_components,
-  type = "components"
-)
+```{r conceptual-components, fig.alt="Order-three bars show occurrence-associated loss for Site 7 and abundance-associated loss for Site 6."}
+marginal <- local_marginal(community, order = 3, type = "abundance")
+plot(marginal, type = "components")
 ```
 
-Site 7 reduces shared composition whenever Taxon 3
-is shared by the reference communities.
+Site 7 contributes occurrence-associated loss because it lacks Taxon 3.
 
-Site 6 reduces shared composition through the low
-relative abundance of Taxa 1 and 2.
+Site 6 contributes abundance-associated loss because its relative abundances of Taxa 1 and 2 are low.
 
-The marginal decomposition distinguishes these
-different sources of compositional loss.
+These components are related to the compositional partition introduced in the [compositional decomposition vignette](compositional-decomposition.html).
 
-These components are related to the compositional
-partition introduced in the preceding vignette,
-but address the directional effect of including a
-focal community rather than the symmetric
-dissimilarity of a complete group.
+However, marginal contributions measure the directional loss associated with including a focal community rather than the symmetric dissimilarity of a complete group.
 
 ## Regional zeta decline
 
-Local marginal contributions are directly related
-to the decline in regional shared composition.
-
-For either incidence or abundance:
+The mean marginal contribution across communities equals the decline in regional zeta diversity between consecutive orders:
 
 $$
-\frac{1}{N}\sum_{i=1}^{N}M_i(k)
-=
-\zeta_{k-1}-\zeta_k
+\frac{1}{N}\sum_{i=1}^{N}M_i(k)=\zeta_{k-1}-\zeta_k
 $$
 
-The mean marginal contribution across sites equals
-the loss of shared composition between consecutive
-zeta orders.
+This identity applies to raw incidence zeta and abundance-based zeta.
 
-Local marginal contributions therefore identify
-the communities contributing to regional zeta
-decline.
+Marginal contributions therefore provide a local decomposition of regional zeta decline.
+
+The total loss between consecutive orders can be allocated among communities and, for abundance data, separated into occurrence-associated and abundance-associated components.
+
+Relative marginal contributions are calculated as:
+
+$$
+R_i(k)=\frac{M_i(k)}{\sum_{j=1}^{N}M_j(k)}
+$$
+
+These contributions sum to one whenever total marginal loss is positive. When the total is zero, relative marginal contributions are undefined.
+
+At order two, relative abundance marginal contributions are identical to abundance-based LCZD. At higher orders, the metrics differ because marginal contributions account for the composition already shared by the reference group.
+
+At the maximum order, LCZD becomes uniform if dissimilarity is positive because every community belongs to the same group.
+
+Marginal contributions can remain different because excluding individual communities can restore different amounts of shared composition.
 
 ```{r}
-zeta <- zeta_diversity(
-  community_extended,
-  max_order = nrow(community_extended),
-  type = "abundance"
-)
-
-marginal <- local_marginal(
-  community_extended,
-  order = 2:nrow(community_extended),
-  type = "abundance"
-)
+maximum_lczd <- lczd(community, order = 7, type = "abundance")
+maximum_marginal <- local_marginal(community, order = 7, type = "abundance")
 ```
 
-```{r regional-marginal, echo=FALSE}
-regional_loss <- aggregate(
-  marginal ~ order,
-  data = marginal,
-  FUN = mean
+```{r conceptual-maximum, echo=FALSE, fig.alt="At order seven, LCZD is equal across all seven sites, while Sites 6 and 7 each account for half the marginal loss."}
+comparison <- merge(
+  maximum_lczd[, c("site", "LCZD")],
+  maximum_marginal[, c("site", "contribution")],
+  by = "site"
 )
-
-regional_loss$Zeta_loss <- -diff(zeta$zeta)
-
-knitr::kable(
-  regional_loss,
-  digits = 5,
-  col.names = c(
-    "Order",
-    "Mean marginal loss",
-    "Regional zeta loss"
-  )
+comparison <- rbind(
+  data.frame(Site = comparison$site, Contribution = comparison$LCZD, Metric = "LCZD"),
+  data.frame(Site = comparison$site, Contribution = comparison$contribution,
+             Metric = "Marginal contribution")
 )
+comparison$Metric <- factor(comparison$Metric, levels = c("LCZD", "Marginal contribution"))
+
+ggplot(comparison, aes(Site, Contribution, fill = Metric)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.7) +
+  geom_hline(yintercept = 1 / nrow(community), linetype = "dashed", colour = "grey50") +
+  scale_fill_manual(values = c(LCZD = "#8075B5", "Marginal contribution" = "#5083B1")) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(x = NULL, y = "Relative contribution", fill = NULL)
 ```
 
-Both calculations describe the same regional loss
-of shared composition.
+Sites 6 and 7 continue to constrain shared abundance at the maximum order.
 
-Unlike normalised marginal contributions, raw
-marginal losses cannot increase with order for
-a given focal community. As the reference group
-increases in size, less shared composition remains
-available to be lost.
+Excluding Site 6 restores shared abundance of Taxa 1 and 2. Excluding Site 7 restores shared abundance of Taxon 3.
+
+Although every community belongs to the same group, individual communities contribute differently to the loss of shared composition.
 
 ## Barro Colorado Island
 
-We examine these properties in the tropical forest
-of Barro Colorado Island (BCI), Panama.
+We examine these properties using tree communities from the tropical forest of Barro Colorado Island (BCI), Panama.
 
-The `vegan` package provides counts of 225 tree species across
-50 one-hectare quadrats from the 1982 census. The example uses
-trees at least 10 cm in diameter at breast height.
+The `vegan` package provides abundance data for 225 tree species across 50 one-hectare quadrats from the 1982 census. The dataset includes trees at least 10 cm in diameter at breast height.
 
 ```{r}
 data(BCI, package = "vegan")
 data(BCI.env, package = "vegan")
 
 community <- as.matrix(BCI)
-
-coordinates <- BCI.env[
-  , c("UTM.EW", "UTM.NS")
-]
-
+coordinates <- BCI.env[, c("UTM.EW", "UTM.NS")]
 dim(community)
 ```
 
-The quadrats form a regular spatial sampling design.
-Each quadrat represents the same area within the
-50-hectare forest plot.
+The quadrats form a regular spatial sampling design. Each quadrat represents the same area within the 50-hectare forest plot.
 
-## Spatial distribution of local distinctiveness
+## Spatial patterns of local distinctiveness
 
-We calculate incidence- and abundance-based LCZD.
+We first compare incidence and abundance LCZD at order two.
 
 ```{r}
-incidence <- lczd(
-  community,
-  order = 2,
-  type = "incidence",
-  coordinates = coordinates
-)
-
-abundance <- lczd(
-  community,
-  order = 2,
-  type = "abundance",
-  coordinates = coordinates
-)
+incidence <- lczd(community, order = 2, type = "incidence", coordinates = coordinates)
+abundance <- lczd(community, order = 2, type = "abundance", coordinates = coordinates)
 ```
 
-```{r bci-lczd-maps, echo=FALSE, fig.width=8, fig.height=5, fig.alt="Maps compare incidence and abundance distinctiveness across 50 forest quadrats relative to the equal-contribution baseline."}
+```{r bci-distinctiveness, echo=FALSE, fig.width=8, fig.alt="Incidence and abundance LCZD maps show different patterns across the quadrat grid. Both use a scale centred on equal contributions."}
+N <- nrow(community)
 map_data <- rbind(
-  data.frame(
-    Site = incidence$site,
-    LCZD = incidence$LCZD,
-    Representation = "Incidence"
-  ),
-  data.frame(
-    Site = abundance$site,
-    LCZD = abundance$LCZD,
-    Representation = "Abundance"
-  )
+  data.frame(x = incidence$x, y = incidence$y, Contribution = N * incidence$LCZD,
+             Representation = "Incidence"),
+  data.frame(x = abundance$x, y = abundance$y, Contribution = N * abundance$LCZD,
+             Representation = "Abundance")
 )
+map_data$Representation <- factor(map_data$Representation, levels = c("Incidence", "Abundance"))
 
-map_data$x <- coordinates[
-  match(map_data$Site, rownames(community)), 1
-]
-
-map_data$y <- coordinates[
-  match(map_data$Site, rownames(community)), 2
-]
-
-map_data$Relative_LCZD <- map_data$LCZD *
-  nrow(community)
-
-map_data$Representation <- factor(
-  map_data$Representation,
-  levels = c("Incidence", "Abundance")
-)
-
-ggplot(
-  map_data,
-  aes(x, y, fill = Relative_LCZD)
-) +
-  geom_tile(
-    width = 100,
-    height = 100,
-    colour = "white",
-    linewidth = 0.3
-  ) +
+ggplot(map_data, aes(x, y, fill = Contribution)) +
+  geom_tile(width = 100, height = 100, colour = "white", linewidth = 0.3) +
   facet_wrap(~ Representation, ncol = 1) +
-  scale_fill_gradient2(
-    low = "#5083B1",
-    mid = "#F2F2F2",
-    high = "#B44C43",
-    midpoint = 1
-  ) +
+  scale_fill_gradient2(low = "#5083B1", mid = "#F2F2F2", high = "#B44C43", midpoint = 1) +
+  scale_x_continuous(breaks = c(625800, 626200, 626600)) +
   coord_equal() +
-  labs(
-    x = "Easting (m)",
-    y = "Northing (m)",
-    fill = "Relative LCZD"
-  )
+  labs(x = "Easting (m)", y = "Northing (m)", fill = "Relative to equal\ncontribution")
 ```
 
-The maps express LCZD relative to the contribution
-expected under equal distinctiveness among quadrats.
-
-Values greater than one indicate above-average
-contributions to dissimilarity.
+The maps express LCZD relative to equal contributions among quadrats. Values greater than one indicate above-average distinctiveness.
 
 ```{r}
-cor(
-  incidence$LCZD,
-  abundance$LCZD,
-  method = "spearman"
-)
+cor(incidence$LCZD, abundance$LCZD, method = "spearman")
 ```
 
-The correlation between incidence and abundance
-LCZD is approximately 0.36.
+The correlation between incidence and abundance LCZD is approximately 0.36.
 
-Quadrats identified as distinctive from their
-species composition are therefore not necessarily
-distinctive from their relative abundance
-distributions.
+Quadrats containing unusual species assemblages are therefore not necessarily the quadrats containing unusual relative abundance distributions.
 
 ## Characteristic retention
 
-Local retention profiles can be summarised using
-the characteristic retention order:
+Local retention profiles describe how shared composition changes with order.
+
+The characteristic retention order summarises the complete profile:
 
 $$
 T_i=\sum_{k=1}^{N}Z_i(k)
 $$
 
-where $Z_i(k)$ is the expected fraction of focal
-composition retained at order $k$.
+where $Z_i(k)$ is the expected fraction of focal composition retained at order $k$.
 
-Conditional characteristic retention accounts for
-differences in initial pairwise retention:
-
-$$
-T_i^+=1+
-\sum_{k=2}^{N}
-\frac{Z_i(k)}{Z_i(2)}
-$$
-
-The leading one counts the focal site. The sum uses
-retention relative to order two and is defined when $Z_i(2)>0$.
-
-Communities with similar pairwise retention may
-exhibit different conditional characteristic
-retention if their shared composition persists
-differently across higher orders.
+Larger values indicate that a greater proportion of the focal composition persists across larger groups of communities.
 
 ```{r}
-retention_incidence <- local_retention(
-  community,
-  type = "incidence"
-)
-
-retention_abundance <- local_retention(
-  community,
-  type = "abundance"
-)
+retention_incidence <- local_retention(community, type = "incidence")
+retention_abundance <- local_retention(community, type = "abundance")
 ```
 
-For incidence, pairwise focal retention is the
-expected number of shared species divided by
-the richness of the focal community.
+We compare characteristic retention with pairwise focal retention.
 
-```{r}
+```{r bci-retention-comparison, echo=FALSE, fig.width=8, fig.alt="Scatterplots show strong positive relationships between pairwise and characteristic retention for incidence and abundance."}
 incidence_summary <- data.frame(
-  Site = incidence$site,
-  Z2 = incidence$expected_shared /
-    rowSums(community > 0),
-  T = retention_incidence$summary$T[
-    match(
-      incidence$site,
-      retention_incidence$summary$site
-    )
-  ],
-  T_plus = retention_incidence$summary$T_plus[
-    match(
-      incidence$site,
-      retention_incidence$summary$site
-    )
-  ]
+  Site = retention_incidence$summary$site, Z2 = retention_incidence$profile[, 2],
+  T = retention_incidence$summary$T, Representation = "Incidence"
 )
-
 abundance_summary <- data.frame(
-  Site = abundance$site,
-  Z2 = abundance$expected_shared,
-  T = retention_abundance$summary$T[
-    match(
-      abundance$site,
-      retention_abundance$summary$site
-    )
-  ],
-  T_plus = retention_abundance$summary$T_plus[
-    match(
-      abundance$site,
-      retention_abundance$summary$site
-    )
-  ]
+  Site = retention_abundance$summary$site, Z2 = retention_abundance$profile[, 2],
+  T = retention_abundance$summary$T, Representation = "Abundance"
 )
-```
+comparison <- rbind(incidence_summary, abundance_summary)
+comparison$Representation <- factor(comparison$Representation, levels = c("Incidence", "Abundance"))
 
-```{r bci-pairwise-retention, echo=FALSE, fig.width=8, fig.alt="Two scatterplots show positive relationships between pairwise and characteristic retention for incidence and abundance."}
-comparison <- rbind(
-  data.frame(
-    incidence_summary,
-    Representation = "Incidence"
-  ),
-  data.frame(
-    abundance_summary,
-    Representation = "Abundance"
-  )
-)
-
-comparison$Representation <- factor(
-  comparison$Representation,
-  levels = c("Incidence", "Abundance")
-)
-
-ggplot(
-  comparison,
-  aes(Z2, T, colour = Representation)
-) +
+ggplot(comparison, aes(Z2, T, colour = Representation)) +
   geom_point(size = 2.5, alpha = 0.8) +
-  facet_wrap(
-    ~ Representation,
-    scales = "free"
-  ) +
-  scale_colour_manual(
-    values = representation_colours
-  ) +
-  scale_x_continuous(
-    labels = scales::label_percent()
-  ) +
-  labs(
-    x = "Pairwise focal retention",
-    y = "Characteristic retention (T)"
-  ) +
+  facet_wrap(~ Representation, scales = "free") +
+  scale_colour_manual(values = representation_colours) +
+  scale_x_continuous(labels = scales::label_percent()) +
+  labs(x = "Pairwise focal retention", y = "Characteristic retention (T)") +
   theme(legend.position = "none")
 ```
 
-Characteristic retention is strongly associated
-with pairwise retention under both representations.
+Pairwise retention is strongly associated with characteristic retention in the BCI forest.
 
-```{r}
-cor(
-  incidence_summary$Z2,
-  incidence_summary$T,
-  method = "spearman"
-)
+Spearman correlations are approximately 0.92 for incidence and 0.95 for abundance.
 
-cor(
-  abundance_summary$Z2,
-  abundance_summary$T,
-  method = "spearman"
-)
-```
+Pairwise comparisons therefore capture much of the variation in multisite retention in this metacommunity.
 
-The correlations are approximately 0.92 for incidence
-and 0.95 for abundance.
-
-Pairwise comparisons therefore capture much of the
-variation in characteristic retention across the
-BCI forest.
-
-However, communities with similar pairwise retention
-can differ in how their shared composition persists
-across higher orders.
-
-## Contrasting retention profiles
-
-We identify quadrats whose pairwise incidence
-retention differs by no more than 0.5 percentage
-points.
-
-Among these pairs, we select the two quadrats
-with the largest difference in characteristic
-retention.
-
-```{r, echo=FALSE}
-pairs <- t(combn(nrow(incidence_summary), 2))
-
-contrasts <- data.frame(
-  Site1 = pairs[, 1],
-  Site2 = pairs[, 2],
-  Difference_Z2 = abs(
-    incidence_summary$Z2[pairs[, 1]] -
-      incidence_summary$Z2[pairs[, 2]]
-  ),
-  Difference_T = abs(
-    incidence_summary$T[pairs[, 1]] -
-      incidence_summary$T[pairs[, 2]]
-  )
-)
-
-matched <- subset(
-  contrasts,
-  Difference_Z2 <= 0.005
-)
-
-matched <- matched[
-  order(-matched$Difference_T),
-]
-
-selected <- c(
-  matched$Site1[1],
-  matched$Site2[1]
-)
-
-selected_sites <- incidence_summary$Site[selected]
-
-knitr::kable(
-  incidence_summary[selected, ],
-  digits = 3
-)
-```
-
-Quadrats 9 and 31 retain approximately 68.2% and
-68.6% of their species lists in pairwise comparisons.
-
-Despite this similarity, their characteristic
-retention values are approximately 9.57 and 10.61.
-
-Their conditional characteristic retention values
-are approximately 13.56 and 15.00.
-
-```{r bci-conditional-retention, fig.width=8, fig.alt="Conditional incidence retention profiles compare the two selected quadrats, starting at one at order two."}
-plot(
-  retention_incidence,
-  sites = selected_sites,
-  conditional = TRUE
-)
-```
-
-The shared species composition of quadrat 31
-persists across larger groups of quadrats.
-
-These quadrats represent the strongest contrast
-among 119 matched pairs. They illustrate a
-difference in multisite retention rather than
-the typical difference between forest quadrats.
+Nevertheless, communities with similar pairwise retention can differ in how their shared composition persists across higher orders.
 
 ## Species occupancy and retention
 
-For incidence data, focal retention is determined
-by the occupancy of constituent species.
+Consider quadrats 9 and 31.
 
-For community $i$:
+These quadrats retain approximately 68.2% and 68.6% of their species lists in pairwise comparisons. Their characteristic retention values, however, are approximately 9.57 and 10.61.
 
-$$
-Z_i(k)=
-\frac{1}{S_i}
-\sum_{s\in\mathcal{S}_i}
-\frac{\binom{o_s-1}{k-1}}
-{\binom{N-1}{k-1}}
-$$
+They represent the strongest characteristic incidence retention contrast among quadrat pairs whose pairwise retention differs by no more than 0.5 percentage points.
 
-where $\mathcal{S}_i$ is the set of species occurring
-in the focal community, $S_i$ is its richness,
-and $o_s$ is the number of communities occupied
-by species $s$.
-
-At order two:
-
-$$
-Z_i(2)=
-\frac{1}{S_i}
-\sum_{s\in\mathcal{S}_i}
-\frac{o_s-1}{N-1}
-$$
-
-Pairwise incidence retention is therefore
-determined by the mean occupancy of constituent
-species.
-
-Higher-order retention depends on the occupancy
-distribution rather than its mean alone.
-
-```{r}
-occupancy <- colMeans(community > 0)
+```{r bci-conditional-retention, fig.alt="The conditional retention curves both start at one at order two. Quadrat 31 retains more of its initially shared species composition at higher orders."}
+selected_sites <- c("9", "31")
+plot(retention_incidence, sites = selected_sites, conditional = TRUE)
 ```
 
-```{r bci-occupancy-classes, echo=FALSE, fig.alt="Grouped bars show the distribution of species occupancy across the two selected quadrats."}
-species_occupancy <- do.call(
-  rbind,
-  lapply(selected_sites, function(s) {
+Conditional retention expresses shared composition at each order relative to the composition shared at order two.
 
-    present <- community[s, ] > 0
+The corresponding conditional characteristic retention is:
 
-    data.frame(
-      Site = s,
-      Occupancy = occupancy[present]
-    )
-  })
+$$
+T_i^+=1+\sum_{k=2}^{N}\frac{Z_i(k)}{Z_i(2)}
+$$
+
+Quadrat 31 retains a greater fraction of its initially shared species composition across larger groups.
+
+For incidence data, pairwise focal retention is determined by the mean occupancy of the species present in the focal community.
+
+Higher-order retention depends on the entire distribution of species occupancy.
+
+The characteristic incidence retention can be expressed exactly as:
+
+$$
+T_i=\frac{1}{S_i}\sum_{s\in\mathcal{S}_i}\frac{N}{N-o_s+1}
+$$
+
+where $S_i$ is focal species richness and $o_s$ is the number of communities occupied by species $s$.
+
+Species occupancy therefore has a nonlinear influence on characteristic retention.
+
+```{r occupancy-retention, echo=FALSE, fig.alt="A species' retention contribution rises sharply as its occupancy approaches 100 percent."}
+occupancy_curve <- data.frame(
+  Occupancy = seq_len(N) / N,
+  Retention = N / (N - seq_len(N) + 1)
 )
 
-species_occupancy$Class <- cut(
-  species_occupancy$Occupancy,
+ggplot(occupancy_curve, aes(Occupancy, Retention)) +
+  geom_line(colour = "#5083B1", linewidth = 1) +
+  scale_x_continuous(labels = scales::label_percent()) +
+  labs(x = "Species occupancy", y = "Species retention contribution")
+```
+
+A species occurring in every quadrat contributes to retention at every order.
+
+A species occurring in only half of the quadrats contributes much less, even though it may be frequently shared in pairwise comparisons.
+
+We can therefore partition characteristic retention according to the occupancy of constituent species.
+
+```{r bci-retention-components, echo=FALSE, fig.alt="Stacked bars break characteristic incidence retention into five occupancy classes. Quadrat 31 has a greater contribution from species found in every quadrat."}
+occupancy <- colSums(community > 0)
+
+species_retention <- do.call(rbind, lapply(selected_sites, function(s) {
+  present <- community[s, ] > 0
+  data.frame(
+    Site = s, Occupancy = occupancy[present] / N,
+    Contribution = N / (N - occupancy[present] + 1) / sum(present)
+  )
+}))
+
+species_retention$Class <- cut(
+  species_retention$Occupancy,
   breaks = c(0, 0.25, 0.50, 0.75, 1, Inf),
-  labels = c(
-    "<25%",
-    "25-50%",
-    "50-75%",
-    "75-<100%",
-    "100%"
-  ),
-  right = FALSE,
-  include.lowest = TRUE
+  labels = c("<25%", "25–<50%", "50–<75%", "75–<100%", "100%"),
+  right = FALSE, include.lowest = TRUE
 )
+retention_components <- aggregate(Contribution ~ Site + Class, data = species_retention, FUN = sum)
+retention_components$Site <- factor(retention_components$Site, levels = selected_sites)
 
-occupancy_classes <- as.data.frame(
-  table(
-    species_occupancy$Site,
-    species_occupancy$Class
-  )
-)
-
-names(occupancy_classes) <- c(
-  "Site",
-  "Occupancy",
-  "Count"
-)
-
-occupancy_classes$Proportion <- ave(
-  occupancy_classes$Count,
-  occupancy_classes$Site,
-  FUN = function(x) x / sum(x)
-)
-
-site_colours <- setNames(
-  c("#5083B1", "#B44C43"),
-  selected_sites
-)
-
-ggplot(
-  occupancy_classes,
-  aes(Occupancy, Proportion, fill = Site)
-) +
-  geom_col(
-    position = position_dodge(width = 0.8),
-    width = 0.7
+ggplot(retention_components, aes(Site, Contribution, fill = Class)) +
+  geom_col(width = 0.6, colour = "white") +
+  scale_fill_manual(
+    values = c("<25%" = "#E5E5E5", "25–<50%" = "#C4D5DF",
+               "50–<75%" = "#90B5CB", "75–<100%" = "#5083B1", "100%" = "#244D73"),
+    drop = FALSE
   ) +
-  scale_fill_manual(values = site_colours) +
-  scale_y_continuous(
-    labels = scales::label_percent()
-  ) +
-  labs(
-    x = "Regional species occupancy",
-    y = "Proportion of focal species",
-    fill = "Quadrat"
-  )
+  labs(x = "Quadrat", y = "Characteristic retention (T)", fill = "Species occupancy")
 ```
 
-Quadrats 9 and 31 have almost identical mean
-species occupancy, at approximately 68.9% and
-69.3%, respectively.
+Each bar sums to the characteristic incidence retention of the corresponding quadrat.
 
-However, quadrat 31 contains a greater proportion
-of widespread species and exhibits greater
-variation in species occupancy.
+The contribution of each occupancy class depends on both the number of species belonging to that class and their individual retention contributions.
 
-At higher orders, widespread species contribute
-disproportionately to shared composition.
+This decomposition explains differences in multisite retention directly, rather than relying only on differences in average species occupancy.
 
-Similar average occupancy therefore does not
-necessarily imply similar multisite retention.
+For abundance retention, the relative abundance of species across quadrats also determines their contribution.
 
-## Abundance retention
+In BCI, the strongest abundance retention contrast among similarly matched quadrats is considerably smaller than the incidence contrast.
 
-For abundance data, retention depends on both
-species occupancy and the consistency of
-relative abundances across communities.
+Higher-order analyses therefore need not reveal substantial additional differences under every representation of community composition.
 
-A widespread species can contribute little to
-higher-order abundance retention if its relative
-abundance varies substantially among quadrats.
+## Spatial patterns of marginal contribution
 
-```{r bci-conditional-abundance, fig.alt="Conditional abundance retention profiles have similar trajectories for the two selected quadrats."}
-plot(
-  retention_abundance,
-  sites = c("5", "23"),
-  conditional = TRUE
-)
-```
-
-Quadrats 5 and 23 represent the strongest
-characteristic abundance retention contrast
-among pairs matched within 0.5 percentage
-points of pairwise retention.
-
-Their characteristic retention differs by
-only approximately 0.16, considerably less
-than the incidence contrast.
-
-Higher-order comparisons need not reveal
-substantial additional differences in every
-metacommunity.
-
-In this forest, pairwise abundance similarity
-already captures much of the variation in
-characteristic abundance retention.
-
-## Marginal contributions in the forest
-
-We now investigate which quadrats contribute
-to the decline in shared composition as
-additional quadrats are included.
+We now investigate which quadrats contribute to the decline in regional shared composition.
 
 ```{r}
-marginal_incidence <- local_marginal(
-  community,
-  order = 2:50,
-  type = "incidence",
-  coordinates = coordinates
-)
-
-marginal_abundance <- local_marginal(
-  community,
-  order = 2:50,
-  type = "abundance",
-  coordinates = coordinates
-)
+orders <- c(2, 10, 20, 50)
+distinctiveness <- lczd(community, order = orders, type = "abundance", coordinates = coordinates)
+marginal <- local_marginal(community, order = orders, type = "abundance",
+                           coordinates = coordinates)
 ```
 
-We first compare marginal contributions at
-order two.
+Both LCZD and relative marginal contributions sum to one within each order when their denominators are positive.
 
-```{r}
-cor(
-  abundance$LCZD,
-  subset(
-    marginal_abundance,
-    order == 2
-  )$contribution,
-  method = "spearman"
+We can therefore express both metrics relative to equal contributions among quadrats. The maps share a colour scale, with values of five or higher shown in the darkest colour.
+
+```{r bci-marginal-comparison, echo=FALSE, fig.width=9, fig.height=9, fig.alt="Eight maps compare LCZD and marginal contributions across four orders on one scale. At order 50 LCZD is uniform, and nine quadrats have positive marginal loss."}
+map_data <- rbind(
+  data.frame(x = distinctiveness$x, y = distinctiveness$y, Order = distinctiveness$order,
+             Contribution = N * distinctiveness$LCZD, Metric = "LCZD"),
+  data.frame(x = marginal$x, y = marginal$y, Order = marginal$order,
+             Contribution = N * marginal$contribution, Metric = "Marginal contribution")
 )
-```
+map_data$Metric <- factor(map_data$Metric, levels = c("LCZD", "Marginal contribution"))
+map_data$Order <- factor(map_data$Order, levels = orders, labels = paste("Order", orders))
 
-Abundance-based LCZD and relative marginal
-contributions are identical at order two.
-
-At higher orders, their relationship changes
-because marginal contributions measure the
-additional loss of composition already shared
-by a reference group.
-
-```{r}
-distinctiveness <- lczd(
-  community,
-  order = c(2, 5, 10, 20, 50),
-  type = "abundance"
-)
-```
-
-```{r bci-marginal-comparison, echo=FALSE, fig.width=8, fig.alt="Relative marginal contribution agrees with LCZD at order two. The two measures diverge at higher orders."}
-comparison <- merge(
-  distinctiveness,
-  marginal_abundance,
-  by = c("site", "order")
-)
-
-comparison <- subset(
-  comparison,
-  order < nrow(community) &
-    is.finite(contribution)
-)
-
-ggplot(
-  comparison,
-  aes(LCZD, contribution)
-) +
-  geom_abline(
-    slope = 1,
-    intercept = 0,
-    linetype = "dashed",
-    colour = "grey60"
-  ) +
-  geom_point(
-    colour = "#438B79",
-    size = 2.5,
-    alpha = 0.8
-  ) +
-  facet_wrap(
-    ~ order,
-    scales = "free",
-    labeller = label_both
-  ) +
-  scale_x_continuous(
-    labels = scales::label_percent()
-  ) +
-  scale_y_continuous(
-    labels = scales::label_percent()
-  ) +
-  labs(
-    x = "LCZD",
-    y = "Relative marginal contribution"
-  )
-```
-
-The dashed line represents equality between
-LCZD and relative marginal contributions.
-
-Departures from this line identify quadrats
-whose association with group dissimilarity
-differs from their incremental contribution
-to compositional loss. Spearman rank correlations for
-BCI abundance at orders 5, 10 and 20 all exceed 0.999.
-Their values spread across very different ranges.
-At order 20, LCZD values cluster near 2%, while relative
-marginal contributions range from 0.009% to 9.27%.
-
-## Spatial distribution of marginal loss
-
-Marginal loss decreases as the order increases
-because less shared composition remains
-available to be lost.
-
-We compare its spatial distribution at several
-orders.
-
-```{r bci-marginal-maps, echo=FALSE, fig.width=9, fig.height=6, fig.alt="Four maps on a common scale show the decline in absolute marginal loss as order increases."}
-map_data <- subset(
-  marginal_abundance,
-  order %in% c(2, 5, 10, 20)
-)
-
-ggplot(
-  map_data,
-  aes(x, y, fill = marginal)
-) +
-  geom_tile(
-    width = 100,
-    height = 100,
-    colour = "white",
-    linewidth = 0.3
-  ) +
-  facet_wrap(
-    ~ order,
-    ncol = 2,
-    labeller = label_both
-  ) +
-  scale_fill_viridis_c(
-    option = "cividis",
-    labels = scales::label_percent()
+ggplot(map_data, aes(x, y, fill = Contribution)) +
+  geom_tile(width = 100, height = 100, colour = "white", linewidth = 0.25) +
+  facet_grid(Order ~ Metric) +
+  scale_fill_gradientn(
+    colours = c("#5083B1", "#F2F2F2", "#B44C43", "#702B26"),
+    values = scales::rescale(c(0, 1, 3, 5), from = c(0, 5)),
+    limits = c(0, 5), breaks = c(0, 1, 2, 3, 5),
+    labels = c("0", "1", "2", "3", "5+"),
+    oob = scales::squish, na.value = "grey80"
   ) +
   scale_x_continuous(breaks = c(625800, 626200, 626600)) +
   coord_equal() +
-  labs(
-    x = "Easting (m)",
-    y = "Northing (m)",
-    fill = "Marginal loss"
-  )
+  labs(x = "Easting (m)", y = "Northing (m)", fill = "Relative to equal\ncontribution")
 ```
 
-All panels use the same colour scale to preserve
-the magnitude of marginal compositional loss
-across orders.
+At order two, LCZD and relative marginal contributions are identical.
 
-The spatial distribution of marginal loss
-identifies quadrats that constrain shared
-composition when included in groups of
-different sizes. Mean abundance marginal loss
-falls from 45.56% at order two to 1.21% at order ten
-and 0.35% at order twenty.
+At higher orders, LCZD becomes increasingly uniform. Marginal contributions retain considerably greater variation among quadrats.
 
-## Occurrence and abundance contributions
+At order 20, the two metrics have almost identical rankings, with a Spearman correlation greater than 0.999.
 
-The abundance-based marginal loss can be
-separated into occurrence-associated and
-abundance-associated components.
+However, LCZD values cluster near the equal-contribution baseline of 2%, whereas relative marginal contributions range from approximately 0.009% to 9.27%.
+
+The two metrics therefore identify similar quadrats but describe very different magnitudes of contribution.
+
+At the maximum order, LCZD assigns equal contributions to every quadrat because only one group exists.
+
+Marginal contribution identifies the quadrats whose individual exclusion would restore some shared composition across the remaining forest.
+
+Nine quadrats have positive abundance marginal contributions at order 50.
+
+Quadrat 5 has the largest absolute marginal loss, approximately 0.653 percentage points of relative abundance.
+
+This loss is entirely associated with lower positive relative abundances rather than species absence.
+
+## Sources of regional compositional loss
+
+Marginal contributions allow the decline in regional zeta diversity to be partitioned according to its local sources.
+
+We calculate marginal contributions across the complete range of orders.
+
+```{r}
+marginal_abundance <- local_marginal(community, order = 2:50, type = "abundance")
+marginal_incidence <- local_marginal(community, order = 2:50, type = "incidence")
+```
+
+For abundance data, the mean occurrence-associated and abundance-associated components describe the sources of regional zeta decline between consecutive orders.
 
 ```{r}
 regional_components <- aggregate(
-  cbind(
-    occupancy,
-    heterogeneity
-  ) ~ order,
-  data = marginal_abundance,
-  FUN = mean
+  cbind(occupancy, heterogeneity) ~ order,
+  data = marginal_abundance, FUN = mean
 )
-
-head(regional_components)
 ```
 
-```{r bci-regional-marginal, echo=FALSE, fig.alt="A stacked area chart shows the occurrence- and abundance-associated components of mean marginal loss across orders."}
-regional_components <- subset(
-  regional_components,
-  order <= 20
-)
-
+```{r bci-regional-loss, echo=FALSE, fig.width=8, fig.height=6, fig.alt="The top panel shows declining absolute marginal loss. The lower panel shows species absence accounting for an increasing share from order two to order twenty."}
+regional_components <- subset(regional_components, order <= 20)
 components <- rbind(
-  data.frame(
-    Order = regional_components$order,
-    Loss = regional_components$occupancy,
-    Component = "Occurrence-associated"
-  ),
-  data.frame(
-    Order = regional_components$order,
-    Loss = regional_components$heterogeneity,
-    Component = "Abundance-associated"
-  )
+  data.frame(Order = regional_components$order, Loss = regional_components$occupancy,
+             Component = "Occurrence-associated"),
+  data.frame(Order = regional_components$order, Loss = regional_components$heterogeneity,
+             Component = "Abundance-associated")
 )
+components$Component <- factor(components$Component,
+                               levels = c("Occurrence-associated", "Abundance-associated"))
+components$Total <- ave(components$Loss, components$Order, FUN = sum)
+components$Proportion <- ifelse(components$Total > 0, components$Loss / components$Total, NA_real_)
 
-ggplot(
-  components,
-  aes(Order, Loss, fill = Component)
-) +
-  geom_area(
-    position = "stack",
-    alpha = 0.9
-  ) +
-  scale_fill_manual(
-    values = component_colours
-  ) +
-  scale_y_continuous(
-    labels = scales::label_percent()
-  ) +
-  labs(
-    x = "Zeta order",
-    y = "Mean marginal loss",
-    fill = NULL
-  )
+p1 <- ggplot(components, aes(Order, Loss, fill = Component)) +
+  geom_area(position = "stack") +
+  scale_fill_manual(values = component_colours) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(x = NULL, y = "Mean marginal loss", fill = NULL, title = "Absolute compositional loss")
+
+p2 <- ggplot(components, aes(Order, Proportion, fill = Component)) +
+  geom_area(position = "stack") +
+  scale_fill_manual(values = component_colours) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  coord_cartesian(ylim = c(0, 1)) +
+  labs(x = "Zeta order", y = "Proportion of marginal loss", fill = NULL,
+       title = "Sources of compositional loss")
+
+patchwork::wrap_plots(p1, p2, ncol = 1, guides = "collect") &
+  theme(legend.position = "bottom")
 ```
 
-The combined height of the two components
-represents the decline in regional abundance
-zeta between consecutive orders.
+Mean abundance marginal loss declines from approximately 45.56% at order two to 1.21% at order ten and 0.35% at order twenty.
 
-Their relative magnitudes indicate how much
-of this decline is associated with species
-absences or lower positive relative abundances
-in the newly included communities. In these data,
-lower positive abundances account for about 65% of
-mean marginal loss at order two and about 51%
-at order twenty.
+This decline reflects the decreasing amount of shared composition available to be lost as reference groups increase in size.
 
-## Marginal contributions at high orders
+The relative contributions of the two components also change with order.
 
-We can identify quadrats that continue to
-constrain shared composition even when nearly
-the entire forest is considered.
+Lower positive relative abundances account for approximately 65% of marginal loss at order two, compared with 51% at order twenty.
 
-```{r}
-maximum_marginal <- subset(
-  marginal_abundance,
-  order == nrow(community)
-)
+Species absence therefore accounts for an increasing share of regional compositional loss across these orders, even though absolute marginal loss declines.
 
-head(
-  maximum_marginal[
-    order(-maximum_marginal$marginal),
-  ]
-)
-```
+Marginal contributions connect these regional patterns to the individual communities responsible for each component of compositional loss.
 
-Positive marginal contributions at the maximum
-order identify quadrats whose exclusion would
-restore some shared relative abundance across
-the remaining forest. Nine quadrats have positive
-abundance marginal loss at order 50. Quadrat 5
-has the largest loss, about 0.653 percentage points,
-all associated with lower positive abundance.
-For incidence, five quadrats each contribute a loss
-of one shared species; all other quadrats have zero loss.
+## Interpretation
 
-If all marginal contributions are zero, no
-individual quadrat can restore shared
-composition by itself.
+Local distinctiveness, retention and marginal contributions describe complementary properties of shared composition.
 
-This does not imply that the forest is
-compositionally homogeneous. Several quadrats
-may jointly constrain the same species.
+| Metric | Ecological interpretation |
+|---|---|
+| LCZD | Distinctiveness of groups containing a focal community |
+| Local retention | Persistence of focal composition across groups |
+| Marginal contribution | Additional loss of shared composition when a community is included |
 
-## Relationship with LCBD
+A community containing restricted species may be highly distinctive without removing species shared by other communities.
 
-The local contribution to beta diversity
-(LCBD) measures the contribution of individual
-communities to regional compositional variance.
+A species-poor community may retain its entire species list while strongly constraining regional shared richness.
 
-We calculate conventional Hellinger-based LCBD
-for comparison.
+A community containing widespread species may constrain shared abundance because its relative abundance distribution differs from those observed elsewhere.
 
-```{r}
-hellinger <- vegan::decostand(
-  community,
-  method = "hellinger"
-)
+These distinctions are not necessarily evident from pairwise dissimilarity alone.
 
-centred <- scale(
-  hellinger,
-  center = TRUE,
-  scale = FALSE
-)
+The local metrics are mathematically related summaries of shared composition rather than independent dimensions of biodiversity.
 
-lcbd <- rowSums(centred^2)
-lcbd <- lcbd / sum(lcbd)
-```
-
-LCBD and LCZD are not generally equivalent,
-even at order two.
-
-Hellinger-based LCBD measures squared deviations
-from a regional compositional centroid.
-Abundance-based LCZD at order two measures
-mean Bray–Curtis dissimilarity to other
-communities.
-
-```{r}
-comparison <- data.frame(
-  LCBD = lcbd,
-  Incidence_LCZD = incidence$LCZD,
-  Abundance_LCZD = abundance$LCZD,
-  Incidence_T = incidence_summary$T,
-  Abundance_T = abundance_summary$T,
-  Marginal_10 = subset(
-    marginal_abundance,
-    order == 10
-  )$marginal
-)
-
-round(
-  cor(
-    comparison,
-    method = "spearman"
-  ),
-  2
-)
-```
-
-The metrics describe related but different
-properties of local composition.
-
-LCBD measures contribution to compositional
-variance. LCZD measures the distinctiveness
-of groups containing a focal community.
-Local retention describes the persistence
-of shared composition. Marginal contributions
-identify communities that constrain shared
-composition when included.
+Their combined interpretation connects local species occurrence and numerical dominance with the decline in shared composition across the metacommunity.
 
 ## Geographical sampling
 
-All local metrics depend on the communities
-included in the reference pool.
+All three metrics depend on the communities included in the reference pool.
 
-The BCI forest provides a spatially regular
-sampling design in which quadrats represent
-the same area.
+The BCI forest provides a regular spatial sampling design in which quadrats represent equal areas.
 
-In geographically uneven surveys, some regions
-may contribute more communities to the
-reference pool than others. This can influence
-local distinctiveness, retention and marginal
-contributions.
+In geographically uneven surveys, some regions may contribute more communities to the reference pool than others.
 
-Providing coordinates allows spatial patterns
-to be mapped but does not automatically
-correct for uneven geographical sampling.
+Providing coordinates allows local metrics to be mapped but does not automatically correct for uneven geographical sampling.
 
-Spatially balanced subsets and geographical
-stratification can be used to investigate
-sensitivity to the composition of the
-reference pool.
-
-## Summary
-
-The local biodiversity framework describes
-three properties of individual communities.
-
-LCZD identifies communities associated with
-high multisite compositional dissimilarity.
-
-Local retention describes the persistence of
-shared composition across orders.
-
-Local marginal contributions quantify the
-additional loss of shared composition when
-a community is included.
-
-The marginal decomposition distinguishes
-losses associated with species absences from
-losses associated with lower positive relative
-abundances.
-
-Together, these measures connect local
-compositional variation with regional zeta
-decline and distinguish the roles of species
-occurrence and numerical dominance.
+Spatially balanced subsets and geographical stratification can be used to investigate sensitivity to the reference pool.
 
 ## References
 
-Condit, R. (1998). *Tropical Forest Census Plots*.
-Springer.
+Condit, R. (1998). *Tropical Forest Census Plots*. Springer.
 
-Condit, R. et al. (2002). Beta-diversity in tropical forest trees.
-*Science*, 295, 666–669. https://doi.org/10.1126/science.1066854.
+Condit, R. et al. (2002). Beta-diversity in tropical forest trees. *Science*, 295, 666–669.
 
-Hui, C. & McGeoch, M. A. (2014). Zeta diversity
-as a concept and metric that unifies incidence-based
-biodiversity patterns. *The American Naturalist*,
-184, 684–694.
+Hui, C. & McGeoch, M. A. (2014). Zeta diversity as a concept and metric that unifies incidence-based biodiversity patterns. *The American Naturalist*, 184, 684–694.
 
-Legendre, P. & De Cáceres, M. (2013). Beta diversity
-as the variance of community data: dissimilarity
-coefficients and partitioning. *Ecology Letters*,
-16, 951–963.
+Legendre, P. & De Cáceres, M. (2013). Beta diversity as the variance of community data: dissimilarity coefficients and partitioning. *Ecology Letters*, 16, 951–963.
