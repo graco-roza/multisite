@@ -203,19 +203,68 @@ consecutive zeta orders.
 
 ## Local biodiversity in Barro Colorado Island
 
-We explore local biodiversity patterns using the
-50 forest quadrats available in the `vegan` package.
+We explore the 1985 tree census from Barro Colorado Island, Panama. The
+bundled [BCI dataset](../reference/bci_1985.html) contains 307 species
+across all 1,250 quadrats of 20 by 20 metres.
 
 ```{r}
-data(BCI, package = "vegan")
-data(BCI.env, package = "vegan")
-
-community <- as.matrix(BCI)
-
-coordinates <- BCI.env[
-  , c("UTM.EW", "UTM.NS")
-]
+data(bci_1985)
+community <- bci_1985$community
+coordinates <- bci_1985$coordinates
 ```
+
+### Focal retention
+
+Q1 and Q2 have similar pairwise abundance distinctiveness. Q1 contains 73
+species and Q2 contains 28. We calculate retention using the entire plot.
+
+```{r}
+selected <- bci_1985$focal_sites
+ret_inc <- local_retention(community, type = "incidence")
+ret_abu <- local_retention(community, type = "abundance")
+```
+
+```{r bci-focal-retention, echo=FALSE, fig.width=8, fig.alt="Q2 retains more of its species list than Q1. Their abundance retention profiles almost overlap."}
+focal_labels <- c(Q1 = "Q1 (73 species)", Q2 = "Q2 (28 species)")
+focal_colours <- c(Q1 = "#5083B1", Q2 = "#B44C43")
+
+focal_plot <- function(result, title) {
+  orders <- 1:100
+  envelope <- t(apply(result$profile[, orders], 2, quantile, probs = c(.05, .5, .95)))
+  envelope <- data.frame(order = orders, lower = envelope[, 1],
+                         median = envelope[, 2], upper = envelope[, 3])
+  d <- plot(result, sites = selected)$data
+  d <- d[d$order %in% orders, ]
+  d$focal <- names(selected)[match(d$site, selected)]
+
+  ggplot() +
+    geom_ribbon(data = envelope, aes(order, ymin = lower, ymax = upper),
+                fill = "#E4E5E5") +
+    geom_line(data = envelope, aes(order, median), colour = "#717678",
+              linetype = "dashed", linewidth = .55) +
+    geom_line(data = d, aes(order, shared, colour = focal, linetype = focal),
+              linewidth = .85) +
+    scale_colour_manual(values = focal_colours, labels = focal_labels) +
+    scale_linetype_manual(values = c(Q1 = "solid", Q2 = "longdash"),
+                          labels = focal_labels) +
+    scale_y_continuous(labels = scales::label_percent(), breaks = seq(0, 1, .25)) +
+    scale_x_continuous(breaks = c(1, 25, 50, 75, 100)) +
+    labs(x = "Zeta order", y = "Focal composition retained",
+         colour = NULL, linetype = NULL, title = title)
+}
+
+patchwork::wrap_plots(focal_plot(ret_inc, "Incidence"),
+                      focal_plot(ret_abu, "Abundance"), guides = "collect") &
+  theme(legend.position = "bottom")
+```
+
+The figure shows orders 1–100. The grey ribbon spans the central 90% of
+quadrats at each order, and the dashed grey line is the median. Across
+all **1,250** orders, incidence retention **T** is **9.09** for Q1 and
+**21.58** for Q2. Abundance retention is similar for both (**8.97** and
+**9.03**).
+
+### Spatial patterns of distinctiveness and marginal loss
 
 At order two, abundance LCZD and relative abundance
 marginal contributions are identical.
@@ -230,20 +279,20 @@ differences among communities.
 ```{r}
 distinctiveness <- lczd(
   community,
-  order = c(2, 20, 50),
+  order = c(2, 20, 1250),
   type = "abundance",
   coordinates = coordinates
 )
 
 marginal <- local_marginal(
   community,
-  order = c(2, 20, 50),
+  order = c(2, 20, 1250),
   type = "abundance",
   coordinates = coordinates
 )
 ```
 
-```{r bci-comparison, echo=FALSE, fig.height=7}
+```{r bci-comparison, echo=FALSE, fig.width=8, fig.height=7, fig.alt="LCZD and marginal contributions agree at order two. Marginal contributions vary more at order twenty. At order 1,250 LCZD is uniform and relative marginal contributions are undefined."}
 N <- nrow(community)
 
 maps <- rbind(
@@ -263,26 +312,30 @@ maps <- rbind(
   )
 )
 
+maps$Order <- factor(maps$Order, levels = c(2, 20, 1250),
+                     labels = c("Order 2", "Order 20", "Order 1,250"))
+maps$Metric <- factor(maps$Metric, levels = c("LCZD", "Marginal contribution"))
+upper <- ceiling(max(maps$Value, na.rm = TRUE))
+anchors <- c(0, 1, 1.4, 3, 7, upper)
+colour_transform <- scales::pseudo_log_trans(sigma = 0.35)
+
 ggplot(maps, aes(x, y, fill = Value)) +
-  geom_tile(
-    width = 100,
-    height = 100,
-    colour = "white"
-  ) +
-  facet_grid(Order ~ Metric, labeller = label_both) +
+  geom_tile(width = 20, height = 20, colour = "grey92", linewidth = .13) +
+  facet_grid(Order ~ Metric) +
   scale_fill_gradientn(
-    colours = c("#5083B1", "#F2F2F2", "#B44C43"),
-    values = c(0, 0.2, 1),
-    limits = c(0, 5),
-    breaks = c(0, 1, 3, 5),
-    labels = c("0", "1", "3", "5+"),
-    oob = scales::squish
+    colours = c("#5083B1", "#FFFFFF", "#E1A19B", "#B44C43", "#9B352E", "#702B26"),
+    values = scales::rescale(colour_transform$transform(anchors)),
+    trans = colour_transform, limits = c(0, upper),
+    breaks = c(0, 1, 2, 5, 10, 20), na.value = "#D6D6D6",
+    guide = guide_colourbar(barwidth = grid::unit(65, "mm"), title.position = "top")
   ) +
+  scale_x_continuous(breaks = c(100, 500, 900)) +
   coord_equal() +
   labs(
     x = "Easting (m)",
     y = "Northing (m)",
-    fill = "Relative to equal\ncontribution"
+    fill = "Relative to equal\ncontribution",
+    caption = "Grey tiles indicate undefined relative contributions."
   )
 ```
 
@@ -294,12 +347,11 @@ almost identical rankings of quadrats. However, marginal
 contributions retain much greater variation in the
 magnitude of their contributions.
 
-At order 50, LCZD is identical across all quadrats.
-Marginal contributions identify nine quadrats whose
-individual exclusion would increase the abundance
-shared across the remaining forest.
-
-These quadrats constrain regional shared composition.
+At order 1,250, LCZD is identical across all quadrats. The raw marginal
+loss is zero for every quadrat, so relative marginal contributions are
+undefined. Some species may be absent from several quadrats, in which
+case excluding a single quadrat cannot restore them to the shared
+composition.
 
 Together, the three local metrics distinguish communities
 that are compositionally unusual, communities whose

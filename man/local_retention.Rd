@@ -32,9 +32,9 @@ are added to the group. Calculations are exact for both incidence and
 relative abundance.
 }
 \examples{
-data(epa_lakes)
-retention <- local_retention(epa_lakes$community, max_order = 6)
-plot(retention, sites = c("NLA17_NV-10018", "NLA17_GA-10001"))
+data(bci_1985)
+retention <- local_retention(bci_1985$community, max_order = 100)
+plot(retention, sites = bci_1985$focal_sites)
 }
 \seealso{
 \code{\link[=lczd]{lczd()}}, \code{\link[=local_marginal]{local_marginal()}}, \code{\link[=zeta_conditional]{zeta_conditional()}}

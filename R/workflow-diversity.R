@@ -195,9 +195,8 @@ zeta_partition <- function(community, order = 2L, sampling = "exact",
 #'   nonzero dissimilarity. Use [plot()] to map or rank sites.
 #' @seealso [local_retention()], [local_marginal()], [zeta_conditional_dissimilarity()]
 #' @examples
-#' data(epa_lakes)
-#' distinctiveness <- lczd(epa_lakes$community, coordinates = epa_lakes$coordinates,
-#'                         lonlat = TRUE)
+#' data(bci_1985)
+#' distinctiveness <- lczd(bci_1985$community, coordinates = bci_1985$coordinates)
 #' plot(distinctiveness)
 #' @export
 lczd <- function(community, order = 2L, type = c("abundance", "incidence", "normalised"),
@@ -231,9 +230,9 @@ lczd <- function(community, order = 2L, type = c("abundance", "incidence", "norm
 #'   show retention relative to order two where pairwise retention is positive.
 #' @seealso [lczd()], [local_marginal()], [zeta_conditional()]
 #' @examples
-#' data(epa_lakes)
-#' retention <- local_retention(epa_lakes$community, max_order = 6)
-#' plot(retention, sites = c("NLA17_NV-10018", "NLA17_GA-10001"))
+#' data(bci_1985)
+#' retention <- local_retention(bci_1985$community, max_order = 100)
+#' plot(retention, sites = bci_1985$focal_sites)
 #' @export
 local_retention <- function(community, max_order = NULL, type = c("abundance", "incidence")) {
   type <- match.arg(type)

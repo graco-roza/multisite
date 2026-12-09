@@ -45,10 +45,9 @@
 #'   Naturalist* 184, 684–694. \doi{10.1086/678125}.
 #' @seealso [lczd()], [local_retention()], [zeta_conditional()], [zeta_diversity()]
 #' @examples
-#' x <- rbind(A = c(5, 2, 1), B = c(2, 0, 3), C = c(1, 3, 0))
-#' result <- local_marginal(x, order = 2:3)
-#' result
-#' plot(result)
+#' data(bci_1985)
+#' result <- local_marginal(bci_1985$community, order = c(2, 10, 20))
+#' plot(result, sites = bci_1985$focal_sites)
 #' @export
 local_marginal <- function(community, order = 2L, type = c("abundance", "incidence"),
                            coordinates = NULL, lonlat = FALSE) {

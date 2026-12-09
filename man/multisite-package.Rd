@@ -12,7 +12,8 @@ retention. Additive multisite generalised dissimilarity uniqueness models
 associate compositional dissimilarity with environmental spread and position.
 }
 \details{
-Start with \link{epa_lakes} for example data, \code{\link[=zeta_diversity]{zeta_diversity()}} to
+Start with \link{bci_1985} for tree communities or \link{epa_lakes} for
+community and environmental data. Use \code{\link[=zeta_diversity]{zeta_diversity()}} to
 compare orders, \code{\link[=zeta_partition]{zeta_partition()}} to partition dissimilarity, \code{\link[=lczd]{lczd()}} for
 local distinctiveness, and \code{\link[=msgdum]{msgdum()}} and \code{\link[=msgdum_cv]{msgdum_cv()}} for environmental
 modelling and cross-validation.

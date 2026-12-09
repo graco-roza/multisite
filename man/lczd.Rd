@@ -47,9 +47,8 @@ chosen order. Supply coordinates to map how distinctiveness varies
 across the study area.
 }
 \examples{
-data(epa_lakes)
-distinctiveness <- lczd(epa_lakes$community, coordinates = epa_lakes$coordinates,
-                        lonlat = TRUE)
+data(bci_1985)
+distinctiveness <- lczd(bci_1985$community, coordinates = bci_1985$coordinates)
 plot(distinctiveness)
 }
 \seealso{

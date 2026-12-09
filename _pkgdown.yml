@@ -67,6 +67,7 @@ reference:
 - title: Core workflows
   desc: Start with these functions to analyse a site-by-taxon table.
   contents:
+  - bci_1985
   - epa_lakes
   - zeta_diversity
   - zeta_species

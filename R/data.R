@@ -81,3 +81,39 @@
 #' dim(community)
 #' summary(environment)
 "epa_lakes"
+
+#' Barro Colorado Island tree communities in 1985
+#'
+#' Living trees from the 1985 census of the 50-hectare forest dynamics plot
+#' on Barro Colorado Island, Panama. The data cover all 1,250 quadrats
+#' of 20 by 20 metres and retain the manuscript's 307 species columns.
+#'
+#' @format A named list with three elements.
+#' \describe{
+#'   \item{`community`}{Numeric matrix of 1,250 quadrats by 307 species.
+#'     Entries are counts of individual trees. Rows use the manuscript's
+#'     quadrat identifiers, and columns use census species codes.}
+#'   \item{`coordinates`}{Two-column matrix of quadrat centres in plot-local
+#'     metres. `x` is distance from the west edge and `y` from the south edge.
+#'     Row names and order match `community`.}
+#'   \item{`focal_sites`}{Named vector of the two focal quadrat identifiers
+#'     used in the vignette. Q1 has 73 species and Q2 has 28.}
+#' }
+#' @details The manuscript matrix includes 242,062 living trees with
+#'   diameter at breast height of at least 10 mm. The package uses the
+#'   existing 1985 tree matrix. Grid coordinates refer to quadrat centres.
+#'   The separate habitat classification is available from the
+#'   [ForestGEO habitat reference](https://forestgeo.github.io/bciex/reference/bci_habitat.html).
+#' @section Licence and attribution:
+#' The census data are available under
+#' [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+#' Cite the original data archive when using these data. The archive asks
+#' researchers to inform the lead investigators about resulting papers.
+#' @source Condit, R., Pérez, R., Aguilar, S., Lao, S., Foster, R., and
+#'   Hubbell, S. P. (2019). *Complete data from the Barro Colorado 50-ha
+#'   plot: 423617 trees, 35 years*. Dryad. \doi{10.15146/5xcp-0d46}.
+#' @examples
+#' data(bci_1985)
+#' dim(bci_1985$community)
+#' bci_1985$focal_sites
+"bci_1985"

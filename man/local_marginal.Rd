@@ -69,10 +69,9 @@ describe allocation among sites within each order.
 }
 
 \examples{
-x <- rbind(A = c(5, 2, 1), B = c(2, 0, 3), C = c(1, 3, 0))
-result <- local_marginal(x, order = 2:3)
-result
-plot(result)
+data(bci_1985)
+result <- local_marginal(bci_1985$community, order = c(2, 10, 20))
+plot(result, sites = bci_1985$focal_sites)
 }
 \references{
 Hui, C. and McGeoch, M. A. (2014). Zeta diversity as a concept and metric

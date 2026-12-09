@@ -1,5 +1,7 @@
 # multisite 0.1.0
 
+* Adds the complete 1985 Barro Colorado Island quadrat dataset for the local distinctiveness vignette.
+
 * Adds exact local marginal loss with occurrence- and abundance-associated components, along with conditional retention plots.
 
 * Checks compositional closure at set and summary level, adds component trajectories, and uses a common component palette.

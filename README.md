@@ -50,21 +50,20 @@ Source installation needs R ≥ 4.0 and a working C/C++ toolchain. On Windows, i
 
 ## A first analysis
 
-The included [EPA lakes dataset](https://graco-roza.github.io/multisite/reference/epa_lakes.html) contains counts of 558 macroinvertebrate taxa, water chemistry and coordinates for 1,077 lakes from the 2017 National Lakes Assessment. Use it to compare shared composition and relate dissimilarity to lake chemistry.
+The included [Barro Colorado Island dataset](https://graco-roza.github.io/multisite/reference/bci_1985.html) contains counts of 307 tree species across 1,250 quadrats from the 1985 census. Use it to compare shared composition and follow the retention of two focal quadrats.
 
 ```r
 library(multisite)
-data(epa_lakes)
+data(bci_1985)
 
-community <- epa_lakes$community
-environment <- epa_lakes$environment
-
+community <- bci_1985$community
 plot(zeta_diversity(community, type = "abundance"))
 
-model <- msgdum(community, log10(environment), order = 2, seed = 13)
-summary(model)
-plot(model)
+retention <- local_retention(community, type = "incidence", max_order = 100)
+plot(retention, sites = bci_1985$focal_sites)
 ```
+
+The [local distinctiveness vignette](https://graco-roza.github.io/multisite/articles/local-distinctiveness.html) compares full-order retention and maps local contributions. The [EPA lakes dataset](https://graco-roza.github.io/multisite/reference/epa_lakes.html) provides water chemistry for the environmental modelling examples.
 
 Start with [the introductory tutorial](https://graco-roza.github.io/multisite/articles/multisite.html), browse the [function reference](https://graco-roza.github.io/multisite/reference/index.html), or read the [methodological publications](https://graco-roza.github.io/multisite/articles/publications.html). For software citation details use `citation("multisite")`. Source code and issues are on [GitHub](https://github.com/graco-roza/multisite).
 
