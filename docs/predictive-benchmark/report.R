@@ -45,15 +45,27 @@ extract <- function(path) {
   }))
   coverage <- bind(lapply(names(x$coverage), function(p) {
     z <- x$coverage[[p]]
-    cbind(meta, partition = p, seconds = x$sampling_time[[p]],
-          z$summary[setdiff(names(z$summary), "order")])
+    source <- if (is.null(z$budget_source)) {
+      if (meta$order == 2L) "exact_pairs" else "adaptive"
+    } else z$budget_source
+    optional <- function(field) if (is.null(z[[field]])) NA else z[[field]]
+    cols <- c("combinations", "possible", "coverage", "audit_coverage", "fresh_audit",
+      "site_coverage", "design_rank", "design_columns", "design_condition", "converged",
+      "exact", "termination", "mean_budget", "median_budget", "lower_budget",
+      "upper_budget", "sd_budget", "convergence_rate", "cap_rate", "audit_failure_rate", "repeats")
+    for (field in setdiff(cols, names(z$summary))) z$summary[[field]] <- NA
+    cbind(meta, partition = p, seconds = x$sampling_time[[p]], budget_source = source,
+          pilot_split = optional("pilot_split"), pilot_budget = optional("pilot_budget"),
+          pilot_rejected_audit = optional("pilot_rejected_audit"),
+          pilot_rejected_site_coverage = optional("pilot_rejected_site_coverage"), z$summary[cols])
   }))
   history <- bind(lapply(names(x$coverage), function(p) {
     z <- x$coverage[[p]]$accumulation
-    cbind(meta[c("dataset", "split")], partition = p, z)
+    if (NROW(z)) cbind(meta[c("dataset", "split")], partition = p, z)
   }))
   selection <- bind(lapply(names(x$coverage), function(p) {
-    cbind(meta[c("dataset", "split")], partition = p, x$coverage[[p]]$selection)
+    z <- x$coverage[[p]]$selection
+    if (NROW(z)) cbind(meta[c("dataset", "split")], partition = p, z)
   }))
   failed <- if (length(x$failures)) cbind(meta, model = names(x$failures), error = unlist(x$failures))
   list(scores = x$scores, density = density, calibration = calibration, coverage = coverage,

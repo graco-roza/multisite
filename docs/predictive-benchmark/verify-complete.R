@@ -29,8 +29,17 @@ for (dataset in names(planned)) {
       if (length(absent)) {
         problem <- c(problem, paste(label, "model missing", paste(absent, collapse = ", ")))
       }
-      if (!all(vapply(result$coverage, function(z) nrow(z$selection) == 30L, TRUE))) {
-        problem <- c(problem, paste(label, "adaptive replication missing"))
+      valid <- vapply(result$coverage, function(z) {
+        if (identical(z$budget_source, "pilot_reuse")) {
+          return(NROW(z$selection) == 0L && identical(z$pilot_split, 1L) &&
+                   split != 1L && isTRUE(z$summary$fresh_audit >= .95) &&
+                   isTRUE(z$summary$site_coverage == 1) &&
+                   isTRUE(z$summary$combinations == min(z$pilot_budget, z$summary$possible)))
+        }
+        NROW(z$selection) == 30L
+      }, TRUE)
+      if (!all(valid)) {
+        problem <- c(problem, paste(label, "adaptive replication or pilot audit missing"))
       }
     }
   }

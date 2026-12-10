@@ -61,8 +61,47 @@ one <- function(i) {
       saved <- list(sets = random_groups(nrow(env), k, Inf, seed),
                     sampling = exact_pair_record(nrow(env)))
     } else {
-      result <- get_sampling(env, xy, k, seed, sampling_cores)
-      saved <- list(sets = result$results[[1L]]$fresh_sets, sampling = sampling_record(result))
+      pilot_split <- 1L
+      pilot_cache <- file.path(out, sprintf("%s-k%d-%s-pilot-budget.rds", name, k, label))
+      pilot_checkpoint <- file.path(out, sprintf("%s-k%d-s%02d-%s.rds", name, k, pilot_split, label))
+      pilot <- NULL
+      if (i != pilot_split && file.exists(pilot_checkpoint)) {
+        if (file.exists(pilot_cache)) {
+          pilot <- readRDS(pilot_cache)
+        } else {
+          previous <- readRDS(pilot_checkpoint)$sampling
+          if (NROW(previous$selection) == 30L && isTRUE(previous$summary$fresh_audit >= .95)) {
+            pilot <- list(split = pilot_split, summary = previous$summary)
+            atomic_save(pilot, pilot_cache, FALSE)
+          }
+        }
+      }
+      if (!is.null(pilot)) {
+        reuse_seed <- withr::with_seed(seed, sample.int(.Machine$integer.max, 1L))
+        saved <- audit_pilot_budget(env, xy, k, reuse_seed, pilot)
+        if (!is.null(saved$rejected_audit)) {
+          message(label, ": pilot budget audit = ", round(saved$rejected_audit, 4),
+                  ", site coverage = ", round(saved$rejected_site_coverage, 4),
+                  "; using uncapped adaptive sampling")
+        } else {
+          message(label, ": reused pilot budget of ", nrow(saved$sets),
+                  " groups; audit = ", round(saved$sampling$summary$fresh_audit, 4))
+        }
+      } else {
+        saved <- NULL
+      }
+      if (is.null(saved$sets)) {
+        result <- get_sampling(env, xy, k, seed, sampling_cores)
+        sampling <- sampling_record(result)
+        if (!is.null(saved$rejected_audit)) {
+          sampling$budget_source <- "adaptive_fallback"
+          sampling$pilot_split <- pilot_split
+          sampling$pilot_budget <- pilot$summary$combinations
+          sampling$pilot_rejected_audit <- saved$rejected_audit
+          sampling$pilot_rejected_site_coverage <- saved$rejected_site_coverage
+        }
+        saved <- list(sets = result$results[[1L]]$fresh_sets, sampling = sampling)
+      }
     }
     saved$elapsed <- proc.time()[["elapsed"]] - t0
     atomic_save(saved, cache, FALSE)
