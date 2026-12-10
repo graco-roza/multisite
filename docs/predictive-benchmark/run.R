@@ -32,6 +32,7 @@ if (!file.exists(manifest)) {
   previous <- readRDS(manifest)
   stopifnot(identical(parts, previous$parts), identical(rownames(data$community), previous$sites))
 }
+native_only <- identical(Sys.getenv("BENCHMARK_STAGE"), "native")
 selected_splits <- Sys.getenv("BENCHMARK_SPLITS")
 selected_splits <- if (nzchar(selected_splits)) {
   as.integer(strsplit(selected_splits, ",", fixed = TRUE)[[1L]])
@@ -40,7 +41,8 @@ stopifnot(length(selected_splits) > 0L, all(selected_splits %in% seq_along(parts
 
 one <- function(i) {
   path <- file.path(out, sprintf("%s-k%d-s%02d.rds", name, k, i))
-  if (file.exists(path)) return(invisible(NULL))
+  native_path <- sub("[.]rds$", "-native.rds", path)
+  if (file.exists(path) || (native_only && file.exists(native_path))) return(invisible(NULL))
   set.seed(41700L + i + 900L * k)
   seeds <- sample.int(100000000L, 10)
   part <- parts[[i]]
@@ -110,79 +112,99 @@ one <- function(i) {
       failures[[method]] <<- msg
     })
   }
-  native <- native_design(a$e, a$idx, a$d)
-  validation <- native_design(b$e, b$idx, b$d, native$base)
-  for (method in c("MS-GDM", "MS-GDUM")) attempt(method, function() {
-    fit <- msgdum_fit_position(native$position, a$y[, "total"], ridge = .001,
-                               spread_only = method == "MS-GDM")
-    p <- msgdum_predict(fit, validation$position)
-    record(method, msgdum_predict(fit, native$position), p, fit$converged)
-    if (i == 1L) {
-      curves[[method]] <<- response_curves(b$pred, p)
-      layout <- multisite:::.position_layout(validation$position, fit$has_distance)
-      X <- if (isTRUE(fit$spread_only)) layout$X[, c(1L, layout$dir), drop = FALSE] else layout$X
-      eta <- drop(X %*% fit$coef)
-      delta[[method]] <<- withr::with_seed(seeds[8], do.call(rbind, lapply(seq_along(native$base$vars), function(j) {
-        ix <- (3L * j - 2L):(3L * j)
-        columns <- layout$dir[ix]
-        if (!isTRUE(fit$spread_only)) columns <- c(columns, layout$pos[ix])
-        contribution <- drop(X[, columns, drop = FALSE] %*% fit$coef[columns])
-        permuted <- stats::plogis(eta - contribution + sample(contribution))
-        data.frame(feature = native$base$vars[[j]],
-          delta_mse = mean((b$y[, "total"] - permuted)^2) - mean((b$y[, "total"] - p)^2))
-      })))
-    }
-  })
-  if (name == "epa") {
-    attempt("MS-GDUM nutrients", function() {
-      cols <- c("TP", "TN", "Chla")
-      n <- native_design(a$e[cols], a$idx, a$d)
-      v <- native_design(b$e[cols], b$idx, b$d, n$base)
-      f <- msgdum_fit_position(n$position, a$y[, "total"], ridge = .001)
-      record("MS-GDUM nutrients", msgdum_predict(f, n$position), msgdum_predict(f, v$position), f$converged)
+  if (file.exists(native_path)) {
+    checkpoint <- readRDS(native_path)
+    scores <- checkpoint$score_parts
+    predictions <- checkpoint$prediction_parts
+    curves <- checkpoint$response_curves
+    delta <- checkpoint$importance
+    failures <- checkpoint$failures
+  } else {
+    native <- native_design(a$e, a$idx, a$d)
+    validation <- native_design(b$e, b$idx, b$d, native$base)
+    for (method in c("MS-GDM", "MS-GDUM")) attempt(method, function() {
+      fit <- msgdum_fit_position(native$position, a$y[, "total"], ridge = .001,
+                                 spread_only = method == "MS-GDM")
+      p <- msgdum_predict(fit, validation$position)
+      record(method, msgdum_predict(fit, native$position), p, fit$converged)
+      if (i == 1L) {
+        curves[[method]] <<- response_curves(b$pred, p)
+        layout <- multisite:::.position_layout(validation$position, fit$has_distance)
+        X <- if (isTRUE(fit$spread_only)) layout$X[, c(1L, layout$dir), drop = FALSE] else layout$X
+        eta <- drop(X %*% fit$coef)
+        delta[[method]] <<- withr::with_seed(seeds[8], do.call(rbind, lapply(seq_along(native$base$vars), function(j) {
+          ix <- (3L * j - 2L):(3L * j)
+          columns <- layout$dir[ix]
+          if (!isTRUE(fit$spread_only)) columns <- c(columns, layout$pos[ix])
+          contribution <- drop(X[, columns, drop = FALSE] %*% fit$coef[columns])
+          permuted <- stats::plogis(eta - contribution + sample(contribution))
+          data.frame(feature = native$base$vars[[j]],
+            delta_mse = mean((b$y[, "total"] - permuted)^2) - mean((b$y[, "total"] - p)^2))
+        })))
+      }
     })
-    for (ridge in c(.0001, .01)) {
-      label <- paste("MS-GDUM ridge", ridge)
-      attempt(label, function() {
-        fit <- msgdum_fit_position(native$position, a$y[, "total"], ridge = ridge)
-        record(label, msgdum_predict(fit, native$position), msgdum_predict(fit, validation$position),
-               fit$converged)
+    if (name == "epa") {
+      attempt("MS-GDUM nutrients", function() {
+        cols <- c("TP", "TN", "Chla")
+        n <- native_design(a$e[cols], a$idx, a$d)
+        v <- native_design(b$e[cols], b$idx, b$d, n$base)
+        f <- msgdum_fit_position(n$position, a$y[, "total"], ridge = .001)
+        record("MS-GDUM nutrients", msgdum_predict(f, n$position), msgdum_predict(f, v$position), f$converged)
+      })
+      for (ridge in c(.0001, .01)) {
+        label <- paste("MS-GDUM ridge", ridge)
+        attempt(label, function() {
+          fit <- msgdum_fit_position(native$position, a$y[, "total"], ridge = ridge)
+          record(label, msgdum_predict(fit, native$position), msgdum_predict(fit, validation$position),
+                 fit$converged)
+        })
+      }
+      attempt("MS-GDUM relaxed spread", function() {
+        train <- multisite:::.position_layout(native$position, TRUE)
+        test <- multisite:::.position_layout(validation$position, TRUE)
+        penalty <- diag(c(0, rep(.001, ncol(train$X) - 1L)))
+        f <- multisite:::.position_fit_core(train$X, a$y[, "total"], rep(1, nrow(a$y)),
+                                          penalty, nonnegative = integer())
+        record("MS-GDUM relaxed spread", plogis(drop(train$X %*% f$coef)),
+               plogis(drop(test$X %*% f$coef)), f$converged)
       })
     }
-    attempt("MS-GDUM relaxed spread", function() {
-      train <- multisite:::.position_layout(native$position, TRUE)
-      test <- multisite:::.position_layout(validation$position, TRUE)
-      penalty <- diag(c(0, rep(.001, ncol(train$X) - 1L)))
-      f <- multisite:::.position_fit_core(train$X, a$y[, "total"], rep(1, nrow(a$y)),
-                                        penalty, nonnegative = integer())
-      record("MS-GDUM relaxed spread", plogis(drop(train$X %*% f$coef)),
-             plogis(drop(test$X %*% f$coef)), f$converged)
+
+    if (k == 2L) attempt("GDM", function() {
+      training <- gdm_table(a$e, a$idx, pair_geography(a$d, a$idx), a$y[, "total"])
+      testing <- gdm_table(b$e, b$idx, pair_geography(b$d, b$idx))
+      class(training) <- c("gdmData", "data.frame")
+      class(testing) <- class(training)
+      f <- gdm::gdm(training, geo = !is.null(a$d))
+      stopifnot(!is.null(f))
+      p <- stats::predict(f, testing)
+      record("GDM", stats::predict(f, training), p)
+      if (i == 1L) {
+        curves[["GDM"]] <<- response_curves(b$pred, p)
+        delta[["GDM"]] <<- withr::with_seed(seeds[8], do.call(rbind, lapply(names(b$e), function(j) {
+          changed <- testing
+          columns <- paste0(c("s1.", "s2."), j)
+          changed[columns] <- testing[sample.int(nrow(testing)), columns, drop = FALSE]
+          alt <- stats::predict(f, changed)
+          data.frame(feature = j, delta_mse = mean((b$y[, "total"] - alt)^2) -
+                       mean((b$y[, "total"] - p)^2))
+        })))
+      }
     })
+
+    rm(native, validation)
+    elapsed <- proc.time()[["elapsed"]] - started
+    checkpoint <- list(score_parts = scores, prediction_parts = predictions,
+      scores = do.call(rbind, scores), predictions = do.call(rbind, predictions), failures = failures,
+      partitions = part, inner_sites = inner_groups_sites(part$train, k, seeds[4]),
+      set_hash = lapply(design, function(ob) digest::digest(ob$sets, algo = "sha256")),
+      coverage = lapply(design, `[[`, "sampling"),
+      sampling_time = vapply(design, `[[`, 0.0, "elapsed"),
+      recipe = recipe[c("medians", "excluded")], native_elapsed = elapsed,
+      response_curves = curves, importance = delta, elapsed = elapsed)
+    atomic_save(checkpoint, native_path, "gzip")
   }
-
-  if (k == 2L) attempt("GDM", function() {
-    training <- gdm_table(a$e, a$idx, pair_geography(a$d, a$idx), a$y[, "total"])
-    testing <- gdm_table(b$e, b$idx, pair_geography(b$d, b$idx))
-    class(training) <- c("gdmData", "data.frame")
-    class(testing) <- class(training)
-    f <- gdm::gdm(training, geo = !is.null(a$d))
-    stopifnot(!is.null(f))
-    p <- stats::predict(f, testing)
-    record("GDM", stats::predict(f, training), p)
-    if (i == 1L) {
-      curves[["GDM"]] <<- response_curves(b$pred, p)
-      delta[["GDM"]] <<- withr::with_seed(seeds[8], do.call(rbind, lapply(names(b$e), function(j) {
-        changed <- testing
-        columns <- paste0(c("s1.", "s2."), j)
-        changed[columns] <- testing[sample.int(nrow(testing)), columns, drop = FALSE]
-        alt <- stats::predict(f, changed)
-        data.frame(feature = j, delta_mse = mean((b$y[, "total"] - alt)^2) -
-                     mean((b$y[, "total"] - p)^2))
-      })))
-    }
-  })
-
-  rm(native, validation)
+  if (native_only) return(invisible(NULL))
   inner <- inner_groups(data, part$train, k, nrow(a$idx), seeds[4])
   for (method in c("Random forest", "Boosted trees")) attempt(method, function() {
     select <- tune_tree(method, inner, seeds[5])

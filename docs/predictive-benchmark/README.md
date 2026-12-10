@@ -43,6 +43,9 @@ sh docs/predictive-benchmark/run-local.sh southwest /path/to/benchmark/southwest
 sh docs/predictive-benchmark/run-local.sh ausplots /path/to/benchmark/ausplots
 sh docs/predictive-benchmark/run-local.sh epa /path/to/benchmark/epa
 Rscript docs/predictive-benchmark/report.R /path/to/benchmark /path/to/report
+sh docs/predictive-benchmark/archive.sh /path/to/benchmark
 ```
 
 The optional third and fourth shell arguments select concurrent splits and worker processes per adaptive sampler on POSIX. The runner retains the actual ordered group matrices and unrounded predictions locally in separate RDS checkpoints. It reuses complete checkpoints on restart. The reporter records fold-level metrics, errors, calibration bins, coverage histories, audit results and selection distributions. Predictor importance and environmental response diagnostics describe the first prespecified split. Curves average predictions over measured contrasts and describe associations.
+
+The archive command requires all 450 planned dataset, order and split results with every comparator present. For large fits, `BENCHMARK_STAGE=native` records the MS-GDM, MS-GDUM and conventional GDM scores before the machine-learning fits. A subsequent full run reuses those checkpoints. `BENCHMARK_SPLITS` accepts a comma-delimited list of split numbers to run first without changing the precomputed partitions.
