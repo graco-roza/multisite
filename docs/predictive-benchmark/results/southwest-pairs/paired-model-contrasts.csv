@@ -1,0 +1,5 @@
+"dataset","order","model","matched_splits","median_delta_D2","median_absolute_delta_D2","fraction_better"
+"southwest",2,"Boosted trees",30,-0.00936185678603779,0.0219552499730284,0.333333333333333
+"southwest",2,"GDM",30,-0.0136760186296866,0.0178352725200502,0.3
+"southwest",2,"MS-GDM",30,-0.0540198244594177,0.0540198244594177,0.0333333333333333
+"southwest",2,"Random forest",30,-0.0399534497797158,0.0479835557205213,0.2

@@ -1,0 +1,63 @@
+"dataset","order","split","model","feature","delta_mse"
+"southwest",2,1,"MS-GDM","awcA",0.00117286070741524
+"southwest",2,1,"MS-GDM","phTotal",0.000764541510103206
+"southwest",2,1,"MS-GDM","sandA",6.88787871054785e-05
+"southwest",2,1,"MS-GDM","shcA",0.000376354724616904
+"southwest",2,1,"MS-GDM","solumDepth",0.00259891368130171
+"southwest",2,1,"MS-GDM","bio5",0.00221250020195048
+"southwest",2,1,"MS-GDM","bio6",2.9487123915181e-05
+"southwest",2,1,"MS-GDM","bio15",-6.01387648421822e-05
+"southwest",2,1,"MS-GDM","bio18",0
+"southwest",2,1,"MS-GDM","bio19",0.00503993633593288
+"southwest",2,1,"MS-GDUM","awcA",0.000556546277832559
+"southwest",2,1,"MS-GDUM","phTotal",0.000918115916231695
+"southwest",2,1,"MS-GDUM","sandA",-0.000103682548007033
+"southwest",2,1,"MS-GDUM","shcA",0.000995510554841027
+"southwest",2,1,"MS-GDUM","solumDepth",0.00429235878865314
+"southwest",2,1,"MS-GDUM","bio5",0.00197769703977128
+"southwest",2,1,"MS-GDUM","bio6",0.000353391460194113
+"southwest",2,1,"MS-GDUM","bio15",0.000218658816942769
+"southwest",2,1,"MS-GDUM","bio18",0
+"southwest",2,1,"MS-GDUM","bio19",0.00588552380584058
+"southwest",2,1,"Random forest","awcA.position",0.000472401393878311
+"southwest",2,1,"Random forest","phTotal.position",0.000147801179834172
+"southwest",2,1,"Random forest","sandA.position",0.000225430277873293
+"southwest",2,1,"Random forest","shcA.position",0.000143788212984623
+"southwest",2,1,"Random forest","solumDepth.position",0.00065612772343681
+"southwest",2,1,"Random forest","bio5.position",0.000370010104612714
+"southwest",2,1,"Random forest","bio6.position",9.71594086110932e-05
+"southwest",2,1,"Random forest","bio15.position",0.000478970906844018
+"southwest",2,1,"Random forest","bio18.position",0
+"southwest",2,1,"Random forest","bio19.position",0.00132615061113756
+"southwest",2,1,"Random forest","awcA.spread",0.00029160813547972
+"southwest",2,1,"Random forest","phTotal.spread",0.00131821148057532
+"southwest",2,1,"Random forest","sandA.spread",0.000175144409765978
+"southwest",2,1,"Random forest","shcA.spread",-2.36996012284007e-05
+"southwest",2,1,"Random forest","solumDepth.spread",0.000178271060695136
+"southwest",2,1,"Random forest","bio5.spread",0.00132917957230953
+"southwest",2,1,"Random forest","bio6.spread",-1.40613877034606e-05
+"southwest",2,1,"Random forest","bio15.spread",0.00153683009467007
+"southwest",2,1,"Random forest","bio18.spread",0
+"southwest",2,1,"Random forest","bio19.spread",0.00322206675895449
+"southwest",2,1,"Random forest","geography",0.0073857302855098
+"southwest",2,1,"Boosted trees","awcA.position",0.000435115933218382
+"southwest",2,1,"Boosted trees","phTotal.position",0.000430525094942074
+"southwest",2,1,"Boosted trees","sandA.position",5.2371790718043e-05
+"southwest",2,1,"Boosted trees","shcA.position",7.81081491688e-05
+"southwest",2,1,"Boosted trees","solumDepth.position",0.00174295567100893
+"southwest",2,1,"Boosted trees","bio5.position",0.000386989130808669
+"southwest",2,1,"Boosted trees","bio6.position",1.1424730083134e-05
+"southwest",2,1,"Boosted trees","bio15.position",0.000267086726581788
+"southwest",2,1,"Boosted trees","bio18.position",0
+"southwest",2,1,"Boosted trees","bio19.position",0.00389464622749387
+"southwest",2,1,"Boosted trees","awcA.spread",0.000245140728302183
+"southwest",2,1,"Boosted trees","phTotal.spread",0.00177956376470343
+"southwest",2,1,"Boosted trees","sandA.spread",0.000106278689259623
+"southwest",2,1,"Boosted trees","shcA.spread",-6.67625631505624e-05
+"southwest",2,1,"Boosted trees","solumDepth.spread",0.000315977544190404
+"southwest",2,1,"Boosted trees","bio5.spread",0.000177861532353639
+"southwest",2,1,"Boosted trees","bio6.spread",-2.49576362324764e-05
+"southwest",2,1,"Boosted trees","bio15.spread",9.60606037192242e-05
+"southwest",2,1,"Boosted trees","bio18.spread",0
+"southwest",2,1,"Boosted trees","bio19.spread",0.00627176625346891
+"southwest",2,1,"Boosted trees","geography",0.0104721850447451
