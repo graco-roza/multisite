@@ -16,7 +16,7 @@
 
 \method{plot}{multisite_sampling}(
   x,
-  type = c("coverage", "space", "participation"),
+  type = c("coverage", "space", "participation", "diagnostics"),
   ...,
   predictor = NULL,
   max_points = 3000L
@@ -29,8 +29,9 @@
 
 \item{x}{A result from \code{\link[=msgdum_sampling]{msgdum_sampling()}}, or its summary for printing.}
 
-\item{type}{Plot budget history (\code{"coverage"}), environmental position and
-spread (\code{"space"}) or pilot and fresh site counts (\code{"participation"}).}
+\item{type}{Plot the sampling design (\code{"coverage"}), detailed accumulation
+diagnostics (\code{"diagnostics"}), environmental position and spread
+(\code{"space"}), or site counts (\code{"participation"}).}
 
 \item{predictor}{Name of the predictor to display in the space plot.
 Defaults to the first variable predictor.}
@@ -42,14 +43,9 @@ the space plot. The display limit does not affect coverage calculations.}
 A summary data frame or editable ggplot object.
 }
 \description{
-The default plot shows reference coverage, site representation and the
-95th-percentile RMS reference distance over the growing budget. Points
-mark the selected budget. The space plot projects the sample and audit
-to one predictor, so it displays a slice of the joint diagnostic.
-With repeated sampling, the default plot shows audit coverage, minimum
-site participation and the 95th-percentile RMS audit distance. Lines are
-Monte Carlo means, ribbons are empirical intervals across repetitions
-conditional on the common audit, and points mark median selected budgets.
-The summary includes realised budget intervals and cap and audit-failure
-rates when repetitions are available.
+The default figure shows environmental coverage accumulation, selected
+versus possible budgets, and conditioning of the final sample. Repeated
+runs show mean coverage and empirical intervals across repetitions.
+The final independent audit is marked separately. The diagnostics view
+shows coverage, minimum site participation and nearest-neighbour distance.
 }

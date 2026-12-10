@@ -37,6 +37,11 @@
 #' @param bins Number of bins for each environmental display (default 14).
 #' @param min_sets Minimum distinct positive-weight groups per plotted bin
 #'   (default five).
+#' @param scales For observed-versus-predicted plots, `"free"` (default)
+#'   matches both axes to the values within each component and order.
+#'   `"fixed"` sets both axes to zero through one.
+#' @param density For observed-versus-predicted plots, use weighted square-bin
+#'   density (`TRUE`, default) or draw individual predictions (`FALSE`).
 #' @param ... Additional arguments reserved for the generic.
 #' @returns A ggplot object.
 #' @examples
@@ -327,24 +332,74 @@ plot.local_marginal <- function(x, type = NULL, sites = NULL, ...) {
   ggplot2::as_labeller(.component_labels)
 }
 
-.msgdum_observed_plot <- function(d, title) {
-  p <- ggplot2::ggplot(d, ggplot2::aes(x = .data$observed, y = .data$predicted)) +
-    ggplot2::geom_abline(linetype = "dashed", colour = "grey50") +
-    ggplot2::geom_point(ggplot2::aes(colour = .data$component), alpha = .35, size = 1.65) +
-    ggplot2::scale_colour_manual(values = .component_plot_colours, guide = "none") +
-    ggplot2::coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
-    ggplot2::scale_x_continuous(breaks = c(0, .5, 1), labels = scales::label_percent()) +
-    ggplot2::scale_y_continuous(breaks = c(0, .5, 1), labels = scales::label_percent()) +
-    ggplot2::labs(x = "Observed dissimilarity", y = "Predicted dissimilarity", title = title)
-  if (length(unique(d$component)) > 1L) {
-    p <- p + ggplot2::facet_wrap(~component, labeller = .msgdum_component_labels())
+.msgdum_observed_plot <- function(d, title, scores = NULL, scales = "free", density = TRUE) {
+  scales <- match.arg(scales, c("free", "fixed"))
+  .coverage_flag(density, "density")
+  if (!"weight" %in% names(d)) d$weight <- 1
+  if (!"order" %in% names(d)) d$order <- NA_integer_
+  keys <- unique(d[c("order", "component")])
+  keys <- keys[order(keys$order, match(keys$component, names(.component_labels))), , drop = FALSE]
+  multiple_orders <- length(unique(keys$order)) > 1L
+  median_label <- function(x) {
+    x <- x[is.finite(x)]
+    if (length(x)) sprintf("%.2f", stats::median(x)) else "NA"
   }
-  p + .multisite_theme()
+  panels <- lapply(seq_len(nrow(keys)), function(i) {
+    component <- keys$component[i]
+    k <- keys$order[i]
+    panel <- d[d$component == component & (is.na(k) | d$order == k), , drop = FALSE]
+    limits <- c(0, 1)
+    values <- c(panel$observed, panel$predicted)
+    if (scales == "free" && any(is.finite(values))) {
+      bounds <- range(values, finite = TRUE)
+      pad <- max(.05 * diff(bounds), 1e-6)
+      limits <- pmin(1, pmax(0, bounds + c(-pad, pad)))
+    }
+    label <- unname(.component_labels[component])
+    if (multiple_orders) label <- paste("Order", k, "|", label)
+    note <- NULL
+    if (!is.null(scores)) {
+      selected <- scores$component == component
+      if ("order" %in% names(scores) && !is.na(k)) selected <- selected & scores$order == k
+      note <- paste("D\u00b2", median_label(scores$D2[selected]),
+                    "  |  r", median_label(scores$pearson[selected]))
+    }
+    p <- ggplot2::ggplot(panel, ggplot2::aes(x = .data$observed, y = .data$predicted))
+    if (density) {
+      p <- p + ggplot2::geom_bin_2d(ggplot2::aes(weight = .data$weight,
+          fill = ggplot2::after_stat(.data$ncount)),
+        binwidth = rep(diff(limits) / 40, 2L), na.rm = TRUE) +
+        ggplot2::scale_fill_gradient(low = "#DEECE6", high = "#164B38", trans = "sqrt",
+                                    limits = c(0, 1), breaks = c(0, .25, 1),
+                                    labels = scales::label_percent(),
+                                    name = "Relative bin weight")
+    } else {
+      p <- p + ggplot2::geom_point(colour = .component_plot_colours[[component]], alpha = .3,
+                                   size = 1.3, na.rm = TRUE)
+    }
+    p + ggplot2::geom_abline(linetype = "dashed", colour = "grey50", linewidth = .45) +
+      ggplot2::coord_equal(xlim = limits, ylim = limits, expand = FALSE) +
+      ggplot2::scale_x_continuous(labels = scales::label_percent(), n.breaks = 4) +
+      ggplot2::scale_y_continuous(labels = scales::label_percent(), n.breaks = 4) +
+      ggplot2::labs(x = "Observed dissimilarity", y = "Predicted dissimilarity",
+                    title = label, subtitle = note) +
+      .multisite_theme() +
+      ggplot2::theme(plot.title = ggplot2::element_text(size = 11, face = "bold"),
+                     plot.subtitle = ggplot2::element_text(size = 10))
+  })
+  caption <- if (!is.null(scores)) "Annotations show median fold D\u00b2 and Pearson r."
+  if (length(panels) == 1L) {
+    return(panels[[1L]] + ggplot2::labs(title = title, caption = caption))
+  }
+  patchwork::wrap_plots(panels, ncol = length(unique(keys$component)),
+    guides = "collect") + patchwork::plot_annotation(title = title, caption = caption) &
+    ggplot2::theme(legend.position = "bottom")
 }
 
 #' @rdname multisite-plots
 #' @export
-plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...) {
+plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...,
+                        scales = c("free", "fixed"), density = TRUE) {
   component <- !is.null(x$settings$architecture)
   if (is.null(type)) type <- if (component) "observed" else "effects"
   type <- match.arg(type, c("effects", "observed"))
@@ -354,7 +409,9 @@ plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...) {
     d <- if (component) do.call(rbind, lapply(colnames(observed), function(name) {
       data.frame(component = name, observed = observed[, name], predicted = predicted[[name]])
     })) else data.frame(component = "total", observed = observed, predicted = predicted)
-    return(.msgdum_observed_plot(d, "Predictions for the fitted groups"))
+    d$weight <- rep_len(x$training$weights, nrow(d))
+    return(.msgdum_observed_plot(d, "Predictions for the fitted groups",
+                                 scales = match.arg(scales), density = density))
   }
   if (component) stop("Use type = 'observed' for a component model.", call. = FALSE)
   bins <- .set_design_integer(bins, "bins", 2L)
@@ -412,9 +469,13 @@ plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...) {
 
 #' @rdname multisite-plots
 #' @export
-plot.msgdum_cv <- function(x, type = c("scores", "observed"), ...) {
+plot.msgdum_cv <- function(x, type = c("scores", "observed"), ...,
+                           scales = c("free", "fixed"), density = TRUE) {
   if (match.arg(type) == "observed") {
-    return(.msgdum_observed_plot(x$predictions, "Cross-validated predictions"))
+    predictions <- x$predictions
+    if (!is.null(x$order) && !"order" %in% names(predictions)) predictions$order <- x$order
+    return(.msgdum_observed_plot(predictions, "Cross-validated predictions", x$scores,
+                                 match.arg(scales), density))
   }
   d <- x$scores[is.finite(x$scores$D2), , drop = FALSE]
   repeated <- x$method == "repeated_random"

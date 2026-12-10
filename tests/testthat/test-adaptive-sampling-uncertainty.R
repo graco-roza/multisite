@@ -1,30 +1,31 @@
-test_that("the default is 30 and primary samples and RNG are preserved", {
+test_that("the default is 30 and final budgets average the stopping budgets", {
   expect_identical(formals(msgdum_sampling)$repeats, 30L)
-  draw <- function(repeats, seed = 12L) msgdum_sampling(
+  draw <- function(repeats, seed = 12L) suppressWarnings(msgdum_sampling(
     cbind(pH = sqrt(1:24), nitrogen = sin(1:24)), order = c(2L, 3L),
     min_sets = 12, max_sets = 49, reference_sets = 35, audit_sets = 27,
     transformed = FALSE, repeats = repeats, cores = 1, seed = seed
-  )
+  ))
   once <- draw(1L)
   repeated <- draw(30L)
   expect_null(once$uncertainty)
   expect_identical(repeated$uncertainty$repeats, 30L)
-  expect_identical(once$results, repeated$results)
+  expect_equal(.coverage_final_budget(c(10, 11, 12, 12), 40, 30), 12)
+  expect_equal(.coverage_final_budget(c(10, 11, 12, 12), 40, 11), 11)
+  expect_equal(vapply(repeated$results, function(z) nrow(z$fresh_sets), integer(1)),
+               stats::setNames(repeated$uncertainty$selection_summary$mean_budget, c("2", "3")))
   expect_identical(repeated, draw(30L))
   expect_true(all(c("median_budget", "cap_rate", "audit_failure_rate") %in% names(summary(repeated))))
 
   set.seed(147)
-  draw(1L, NULL)
-  primary_seed <- .Random.seed
-  set.seed(147)
-  draw(3L, NULL)
-  expect_identical(.Random.seed, primary_seed)
+  initial_seed <- .Random.seed
+  invisible(draw(3L))
+  expect_identical(.Random.seed, initial_seed)
 })
 
 test_that("coverage and distance curves use common nested budgets", {
-  out <- msgdum_sampling(cbind(pH = 1:15, nitrogen = sin(1:15)), order = 3,
+  out <- suppressWarnings(msgdum_sampling(cbind(pH = 1:15, nitrogen = sin(1:15)), order = 3,
     min_sets = 10, max_sets = 43, reference_sets = 90, audit_sets = 48,
-    tolerance = 0.1, repeats = 4, cores = 1, transformed = FALSE, seed = 71)
+    tolerance = 0.1, repeats = 4, cores = 1, transformed = FALSE, seed = 71))
   h <- out$uncertainty$history
   for (r in split(h, h$replicate)) {
     expect_equal(r$n_sets, c(10, 20, 40, 43))
@@ -91,7 +92,7 @@ test_that("capping and failed independent audits are reported separately", {
     reference_sets = reference_sets, audit_sets = audit_sets,
     transformed = FALSE, cores = 1, seed = 7)
   ok <- f(15, 25)$uncertainty
-  failed <- f(15, 23)$uncertainty
+  failed <- suppressWarnings(f(15, 23))$uncertainty
   capped <- f(23, 25)$uncertainty
   expect_identical(ok$history$reference_coverage, failed$history$reference_coverage)
   expect_identical(ok$selection$selected_budget, failed$selection$selected_budget)
@@ -126,9 +127,9 @@ test_that("parallel repetitions agree with serial repetitions", {
   if (!file.exists(system.file("Meta", "package.rds", package = "multisite"))) {
     skip("Parallel regression is verified against the installed package")
   }
-  f <- function(cores) msgdum_sampling(cbind(pH = sqrt(1:25)), order = c(2, 3),
+  f <- function(cores) suppressWarnings(msgdum_sampling(cbind(pH = sqrt(1:25)), order = c(2, 3),
     min_sets = 8, max_sets = 45, reference_sets = 30, repeats = 4, cores = cores,
-    transformed = FALSE, seed = 193)
+    transformed = FALSE, seed = 193))
   expect_identical(f(1L), f(2L))
 })
 
@@ -139,12 +140,42 @@ test_that("unsupported replication controls are rejected and coverage uses a per
   expect_error(msgdum_sampling(e, repeats = 0), "repeats")
   expect_error(msgdum_sampling(e, cores = 0), "cores")
   expect_error(msgdum_sampling(e, uncertainty_budgets = -1), "positive integer")
-  x <- msgdum_sampling(e, order = 3, min_sets = 8, max_sets = 40, reference_sets = 20,
-    repeats = 4, cores = 1, transformed = FALSE, seed = 41)
+  x <- suppressWarnings(msgdum_sampling(e, order = 3, min_sets = 8, max_sets = 40, reference_sets = 20,
+    repeats = 4, cores = 1, transformed = FALSE, seed = 41))
   figure <- plot(x)
-  expect_s3_class(figure, "ggplot")
-  built <- ggplot2::ggplot_build(figure)
-  expect_length(built$layout$panel_scales_y, 3L)
-  expect_match(built$layout$panel_scales_y[[1]]$labels(.95), "%")
-  expect_false(is.function(built$layout$panel_scales_y[[2]]$labels))
+  expect_s3_class(figure, "patchwork")
+  expect_s3_class(plot(x, type = "diagnostics"), "patchwork")
+  built <- ggplot2::ggplot_build(figure[[1L]])
+  expect_match(built$layout$panel_scales_y[[1L]]$labels(.95), "%")
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  expect_no_warning(patchwork::patchworkGrob(figure))
+})
+
+test_that("the final mean budget is drawn and audited independently without enlarging it", {
+  original_reference <- coverage_reference_cpp
+  original_draw <- coverage_draw_cpp
+  record <- new.env()
+  record$audit_seeds <- list()
+  record$draws <- list()
+  testthat::local_mocked_bindings(.package = "multisite",
+    coverage_reference_cpp = function(n, k, size) {
+      if (size == 19L) record$audit_seeds <- c(record$audit_seeds, list(.Random.seed))
+      original_reference(n, k, size)
+    },
+    coverage_draw_cpp = function(state, size) {
+      result <- original_draw(state, size)
+      record$draws <- c(record$draws, list(result))
+      result
+    },
+    .coverage_nearest = function(sampled, reference) rep(if (nrow(reference) == 19L) 1 else 0,
+                                                       nrow(reference)))
+  expect_warning(design <- msgdum_sampling(cbind(pH = 1:20), order = 3, min_sets = 10,
+    max_sets = 80, site_coverage = .01, patience = 1, repeats = 3, reference_sets = 15,
+    audit_sets = 19L, transformed = FALSE, cores = 1, seed = 7), "mean budget was not increased")
+  final <- design$results[["3"]]
+  expect_identical(final$fresh_sets, record$draws[[length(record$draws)]])
+  expect_length(unique(record$audit_seeds), 2)
+  expect_false(final$audit_passed)
+  expect_equal(final$n_sets, 20)
 })

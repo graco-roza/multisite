@@ -50,7 +50,7 @@ uses the validated stratum-balanced sampler, improving coverage across a
 selected gradient while preserving the uniform marginal distribution.
 \code{"exact"} enumerates all groups and can require substantial memory.
 \code{"auto"} estimates a budget with \code{\link[=msgdum_sampling]{msgdum_sampling()}} and fits using an
-independent uniform sample of that size.}
+independent uniform sample at the rounded-up mean of 30 selected budgets.}
 
 \item{n_sets}{Number of groups to sample (default 3000). Ignored for
 \code{sampling = "exact"}. For \code{"auto"}, this is the initial budget.}
@@ -69,7 +69,10 @@ or \code{"linear"}.}
 
 \item{sampling_control}{Optional named list of \code{\link[=msgdum_sampling]{msgdum_sampling()}} controls
 for \code{"auto"}: \code{tolerance}, \code{site_coverage}, \code{max_sets}, \code{reference_sets},
-\code{audit_sets}, \code{growth}, \code{stability}, \code{patience} and \code{exact_pairwise}.
+\code{audit_sets}, \code{growth}, \code{stability}, \code{patience}, \code{exact_pairwise},
+\code{repeats}, \code{interval}, \code{uncertainty_budgets} and \code{cores}. Use
+\code{list(repeats = 1L)} for a single adaptive path. Repetitions select a
+numerical budget for one fit and are separate from the Bayesian bootstrap.
 The fit retains the sampler status in \code{training$sampling_diagnostics} even
 when the budget cap or independent audit prevents convergence.}
 }
@@ -86,7 +89,8 @@ pairs. Larger orders use groups of more than two sites.
 }
 \examples{
 data(epa_lakes)
-model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
+nutrients <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
+model <- msgdum(epa_lakes$community, nutrients, seed = 13)
 summary(model)
 plot(model)
 }

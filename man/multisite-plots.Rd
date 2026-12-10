@@ -25,9 +25,23 @@
 
 \method{plot}{local_marginal}(x, type = NULL, sites = NULL, ...)
 
-\method{plot}{msgdum}(x, type = NULL, bins = 14L, min_sets = 5L, ...)
+\method{plot}{msgdum}(
+  x,
+  type = NULL,
+  bins = 14L,
+  min_sets = 5L,
+  ...,
+  scales = c("free", "fixed"),
+  density = TRUE
+)
 
-\method{plot}{msgdum_cv}(x, type = c("scores", "observed"), ...)
+\method{plot}{msgdum_cv}(
+  x,
+  type = c("scores", "observed"),
+  ...,
+  scales = c("free", "fixed"),
+  density = TRUE
+)
 
 \method{plot}{msgdum_importance}(x, ...)
 }
@@ -61,6 +75,13 @@ zero pairwise retention is undefined under this transformation.}
 
 \item{min_sets}{Minimum distinct positive-weight groups per plotted bin
 (default five).}
+
+\item{scales}{For observed-versus-predicted plots, \code{"free"} (default)
+matches both axes to the values within each component and order.
+\code{"fixed"} sets both axes to zero through one.}
+
+\item{density}{For observed-versus-predicted plots, use weighted square-bin
+density (\code{TRUE}, default) or draw individual predictions (\code{FALSE}).}
 }
 \value{
 A ggplot object.

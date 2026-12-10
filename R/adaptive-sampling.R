@@ -21,7 +21,7 @@
   x
 }
 
-.coverage_scaling <- function(environment) {
+.coverage_scaling <- function(environment, allow_constant = FALSE) {
   x <- as.matrix(environment)
   if (!is.numeric(x) || nrow(x) < 2L || !ncol(x) || any(!is.finite(x))) {
     stop("Supply finite numeric predictors for at least two sites.", call. = FALSE)
@@ -34,8 +34,10 @@
   centre <- attr(z, "scaled:center")
   s <- attr(z, "scaled:scale")
   keep <- is.finite(s) & s > 0
-  if (!any(keep)) stop("No variable environmental predictors.", call. = FALSE)
-  list(environment = z[, keep, drop = FALSE], centre = centre, scale = s, retained = keep)
+  if (!any(keep) && !allow_constant) stop("No variable environmental predictors.", call. = FALSE)
+  values <- if (any(keep)) z[, keep, drop = FALSE] else
+    matrix(0, nrow(x), 1L, dimnames = list(rownames(x), ".constant"))
+  list(environment = values, centre = centre, scale = s, retained = keep)
 }
 
 .coverage_controls <- function(coverage = .95, tolerance = .25, site_coverage = 1,
@@ -304,13 +306,15 @@
 #'   [msgdum_position_design()]. Requires at least four distinct values per
 #'   retained predictor. Transformed distances omit the intercept.
 #' @param repeats Number of independent uniform uncertainty repetitions.
-#'   Defaults to 30. Use one to skip the uncertainty experiment. The primary
-#'   adaptive result and independent regression sample are the same either way.
+#'   Defaults to 30. The final budget is the rounded-up mean of the selected
+#'   budgets, bounded by the maximum and the number of possible groups.
+#'   Use one to select the budget from a single adaptive path.
 #'   Use one with `strategy = "space_filling"`.
 #' @param interval Central empirical interval across repetitions (default 0.95).
 #' @param uncertainty_budgets Optional positive integer reporting counts. By
-#'   default use the full growth grid, including intermediate and exact pairwise
-#'   budgets where feasible. Custom reporting counts leave the adaptive
+#'   default use common checkpoints through the latest stopping budget and up
+#'   to two additional checkpoints, including the exact pairwise endpoint
+#'   where feasible. Custom reporting counts leave the adaptive
 #'   stopping checkpoints unchanged.
 #' @param cores Number of parallel worker processes for the uncertainty
 #'   repetitions. Defaults to two. Use one for serial execution or when
@@ -320,7 +324,9 @@
 #' @returns A `multisite_sampling` object. Its `results` list has one entry per
 #'   order with the stopped sample (`sets`), independent same-size uniform
 #'   sample (`fresh_sets`), audit coverage for both, site participation,
-#'   stopping history, termination status and regression diagnostics.
+#'   stopping history, termination status and regression diagnostics. With
+#'   repetitions, both set fields refer to the final uniform sample and
+#'   `audit_passed` records whether its independent coverage reached the target.
 #'   Use `fresh_sets` and `fresh_weights` for uniform fixed-size estimation
 #'   conditional on the selected budget. Targeted samples carry no regression
 #'   weights unless enumerated. The object also contains training-site scaling.
@@ -339,7 +345,8 @@
 #' uncertainty for each fixed sample using binomial Wilson limits. Exact
 #' enumeration has known coverage and needs no audit. Selected-budget quantiles
 #' include capped runs and describe realised computational budgets.
-#' Constant predictors are omitted from this diagnostic. Geographic spread,
+#' Constant predictors are omitted. When `transformed = FALSE` and every
+#' predictor is constant, environmental distances are zero. Geographic spread,
 #' when requested, uses the training pair-distance mean and standard deviation.
 #' @examples
 #' x <- data.frame(pH = seq(5, 8, length.out = 15))
@@ -362,7 +369,7 @@ msgdum_sampling <- function(environment, order = 2L, coverage = .95, tolerance =
       interval <= 0 || interval >= 1) {
     stop("`interval` must be in (0, 1).", call. = FALSE)
   }
-  scaling <- .coverage_scaling(environment)
+  scaling <- .coverage_scaling(environment, allow_constant = !transformed)
   n <- nrow(scaling$environment)
   if (!length(order) || anyDuplicated(order)) stop("Supply distinct orders.", call. = FALSE)
   orders <- vapply(order, .zeta_order_integer, integer(1L), n = n, minimum = 2L)
@@ -397,17 +404,22 @@ msgdum_sampling <- function(environment, order = 2L, coverage = .95, tolerance =
   raw <- as.matrix(environment)
   colnames(raw) <- names(scaling$retained)
   draw <- function() {
-    results <- Map(function(k, control) .coverage_order(scaling, k, control,
-      distance, geo_scale, strategy, transformed, position, spread_only, raw_environment = raw),
-      orders, controls)
+    uncertainty <- if (repeats > 1L) .coverage_uncertainty(
+      scaling, orders, controls, repeats, interval, uncertainty_budgets, distance, geo_scale, cores)
+    results <- Map(function(k, control) {
+      if (is.null(uncertainty)) {
+        return(.coverage_order(scaling, k, control, distance, geo_scale, strategy,
+          transformed, position, spread_only, raw_environment = raw))
+      }
+      .coverage_final_sample(scaling, k, control,
+        uncertainty$selection[uncertainty$selection$order == k, , drop = FALSE],
+        .coverage_mean_history(uncertainty$history, k), distance, geo_scale,
+        transformed, position, spread_only, raw_environment = raw)
+    }, orders, controls)
     names(results) <- as.character(orders)
     out <- list(results = results, orders = orders, strategy = strategy, target = coverage,
       tolerance = tolerance, site_target = site_coverage, environmental_scaling = scaling,
-      geographic_scaling = geo_scale, controls = controls, seed = seed)
-    if (repeats > 1L) {
-      out$uncertainty <- withr::with_preserve_seed(.coverage_uncertainty(
-        scaling, orders, controls, repeats, interval, uncertainty_budgets, distance, geo_scale, cores))
-    }
+      geographic_scaling = geo_scale, controls = controls, seed = seed, uncertainty = uncertainty)
     structure(out, class = "multisite_sampling")
   }
   if (is.null(seed)) draw() else withr::with_seed(seed, draw())

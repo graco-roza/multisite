@@ -14,9 +14,9 @@ URL: https://github.com/graco-roza/multisite,
 BugReports: https://github.com/graco-roza/multisite/issues
 Encoding: UTF-8
 Depends: R (>= 4.0.0)
-Imports: ggplot2 (>= 3.4.0), rlang, scales, withr, Rcpp (>= 1.0.0), nnls, RANN, splines2, grDevices, stats, utils, parallel
+Imports: ggplot2 (>= 3.4.0), rlang, scales, withr, Rcpp (>= 1.0.0), nnls, patchwork, RANN, splines2, grDevices, stats, utils, parallel
 LinkingTo: Rcpp
-Suggests: testthat (>= 3.0.0), knitr, quarto (>= 1.5.1), ragg, patchwork, vegan
+Suggests: testthat (>= 3.0.0), knitr, quarto (>= 1.5.1), ragg, vegan
 Roxygen: list(markdown = TRUE)
 VignetteBuilder: quarto
 Config/testthat/edition: 3

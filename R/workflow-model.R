@@ -25,13 +25,16 @@
 #'   selected gradient while preserving the uniform marginal distribution.
 #'   `"exact"` enumerates all groups and can require substantial memory.
 #'   `"auto"` estimates a budget with [msgdum_sampling()] and fits using an
-#'   independent uniform sample of that size.
+#'   independent uniform sample at the rounded-up mean of 30 selected budgets.
 #' @param n_sets Number of groups to sample (default 3000). Ignored for
 #'   `sampling = "exact"`. For `"auto"`, this is the initial budget.
 #' @param coverage Reference coverage target for `sampling = "auto"`.
 #' @param sampling_control Optional named list of [msgdum_sampling()] controls
 #'   for `"auto"`: `tolerance`, `site_coverage`, `max_sets`, `reference_sets`,
-#'   `audit_sets`, `growth`, `stability`, `patience` and `exact_pairwise`.
+#'   `audit_sets`, `growth`, `stability`, `patience`, `exact_pairwise`,
+#'   `repeats`, `interval`, `uncertainty_budgets` and `cores`. Use
+#'   `list(repeats = 1L)` for a single adaptive path. Repetitions select a
+#'   numerical budget for one fit and are separate from the Bayesian bootstrap.
 #'   The fit retains the sampler status in `training$sampling_diagnostics` even
 #'   when the budget cap or independent audit prevents convergence.
 #' @param seed Optional random seed. Defaults to the current R random state.
@@ -46,7 +49,8 @@
 #' @seealso [msgdum_position_design()], [msgdum_fit_position()]
 #' @examples
 #' data(epa_lakes)
-#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
+#' nutrients <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
+#' model <- msgdum(epa_lakes$community, nutrients, seed = 13)
 #' summary(model)
 #' plot(model)
 #' @export
@@ -78,7 +82,8 @@ msgdum <- function(community, environment, order = 2L,
 #' @seealso [msgdum_fit_components()], [zeta_partition()]
 #' @examples
 #' data(epa_lakes)
-#' summary(msgdum_components(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13))
+#' nutrients <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
+#' summary(msgdum_components(epa_lakes$community, nutrients, seed = 13))
 #' @export
 msgdum_components <- function(community, environment, order = 2L, coordinates = NULL,
                               lonlat = FALSE, geographic = FALSE, sampling = "random",
@@ -157,7 +162,8 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
 }
 
 .msgdum_auto_settings <- function(x, coverage, sampling_control) {
-  valid <- setdiff(names(formals(.coverage_controls)), c("coverage", "min_sets"))
+  valid <- c(setdiff(names(formals(.coverage_controls)), c("coverage", "min_sets")),
+             "repeats", "interval", "uncertainty_budgets", "cores")
   if (!is.null(sampling_control) &&
       (!is.list(sampling_control) || anyDuplicated(names(sampling_control)) ||
        length(names(sampling_control)) != length(sampling_control) ||
@@ -169,22 +175,31 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
   x
 }
 
-.msgdum_adaptive_sets <- function(x, environment, xy, n_sets) {
+.msgdum_adaptive_sets <- function(x, environment, xy, n_sets, transformed = TRUE) {
   args <- c(list(environment = environment, order = x$order, coverage = x$coverage,
-                 min_sets = n_sets, repeats = 1L, coordinates = xy, lonlat = x$lonlat,
-                 geographic = !is.null(xy),
+                 min_sets = n_sets, coordinates = xy, lonlat = x$lonlat,
+                 geographic = !is.null(xy), transformed = transformed,
                  position = if (is.null(x$architecture)) x$position else "nonlinear",
                  spread_only = identical(x$model, "spread_only")), x$sampling_control)
-  design <- do.call(msgdum_sampling, args)
-  result <- design$results[[1L]]
-  list(idx = result$fresh_sets, weights = result$fresh_weights,
-       predictors = names(design$environmental_scaling$retained)[design$environmental_scaling$retained],
-       diagnostics = result[c("order", "n_sets", "exact", "coverage", "audit", "fresh_audit",
-                              "participation", "fresh_participation", "site_coverage", "history",
-                              "termination", "converged", "regression")])
+  .msgdum_adaptive_result(do.call(msgdum_sampling, args), x$order)
 }
 
-.msgdum_prepare <- function(x, sites, sampling, n_sets, reference = NULL) {
+.msgdum_adaptive_result <- function(design, order) {
+  result <- design$results[[as.character(order)]]
+  budget <- design$uncertainty$selection_summary
+  if (!is.null(budget)) budget <- budget[budget$order == order, , drop = FALSE]
+  diagnostics <- result[c("order", "n_sets", "exact", "total_combinations", "coverage", "audit",
+    "fresh_audit", "participation", "fresh_participation", "site_coverage", "history",
+    "termination", "converged", "regression")]
+  diagnostics$n_sites <- length(result$fresh_participation)
+  diagnostics$audit_passed <- unname(result$fresh_audit[["coverage"]] >= design$target)
+  diagnostics$budget <- budget
+  list(idx = result$fresh_sets, weights = result$fresh_weights,
+       predictors = names(design$environmental_scaling$retained)[design$environmental_scaling$retained],
+       diagnostics = diagnostics)
+}
+
+.msgdum_prepare <- function(x, sites, sampling, n_sets, reference = NULL, sets = NULL) {
   community <- x$community[sites, , drop = FALSE]
   environment <- x$environment[sites, , drop = FALSE]
   xy <- if (x$geographic) x$coordinates[sites, , drop = FALSE]
@@ -194,10 +209,12 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
     breaks <- unique(stats::quantile(first, seq(0, 1, .25), names = FALSE))
     strata <- if (length(breaks) > 1L) cut(first, breaks, include.lowest = TRUE) else rep(1L, length(first))
   }
-  sets <- if (sampling == "auto") {
-    .msgdum_adaptive_sets(x, environment, xy, n_sets)
-  } else {
-    .msgdum_sets(community, x$order, sampling, n_sets, strata)
+  if (is.null(sets)) {
+    sets <- if (sampling == "auto") {
+      .msgdum_adaptive_sets(x, environment, xy, n_sets, transformed = is.null(reference))
+    } else {
+      .msgdum_sets(community, x$order, sampling, n_sets, strata)
+    }
   }
   retained <- sets$predictors
   if (!is.null(reference)) {

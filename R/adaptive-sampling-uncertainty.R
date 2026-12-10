@@ -9,8 +9,20 @@
     audit_upper = if (p == 1) 1 else min(1, mid + half))
 }
 
-.coverage_uncertainty_repeat <- function(r, seeds, environment, k, total, control, grid, reporting,
-    checkpoints, force_exact, audit_space, distance, geo_scale, interval) {
+# The final budget is the arithmetic mean of the repeated selections,
+# rounded upwards and bounded by the population and the maximum budget.
+.coverage_final_budget <- function(budgets, total, maximum) {
+  stopifnot(length(budgets) > 0L, all(is.finite(budgets)), all(budgets > 0))
+  min(total, maximum, ceiling(mean(budgets)))
+}
+
+# One repeated uniform sampling path. The path stops adaptively against its
+# own independent reference population, records the stopping point, and then
+# keeps sampling to the common evaluation budget `until` (a position in
+# `grid`) so every repetition is measured on the same budgets.
+.coverage_uncertainty_repeat <- function(r, seeds, environment, k, total, control, grid,
+    reporting, checkpoints, force_exact, audit_space, distance, geo_scale, interval,
+    extra, until = 0L) {
   n <- nrow(environment)
   withr::with_seed(seeds[r, "sample"], {
     exact_only <- min(grid) == total
@@ -28,10 +40,12 @@
     previous_coverage <- NA_real_
     stable <- 0L
     selected <- if (force_exact) total else NA_real_
+    selected_at <- if (force_exact) length(grid) else NA_integer_
     termination <- if (force_exact) "complete_enumeration" else "maximum_budget"
-    history <- vector("list", length(reporting))
+    history <- vector("list", length(grid))
     line <- 0L
-    for (budget in grid) {
+    for (position in seq_along(grid)) {
+      budget <- grid[position]
       exact <- budget == total
       improvement <- NA_real_
       if (exact) {
@@ -45,6 +59,7 @@
         audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space))
         reference_best <- pmin(reference_best, .coverage_nearest(sampled, reference_space))
         reference_coverage <- mean(reference_best <= control$tolerance)
+        rm(new, sampled)
       }
       if (budget %in% checkpoints) {
         improvement <- reference_coverage - previous_coverage
@@ -54,10 +69,12 @@
         if (is.na(selected)) {
           if (exact) {
             selected <- budget
+            selected_at <- position
             termination <- "complete_enumeration"
           } else if (reference_coverage >= control$coverage &&
                      mean(participation > 0) >= control$site_coverage && stable >= control$patience) {
             selected <- budget
+            selected_at <- position
             termination <- if (mean(audit_best <= control$tolerance) < control$coverage)
               "audit_coverage_failed" else "coverage_convergence"
           }
@@ -73,33 +90,42 @@
           as.list(wilson), audit_size = if (exact) 0L else control$audit_sets)
       }
       previous_budget <- budget
-      if (!is.na(selected) && budget >= reporting[length(reporting)]) break
+      # Continue past the stopping point: `extra` further budgets for this
+      # path, and at least to the common evaluation budget.
+      if (!is.na(selected_at) && position >= max(min(length(grid), selected_at + extra), until)) break
     }
-    if (is.na(selected)) selected <- max(checkpoints)
-    list(history = do.call(rbind, history), selection = data.frame(
+    if (is.na(selected)) {
+      selected <- max(checkpoints)
+      selected_at <- match(selected, grid)
+    }
+    list(history = do.call(rbind, history[seq_len(line)]), end = position,
+         selected_at = selected_at, selection = data.frame(
       order = k, replicate = r, selected_budget = selected, termination = termination,
       converged = termination %in% c("coverage_convergence", "complete_enumeration")))
   })
 }
 
 .coverage_uncertainty_order <- function(scaling, k, control, repeats, interval, budgets,
-    distance = NULL, geo_scale = NULL, cluster = NULL) {
+    distance = NULL, geo_scale = NULL, cluster = NULL, extra = 2L) {
   x <- scaling$environment
   n <- nrow(x)
   total <- round(choose(n, k))
   checkpoints <- .coverage_budget_grid(control$min_sets, control$max_sets, total, control$growth)
-  reporting <- if (is.null(budgets)) checkpoints else
-    .coverage_budget_grid(control$min_sets, control$max_sets, total, control$growth, budgets)
   force_exact <- total <= control$min_sets ||
     (control$exact_pairwise && k == 2L && total <= control$max_sets)
-  if (k == 2L && total <= control$max_sets) {
-    if (is.null(budgets) && length(reporting) == 1L && total > 1) {
-      reporting <- c(max(1, floor(total / control$growth)), reporting)
-    }
-    reporting <- sort(unique(c(reporting, total)))
+  grid <- checkpoints
+  if (force_exact && length(grid) == 1L && total > 1) {
+    # Enumeration is feasible, but evaluate a sampled budget below it so the
+    # accumulation curve has an intermediate point.
+    grid <- c(max(1, floor(total / control$growth)), grid)
   }
-  if (force_exact) reporting <- sort(unique(c(reporting, total)))
-  grid <- sort(unique(c(checkpoints, reporting)))
+  if (!is.null(budgets)) {
+    grid <- sort(unique(c(grid, .coverage_budget_grid(control$min_sets, control$max_sets,
+                                                      total, control$growth, budgets))))
+  }
+  reporting <- if (is.null(budgets)) grid else sort(unique(c(
+    .coverage_budget_grid(control$min_sets, control$max_sets, total, control$growth, budgets),
+    if (force_exact) total)))
   exact_only <- min(grid) == total
   if (!exact_only && any(c(control$audit_sets, control$reference_sets) * as.double(k) >
                          .Machine$integer.max)) {
@@ -114,12 +140,24 @@
                              dimnames = list(NULL, c("sample", "reference")))
   apply_repeats <- if (is.null(cluster) || exact_only) lapply else
     function(...) parallel::parLapply(cluster, ...)
-  out <- apply_repeats(seq_len(repeats), .coverage_uncertainty_repeat,
+  run <- function(which, until) apply_repeats(which, .coverage_uncertainty_repeat,
     seeds = repetition_seeds, environment = x, k = k, total = total, control = control, grid = grid,
     reporting = reporting, checkpoints = checkpoints, force_exact = force_exact,
-    audit_space = audit_space, distance = distance, geo_scale = geo_scale, interval = interval)
-  list(history = do.call(rbind, lapply(out, "[[", "history")),
-       selection = do.call(rbind, lapply(out, "[[", "selection")))
+    audit_space = audit_space, distance = distance, geo_scale = geo_scale, interval = interval,
+    extra = extra, until = until)
+  out <- run(seq_len(repeats), 0L)
+  # The common evaluation budget covers every selected budget plus `extra`
+  # further checkpoints. Paths that stopped earlier are replayed from their
+  # own seeds (an identical prefix) and continued to that common budget, so
+  # early convergence cannot bias the accumulation curves.
+  latest <- max(vapply(out, "[[", integer(1L), "selected_at"))
+  common <- max(match(reporting[1L], grid), min(length(grid), latest + extra))
+  short <- which(vapply(out, "[[", integer(1L), "end") < common)
+  if (length(short)) out[short] <- run(short, common)
+  history <- do.call(rbind, lapply(out, "[[", "history"))
+  history <- history[history$n_sets <= grid[common], , drop = FALSE]
+  list(history = history, selection = do.call(rbind, lapply(out, "[[", "selection")),
+       budgets = grid[seq_len(common)])
 }
 
 .coverage_uncertainty <- function(scaling, orders, controls, repeats, interval, budgets,
@@ -137,42 +175,125 @@
   out <- Map(function(k, control) .coverage_uncertainty_order(scaling, k, control,
     repeats, interval, budgets, distance, geo_scale, cluster), orders, controls)
   history <- do.call(rbind, lapply(out, "[[", "history"))
+  rownames(history) <- NULL
   selection <- do.call(rbind, lapply(out, "[[", "selection"))
-  list(history = history, summary = .coverage_uncertainty_summary(history, interval),
-       selection = selection, selection_summary = .coverage_selection_summary(selection, interval),
+  rownames(selection) <- NULL
+  list(history = history, summary = .coverage_mc_summary(history, interval),
+       selection = selection, selection_summary = .coverage_budget_summary(selection, interval),
+       budgets = stats::setNames(lapply(out, "[[", "budgets"), as.character(orders)),
        interval = interval, repeats = repeats, reference_type = "common_independent_audit")
 }
 
-.coverage_uncertainty_summary <- function(history, interval) {
+.coverage_mc_summary <- function(history, interval = 0.95) {
   alpha <- (1 - interval) / 2
   metrics <- c("coverage", "site_coverage", "min_participation", "median_participation",
                "q95_distance", "max_distance")
-  groups <- split(history, list(history$order, history$n_sets), drop = TRUE)
-  out <- do.call(rbind, lapply(groups, function(d) {
-    do.call(rbind, lapply(metrics, function(metric) {
-      values <- d[[metric]]
-      limits <- stats::quantile(values, c(alpha, 1 - alpha), names = FALSE)
-      sd <- stats::sd(values)
-      data.frame(order = d$order[1L], n_sets = d$n_sets[1L], metric = metric,
-        mean = mean(values), median = stats::median(values), sd = sd,
-        lower = limits[1L], upper = limits[2L], mcse = sd / sqrt(length(values)),
-        repeats = length(values))
+  groups <- split(history, interaction(history$order, history$n_sets, drop = TRUE))
+  out <- lapply(groups, function(d) {
+    do.call(rbind, lapply(metrics, function(m) {
+      z <- d[[m]]
+      q <- stats::quantile(z, c(alpha, 1 - alpha), names = FALSE)
+      data.frame(order = d$order[1L], n_sets = d$n_sets[1L], metric = m,
+        mean = mean(z), median = stats::median(z), sd = stats::sd(z),
+        lower = q[1L], upper = q[2L], mcse = stats::sd(z) / sqrt(length(z)),
+        repeats = length(z))
     }))
-  }))
+  })
+  out <- do.call(rbind, out)
   out <- out[order(out$order, out$metric, out$n_sets), ]
   rownames(out) <- NULL
   out
 }
 
-.coverage_selection_summary <- function(selection, interval) {
+.coverage_budget_summary <- function(selection, interval = 0.95) {
   alpha <- (1 - interval) / 2
   groups <- split(selection, selection$order)
-  do.call(rbind, lapply(unname(groups), function(d) {
-    limits <- stats::quantile(d$selected_budget, c(alpha, 1 - alpha), names = FALSE)
-    data.frame(order = d$order[1L], median_budget = stats::median(d$selected_budget),
-      lower_budget = limits[1L], upper_budget = limits[2L],
-      min_budget = min(d$selected_budget), max_budget = max(d$selected_budget),
-      convergence_rate = mean(d$converged), cap_rate = mean(d$termination == "maximum_budget"),
-      audit_failure_rate = mean(d$termination == "audit_coverage_failed"), repeats = nrow(d))
-  }))
+  out <- lapply(groups, function(d) {
+    z <- d$selected_budget
+    q <- stats::quantile(z, c(alpha, 1 - alpha), names = FALSE)
+    data.frame(order = d$order[1L], mean_budget = ceiling(mean(z)),
+      median_budget = stats::median(z), lower_budget = q[1L], upper_budget = q[2L],
+      sd_budget = stats::sd(z), convergence_rate = mean(d$converged),
+      cap_rate = mean(d$termination == "maximum_budget"),
+      audit_failure_rate = mean(d$termination == "audit_coverage_failed"),
+      repeats = length(z))
+  })
+  out <- do.call(rbind, out)
+  rownames(out) <- NULL
+  out
+}
+
+# Thin a stored diagnostic space to bound memory. Coverage calculations never
+# use the thinned copy; it only feeds the "space" plot.
+.coverage_thin <- function(space, limit = 20000L) {
+  if (is.null(space) || nrow(space) <= limit) return(space)
+  space[unique(round(seq(1, nrow(space), length.out = limit))), , drop = FALSE]
+}
+
+# Draw the final independent uniform sample at the mean selected budget and
+# audit it against a new independent reference population. The audit never
+# changes the budget.
+.coverage_final_sample <- function(scaling, k, control, selection, history, distance = NULL,
+    geo_scale = NULL, transformed = TRUE, position = "nonlinear", spread_only = FALSE,
+    raw_environment = NULL, keep_space = TRUE) {
+  x <- scaling$environment
+  N <- nrow(x)
+  total <- round(choose(N, k))
+  limit <- min(control$max_sets, total)
+  budget <- .coverage_final_budget(selection$selected_budget, total, limit)
+  tolerance <- control$tolerance
+  space <- function(sets) .coverage_space(x, sets, distance, geo_scale)
+  seeds <- sample.int(.Machine$integer.max, 2L)
+  exact <- budget >= total
+  audit <- audit_space <- sampled <- NULL
+  if (exact) {
+    sets <- coverage_enumerate_cpp(N, k, total)
+    audit_result <- .coverage_metrics(0, tolerance)
+    if (keep_space) sampled <- space(sets)
+  } else {
+    if (any(c(budget, control$audit_sets) * as.double(k) > .Machine$integer.max)) {
+      stop("The final budget and order exceed the supported set matrix size.", call. = FALSE)
+    }
+    sets <- withr::with_seed(seeds[1L],
+      coverage_draw_cpp(coverage_sampler_cpp(N, k, lchoose(N, k)), budget))
+    audit <- withr::with_seed(seeds[2L], coverage_reference_cpp(N, k, control$audit_sets))
+    sampled <- space(sets)
+    audit_space <- space(audit)
+    audit_result <- .coverage_metrics(.coverage_nearest(sampled, audit_space), tolerance)
+  }
+  passed <- exact || audit_result[["coverage"]] >= control$coverage
+  if (!passed) {
+    warning(sprintf(paste0("Order %d: the independent audit of the final %s-group sample covered ",
+                           "%.2f%% of reference groups, below the %.0f%% target. The mean budget ",
+                           "was not increased; consider a larger max_sets or tolerance."),
+                    k, format(budget, big.mark = ","), 100 * audit_result[["coverage"]],
+                    100 * control$coverage), call. = FALSE)
+  }
+  regression <- if (transformed) {
+    design_env <- raw_environment[, scaling$retained, drop = FALSE]
+    fresh <- .coverage_regression(design_env, sets, audit, distance, tolerance, position, spread_only)
+    list(pilot = NULL, fresh = fresh)
+  }
+  participation <- tabulate(sets, nbins = N)
+  list(sets = sets, weights = rep(1, nrow(sets)), fresh_sets = sets,
+       fresh_weights = rep(1, nrow(sets)), order = k, n_sets = nrow(sets),
+       total_combinations = total, coverage = audit_result[["coverage"]],
+       audit_coverage = audit_result[["coverage"]], audit = audit_result,
+       fresh_audit = audit_result, audit_passed = passed,
+       site_coverage = mean(participation > 0), participation = participation,
+       fresh_participation = participation, history = history, exact = exact,
+       converged = passed, termination = if (exact) "complete_enumeration" else "mean_budget",
+       regression = regression,
+       space = if (keep_space) .coverage_thin(sampled),
+       audit_space = if (keep_space) .coverage_thin(audit_space))
+}
+
+# Monte Carlo mean accumulation curve in the single-path history layout.
+.coverage_mean_history <- function(history, k) {
+  h <- history[history$order == k, , drop = FALSE]
+  if (!nrow(h)) return(NULL)
+  metrics <- c("coverage", "mean_distance", "median_distance", "q95_distance", "max_distance",
+               "site_coverage", "min_participation", "median_participation", "max_participation")
+  out <- stats::aggregate(h[metrics], h["n_sets"], mean)
+  data.frame(order = k, out[c("n_sets", metrics)], improvement = NA_real_, row.names = NULL)
 }

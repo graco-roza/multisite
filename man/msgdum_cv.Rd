@@ -14,10 +14,11 @@ msgdum_cv(
   n_sets = model$settings$n_sets,
   seed = NULL,
   strata = model$settings$strata,
-  validation_sampling = "random",
+  validation_sampling = if (sampling == "auto") "auto" else "random",
   validation_n_sets = n_sets,
   coverage = if (is.null(model$settings$coverage)) 0.95 else model$settings$coverage,
-  sampling_control = model$settings$sampling_control
+  sampling_control = model$settings$sampling_control,
+  validation_sampling_control = sampling_control
 )
 }
 \arguments{
@@ -45,18 +46,36 @@ strata, as in \code{\link[=msgdum]{msgdum()}}. Defaults are inherited from the f
 \item{seed}{Optional random seed.}
 
 \item{validation_sampling}{Sampler for validation groups. Defaults to
-\code{"random"} so alternative training samplers can be compared on the
-same validation target. Adaptive sampling is available for training only.}
+\code{"auto"} for adaptive training and \code{"random"} otherwise. Set it
+explicitly to keep the validation design fixed across training samplers.}
 
-\item{validation_n_sets}{Validation budget. Defaults to \code{n_sets}.}
+\item{validation_n_sets}{Initial budget for adaptive validation, or fixed
+budget for other sampled designs. Defaults to \code{n_sets}.}
 
 \item{coverage, sampling_control}{Adaptive training controls from \code{\link[=msgdum]{msgdum()}}.
 Defaults are inherited from the fitted model.}
+
+\item{validation_sampling_control}{Adaptive validation controls. Defaults
+to the training controls. The \code{repeats} in either sampling control list
+determines budget replication, separately from cross-validation splits.}
 }
 \value{
 A \code{msgdum_cv} object containing fold-level \code{scores},
 observed and predicted values, and training and validation site IDs
-for each fit. Use \code{\link[=plot]{plot()}} for scores or observed-versus-predicted values.
+for each fit. With adaptive sampling, \code{sampling_diagnostics$training} and
+\code{sampling_diagnostics$validation} contain per-fold budgets, site counts,
+possible combinations, independent audit coverage, and budget intervals
+and convergence rates when repeated. Validation coverage uses scaling
+estimated within validation sites. Predictions reuse all training bases
+and geographic scaling.
+
+Each fold and component also reports Pearson and Spearman correlations,
+mean prediction minus observation (bias), standard deviations and the
+ratio of predicted to observed variance. Diagnostics use sampling weights
+for unequal-probability designs. Weighted Spearman is Pearson correlation
+of weighted midranks (cumulative weight below a value plus half the
+weight tied at it). Undefined correlations and ratios return \code{NA}.
+Use \code{\link[=plot]{plot()}} for scores or observed-versus-predicted values.
 }
 \description{
 Split sites before making groups. Each validation group contains only
@@ -65,7 +84,8 @@ predictions with the training mean and can be negative.
 }
 \examples{
 data(epa_lakes)
-model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
+nutrients <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
+model <- msgdum(epa_lakes$community, nutrients, seed = 13)
 cv <- msgdum_cv(model, folds = 5, seed = 12)
 plot(cv)
 }

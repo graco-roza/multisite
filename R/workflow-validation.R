@@ -20,19 +20,37 @@
 #' @param sampling,n_sets,strata Training sampler, budget and environmental
 #'   strata, as in [msgdum()]. Defaults are inherited from the fitted model.
 #' @param validation_sampling Sampler for validation groups. Defaults to
-#'   `"random"` so alternative training samplers can be compared on the
-#'   same validation target. Adaptive sampling is available for training only.
+#'   `"auto"` for adaptive training and `"random"` otherwise. Set it
+#'   explicitly to keep the validation design fixed across training samplers.
 #' @param coverage,sampling_control Adaptive training controls from [msgdum()].
 #'   Defaults are inherited from the fitted model.
-#' @param validation_n_sets Validation budget. Defaults to `n_sets`.
+#' @param validation_n_sets Initial budget for adaptive validation, or fixed
+#'   budget for other sampled designs. Defaults to `n_sets`.
+#' @param validation_sampling_control Adaptive validation controls. Defaults
+#'   to the training controls. The `repeats` in either sampling control list
+#'   determines budget replication, separately from cross-validation splits.
 #' @param seed Optional random seed.
 #' @returns A `msgdum_cv` object containing fold-level `scores`,
 #'   observed and predicted values, and training and validation site IDs
-#'   for each fit. Use [plot()] for scores or observed-versus-predicted values.
+#'   for each fit. With adaptive sampling, `sampling_diagnostics$training` and
+#'   `sampling_diagnostics$validation` contain per-fold budgets, site counts,
+#'   possible combinations, independent audit coverage, and budget intervals
+#'   and convergence rates when repeated. Validation coverage uses scaling
+#'   estimated within validation sites. Predictions reuse all training bases
+#'   and geographic scaling.
+#'
+#'   Each fold and component also reports Pearson and Spearman correlations,
+#'   mean prediction minus observation (bias), standard deviations and the
+#'   ratio of predicted to observed variance. Diagnostics use sampling weights
+#'   for unequal-probability designs. Weighted Spearman is Pearson correlation
+#'   of weighted midranks (cumulative weight below a value plus half the
+#'   weight tied at it). Undefined correlations and ratios return `NA`.
+#'   Use [plot()] for scores or observed-versus-predicted values.
 #' @seealso [msgdum_site_partitions()], [msgdum_validate_components()]
 #' @examples
 #' data(epa_lakes)
-#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
+#' nutrients <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
+#' model <- msgdum(epa_lakes$community, nutrients, seed = 13)
 #' cv <- msgdum_cv(model, folds = 5, seed = 12)
 #' plot(cv)
 #' @export
@@ -40,26 +58,25 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
                       repeats = if (method == "repeated_random") 10L else 1L,
                       test_fraction = 0.3, sampling = model$settings$sampling,
                       n_sets = model$settings$n_sets, seed = NULL, strata = model$settings$strata,
-                      validation_sampling = "random", validation_n_sets = n_sets,
+                      validation_sampling = if (sampling == "auto") "auto" else "random",
+                      validation_n_sets = n_sets,
                       coverage = if (is.null(model$settings$coverage)) .95 else model$settings$coverage,
-                      sampling_control = model$settings$sampling_control) {
+                      sampling_control = model$settings$sampling_control,
+                      validation_sampling_control = sampling_control) {
   if (!inherits(model, "msgdum")) stop("Supply a model fitted with msgdum() or msgdum_components().", call. = FALSE)
   x <- .msgdum_auto_settings(model$settings, coverage, sampling_control)
   method <- match.arg(method)
   repeats <- .set_design_integer(repeats, "repeats")
   sampling <- .msgdum_sampling(sampling)
   validation_sampling <- .msgdum_sampling(validation_sampling)
-  if (validation_sampling == "auto") {
-    stop("Adaptive sampling uses training sites only. Choose a fixed validation sampler.",
-         call. = FALSE)
-  }
+  validation_settings <- .msgdum_auto_settings(x, coverage, validation_sampling_control)
   n_sets <- .set_design_integer(n_sets, "n_sets")
   validation_n_sets <- .set_design_integer(validation_n_sets, "validation_n_sets")
   n <- nrow(x$community)
   if (!is.null(strata) && (length(strata) != n || anyNA(strata))) {
     stop("Supply one non-missing stratum label per site.", call. = FALSE)
   }
-  x$strata <- strata
+  x$strata <- validation_settings$strata <- strata
   draw <- function() {
     partitions <- .msgdum_partitions(x, folds, method, repeats, test_fraction)
     # Separate draw seeds keep validation groups comparable across training samplers.
@@ -69,7 +86,8 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
       train <- withr::with_seed(seeds[i, 1L], .msgdum_prepare(x, part$train, sampling, n_sets))
       ref <- if (is.null(x$architecture)) train$base else train$design
       test <- withr::with_seed(seeds[i, 2L],
-        .msgdum_prepare(x, part$test, validation_sampling, validation_n_sets, reference = ref))
+        .msgdum_prepare(validation_settings, part$test, validation_sampling, validation_n_sets,
+                        reference = ref))
       fit <- .msgdum_fit(x, train)
       if (is.null(x$architecture)) {
         prediction <- msgdum_predict(fit, test$design)
@@ -83,21 +101,68 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
         }))
       }
       score <- .msgdum_scores(train, prediction, test)
+      prediction_stats <- lapply(score$component, function(component) {
+        d <- predictions[predictions$component == component, , drop = FALSE]
+        .prediction_diagnostics(d$observed, d$predicted, d$weight)
+      })
+      score <- cbind(score, do.call(rbind, prediction_stats))
       list(score = data.frame(repeat_id = part$repeat_id, fold = part$fold, score,
                                converged = fit$converged),
            predictions = data.frame(repeat_id = part$repeat_id, fold = part$fold, predictions),
-           sampling_diagnostics = train$sampling_diagnostics)
+           training_sampling = train$sampling_diagnostics,
+           validation_sampling = test$sampling_diagnostics)
     })
-    diagnostics <- if (sampling == "auto") {
-      list(sampling_diagnostics = lapply(results, "[[", "sampling_diagnostics"))
+    diagnostics <- if (sampling == "auto" || validation_sampling == "auto") {
+      list(sampling_diagnostics = list(training = lapply(results, "[[", "training_sampling"),
+                                       validation = lapply(results, "[[", "validation_sampling")))
     }
     structure(c(list(scores = do.call(rbind, lapply(results, "[[", "score")),
                    predictions = do.call(rbind, lapply(results, "[[", "predictions")),
-                   partitions = partitions, method = method, repeats = repeats,
+                   partitions = partitions, order = x$order, method = method, repeats = repeats,
                    sampling = sampling, validation_sampling = validation_sampling), diagnostics),
               class = "msgdum_cv")
   }
   if (is.null(seed)) draw() else withr::with_seed(seed, draw())
+}
+
+.prediction_diagnostics <- function(observed, predicted, weights = rep(1, length(observed))) {
+  valid <- is.finite(observed) & is.finite(predicted) & is.finite(weights) & weights > 0
+  observed <- observed[valid]
+  predicted <- predicted[valid]
+  weights <- weights[valid]
+  out <- data.frame(pearson = NA_real_, spearman = NA_real_, bias = NA_real_,
+                    observed_sd = NA_real_, predicted_sd = NA_real_, variance_ratio = NA_real_)
+  if (!length(weights)) return(out)
+  w <- weights / sum(weights)
+  out$bias <- sum(w * (predicted - observed))
+  if (length(w) < 2L) return(out)
+  # This denominator reduces to the usual sample variance for equal weights.
+  correction <- 1 - sum(w^2)
+  if (correction <= 0) return(out)
+  cross <- function(x, y) sum(w * x * y) / correction
+  centre <- function(x) if (all(x == x[1L])) x - x[1L] else x - sum(w * x)
+  midrank <- function(x) {
+    ix <- order(x)
+    ends <- cumsum(rle(x[ix])$lengths)
+    cumulative <- c(0, cumsum(w[ix])[ends])
+    ranks <- x
+    ranks[ix] <- rep((utils::head(cumulative, -1L) + utils::tail(cumulative, -1L)) / 2, diff(c(0, ends)))
+    centre(ranks)
+  }
+  xo <- centre(observed)
+  xp <- centre(predicted)
+  vo <- cross(xo, xo)
+  vp <- cross(xp, xp)
+  out$observed_sd <- sqrt(vo)
+  out$predicted_sd <- sqrt(vp)
+  if (vo > 0) out$variance_ratio <- vp / vo
+  if (vo > 0 && vp > 0) {
+    out$pearson <- cross(xo, xp) / sqrt(vo * vp)
+    ro <- midrank(observed)
+    rp <- midrank(predicted)
+    out$spearman <- cross(ro, rp) / sqrt(cross(ro, ro) * cross(rp, rp))
+  }
+  out
 }
 
 .msgdum_partitions <- function(x, folds, method, repeats, test_fraction) {
@@ -159,7 +224,8 @@ msgdum_cv <- function(model, folds = 5L, method = c("kfold", "repeated_random", 
 #' @seealso [msgdum_within_order_importance()], [msgdum_component_importance()]
 #' @examples
 #' data(epa_lakes)
-#' model <- msgdum(epa_lakes$community, log10(epa_lakes$environment[c("TP", "TN", "Chla")]), seed = 13)
+#' nutrients <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
+#' model <- msgdum(epa_lakes$community, nutrients, seed = 13)
 #' plot(msgdum_importance(model))
 #' @export
 msgdum_importance <- function(model, permutations = 200L, seed = NULL) {

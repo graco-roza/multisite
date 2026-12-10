@@ -35,14 +35,35 @@ cv <- msgdum_cv(model, folds = 5, repeats = 3, n_sets = 1000, seed = 13)
 plot(cv)
 ```
 
-Most folds improve on predictions based on the training mean. A negative score means the model predicts that fold worse than this baseline. The scatterplot shows that predicted dissimilarity occupies a narrower range than observed dissimilarity.
+Most folds improve on predictions based on the training mean. A negative score means the model predicts that fold worse than this baseline. The density plot shows that predicted dissimilarity occupies a narrower range than observed dissimilarity. Both axes have the same limits, so the dashed line marks perfect agreement. The annotation gives the median explained deviance and Pearson correlation across folds. Inspect the fold-level bias and variance ratio to see whether predictions systematically miss the observed level or spread.
 
 ```{r}
 #| label: cv-predictions
 #| code-fold: false
 #| fig-alt: "Cross-validated predictions occupy a narrower range than observed dissimilarities in lake pairs."
-plot(cv, type = "observed")
+plot(cv, type = "observed", scales = "free", density = TRUE)
 ```
+
+## Choosing how many groups to sample
+
+For larger orders, the number of possible groups can be too large to enumerate. Adaptive sampling chooses a budget by checking how well each sample represents environmental position and spread. It chooses the training and validation budgets separately within each split. Validation responses play no role in this choice, and predictions use the transformations fitted to the training sites.
+
+```{r}
+#| code-fold: false
+#| eval: false
+adaptive <- msgdum_cv(
+  model,
+  method = "repeated_random",
+  repeats = 5,
+  sampling = "auto",
+  validation_sampling = "auto",
+  sampling_control = list(repeats = 30L, cores = 2L),
+  seed = 13
+)
+adaptive$sampling_diagnostics$validation[[1]]
+```
+
+Here, five repetitions means five splits of the sites. The 30 sampling repetitions per partition estimate the combination budget. The model is fitted once per split. Each reported coverage audit checks a fresh uniform sample at the mean budget. An audit can fall below the target, especially when a budget cap is reached. See [sampling and environmental support](https://graco-roza.github.io/multisite/articles/sampling-support.html) for the diagnostic plots and assumptions.
 
 ## From pairs to larger groups
 

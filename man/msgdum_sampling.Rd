@@ -86,15 +86,17 @@ or \code{"linear"}.}
 spread-only design. Raw-space coverage still considers position and spread.}
 
 \item{repeats}{Number of independent uniform uncertainty repetitions.
-Defaults to 30. Use one to skip the uncertainty experiment. The primary
-adaptive result and independent regression sample are the same either way.
+Defaults to 30. The final budget is the rounded-up mean of the selected
+budgets, bounded by the maximum and the number of possible groups.
+Use one to select the budget from a single adaptive path.
 Use one with \code{strategy = "space_filling"}.}
 
 \item{interval}{Central empirical interval across repetitions (default 0.95).}
 
 \item{uncertainty_budgets}{Optional positive integer reporting counts. By
-default use the full growth grid, including intermediate and exact pairwise
-budgets where feasible. Custom reporting counts leave the adaptive
+default use common checkpoints through the latest stopping budget and up
+to two additional checkpoints, including the exact pairwise endpoint
+where feasible. Custom reporting counts leave the adaptive
 stopping checkpoints unchanged.}
 
 \item{cores}{Number of parallel worker processes for the uncertainty
@@ -105,7 +107,9 @@ memory is limited. Seeded results agree across worker counts.}
 A \code{multisite_sampling} object. Its \code{results} list has one entry per
 order with the stopped sample (\code{sets}), independent same-size uniform
 sample (\code{fresh_sets}), audit coverage for both, site participation,
-stopping history, termination status and regression diagnostics.
+stopping history, termination status and regression diagnostics. With
+repetitions, both set fields refer to the final uniform sample and
+\code{audit_passed} records whether its independent coverage reached the target.
 Use \code{fresh_sets} and \code{fresh_weights} for uniform fixed-size estimation
 conditional on the selected budget. Targeted samples carry no regression
 weights unless enumerated. The object also contains training-site scaling.
@@ -134,7 +138,8 @@ precision of the estimated mean across repetitions. The history fields
 uncertainty for each fixed sample using binomial Wilson limits. Exact
 enumeration has known coverage and needs no audit. Selected-budget quantiles
 include capped runs and describe realised computational budgets.
-Constant predictors are omitted from this diagnostic. Geographic spread,
+Constant predictors are omitted. When \code{transformed = FALSE} and every
+predictor is constant, environmental distances are zero. Geographic spread,
 when requested, uses the training pair-distance mean and standard deviation.
 }
 
