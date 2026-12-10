@@ -1,4 +1,5 @@
 library(multisite)
+options(warn = 1)
 args <- commandArgs(trailingOnly = TRUE)
 out <- args[[1L]]
 cores <- as.integer(args[[2L]])

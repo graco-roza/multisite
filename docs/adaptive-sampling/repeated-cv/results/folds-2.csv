@@ -1,0 +1,11 @@
+"order","repeat_id","fold","partition","n_sites","selected","possible","audit_coverage","audit_passed","termination","median_budget","lower_budget","upper_budget","sd_budget","convergence_rate","cap_rate","audit_failure_rate","repeats"
+2,1,1,"training",754,283881,283881,1,TRUE,"complete_enumeration",283881,283881,283881,0,1,0,0,30
+2,2,1,"training",754,283881,283881,1,TRUE,"complete_enumeration",283881,283881,283881,0,1,0,0,30
+2,3,1,"training",754,283881,283881,1,TRUE,"complete_enumeration",283881,283881,283881,0,1,0,0,30
+2,4,1,"training",754,283881,283881,1,TRUE,"complete_enumeration",283881,283881,283881,0,1,0,0,30
+2,5,1,"training",754,283881,283881,1,TRUE,"complete_enumeration",283881,283881,283881,0,1,0,0,30
+2,1,1,"validation",323,52003,52003,1,TRUE,"complete_enumeration",52003,52003,52003,0,1,0,0,30
+2,2,1,"validation",323,52003,52003,1,TRUE,"complete_enumeration",52003,52003,52003,0,1,0,0,30
+2,3,1,"validation",323,52003,52003,1,TRUE,"complete_enumeration",52003,52003,52003,0,1,0,0,30
+2,4,1,"validation",323,52003,52003,1,TRUE,"complete_enumeration",52003,52003,52003,0,1,0,0,30
+2,5,1,"validation",323,52003,52003,1,TRUE,"complete_enumeration",52003,52003,52003,0,1,0,0,30

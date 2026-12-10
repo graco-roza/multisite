@@ -1,0 +1,11 @@
+"order","repeat_id","fold","partition","n_sites","selected","possible","audit_coverage","audit_passed","termination","median_budget","lower_budget","upper_budget","sd_budget","convergence_rate","cap_rate","audit_failure_rate","repeats"
+3,1,1,"training",754,24000,71159504,0.734,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,2,1,"training",754,24000,71159504,0.744,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,3,1,"training",754,24000,71159504,0.738333333333333,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,4,1,"training",754,24000,71159504,0.724,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,5,1,"training",754,24000,71159504,0.749,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,1,1,"validation",323,24000,5564321,0.818333333333333,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,2,1,"validation",323,24000,5564321,0.835666666666667,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,3,1,"validation",323,24000,5564321,0.843333333333333,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,4,1,"validation",323,24000,5564321,0.832,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30
+3,5,1,"validation",323,24000,5564321,0.818666666666667,FALSE,"mean_budget",24000,24000,24000,0,0,1,0,30

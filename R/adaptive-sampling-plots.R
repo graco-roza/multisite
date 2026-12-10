@@ -182,8 +182,8 @@ plot.multisite_sampling <- function(x, type = c("coverage", "space", "participat
     ggplot2::scale_x_discrete(drop = FALSE, limits = as.character(orders)) +
     ggplot2::scale_y_log10(expand = ggplot2::expansion(mult = c(.08, .27))) +
     ggplot2::labs(title = "Numerical conditioning", x = "Zeta order",
-      y = "Condition number (log scale)",
-      caption = "Labels flag designs without a finite condition number.") +
+      y = "Condition number",
+      caption = "Log scale. Nonfinite conditions are labelled.") +
     .multisite_theme()
   patchwork::wrap_plots(A = coverage, B = count, C = conditioning,
     design = "AA\nBC", heights = c(1.35, 1)) + patchwork::plot_annotation(tag_levels = "A")
