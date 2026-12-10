@@ -19,18 +19,12 @@ Each site needs at least one recorded taxon.}
 
 \item{order}{One or more group sizes. Defaults to two.}
 
-\item{sampling}{Site-group sampler. \code{"random"} (default) draws uniform groups
-and enumerates all pairs when they fit the budget. \code{"balanced"} promotes
-even site representation. \code{"species"} oversamples groups sharing taxa
-and corrects for this using the sampler's weights. \code{"environmental"}
-uses the validated stratum-balanced sampler, improving coverage across a
-selected gradient while preserving the uniform marginal distribution.
-\code{"exact"} enumerates all groups and can require substantial memory.
-\code{"auto"} estimates a budget with \code{\link[=msgdum_sampling]{msgdum_sampling()}} and fits using an
-independent uniform sample of that size.}
+\item{sampling}{Combination sampler. Defaults to \code{"exact"} for complete
+enumeration. For sampled calculations, choose \code{"random"}, \code{"balanced"},
+\code{"species"} or \code{"environmental"} as in \code{\link[=msgdum]{msgdum()}}.}
 
-\item{n_sets}{Number of groups to sample (default 3000). Ignored for
-\code{sampling = "exact"}. For \code{"auto"}, this is the initial budget.}
+\item{n_sets}{Number of sampled groups (default 3000). Ignored under
+complete enumeration.}
 
 \item{seed}{Optional random seed. Defaults to the current R random state.}
 

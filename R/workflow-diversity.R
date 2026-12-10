@@ -143,6 +143,11 @@ zeta_species <- function(community, order = 2L, type = c("abundance", "incidence
 #'
 #' @inheritParams msgdum
 #' @param order One or more group sizes. Defaults to two.
+#' @param sampling Combination sampler. Defaults to `"exact"` for complete
+#'   enumeration. For sampled calculations, choose `"random"`, `"balanced"`,
+#'   `"species"` or `"environmental"` as in [msgdum()].
+#' @param n_sets Number of sampled groups (default 3000). Ignored under
+#'   complete enumeration.
 #' @param strata Optional stratum labels for environmental sampling. Required
 #'   when `sampling = "environmental"` because this function takes no
 #'   environmental predictors.
@@ -161,7 +166,7 @@ zeta_partition <- function(community, order = 2L, sampling = "exact",
                            n_sets = 3000L, seed = NULL, strata = NULL) {
   community <- .conditional_community(community)
   q <- .conditional_community(community, relative = TRUE)
-  sampling <- .msgdum_sampling(sampling)
+  sampling <- match.arg(sampling, c("exact", "random", "balanced", "species", "environmental"))
   n_sets <- .set_design_integer(n_sets, "n_sets")
   order <- vapply(order, .zeta_order_integer, integer(1L), n = nrow(community), minimum = 2L)
   if (!length(order) || anyDuplicated(order)) stop("Supply distinct orders.", call. = FALSE)
