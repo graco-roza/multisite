@@ -61,18 +61,21 @@ one <- function(i) {
       saved <- list(sets = random_groups(nrow(env), k, Inf, seed),
                     sampling = exact_pair_record(nrow(env)))
     } else {
-      pilot_split <- 1L
       pilot_cache <- file.path(out, sprintf("%s-k%d-%s-pilot-budget.rds", name, k, label))
-      pilot_checkpoint <- file.path(out, sprintf("%s-k%d-s%02d-%s.rds", name, k, pilot_split, label))
-      pilot <- NULL
-      if (i != pilot_split && file.exists(pilot_checkpoint)) {
-        if (file.exists(pilot_cache)) {
-          pilot <- readRDS(pilot_cache)
-        } else {
+      pilot <- if (i > 1L && file.exists(pilot_cache)) readRDS(pilot_cache)
+      if (!is.null(pilot) && pilot$split >= i) pilot <- NULL
+      if (is.null(pilot) && i > 1L) {
+        # The first passing split is the pilot. Inspect backup splits only
+        # after each preceding candidate has a saved independent audit.
+        for (candidate in seq_len(min(3L, i - 1L))) {
+          pilot_checkpoint <- file.path(out, sprintf("%s-k%d-s%02d-%s.rds", name, k, candidate, label))
+          if (!file.exists(pilot_checkpoint)) break
           previous <- readRDS(pilot_checkpoint)$sampling
-          if (NROW(previous$selection) == 30L && isTRUE(previous$summary$fresh_audit >= .95)) {
-            pilot <- list(split = pilot_split, summary = previous$summary)
+          if (NROW(previous$selection) == 30L && isTRUE(previous$summary$fresh_audit >= .95) &&
+              isTRUE(previous$summary$site_coverage == 1)) {
+            pilot <- list(split = candidate, summary = previous$summary)
             atomic_save(pilot, pilot_cache, FALSE)
+            break
           }
         }
       }
@@ -95,7 +98,7 @@ one <- function(i) {
         sampling <- sampling_record(result)
         if (!is.null(saved$rejected_audit)) {
           sampling$budget_source <- "adaptive_fallback"
-          sampling$pilot_split <- pilot_split
+          sampling$pilot_split <- pilot$split
           sampling$pilot_budget <- pilot$summary$combinations
           sampling$pilot_rejected_audit <- saved$rejected_audit
           sampling$pilot_rejected_site_coverage <- saved$rejected_site_coverage

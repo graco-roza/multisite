@@ -31,8 +31,8 @@ for (dataset in names(planned)) {
       }
       valid <- vapply(result$coverage, function(z) {
         if (identical(z$budget_source, "pilot_reuse")) {
-          return(NROW(z$selection) == 0L && identical(z$pilot_split, 1L) &&
-                   split != 1L && isTRUE(z$summary$fresh_audit >= .95) &&
+          return(NROW(z$selection) == 0L && z$pilot_split %in% 1:3 &&
+                   z$pilot_split < split && isTRUE(z$summary$fresh_audit >= .95) &&
                    isTRUE(z$summary$site_coverage == 1) &&
                    isTRUE(z$summary$combinations == min(z$pilot_budget, z$summary$possible)))
         }
