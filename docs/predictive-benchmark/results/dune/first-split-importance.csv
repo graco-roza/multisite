@@ -1,0 +1,55 @@
+"dataset","order","split","model","feature","delta_mse"
+"dune",2,1,"MS-GDM","A1",0.00161576262862573
+"dune",2,1,"MS-GDM","Moisture",0.0158102572363921
+"dune",2,1,"MS-GDM","Manure",0.0016356346023696
+"dune",2,1,"MS-GDUM","A1",0.00178230474227324
+"dune",2,1,"MS-GDUM","Moisture",0.00952921540298548
+"dune",2,1,"MS-GDUM","Manure",0.00439333092318859
+"dune",2,1,"Random forest","A1.position",-8.85980682098324e-05
+"dune",2,1,"Random forest","Moisture.position",0.00120169879019387
+"dune",2,1,"Random forest","Manure.position",0.00178843140788685
+"dune",2,1,"Random forest","A1.spread",-0.00035160540996336
+"dune",2,1,"Random forest","Moisture.spread",0.00345831188635887
+"dune",2,1,"Random forest","Manure.spread",0.00136604732734319
+"dune",2,1,"Boosted trees","A1.position",-0.000294654784350284
+"dune",2,1,"Boosted trees","Moisture.position",-0.0067705899120277
+"dune",2,1,"Boosted trees","Manure.position",0.00709924289842977
+"dune",2,1,"Boosted trees","A1.spread",0.00110977219040494
+"dune",2,1,"Boosted trees","Moisture.spread",-0.000426500826776637
+"dune",2,1,"Boosted trees","Manure.spread",-0.00428528868854137
+"dune",3,1,"MS-GDM","A1",0.000171096414045158
+"dune",3,1,"MS-GDM","Moisture",0.0131828172382907
+"dune",3,1,"MS-GDM","Manure",0.00688175873508918
+"dune",3,1,"MS-GDUM","A1",0.000336207306394817
+"dune",3,1,"MS-GDUM","Moisture",0.0165965054088292
+"dune",3,1,"MS-GDUM","Manure",0.00878095837363949
+"dune",3,1,"Random forest","A1.position",-0.000169825392846414
+"dune",3,1,"Random forest","Moisture.position",0.00270265091361709
+"dune",3,1,"Random forest","Manure.position",0.00282411535948722
+"dune",3,1,"Random forest","A1.spread",3.65659310995574e-05
+"dune",3,1,"Random forest","Moisture.spread",0.00177493719098106
+"dune",3,1,"Random forest","Manure.spread",0.00406906735527831
+"dune",3,1,"Boosted trees","A1.position",0.000150440622666377
+"dune",3,1,"Boosted trees","Moisture.position",0.00240914951538182
+"dune",3,1,"Boosted trees","Manure.position",0.00109080470981138
+"dune",3,1,"Boosted trees","A1.spread",-0.00101910868428058
+"dune",3,1,"Boosted trees","Moisture.spread",0.00297049111200214
+"dune",3,1,"Boosted trees","Manure.spread",0.00901080928494202
+"dune",5,1,"MS-GDM","A1",-3.78528610317161e-05
+"dune",5,1,"MS-GDM","Moisture",0.000674843968617542
+"dune",5,1,"MS-GDM","Manure",-0.000563373493193282
+"dune",5,1,"MS-GDUM","A1",-7.06780246259413e-05
+"dune",5,1,"MS-GDUM","Moisture",0.00152045678456925
+"dune",5,1,"MS-GDUM","Manure",-0.00121182660301687
+"dune",5,1,"Random forest","A1.position",4.33748537580873e-05
+"dune",5,1,"Random forest","Moisture.position",-5.17522658641661e-05
+"dune",5,1,"Random forest","Manure.position",0.000117403947964972
+"dune",5,1,"Random forest","A1.spread",2.93565184949392e-05
+"dune",5,1,"Random forest","Moisture.spread",0.0015267910531337
+"dune",5,1,"Random forest","Manure.spread",0.00335718093576275
+"dune",5,1,"Boosted trees","A1.position",0.000122062533101515
+"dune",5,1,"Boosted trees","Moisture.position",-0.000111931803347037
+"dune",5,1,"Boosted trees","Manure.position",-0.00274569829109358
+"dune",5,1,"Boosted trees","A1.spread",-0.000101157945938079
+"dune",5,1,"Boosted trees","Moisture.spread",0.0032605639453242
+"dune",5,1,"Boosted trees","Manure.spread",0.00395102815690352
