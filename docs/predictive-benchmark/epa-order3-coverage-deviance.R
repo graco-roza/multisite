@@ -138,4 +138,5 @@ legend("bottomright", c("All triplets in each fit", "Common initial training tri
        lty = c(2, 1), pch = c(1, 16), col = c("#777777", "#32675C"), bty = "n")
 invisible(grDevices::dev.off())
 writeLines(c(sprintf("Seed: %s", seed), sprintf("Predictors: %s", paste(names(environment), collapse = ", ")),
-             capture.output(sessionInfo())), file.path(out, "session-info.txt"))
+             trimws(capture.output(sessionInfo()), which = "right")),
+           file.path(out, "session-info.txt"))
