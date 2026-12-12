@@ -378,6 +378,7 @@ models <- setNames(
     msgdum(
       community, environment, order = k, type = "abundance",
       coordinates = coordinates, geographic = TRUE, lonlat = TRUE,
+      position = "linear",
       sampling = "random", n_sets = fit_budgets[as.character(k)], seed = 123
     )
   }),
@@ -388,74 +389,74 @@ summary(models[["2"]])
 
 ## Environmental position and spread
 
-The native effect plots summarise fitted contributions over the sampled groups. For position, the horizontal axis is the group's mean log₁₀ concentration. For spread, it is the mean absolute pairwise difference in log₁₀ concentration. A bin appears only when at least five distinct groups support it. The two quantities therefore have separate axes, with each predictor sharing a horizontal range across orders within each block.
+We fit a linear position term so each nutrient has one coefficient per order. A positive coefficient means higher mean concentration is associated with greater logit dissimilarity after accounting for the other model terms. Concentrations enter the position term in training standard-deviation units on the log₁₀ scale.
+
+The GDUM view pairs these coefficients with continuous I-splines for spread. For each nutrient, the model transforms each lake's concentration and averages the absolute differences among the transformed values within a group. The curves begin at zero and use the original fitted knots. The rugs show the observed concentrations across individual lakes. Joint environmental support among groups is a separate question. This display follows the distinction between environmental transformations and position effects in [Hernández-Carrasco et al. (2026, Figure 5)](https://doi.org/10.1111/ele.70338).
 
 ```{r}
 #| code-fold: false
-effect_plots <- lapply(models, function(model) {
-  plot(model, type = "effects", bins = 14, min_sets = 5)
+effects <- lapply(models, msgdum_effects)
+```
+
+For illustrative intervals on the position coefficients, we use 99 Bayesian bootstrap draws of lake weights. Each draw uses the same lake weights at all three orders. Within a draw, we sample new groups with probability proportional to the product of their lake weights, then refit with the original transformations and penalty. This preserves the overlap among groups that reuse lakes. The central 90% intervals describe variation under this lake-weighting model and the finite group draws. They do not account for spatial dependence or the survey design.
+
+```{r}
+#| code-fold: false
+distance <- coords_dist(as.matrix(coordinates), lonlat = TRUE)
+site_weights <- sample_site_weights(nrow(community), ndraw = 99L, seed = 111)
+position_draws <- lapply(models, function(model) {
+  k <- model$settings$order
+  vapply(seq_len(ncol(site_weights)), function(b) {
+    idx <- sample_sets_weighted(
+      site_weights[, b], k, M = fit_budgets[as.character(k)], seed = 10000L + b
+    )
+    response <- msgdum_response(community, idx, component = "relative")
+    base <- msgdum_design(environment, idx, distance, ref = model$training$base)
+    design <- msgdum_position_design(base, environment, position = "linear")
+    fit <- msgdum_fit_position(
+      design, response$y, trials = response$trials,
+      ridge = model$settings$ridge, start = model$engine
+    )
+    if (fit$converged) unname(fit$coef[names(environment)]) else rep(NA_real_, ncol(environment))
+  }, numeric(ncol(environment)))
 })
 ```
 
 ```{r}
-#| label: fig-environmental-responses
 #| code-fold: true
-#| code-summary: "Show environmental response figure code"
-#| fig-width: 10
-#| fig-height: 10
-#| fig-cap: "GDM-style fitted environmental relationships at orders 2, 3 and 6."
-#| fig-alt: "The upper purple block shows position and the lower blue block shows spread. Each block contains rows for phosphorus, nitrogen and chlorophyll-a and columns for orders 2, 3 and 6."
-effects_df <- do.call(rbind, lapply(names(effect_plots), function(k) {
-  d <- effect_plots[[k]]$data
-  data.frame(predictor = d$predictor, effect = d$term, x = d$gradient,
-             contribution = d$contribution, order = as.integer(k),
-             segment = d$segment)
+#| code-summary: "Show GDUM figure construction"
+position_df <- do.call(rbind, lapply(names(effects), function(k) {
+  d <- effects[[k]]$position
+  draws <- position_draws[[k]]
+  if (sum(colSums(is.finite(draws)) == nrow(draws)) >= 95L) {
+    limits <- apply(draws, 1, stats::quantile, probs = c(0.05, 0.95), na.rm = TRUE)
+    d$lower <- limits[1, ]
+    d$upper <- limits[2, ]
+  }
+  d
 }))
-stopifnot(all(c("predictor", "effect", "x", "contribution", "order") %in% names(effects_df)))
-effects_df$predictor <- factor(effects_df$predictor, levels = c("TP", "TN", "Chla"))
-effects_df$order <- factor(effects_df$order, levels = orders, labels = paste("Order", orders))
-effects_df$effect <- factor(effects_df$effect, levels = c("Position", "Spread"))
-make_effect_block <- function(effect_name, colour, x_label) {
-  d <- subset(effects_df, effect == effect_name)
-  predictors <- levels(effects_df$predictor)
-  rows <- lapply(seq_along(predictors), function(i) {
-    row <- subset(d, predictor == predictors[i])
-    row$predictor <- factor(row$predictor, levels = predictors[i])
-    key <- interaction(row$order, row$segment, drop = TRUE)
-    lines <- row[duplicated(key) | duplicated(key, fromLast = TRUE), ]
-    p <- ggplot(row, aes(x, contribution)) +
-      geom_hline(yintercept = 0, linetype = "dotted", colour = "grey75") +
-      geom_line(data = lines, aes(group = segment), colour = colour, linewidth = 0.95) +
-      geom_point(colour = colour, size = 1.3) +
-      facet_grid(predictor ~ order, drop = FALSE) +
-      labs(
-        x = if (i == length(predictors)) x_label,
-        y = if (i == 2L) "Fitted contribution (link scale)",
-        title = if (i == 1L) paste("Environmental", tolower(effect_name)),
-        tag = if (i == 1L) c(Position = "A", Spread = "B")[[effect_name]]
-      )
-    if (i > 1L) p <- p + theme(strip.text.x = element_blank())
-    p
-  })
-  wrap_plots(rows, ncol = 1, tag_level = "keep")
-}
-p_position <- make_effect_block(
-  "Position", "#B7789B", expression("Mean log"[10]*" concentration")
-)
-p_spread <- make_effect_block(
-  "Spread", "#32788E",
-  expression("Mean pairwise log"[10]*" concentration contrast")
-)
-wrap_plots(A = p_position, B = p_spread, ncol = 1) +
-  plot_annotation(
-    caption = paste(
-      "Curves describe fitted contributions over supported environmental configurations.",
-      "They describe associations in the fitted model."
-    )
-  )
+n_converged <- vapply(position_draws, function(d) sum(colSums(is.finite(d)) == nrow(d)), integer(1))
 ```
 
-Across all three orders, groups with higher mean phosphorus have larger fitted position contributions, while chlorophyll-a position generally shows the opposite pattern. The fitted contribution of nitrogen spread rises with the contrast among lakes. The supported ranges are narrower at order 6 because the environmental configurations of larger groups are more concentrated. Use the curves to compare directions and shapes within their supported ranges. Differences in I-spline slopes across orders do not directly measure differences in ecological effect strength.
+```{r}
+#| label: fig-environmental-responses
+#| code-fold: false
+#| fig-width: 10
+#| fig-height: 7.5
+#| fig-cap: "GDUM-style environmental position coefficients and fitted spread transformations at orders 2, 3 and 6."
+#| fig-alt: "The upper purple forest plots show position coefficients and lake-level bootstrap intervals. The lower blue plots show continuous I-splines for phosphorus, nitrogen and chlorophyll-a, with rugs marking observed lake concentrations."
+plot(
+  models[["2"]],
+  type = "gdum",
+  compare = models[c("3", "6")],
+  position_intervals = position_df,
+  gradient_units = "log10 concentration"
+)
+```
+
+The position estimates are positive for phosphorus and negative for chlorophyll-a at all three orders. The nitrogen position estimate changes sign at order 6. The nitrogen spread transformation rises most across its observed gradient within each order. Compare curve shapes within their fitted ranges. Spline slopes across different zeta orders describe different multisite responses and should not be read as directly comparable rates of turnover.
+
+Of 99 bootstrap refits, `r paste(n_converged, collapse = ", ")` converged for orders 2, 3 and 6, respectively. If fewer than 95 refits converge for an order, its panel displays point estimates only.
 
 ## How well does the model predict dissimilarity?
 
@@ -557,4 +558,4 @@ performance <- data.frame(
 knitr::kable(performance, digits = 3, row.names = FALSE)
 ```
 
-Cross-validated explained deviance compares each split's predictions with the mean dissimilarity from its training groups. The nutrient and geographic model explains about 11% of deviance at orders 2 and 3, with lower and more variable scores at order 6. Predictions also span a narrower range than observations. These three splits illustrate [site-level cross-validation](sampling-validation.html). A predictive benchmark would require a validation design tailored to the intended use of the model.
+Cross-validated explained deviance compares each split's predictions with the mean dissimilarity from its training groups. The median held-out explained deviance is about 10% at orders 2 and 3 and about 5.5% at order 6. The three order-6 scores range from roughly 0.6% to 6.2%. Predictions also span a narrower range than observations. These three splits illustrate [site-level cross-validation](sampling-validation.html). A predictive benchmark would require a validation design tailored to the intended use of the model.

@@ -62,6 +62,7 @@ coords_dist <- function(coords, lonlat = FALSE) {
 #'   Site order and predictor units must agree across input tables. Geographic distances must have one row and column per site. Spread splines are clipped to their training bounds in evaluation.
 #' @references
 #'   Hernández-Carrasco, D. et al. (2026). Accounting for the influence of community turnover along environmental gradients on compositional uniqueness. *Ecology Letters* 29, e70338. \doi{10.1111/ele.70338}.
+#' @importFrom splines2 isp
 msgdum_design <- function(env, idx, dist_matrix = NULL, ref = NULL, dist_range = NULL,
                         basis_sites = NULL) {
   env <- as.matrix(as.data.frame(env))
@@ -95,7 +96,7 @@ msgdum_design <- function(env, idx, dist_matrix = NULL, ref = NULL, dist_range =
     splines <- lapply(seq_len(ncol(training)), function(v) {
       z <- unname(training[, v])
       if (length(unique(z)) < 4L) stop("A predictor needs at least four distinct values among basis sites.")
-      splines2::isp(z, df = 3, degree = 2)
+      isp(z, df = 3, degree = 2)
     })
     transform <- list(center = attr(training, "scaled:center"),
                       scale = attr(training, "scaled:scale"), splines = splines)

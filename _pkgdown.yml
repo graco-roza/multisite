@@ -108,6 +108,7 @@ reference:
   - msgdum_design
   - msgdum_fit
   - msgdum_position_design
+  - msgdum_effects
   - msgdum_fit_position
   - msgdum_predict
   - msgdum_position_contrast

@@ -1,10 +1,10 @@
 #' Plot multisite workflow results
 #'
-#' All methods return editable ggplot objects. Environmental spreads and
-#' positions are plotted as separate model terms on the logit scale.
-#' Each point averages predictions for observed groups within a bin. Empty
-#' and sparsely represented bins are omitted. The curves describe fitted
-#' contributions over observed configurations and carry no uncertainty bands.
+#' All methods return editable ggplot objects. The binned effects view averages
+#' environmental term contributions for observed groups in each supported bin.
+#' The GDUM view displays position coefficients for a linear fit or the fitted
+#' position functions for a nonlinear fit. Environmental spread is shown as
+#' fitted I-spline transformations. See [msgdum_effects()] for the curve data.
 #'
 #' LCZD and marginal-loss maps use standard deviations from the panel mean
 #' for colour only. Panels are grouped by metric, zeta order and representation.
@@ -26,7 +26,9 @@
 #'   use `"sites"`, `"profile"`, `"components"` or `"map"`. The default is
 #'   `"sites"` at a single order and `"profile"` for several orders. Maps
 #'   require coordinates. For a model use
-#'   `"effects"` or `"observed"` (default for component models). For
+#'   `"effects"` (binned contributions, the additive default), `"gdum"`
+#'   (fitted environmental transformations), or `"observed"` (the component
+#'   default). For
 #'   cross-validation use `"scores"` or `"observed"`.
 #' @param top Maximum number of taxa to show (default 12).
 #' @param sites Site IDs for local retention or marginal loss. By default
@@ -42,6 +44,12 @@
 #'   `"fixed"` sets both axes to zero through one.
 #' @param density For observed-versus-predicted plots, use weighted square-bin
 #'   density (`TRUE`, default) or draw individual predictions (`FALSE`).
+#' @param compare For `type = "gdum"`, an optional list of additional additive
+#'   models at distinct orders with the same predictors and position form.
+#' @param position_intervals For a GDUM plot with linear position, optional
+#'   interval limits supplied as a data frame with `predictor`, `order`,
+#'   `lower` and `upper` columns. By default coefficients are shown as points.
+#' @param gradient_units Label for the predictor units in GDUM curve panels.
 #' @param ... Additional arguments reserved for the generic.
 #' @returns A ggplot object.
 #' @examples
@@ -399,10 +407,17 @@ plot.local_marginal <- function(x, type = NULL, sites = NULL, ...) {
 #' @rdname multisite-plots
 #' @export
 plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...,
-                        scales = c("free", "fixed"), density = TRUE) {
+                        scales = c("free", "fixed"), density = TRUE,
+                        compare = NULL, position_intervals = NULL, gradient_units = "model input units") {
   component <- !is.null(x$settings$architecture)
   if (is.null(type)) type <- if (component) "observed" else "effects"
-  type <- match.arg(type, c("effects", "observed"))
+  type <- match.arg(type, c("effects", "observed", "gdum"))
+  if (type == "gdum") {
+    if (!is.null(compare) && (!is.list(compare) || inherits(compare, "msgdum"))) {
+      stop("Supply additional models as a list in compare.", call. = FALSE)
+    }
+    return(.plot_msgdum_gdum(c(list(x), compare), position_intervals, gradient_units))
+  }
   if (type == "observed") {
     observed <- x$training$response
     predicted <- stats::predict(x)

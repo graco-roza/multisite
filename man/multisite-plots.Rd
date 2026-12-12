@@ -32,7 +32,10 @@
   min_sets = 5L,
   ...,
   scales = c("free", "fixed"),
-  density = TRUE
+  density = TRUE,
+  compare = NULL,
+  position_intervals = NULL,
+  gradient_units = "model input units"
 )
 
 \method{plot}{msgdum_cv}(
@@ -57,7 +60,9 @@ component trajectories and dashed total dissimilarity. For marginal loss
 use \code{"sites"}, \code{"profile"}, \code{"components"} or \code{"map"}. The default is
 \code{"sites"} at a single order and \code{"profile"} for several orders. Maps
 require coordinates. For a model use
-\code{"effects"} or \code{"observed"} (default for component models). For
+\code{"effects"} (binned contributions, the additive default), \code{"gdum"}
+(fitted environmental transformations), or \code{"observed"} (the component
+default). For
 cross-validation use \code{"scores"} or \code{"observed"}.}
 
 \item{...}{Additional arguments reserved for the generic.}
@@ -82,16 +87,25 @@ matches both axes to the values within each component and order.
 
 \item{density}{For observed-versus-predicted plots, use weighted square-bin
 density (\code{TRUE}, default) or draw individual predictions (\code{FALSE}).}
+
+\item{compare}{For \code{type = "gdum"}, an optional list of additional additive
+models at distinct orders with the same predictors and position form.}
+
+\item{position_intervals}{For a GDUM plot with linear position, optional
+interval limits supplied as a data frame with \code{predictor}, \code{order},
+\code{lower} and \code{upper} columns. By default coefficients are shown as points.}
+
+\item{gradient_units}{Label for the predictor units in GDUM curve panels.}
 }
 \value{
 A ggplot object.
 }
 \description{
-All methods return editable ggplot objects. Environmental spreads and
-positions are plotted as separate model terms on the logit scale.
-Each point averages predictions for observed groups within a bin. Empty
-and sparsely represented bins are omitted. The curves describe fitted
-contributions over observed configurations and carry no uncertainty bands.
+All methods return editable ggplot objects. The binned effects view averages
+environmental term contributions for observed groups in each supported bin.
+The GDUM view displays position coefficients for a linear fit or the fitted
+position functions for a nonlinear fit. Environmental spread is shown as
+fitted I-spline transformations. See \code{\link[=msgdum_effects]{msgdum_effects()}} for the curve data.
 }
 \details{
 LCZD and marginal-loss maps use standard deviations from the panel mean

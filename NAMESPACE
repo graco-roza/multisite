@@ -34,6 +34,7 @@ export(msgdum_component_surface)
 export(msgdum_components)
 export(msgdum_cv)
 export(msgdum_design)
+export(msgdum_effects)
 export(msgdum_fit)
 export(msgdum_fit_components)
 export(msgdum_fit_position)
@@ -76,6 +77,7 @@ export(zeta_weights)
 importFrom(Rcpp,sourceCpp)
 importFrom(parallel,mclapply)
 importFrom(rlang,.data)
+importFrom(splines2,isp)
 importFrom(stats,
   cor,
   cov,
