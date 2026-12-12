@@ -78,6 +78,34 @@
   RANN::nn2(sampled, reference, k = 1L, eps = 0)$nn.dists[, 1L] / sqrt(ncol(reference))
 }
 
+# This bounds one temporary matrix and nearest-neighbour index. It does not
+# bound the total combination budget.
+.coverage_batch_rows <- function(environment, k, distance) {
+  max(1L, as.integer(4000000 / max(k, 2L * ncol(environment) + !is.null(distance))))
+}
+
+# An exact nearest-neighbour query over several batches is the minimum of
+# the exact queries over each batch. Retain only the requested plot rows.
+.coverage_raw_audit <- function(environment, sets, audit_space = NULL, distance = NULL,
+                                geo_scale = NULL, keep_space = FALSE) {
+  n <- nrow(sets)
+  plot_rows <- if (keep_space) unique(round(seq(1, n, length.out = min(n, 20000L)))) else integer()
+  plot_space <- if (length(plot_rows)) {
+    .coverage_space(environment, sets[plot_rows, , drop = FALSE], distance, geo_scale)
+  }
+  nearest <- if (!is.null(audit_space)) {
+    batch_rows <- .coverage_batch_rows(environment, ncol(sets), distance)
+    best <- rep(Inf, nrow(audit_space))
+    for (first in seq.int(1, n, by = batch_rows)) {
+      rows <- seq.int(first, min(n, first + batch_rows - 1))
+      sampled <- .coverage_space(environment, sets[rows, , drop = FALSE], distance, geo_scale)
+      best <- pmin(best, .coverage_nearest(sampled, audit_space))
+    }
+    best
+  }
+  list(nearest = nearest, space = plot_space)
+}
+
 .coverage_metrics <- function(distance, tolerance) {
   c(coverage = mean(distance <= tolerance), mean_distance = mean(distance),
     median_distance = stats::median(distance),

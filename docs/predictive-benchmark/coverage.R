@@ -68,9 +68,9 @@ audit_pilot_budget <- function(env, xy, k, seed, pilot) {
       spread <- stats::sd(pairs)
       c(mean(pairs), if (is.finite(spread) && spread > 0) spread else 1)
     }
-    sample_space <- multisite:::.coverage_space(scaled, sets, distance, geo_scale)
     audit_space <- multisite:::.coverage_space(scaled, audit, distance, geo_scale)
-    multisite:::.coverage_metrics(multisite:::.coverage_nearest(sample_space, audit_space), .25)
+    batch <- multisite:::.coverage_raw_audit(scaled, sets, audit_space, distance, geo_scale)
+    multisite:::.coverage_metrics(batch$nearest, .25)
   }
   coverage <- unname(metrics[["coverage"]])
   if (coverage < .95 || any(participation == 0L)) {

@@ -34,6 +34,7 @@
       sampler <- coverage_sampler_cpp(n, k, lchoose(n, k))
       audit_best <- rep(Inf, nrow(audit_space))
       reference_best <- rep(Inf, nrow(reference_space))
+      batch_rows <- .coverage_batch_rows(environment, k, distance)
     }
     participation <- integer(n)
     previous_budget <- 0
@@ -53,12 +54,19 @@
         reference_coverage <- 1
         participation[] <- round(choose(n - 1L, k - 1L))
       } else {
-        new <- coverage_draw_cpp(sampler, budget - previous_budget)
-        sampled <- .coverage_space(environment, new, distance, geo_scale)
-        participation <- participation + tabulate(new, nbins = n)
-        audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space))
-        reference_best <- pmin(reference_best, .coverage_nearest(sampled, reference_space))
+        for (first in seq.int(previous_budget + 1, budget, by = batch_rows)) {
+          new <- coverage_draw_cpp(sampler, min(batch_rows, budget - first + 1))
+          sampled <- .coverage_space(environment, new, distance, geo_scale)
+          participation <- participation + tabulate(new, nbins = n)
+          audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space))
+          reference_best <- pmin(reference_best, .coverage_nearest(sampled, reference_space))
+        }
         reference_coverage <- mean(reference_best <= control$tolerance)
+        if (isTRUE(getOption("multisite.coverage.progress"))) {
+          message(sprintf("Order %d, path %d, %s groups: reference %.2f%%, audit %.2f%%",
+            k, r, format(budget, scientific = FALSE), 100 * reference_coverage,
+            100 * mean(audit_best <= control$tolerance)))
+        }
         rm(new, sampled)
       }
       if (budget %in% checkpoints) {
@@ -245,11 +253,12 @@
   space <- function(sets) .coverage_space(x, sets, distance, geo_scale)
   seeds <- sample.int(.Machine$integer.max, 2L)
   exact <- budget >= total
-  audit <- audit_space <- sampled <- NULL
+  audit <- audit_space <- NULL
   if (exact) {
     sets <- coverage_enumerate_cpp(N, k, total)
     audit_result <- .coverage_metrics(0, tolerance)
-    if (keep_space) sampled <- space(sets)
+    raw <- .coverage_raw_audit(x, sets, distance = distance, geo_scale = geo_scale,
+                               keep_space = keep_space)
   } else {
     if (any(c(budget, control$audit_sets) * as.double(k) > .Machine$integer.max)) {
       stop("The final budget and order exceed the supported set matrix size.", call. = FALSE)
@@ -257,9 +266,9 @@
     sets <- withr::with_seed(seeds[1L],
       coverage_draw_cpp(coverage_sampler_cpp(N, k, lchoose(N, k)), budget))
     audit <- withr::with_seed(seeds[2L], coverage_reference_cpp(N, k, control$audit_sets))
-    sampled <- space(sets)
     audit_space <- space(audit)
-    audit_result <- .coverage_metrics(.coverage_nearest(sampled, audit_space), tolerance)
+    raw <- .coverage_raw_audit(x, sets, audit_space, distance, geo_scale, keep_space)
+    audit_result <- .coverage_metrics(raw$nearest, tolerance)
   }
   passed <- exact || audit_result[["coverage"]] >= control$coverage
   if (!passed) {
@@ -284,7 +293,7 @@
        fresh_participation = participation, history = history, exact = exact,
        converged = passed, termination = if (exact) "complete_enumeration" else "mean_budget",
        regression = regression,
-       space = if (keep_space) .coverage_thin(sampled),
+       space = raw$space,
        audit_space = if (keep_space) .coverage_thin(audit_space))
 }
 

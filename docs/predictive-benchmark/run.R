@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 suppressPackageStartupMessages(library(multisite))
-options(warn = 1)
+options(warn = 1, multisite.coverage.progress = TRUE)
 for (file in c("data.R", "coverage.R", "models.R")) source(file.path("docs/predictive-benchmark", file))
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -33,6 +33,8 @@ if (!file.exists(manifest)) {
   stopifnot(identical(parts, previous$parts), identical(rownames(data$community), previous$sites))
 }
 native_only <- identical(Sys.getenv("BENCHMARK_STAGE"), "native")
+sample_partition <- Sys.getenv("BENCHMARK_SAMPLE_PARTITION")
+stopifnot(sample_partition %in% c("", "train", "validation"))
 selected_splits <- Sys.getenv("BENCHMARK_SPLITS")
 selected_splits <- if (nzchar(selected_splits)) {
   as.integer(strsplit(selected_splits, ",", fixed = TRUE)[[1L]])
@@ -109,6 +111,11 @@ one <- function(i) {
     saved$elapsed <- proc.time()[["elapsed"]] - t0
     atomic_save(saved, cache, FALSE)
     saved
+  }
+  if (nzchar(sample_partition)) {
+    get_sample(part[[sample_partition]], seeds[match(sample_partition, c("train", "validation"))],
+               sample_partition)
+    return(invisible(NULL))
   }
   design <- list(train = get_sample(part$train, seeds[1], "train"),
                  validation = get_sample(part$validation, seeds[2], "validation"))

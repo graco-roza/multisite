@@ -179,3 +179,27 @@ test_that("the final mean budget is drawn and audited independently without enla
   expect_false(final$audit_passed)
   expect_equal(final$n_sets, 20)
 })
+
+test_that("bounded batches preserve seeded draws, stopping and exact audit results", {
+  e <- cbind(pH = sqrt(1:24), nitrogen = sin(1:24))
+  run <- function() suppressWarnings(msgdum_sampling(e, order = 3, min_sets = 9,
+    max_sets = 75, reference_sets = 36, audit_sets = 29, repeats = 3L,
+    cores = 1L, transformed = FALSE, seed = 193L))
+  whole <- run()
+  testthat::local_mocked_bindings(.package = "multisite",
+    .coverage_batch_rows = function(environment, k, distance) 5L)
+  expect_identical(run(), whole)
+})
+
+test_that("rank table compaction preserves a uniform stream across batch sizes", {
+  n <- 105L
+  k <- 3L
+  total <- as.integer(choose(n, k))
+  draw <- function(sizes) withr::with_seed(193L, {
+    sampler <- coverage_sampler_cpp(n, k, lchoose(n, k))
+    do.call(rbind, lapply(sizes, function(size) coverage_draw_cpp(sampler, size)))
+  })
+  one <- draw(total)
+  expect_identical(draw(c(rep(15000L, 10L), total - 150000L)), one)
+  expect_equal(anyDuplicated(one, MARGIN = 1L), 0L)
+})
