@@ -426,6 +426,8 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
 #' Plot the zeta order information profile
 #' @param x A profile from [zeta_order_information()].
 #' @param ... Reserved for future use.
+#' @param type Four-panel `"information"` overview when environmental predictors
+#'   and order two are available, or detailed `"diagnostics"` panels.
 #' @return An editable ggplot object.
 #' @export
 #'
