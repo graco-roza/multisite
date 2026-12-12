@@ -92,6 +92,13 @@ or set a transferable threshold. Use \code{\link[=msgdum_validate_components]{ms
 \code{\link[=msgdum_validate]{msgdum_validate()}} to check performance on held-out sites.
 Numerical standard errors quantify combination integration on fixed sites.
 }
+\section{Plotting}{
+
+When environmental predictors and order two are available, \code{plot()} displays
+sharing, relative compositional and environmental variance, and design
+conditioning. Use \code{type = "diagnostics"} for the detailed panels.
+}
+
 \section{Assumptions and limitations}{
 
 Comparisons share a finite observed pool. Low sharing or a poorly conditioned design can limit modelling at a given order. Candidate flags do not replace site-level validation.

@@ -144,6 +144,10 @@ test_that("unsupported replication controls are rejected and coverage uses a per
     repeats = 4, cores = 1, transformed = FALSE, seed = 41))
   figure <- plot(x)
   expect_s3_class(figure, "patchwork")
+  coverage <- ggplot2::ggplot_build(plot(x, type = "coverage"))
+  audit <- coverage$data[[length(coverage$data)]]
+  expect_equal(audit$y, unname(x$results[[1L]]$fresh_audit["coverage"]))
+  expect_true(all(audit$shape == 23))
   expect_s3_class(plot(x, type = "diagnostics"), "patchwork")
   built <- ggplot2::ggplot_build(figure[[1L]])
   expect_match(built$layout$panel_scales_y[[1L]]$labels(.95), "%")

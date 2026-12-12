@@ -4,61 +4,557 @@ vignette: >
   %\VignetteIndexEntry{Modelling composition and environment}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+format:
+  html:
+    code-fold: false
+    code-tools: false
+    toc: true
 ---
 
 ```{r}
 #| label: setup
 #| include: false
-knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
-                      fig.align = "center", out.width = "100%", collapse = TRUE,
-                      comment = "#>")
+library(ggplot2)
+library(patchwork)
+knitr::opts_chunk$set(
+  fig.width = 8, fig.height = 5, dpi = 180, fig.align = "center",
+  out.width = "100%", collapse = TRUE, comment = "#>"
+)
+theme_set(
+  theme_classic(base_size = 11) +
+    theme(
+      axis.title = element_text(size = 11),
+      axis.text = element_text(size = 10),
+      strip.background = element_blank(),
+      strip.text = element_text(face = "bold"),
+      legend.position = "bottom",
+      plot.title = element_text(face = "bold", size = 12),
+      plot.caption = element_text(hjust = 0, size = 9, colour = "grey35"),
+      panel.spacing = grid::unit(1, "lines")
+    )
+)
+order_cols <- c("#32788E", "#438B79", "#B7789B")
+sampler_cols <- c(
+  "Uniform" = "#5083B1", "Site-balanced" = "#8075B5",
+  "Environmental" = "#D5AC64", "Species-informed" = "#438B79"
+)
+response_cols <- c(
+  "relative" = "#252525", "incidence" = "#226B8A",
+  "occupancy" = "#D5AC64", "heterogeneity" = "#5083B1"
+)
+response_labels <- c(
+  "relative" = "Relative abundance", "incidence" = "Incidence",
+  "occupancy" = "Occupancy-associated", "heterogeneity" = "Abundance heterogeneity"
+)
+percent_label <- function(x) paste0(round(100 * x), "%")
 ```
 
-Lake communities may differ because they occupy different parts of a nutrient gradient or because nutrient levels vary widely within a group of lakes. MS-GDUM separates these associations. Two pairs can have similar average phosphorus concentrations even if one pair spans a much wider contrast than the other. The average describes environmental position, while the contrast describes environmental spread.
+Lake communities may differ because they occupy different parts of a nutrient gradient or because nutrient concentrations vary among the lakes in a group. MS-GDUM separates **environmental position**, the mean concentration on the scale supplied to the model, from **environmental spread**, the mean pairwise contrast on that scale. It lets us examine these relationships from lake pairs to groups sharing increasingly widespread species.
 
-We model relative-abundance dissimilarity against total phosphorus (`TP`), total nitrogen (`TN`) and chlorophyll-a (`Chla`). The concentrations span several orders of magnitude, so the example uses a log scale.
+Before fitting the model, we decide which orders retain useful variation, how many combinations to draw and which combinations to sample.
+
+We use EPA National Lakes Assessment macroinvertebrates and three measures of lake chemistry and productivity. Total phosphorus (TP), total nitrogen (TN) and chlorophyll-a (Chla) are positive and span a wide range. On a log₁₀ scale, equal proportional changes have equal distances, so large absolute concentrations do not dominate the contrasts.
 
 ```{r}
 #| code-fold: false
 library(multisite)
 data(epa_lakes)
 community <- epa_lakes$community
-environment <- log10(epa_lakes$environment[c("TP", "TN", "Chla")])
-model <- msgdum(community, environment, order = 2, seed = 13)
-summary(model)
+coordinates <- epa_lakes$coordinates
+environment <- log10(
+  epa_lakes$environment[, c("TP", "TN", "Chla")]
+)
+```
+
+## Which zeta orders should we model?
+
+At higher orders, groups can become almost uniformly dissimilar even while they span environmental gradients. A pre-fit diagnostic shows how often groups share species, how much the dissimilarity responses still vary, and whether the environmental design can distinguish its fitted terms numerically. These quantities describe the available information before any model predicts dissimilarity.
+
+```{r}
+#| code-fold: false
+information <- zeta_order_information(
+  community,
+  environment = environment,
+  coordinates = coordinates,
+  orders = 2:30,
+  response = "all",
+  combinations = 1000,
+  pools = 4,
+  lonlat = TRUE,
+  seed = 123
+)
 ```
 
 ```{r}
-#| label: environment-effects
+#| label: fig-order-information
 #| code-fold: false
-#| fig-height: 6.2
-#| fig-alt: "Separate position and spread curves for log-scale phosphorus, nitrogen and chlorophyll-a show their fitted contributions to lake dissimilarity."
-plot(model)
+#| fig-width: 9
+#| fig-height: 7
+#| fig-cap: "Information retained across zeta orders."
+#| fig-alt: "Four panels show sharing probability, compositional variance relative to pairs, environmental position and spread variance relative to pairs, and the condition number."
+plot(information)
 ```
-
-The spread curves show how the fitted contribution changes as the difference between lakes grows. The position curves trace contributions along the average log concentration. Curves are drawn over contrasts supported by the sampled groups and show contributions on the model's link scale.
 
 ```{r}
-#| label: predictor-importance
 #| code-fold: false
-#| fig-alt: "Phosphorus and nitrogen receive similar shares of training explained deviance, and chlorophyll-a receives a smaller share."
-importance <- msgdum_importance(model)
-plot(importance)
+attr(information, "candidate_orders")
 ```
 
-Phosphorus and nitrogen receive similar shares of explained deviance in the fit, with a smaller share assigned to chlorophyll-a. The predictors covary, so these allocations describe their contributions to this fit. Use [cross-validation](sampling-validation.html) to assess whether the associations are useful at new lakes.
-
-## Which part of dissimilarity is associated with lake chemistry?
-
-The component model predicts both occupancy-associated dissimilarity and abundance heterogeneity. Their predictions add up to predicted total dissimilarity. A plot against observed values shows how well the fit captures variation in each component.
+Candidate status excludes structurally unsupported designs. All the displayed orders qualify here, including order 30, even though virtually none of its sampled groups share a species. The relative-abundance response retains about 23% of pairwise variance at order 3 and 1.3% at order 6. At order 6, about 70% of groups still share a species, position and spread retain about one-third and one-fifth of their pairwise variance, respectively, and the design remains full rank. At order 7, sharing falls to about 58%, relative-abundance variance to about 0.55% of pairwise variance, and the condition number continues to rise. We retain orders 2 and 3 and use 6 to illustrate a higher order with appreciable sharing before the responses become more compressed. This choice reflects the EPA profiles.
 
 ```{r}
-#| label: component-predictions
 #| code-fold: false
-#| fig-width: 8
-#| fig-alt: "Observed and fitted values for total dissimilarity, occupancy-associated dissimilarity and abundance heterogeneity among lake pairs."
-components <- msgdum_components(community, environment, order = 2, seed = 13)
-plot(components, type = "observed")
+k_max <- 6L
+orders <- c(2L, 3L, k_max)
 ```
 
-The fitted values span a narrower range than the observations. Lake chemistry alone captures only part of the variation in how communities differ.
+```{r}
+#| code-fold: true
+#| code-summary: "Show figure construction code"
+info <- as.data.frame(information)
+base <- info[info$response == "relative", ]
+show <- base$order %in% c(orders, k_max + 1L, max(base$order)) |
+  !is.finite(base$design_condition) | !base$candidate
+rank_table <- data.frame(
+  Order = base$order[show],
+  Sharing = scales::percent(base$sharing_probability[show], accuracy = 0.1),
+  `Pairwise variance retained` =
+    scales::percent(base$relative_information[show], accuracy = 0.001),
+  `Design rank` = paste(base$design_rank[show], base$design_columns[show], sep = "/"),
+  `Condition number` = round(base$design_condition[show], 1),
+  check.names = FALSE
+)
+knitr::kable(rank_table, caption = "Selected and comparison orders for relative-abundance dissimilarity. Design rank is shown relative to the number of columns.")
+```
+
+## How many combinations should we sample?
+
+The number of possible site groups grows combinatorially over the orders we consider. An environmental coverage diagnostic compares a growing sample with independently drawn reference groups in environmental position and spread. It gives a sense of how many groups represent that space at a stated tolerance. It does not calculate the minimum number of groups needed to estimate a model.
+
+```{r}
+#| code-fold: false
+design <- msgdum_sampling(
+  environment,
+  order = orders,
+  coordinates = coordinates,
+  geographic = TRUE,
+  lonlat = TRUE,
+  coverage = 0.95,
+  tolerance = 0.25,
+  min_sets = 1000,
+  max_sets = 32000,
+  reference_sets = 3000,
+  audit_sets = 3000,
+  repeats = 5,
+  exact_pairwise = FALSE,
+  cores = 2,
+  seed = 123
+)
+summary(design)
+```
+
+```{r}
+#| label: fig-environmental-coverage
+#| code-fold: false
+#| fig-height: 4.8
+#| fig-cap: "Environmental coverage accumulation."
+#| fig-alt: "Mean coverage increases with sampled combinations for each order. Empirical ribbons show variation among runs and diamonds mark the independent audits."
+plot(design, type = "coverage")
+```
+
+The independent audits covered approximately 95.7%, 99.1% and 99.9% of the reference samples at orders 2, 3 and 6, respectively. All five pilot paths at orders 2 and 3 hit the 32,000-group cap before satisfying the stopping rule, even though the fresh samples cleared the 95% audit line. At order 6, the pilot paths satisfied the rule and selected a mean budget of 14,400 groups. Higher-order environmental configurations can become more concentrated, so coverage budgets need not grow with order.
+
+The ribbons describe empirical variation among the five sampling runs. They are separate from uncertainty about ecological parameters. For a larger analysis, increase the number of repetitions, reference and audit sizes, and the computational budget as needed. The cap here keeps the example inexpensive.
+
+## Which combinations should we sample?
+
+The coverage diagnostic addresses how many combinations we might draw. The sampling algorithm determines which groups are represented. Uniform random draws give every possible group an equal chance. Site-balanced sampling spreads participation more evenly among individual lakes. Environmental stratification balances participation within groups of lakes with similar predictors. Species-informed sampling deliberately includes more groups that share species. Exact enumeration is also possible when the full set of combinations is small enough.
+
+We compare 2,000 draws at order 6. For illustration, we form five strata along the first principal component of the three logged predictors. Other applications can define strata around their own ecological gradients.
+
+```{r}
+#| code-fold: false
+M <- 2000L
+k <- k_max
+n <- nrow(community)
+environment_pc <- prcomp(
+  environment, center = TRUE, scale. = TRUE
+)$x[, 1]
+strata <- cut(
+  rank(environment_pc, ties.method = "first"),
+  breaks = seq(0, n, length.out = 6),
+  include.lowest = TRUE
+)
+uniform <- sample_sets(n, k, M = M, seed = 123)
+balanced <- sample_sets_balanced(
+  n, k, M = M, design = "site", seed = 123
+)
+environmental <- sample_sets_balanced(
+  n, k, M = M, design = "environment", strata = strata, seed = 123
+)
+species <- sample_sets_species(community, k, M = M, seed = 123)
+```
+
+```{r}
+#| code-fold: false
+reference <- sample_sets(n, k, M = 3000, seed = 987)
+```
+
+```{r}
+#| label: fig-sampling-algorithms
+#| code-fold: true
+#| code-summary: "Show sampling comparison figure code"
+#| fig-width: 10
+#| fig-height: 8
+#| fig-cap: "What different sampling algorithms represent at order 6."
+#| fig-alt: "Site participation is most even under site balancing. Species-informed draws contain more combinations with shared species. Facets show phosphorus position and spread on common scales."
+get_idx <- function(x) {
+  if (is.matrix(x)) return(x)
+  if (is.list(x) && !is.null(x$idx)) return(as.matrix(x$idx))
+  stop("Inspect sampler return structure.")
+}
+sets <- list(
+  "Uniform" = get_idx(uniform), "Site-balanced" = get_idx(balanced),
+  "Environmental" = get_idx(environmental), "Species-informed" = get_idx(species)
+)
+sampler_levels <- names(sets)
+pa <- community > 0
+shared_event <- function(idx) {
+  apply(idx, 1, function(i) any(colSums(pa[i, , drop = FALSE]) == length(i)))
+}
+mean_spread <- function(x) {
+  differences <- abs(outer(x, x, "-"))
+  mean(differences[upper.tri(differences)])
+}
+position_spread <- function(idx, predictor) {
+  data.frame(
+    position = apply(idx, 1, function(i) mean(predictor[i])),
+    spread = apply(idx, 1, function(i) mean_spread(predictor[i]))
+  )
+}
+participation <- do.call(rbind, lapply(names(sets), function(s) {
+  idx <- sets[[s]]
+  count <- tabulate(as.vector(idx), nbins = n)
+  data.frame(sampler = s, site = seq_len(n),
+             participation = count / (nrow(idx) * ncol(idx) / n))
+}))
+participation$sampler <- factor(participation$sampler, levels = sampler_levels)
+pA <- ggplot(participation, aes(sampler, participation, fill = sampler)) +
+  geom_hline(yintercept = 1, linetype = "dashed", colour = "grey45") +
+  geom_violin(trim = TRUE, alpha = 0.7, colour = NA) +
+  geom_boxplot(width = 0.13, outlier.shape = NA, fill = "white", linewidth = 0.35) +
+  scale_fill_manual(values = sampler_cols) +
+  labs(x = NULL, y = "Participation / expected participation", title = "Site representation") +
+  theme(legend.position = "none", axis.text.x = element_text(angle = 20, hjust = 1))
+
+space <- do.call(rbind, lapply(names(sets), function(s) {
+  d <- position_spread(sets[[s]], environment$TP)
+  d$sampler <- s
+  d
+}))
+space$sampler <- factor(space$sampler, levels = sampler_levels)
+reference_space <- position_spread(reference, environment$TP)
+pB <- ggplot(space, aes(position, spread)) +
+  geom_point(data = reference_space, colour = "grey80", size = 0.55, alpha = 0.25) +
+  geom_point(aes(colour = sampler), size = 0.65, alpha = 0.35) +
+  facet_wrap(~sampler, ncol = 2) +
+  scale_colour_manual(values = sampler_cols) +
+  labs(
+    x = expression("Mean log"[10]*" TP"),
+    y = "Mean pairwise TP contrast", title = "Environmental representation"
+  ) +
+  theme(legend.position = "none")
+sharing <- data.frame(
+  sampler = names(sets),
+  proportion = vapply(sets, function(idx) mean(shared_event(idx)), numeric(1))
+)
+sharing$sampler <- factor(sharing$sampler, levels = sampler_levels)
+pC <- ggplot(sharing, aes(sampler, proportion, fill = sampler)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(label = percent_label(proportion)), vjust = -0.5, size = 3.4) +
+  scale_fill_manual(values = sampler_cols) +
+  scale_y_continuous(labels = percent_label, limits = c(0, 1),
+                     expand = expansion(mult = c(0, 0.12))) +
+  labs(x = NULL, y = "Combinations sharing species",
+       title = "Representation of shared composition") +
+  theme(legend.position = "none", axis.text.x = element_text(angle = 20, hjust = 1))
+wrap_plots(A = pA, B = pC, C = pB, design = "AB\nCC", heights = c(1, 1.7)) +
+  plot_annotation(
+    tag_levels = "A",
+    caption = "Equal requested sampling budgets. Sharing proportions describe the sampled combinations before weighting."
+  )
+```
+
+Site balancing narrows the distribution of lake participation. The four samples cover broadly similar parts of the phosphorus position and spread display. Species-informed draws increase sharing from `r percent_label(sharing$proportion[sharing$sampler == "Uniform"])` in the uniform sample to `r percent_label(sharing$proportion[sharing$sampler == "Species-informed"])`. The grey points show a separate uniform reference using the same environmental axes in every facet.
+
+### Why species-informed sampling matters at higher orders
+
+Order 6 still has substantial sharing, so we compare uniform and species-informed draws across a wider range. Even a combination with no shared species carries information about complete dissimilarity. The purpose of species-informed sampling is to make uncommon sharing events easier to represent alongside those combinations.
+
+```{r}
+#| code-fold: false
+sampling_orders <- sort(unique(c(orders, 10L, 15L, 20L, 25L, 30L)))
+sampling_orders <- sampling_orders[sampling_orders <= n]
+sampling_runs <- expand.grid(order = sampling_orders, repetition = seq_len(5))
+sharing_runs <- lapply(seq_len(nrow(sampling_runs)), function(j) {
+  k <- sampling_runs$order[j]
+  s <- 1000 + j
+  list(
+    order = k,
+    repetition = sampling_runs$repetition[j],
+    uniform = sample_sets(n, k, M = 1000, seed = s),
+    species = sample_sets_species(community, k, M = 1000, seed = s)
+  )
+})
+```
+
+```{r}
+#| label: fig-species-sharing
+#| code-fold: true
+#| code-summary: "Show species-informed sampling figure"
+#| fig-height: 4.8
+#| fig-cap: "Shared-species representation across orders."
+#| fig-alt: "The fraction of uniform groups sharing a species drops sharply with order. Species-informed samples retain many sharing groups even at high orders."
+sharing_long <- do.call(rbind, lapply(sharing_runs, function(z) {
+  do.call(rbind, lapply(c("uniform", "species"), function(method) {
+    sampler <- if (method == "uniform") {
+      "Uniform"
+    } else if (z$species$alpha == 0) {
+      "Uniform fallback"
+    } else {
+      "Species-informed"
+    }
+    data.frame(order = z$order, repetition = z$repetition, sampler = sampler,
+               proportion = mean(shared_event(get_idx(z[[method]]))))
+  }))
+}))
+groups <- split(
+  sharing_long,
+  interaction(sharing_long$order, sharing_long$sampler, drop = TRUE)
+)
+sharing_summary <- do.call(rbind, lapply(groups, function(d) {
+  data.frame(order = d$order[1], sampler = d$sampler[1],
+             mean = mean(d$proportion), lower = min(d$proportion),
+             upper = max(d$proportion))
+}))
+sharing_palette <- c(sampler_cols, "Uniform fallback" = "#737373")
+ggplot(sharing_summary, aes(order, mean, colour = sampler, fill = sampler)) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.15, colour = NA) +
+  geom_line(linewidth = 1, na.rm = TRUE) +
+  geom_point(size = 2) +
+  scale_colour_manual(values = sharing_palette) +
+  scale_fill_manual(values = sharing_palette) +
+  scale_y_continuous(labels = percent_label, limits = c(0, 1)) +
+  scale_x_continuous(breaks = sampling_orders) +
+  labs(
+    x = "Zeta order", y = "Combinations sharing species",
+    colour = NULL, fill = NULL,
+    caption = "Unweighted sample composition. Ribbons show the range across five runs."
+  )
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show figure construction code"
+fallback_orders <- unique(sharing_long$order[sharing_long$sampler == "Uniform fallback"])
+stopifnot(all(fallback_orders > max(colSums(pa))))
+largest_order <- max(sampling_orders)
+last_sharing <- subset(sharing_summary, order == largest_order)
+```
+
+`r if (length(fallback_orders)) paste("No species occupies enough sites at orders", paste(fallback_orders, collapse = ", "), "so these runs are labelled as uniform fallback.") else "Every displayed order allows at least one species to be shared, and none of these EPA runs uses the uniform fallback."` At order `r largest_order`, the mean fraction of uniform draws with sharing is `r scales::percent(last_sharing$mean[last_sharing$sampler == "Uniform"], accuracy = 0.01)``r if (any(last_sharing$sampler == "Species-informed")) paste0(", compared with ", scales::percent(last_sharing$mean[last_sharing$sampler == "Species-informed"], accuracy = 0.1), " for species-informed draws") else ""`. These fractions describe the draw. For population summaries or model fitting, retain the sampler's `sampling_weights` to account for the unequal sampling probabilities. The `sampling = "species"` option in `msgdum()` does this internally. The benefit demonstrated here is better representation of sharing events.
+
+## Fit MS-GDUM
+
+We fit relative-abundance dissimilarity with uniform draws, keeping the same nutrient predictors and geographic term at each order. To keep the example quick, each fit uses at most 12,000 combinations, below the budgets from the coverage diagnostic. Coverage gives guidance about representing environmental groups, and the smaller fitting budgets are an explicit tutorial choice.
+
+```{r}
+#| code-fold: false
+budgets <- vapply(design$results, function(z) as.numeric(z$n_sets), numeric(1))
+names(budgets) <- vapply(design$results, function(z) as.character(z$order), character(1))
+fit_budgets <- pmin(budgets, 12000)
+models <- setNames(
+  lapply(orders, function(k) {
+    msgdum(
+      community, environment, order = k, type = "abundance",
+      coordinates = coordinates, geographic = TRUE, lonlat = TRUE,
+      sampling = "random", n_sets = fit_budgets[as.character(k)], seed = 123
+    )
+  }),
+  orders
+)
+summary(models[["2"]])
+```
+
+## Environmental position and spread
+
+The native effect plots summarise fitted contributions over the sampled groups. For position, the horizontal axis is the group's mean log₁₀ concentration. For spread, it is the mean absolute pairwise difference in log₁₀ concentration. A bin appears only when at least five distinct groups support it. The two quantities therefore have separate axes, with each predictor sharing a horizontal range across orders within each block.
+
+```{r}
+#| code-fold: false
+effect_plots <- lapply(models, function(model) {
+  plot(model, type = "effects", bins = 14, min_sets = 5)
+})
+```
+
+```{r}
+#| label: fig-environmental-responses
+#| code-fold: true
+#| code-summary: "Show environmental response figure code"
+#| fig-width: 10
+#| fig-height: 10
+#| fig-cap: "GDM-style fitted environmental relationships at orders 2, 3 and 6."
+#| fig-alt: "The upper purple block shows position and the lower blue block shows spread. Each block contains rows for phosphorus, nitrogen and chlorophyll-a and columns for orders 2, 3 and 6."
+effects_df <- do.call(rbind, lapply(names(effect_plots), function(k) {
+  d <- effect_plots[[k]]$data
+  data.frame(predictor = d$predictor, effect = d$term, x = d$gradient,
+             contribution = d$contribution, order = as.integer(k),
+             segment = d$segment)
+}))
+stopifnot(all(c("predictor", "effect", "x", "contribution", "order") %in% names(effects_df)))
+effects_df$predictor <- factor(effects_df$predictor, levels = c("TP", "TN", "Chla"))
+effects_df$order <- factor(effects_df$order, levels = orders, labels = paste("Order", orders))
+effects_df$effect <- factor(effects_df$effect, levels = c("Position", "Spread"))
+make_effect_block <- function(effect_name, colour, x_label) {
+  d <- subset(effects_df, effect == effect_name)
+  predictors <- levels(effects_df$predictor)
+  rows <- lapply(seq_along(predictors), function(i) {
+    row <- subset(d, predictor == predictors[i])
+    row$predictor <- factor(row$predictor, levels = predictors[i])
+    key <- interaction(row$order, row$segment, drop = TRUE)
+    lines <- row[duplicated(key) | duplicated(key, fromLast = TRUE), ]
+    p <- ggplot(row, aes(x, contribution)) +
+      geom_hline(yintercept = 0, linetype = "dotted", colour = "grey75") +
+      geom_line(data = lines, aes(group = segment), colour = colour, linewidth = 0.95) +
+      geom_point(colour = colour, size = 1.3) +
+      facet_grid(predictor ~ order, drop = FALSE) +
+      labs(
+        x = if (i == length(predictors)) x_label,
+        y = if (i == 2L) "Fitted contribution (link scale)",
+        title = if (i == 1L) paste("Environmental", tolower(effect_name)),
+        tag = if (i == 1L) c(Position = "A", Spread = "B")[[effect_name]]
+      )
+    if (i > 1L) p <- p + theme(strip.text.x = element_blank())
+    p
+  })
+  wrap_plots(rows, ncol = 1, tag_level = "keep")
+}
+p_position <- make_effect_block(
+  "Position", "#B7789B", expression("Mean log"[10]*" concentration")
+)
+p_spread <- make_effect_block(
+  "Spread", "#32788E",
+  expression("Mean pairwise log"[10]*" concentration contrast")
+)
+wrap_plots(A = p_position, B = p_spread, ncol = 1) +
+  plot_annotation(
+    caption = paste(
+      "Curves describe fitted contributions over supported environmental configurations.",
+      "They describe associations in the fitted model."
+    )
+  )
+```
+
+Across all three orders, groups with higher mean phosphorus have larger fitted position contributions, while chlorophyll-a position generally shows the opposite pattern. The fitted contribution of nitrogen spread rises with the contrast among lakes. The supported ranges are narrower at order 6 because the environmental configurations of larger groups are more concentrated. Use the curves to compare directions and shapes within their supported ranges. Differences in I-spline slopes across orders do not directly measure differences in ecological effect strength.
+
+## How well does the model predict dissimilarity?
+
+We split the **sites** before forming combinations, so a group used to assess prediction contains only lakes absent from its training set. We use three repeated random 70:30 splits, the same partitions at each order, and fixed uniform training and validation budgets. The pre-fit coverage analysis is run only once in this tutorial.
+
+```{r}
+#| code-fold: false
+validation <- lapply(models, function(model) {
+  msgdum_cv(
+    model, method = "repeated_random", repeats = 3, test_fraction = 0.3,
+    sampling = "random", n_sets = 3000, validation_sampling = "random",
+    validation_n_sets = 3000, seed = 123
+  )
+})
+summary(validation[["2"]])
+```
+
+```{r}
+#| code-fold: false
+fitted_values <- lapply(models, predict)
+model_summaries <- lapply(models, summary)
+```
+
+```{r}
+#| label: fig-observed-predicted
+#| code-fold: true
+#| code-summary: "Show validation figure construction"
+#| fig-width: 10
+#| fig-height: 6.5
+#| fig-cap: "Observed versus predicted dissimilarity in the fits and at held-out lakes."
+#| fig-alt: "The top row shows fitted values at orders 2, 3 and 6. The bottom row shows held-out predictions on matching axes with a common density scale and a one-to-one line."
+partitions <- lapply(validation, function(x) x$partitions)
+stopifnot(
+  all(vapply(partitions, identical, logical(1), y = partitions[[1]])),
+  all(vapply(partitions[[1]], function(z) {
+    length(intersect(z$train, z$test)) == 0L
+  }, logical(1)))
+)
+training_df <- do.call(rbind, lapply(names(models), function(k) {
+  model <- models[[k]]
+  data.frame(order = as.integer(k), observed = model$training$response,
+             predicted = as.numeric(fitted_values[[k]]), dataset = "In-sample")
+}))
+validation_df <- do.call(rbind, lapply(names(validation), function(k) {
+  d <- validation[[k]]$predictions
+  d <- d[d$component == "total", ]
+  data.frame(order = as.integer(k), observed = d$observed,
+             predicted = d$predicted, dataset = "Out-of-sample")
+}))
+predictions <- rbind(training_df, validation_df)
+predictions <- predictions[is.finite(predictions$observed) & is.finite(predictions$predicted), ]
+make_prediction_panel <- function(k, dataset_name) {
+  both <- subset(predictions, order == k)
+  d <- subset(both, dataset == dataset_name)
+  limits <- range(c(both$observed, both$predicted), finite = TRUE)
+  padding <- max(diff(limits) * 0.035, 0.0001)
+  limits <- c(max(0, limits[1] - padding), min(1, limits[2] + padding))
+  ggplot(d, aes(observed, predicted)) +
+    geom_bin_2d(bins = 30) +
+    geom_abline(slope = 1, intercept = 0, colour = "grey40",
+                linetype = "dashed", linewidth = 0.6) +
+    scale_x_continuous(limits = limits, oob = scales::oob_keep) +
+    scale_y_continuous(limits = limits, oob = scales::oob_keep) +
+    coord_equal(xlim = limits, ylim = limits, expand = FALSE) +
+    labs(x = "Observed dissimilarity", y = "Predicted dissimilarity",
+         title = paste("Order", k), subtitle = dataset_name)
+}
+panels <- c(
+  lapply(orders, make_prediction_panel, dataset_name = "In-sample"),
+  lapply(orders, make_prediction_panel, dataset_name = "Out-of-sample")
+)
+density_bins <- lapply(panels, function(p) ggplot_build(p)$data[[1]]$count)
+stopifnot(all(vapply(density_bins, sum, numeric(1)) ==
+  vapply(panels, function(p) nrow(p$data), integer(1))))
+max_count <- max(vapply(density_bins, max, numeric(1)))
+panels <- lapply(panels, function(p) {
+  p + scale_fill_viridis_c(trans = "log10", option = "C", name = "Count",
+                           limits = c(1, max_count))
+})
+wrap_plots(panels, ncol = 3, guides = "collect") +
+  plot_annotation(
+    tag_levels = "A",
+    caption = "Out-of-sample predictions come from three repeated 70:30 site-level splits."
+  ) &
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show figure construction code"
+performance <- data.frame(
+  Order = orders,
+  `Full-data D²` = vapply(model_summaries, function(x) x$metrics$D2, numeric(1)),
+  `Median held-out D²` = vapply(validation, function(x) {
+    median(x$scores$D2[x$scores$component == "total"])
+  }, numeric(1)),
+  check.names = FALSE
+)
+knitr::kable(performance, digits = 3, row.names = FALSE)
+```
+
+Cross-validated explained deviance compares each split's predictions with the mean dissimilarity from its training groups. The nutrient and geographic model explains about 11% of deviance at orders 2 and 3, with lower and more variable scores at order 6. Predictions also span a narrower range than observations. These three splits illustrate [site-level cross-validation](sampling-validation.html). A predictive benchmark would require a validation design tailored to the intended use of the model.

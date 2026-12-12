@@ -7,7 +7,8 @@
 #' shows coverage, minimum site participation and nearest-neighbour distance.
 #' @param object A result from [msgdum_sampling()].
 #' @param x A result from [msgdum_sampling()], or its summary for printing.
-#' @param type Plot the sampling design (`"coverage"`), detailed accumulation
+#' @param type Plot the sampling overview (`"overview"`), coverage accumulation
+#'   (`"coverage"`), detailed accumulation
 #'   diagnostics (`"diagnostics"`), environmental position and spread
 #'   (`"space"`), or site counts (`"participation"`).
 #' @param predictor Name of the predictor to display in the space plot.
@@ -58,10 +59,11 @@ print.multisite_sampling <- function(x, ...) {
 
 #' @rdname multisite-sampling-diagnostics
 #' @export
-plot.multisite_sampling <- function(x, type = c("coverage", "space", "participation", "diagnostics"), ...,
+plot.multisite_sampling <- function(x, type = c("overview", "coverage", "space", "participation", "diagnostics"), ...,
                                     predictor = NULL, max_points = 3000L) {
   type <- match.arg(type)
-  if (type == "coverage") return(.plot_sampling_design(x))
+  if (type == "overview") return(.plot_sampling_design(x))
+  if (type == "coverage") return(.plot_sampling_coverage(x))
   if (type == "diagnostics") return(.plot_sampling_diagnostics(x))
   palette <- c(Pilot = "#226866", "Fresh uniform" = "#AE7336", Audit = "#92999E")
   if (type == "participation") {
@@ -128,6 +130,38 @@ plot.multisite_sampling <- function(x, type = c("coverage", "space", "participat
     ggplot2::scale_fill_manual(values = palette, guide = "none") +
     ggplot2::labs(x = "Sampled combinations (log scale)", colour = "Zeta order") +
     .multisite_theme()
+}
+
+.plot_sampling_coverage <- function(x) {
+  h <- .sampling_plot_data(x)
+  h <- h[h$metric == "coverage", , drop = FALSE]
+  orders <- x$orders
+  h$order <- factor(h$order, levels = orders)
+  growing <- h[duplicated(h$order) | duplicated(h$order, fromLast = TRUE), , drop = FALSE]
+  audit <- as.data.frame(summary(x))
+  audit$order <- factor(audit$order, levels = orders)
+  colours <- if (length(orders) <= 3L) {
+    stats::setNames(c("#32788E", "#438B79", "#B7789B")[seq_along(orders)], orders)
+  } else .sampling_palette(orders)
+  p <- ggplot2::ggplot(h, ggplot2::aes(.data$n_sets, .data$mean, colour = .data$order, fill = .data$order))
+  if (!is.null(x$uncertainty)) {
+    p <- p + ggplot2::geom_ribbon(data = growing, ggplot2::aes(ymin = .data$lower, ymax = .data$upper),
+                                  alpha = .16, colour = NA)
+  }
+  caption <- if (!is.null(x$uncertainty)) "Ribbons describe variation among sampling runs."
+  p + ggplot2::geom_line(data = growing, linewidth = .9) +
+    ggplot2::geom_point(size = 1.8) +
+    ggplot2::geom_hline(yintercept = x$target, linetype = "dashed", colour = "grey45") +
+    ggplot2::geom_point(data = audit,
+      ggplot2::aes(.data$combinations, .data$fresh_audit, fill = .data$order),
+      inherit.aes = FALSE, shape = 23, colour = "grey20", size = 3.3) +
+    ggplot2::scale_x_log10(labels = scales::label_number(big.mark = ",")) +
+    ggplot2::scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+    ggplot2::scale_colour_manual(values = colours) +
+    ggplot2::scale_fill_manual(values = colours) +
+    ggplot2::labs(x = "Sampled combinations", y = "Environmental coverage",
+                  colour = "Zeta order", fill = "Zeta order",
+                  caption = paste(c(caption, "Diamonds show independent coverage audits."), collapse = " "))
 }
 
 .plot_sampling_design <- function(x) {

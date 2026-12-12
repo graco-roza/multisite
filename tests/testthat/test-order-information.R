@@ -62,6 +62,13 @@ test_that("position and mean pairwise spread variance have exact finite-site for
     expect_equal(f$geographic_spread_variance[f$order == k], pop(multisite:::meanpair_dist_cpp(dist,idx)))
   }
   expect_identical(tail(f$recommended_status,1), "unsupported")
+  overview <- plot(f)
+  expect_s3_class(overview, "patchwork")
+  expect_s3_class(plot(f, type = "diagnostics"), "ggplot")
+  conditioning <- ggplot2::ggplot_build(overview[[4L]])
+  crosses <- conditioning$data[[length(conditioning$data)]]
+  expect_equal(crosses$x, f$order[is.infinite(f$design_condition)])
+  expect_true(all(crosses$shape == 4))
   bad <- zeta_order_information(x, data.frame(flat = 1, water = env$water), orders = 2)
   expect_identical(bad$unsupported_predictors, 1L)
   expect_identical(bad$recommended_status, "unsupported")

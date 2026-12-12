@@ -58,6 +58,10 @@
 #'   Sharing bounds and the sharing interval are both reported.
 #' @export
 #'
+#' @section Plotting:
+#' When environmental predictors and order two are available, `plot()` displays
+#' sharing, relative compositional and environmental variance, and design
+#' conditioning. Use `type = "diagnostics"` for the detailed panels.
 #' @section Assumptions and limitations:
 #'   Comparisons share a finite observed pool. Low sharing or a poorly conditioned design can limit modelling at a given order. Candidate flags do not replace site-level validation.
 #' @references
@@ -434,8 +438,11 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
 #' info <- zeta_order_information(x, orders = 2:4)
 #' plot(info)
-plot.zeta_order_information <- function(x, ...) {
+plot.zeta_order_information <- function(x, ..., type = c("information", "diagnostics")) {
   has_env <- any(is.finite(x$position_variance))
+  if (match.arg(type) == "information" && has_env && 2L %in% x$order) {
+    return(.plot_order_information(x))
+  }
   profile <- x[order(x$order, x$response), ]
   baseline <- profile[!duplicated(profile$order), ]
   panel <- function(order, columns, label) {
@@ -513,4 +520,63 @@ plot.zeta_order_information <- function(x, ...) {
     }
   }
   p
+}
+
+.plot_order_information <- function(x) {
+  x <- as.data.frame(x)
+  x <- x[order(x$order, x$response), , drop = FALSE]
+  base <- x[!duplicated(x$order), , drop = FALSE]
+  response_colours <- c(relative = "#252525", incidence = "#226B8A",
+                        occupancy = "#D5AC64", heterogeneity = "#5083B1")
+  response_labels <- c(relative = "Relative abundance", incidence = "Incidence",
+                       occupancy = "Occupancy-associated", heterogeneity = "Abundance heterogeneity")
+  p1 <- ggplot2::ggplot(base, ggplot2::aes(.data$order, .data$sharing_probability)) +
+    ggplot2::geom_line(colour = "#438B79", linewidth = .9) +
+    ggplot2::geom_point(colour = "#438B79", size = 1.6) +
+    ggplot2::scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+    ggplot2::labs(x = "Zeta order", y = "Probability of sharing", title = "Shared species")
+  p2 <- ggplot2::ggplot(x, ggplot2::aes(.data$order, .data$relative_information, colour = .data$response)) +
+    ggplot2::geom_hline(yintercept = 1, linetype = "dashed", colour = "grey65") +
+    ggplot2::geom_line(linewidth = .85, na.rm = TRUE) +
+    ggplot2::geom_point(size = 1.3, na.rm = TRUE) +
+    ggplot2::scale_colour_manual(values = response_colours, labels = response_labels) +
+    ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2)) +
+    ggplot2::labs(x = "Zeta order", y = "Variance relative to order 2", colour = NULL,
+                  title = "Compositional information")
+  relative <- function(values) {
+    pairwise <- values[base$order == 2L]
+    if (is.finite(pairwise) && pairwise > 0) values / pairwise else rep(NA_real_, length(values))
+  }
+  environment <- rbind(
+    data.frame(order = base$order, quantity = "Position", variance = relative(base$position_variance)),
+    data.frame(order = base$order, quantity = "Spread", variance = relative(base$spread_variance))
+  )
+  p3 <- ggplot2::ggplot(environment, ggplot2::aes(.data$order, .data$variance, colour = .data$quantity)) +
+    ggplot2::geom_line(linewidth = .85, na.rm = TRUE) +
+    ggplot2::geom_point(size = 1.4, na.rm = TRUE) +
+    ggplot2::scale_colour_manual(values = c(Position = "#B7789B", Spread = "#32788E")) +
+    ggplot2::labs(x = "Zeta order", y = "Variance relative to order 2", colour = NULL,
+                  title = "Environmental information")
+  base$condition <- base$design_condition
+  deficient <- base[is.infinite(base$condition), , drop = FALSE]
+  missing <- base[is.na(base$condition), , drop = FALSE]
+  base$condition[!is.finite(base$condition)] <- NA_real_
+  p4 <- ggplot2::ggplot(base, ggplot2::aes(.data$order, .data$condition)) +
+    ggplot2::geom_line(colour = "#525252", linewidth = .85, na.rm = TRUE) +
+    ggplot2::geom_point(colour = "#525252", size = 1.4, na.rm = TRUE) +
+    ggplot2::scale_y_log10() +
+    ggplot2::labs(x = "Zeta order", y = "Condition number", title = "Model design")
+  notes <- c("Information is assessed before model fitting.", "Relative variance is not predictive performance.")
+  if (nrow(deficient)) {
+    deficient$condition <- 1.25 * max(1, base$condition, na.rm = TRUE)
+    p4 <- p4 + ggplot2::geom_point(data = deficient, shape = 4, size = 2.4)
+    notes <- c(notes, "Crosses mark rank-deficient orders with infinite condition numbers.")
+  }
+  if (nrow(missing)) {
+    missing$condition <- 1.25 * max(1, base$condition, na.rm = TRUE)
+    p4 <- p4 + ggplot2::geom_point(data = missing, shape = 1, size = 2.4)
+    notes <- c(notes, "Open circles mark unavailable condition numbers.")
+  }
+  patchwork::wrap_plots(p1, p2, p3, p4, ncol = 2) +
+    patchwork::plot_annotation(tag_levels = "A", caption = paste(notes, collapse = " "))
 }

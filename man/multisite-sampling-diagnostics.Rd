@@ -16,7 +16,7 @@
 
 \method{plot}{multisite_sampling}(
   x,
-  type = c("coverage", "space", "participation", "diagnostics"),
+  type = c("overview", "coverage", "space", "participation", "diagnostics"),
   ...,
   predictor = NULL,
   max_points = 3000L
@@ -29,7 +29,8 @@
 
 \item{x}{A result from \code{\link[=msgdum_sampling]{msgdum_sampling()}}, or its summary for printing.}
 
-\item{type}{Plot the sampling design (\code{"coverage"}), detailed accumulation
+\item{type}{Plot the sampling overview (\code{"overview"}), coverage accumulation
+(\code{"coverage"}), detailed accumulation
 diagnostics (\code{"diagnostics"}), environmental position and spread
 (\code{"space"}), or site counts (\code{"participation"}).}
 
