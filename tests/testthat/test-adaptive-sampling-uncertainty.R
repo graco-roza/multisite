@@ -203,3 +203,18 @@ test_that("rank table compaction preserves a uniform stream across batch sizes",
   expect_identical(draw(c(rep(15000L, 10L), total - 150000L)), one)
   expect_equal(anyDuplicated(one, MARGIN = 1L), 0L)
 })
+
+test_that("rotated exact searches preserve distances and coverage membership", {
+  withr::local_seed(32L)
+  x <- matrix(stats::rnorm(8500 * 20), ncol = 20)
+  x <- x + x[, 1L] %o% seq_len(ncol(x))
+  query <- rbind(x[1:12, ], x[13:40, ] + .25)
+  baseline <- .coverage_nearest(x, query, NULL)
+  rotated <- .coverage_search_space(x)
+  expect_false(is.null(rotated))
+  expect_equal(.coverage_nearest(x, query, rotated), baseline, tolerance = 1e-12)
+  expect_identical(.coverage_inside(x, query, rotated, .25 + 1e-8), baseline <= .25 + 1e-8)
+  for (tol in c(.1, .3)) {
+    expect_identical(.coverage_inside(x, query, rotated, tol), baseline <= tol)
+  }
+})

@@ -33,7 +33,7 @@
       rm(reference)
       sampler <- coverage_sampler_cpp(n, k, lchoose(n, k))
       audit_best <- rep(Inf, nrow(audit_space))
-      reference_best <- rep(Inf, nrow(reference_space))
+      reference_hit <- rep(FALSE, nrow(reference_space))
       batch_rows <- .coverage_batch_rows(environment, k, distance)
     }
     participation <- integer(n)
@@ -58,10 +58,21 @@
           new <- coverage_draw_cpp(sampler, min(batch_rows, budget - first + 1))
           sampled <- .coverage_space(environment, new, distance, geo_scale)
           participation <- participation + tabulate(new, nbins = n)
-          audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space))
-          reference_best <- pmin(reference_best, .coverage_nearest(sampled, reference_space))
+          search <- .coverage_search_space(sampled)
+          if (is.null(search)) {
+            audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space))
+            reference_hit <- reference_hit |
+              .coverage_nearest(sampled, reference_space) <= control$tolerance
+          } else {
+            audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space, search))
+            remaining <- !reference_hit
+            if (any(remaining)) {
+              reference_hit[remaining] <- .coverage_inside(sampled, reference_space[remaining, , drop = FALSE],
+                                                           search, control$tolerance)
+            }
+          }
         }
-        reference_coverage <- mean(reference_best <= control$tolerance)
+        reference_coverage <- mean(reference_hit)
         if (isTRUE(getOption("multisite.coverage.progress"))) {
           message(sprintf("Order %d, path %d, %s groups: reference %.2f%%, audit %.2f%%",
             k, r, format(budget, scientific = FALSE), 100 * reference_coverage,

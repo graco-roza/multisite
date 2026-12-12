@@ -74,8 +74,39 @@
   values
 }
 
-.coverage_nearest <- function(sampled, reference) {
-  RANN::nn2(sampled, reference, k = 1L, eps = 0)$nn.dists[, 1L] / sqrt(ncol(reference))
+# An orthogonal rotation preserves Euclidean distances. Aligning the
+# axes with the sample covariance makes exact tree queries cheaper when
+# position and spread features are correlated.
+.coverage_search_space <- function(sampled) {
+  if (ncol(sampled) < 16L || nrow(sampled) < 8192L) return(NULL)
+  covariance <- stats::cov(sampled)
+  if (any(!is.finite(covariance))) return(NULL)
+  axes <- eigen(covariance, symmetric = TRUE)$vectors
+  list(data = sampled %*% axes, axes = axes)
+}
+
+.coverage_nearest <- function(sampled, reference, search = .coverage_search_space(sampled)) {
+  scale <- sqrt(ncol(reference))
+  if (is.null(search)) {
+    return(RANN::nn2(sampled, reference, k = 1L, eps = 0)$nn.dists[, 1L] / scale)
+  }
+  match <- RANN::nn2(search$data, reference %*% search$axes, k = 1L, eps = 0)$nn.idx[, 1L]
+  sqrt(rowSums((sampled[match, , drop = FALSE] - reference)^2)) / scale
+}
+
+.coverage_inside <- function(sampled, reference, search, tolerance) {
+  # Allow a small guard for rotation round-off, then apply the original
+  # tolerance to the distance recomputed from unrotated coordinates.
+  radius <- tolerance * sqrt(ncol(reference))
+  guard <- 128 * .Machine$double.eps * (1 + radius + max(abs(reference), abs(search$data)))
+  match <- RANN::nn2(search$data, reference %*% search$axes, k = 1L, eps = 0,
+                     searchtype = "radius", radius = radius + guard)$nn.idx[, 1L]
+  found <- match > 0L
+  if (any(found)) {
+    original <- sampled[match[found], , drop = FALSE] - reference[found, , drop = FALSE]
+    found[found] <- sqrt(rowSums(original^2)) / sqrt(ncol(reference)) <= tolerance
+  }
+  found
 }
 
 # This bounds one temporary matrix and nearest-neighbour index. It does not
