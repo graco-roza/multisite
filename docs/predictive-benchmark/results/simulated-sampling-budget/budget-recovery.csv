@@ -1,0 +1,17 @@
+"scenario","method","passing_budget","pass_rate","coverage","truth_rmse","true_active_coefficient_rmse"
+"community_contrasting","environmental",16384,1,1,0.0333326664714694,NA
+"community_correlated","environmental",4096,1,1,0.020904675542524,NA
+"community_sparse","environmental",NA,NA,NA,NA,NA
+"community_contrasting","space_filling",8192,1,1,0.0329835193172716,NA
+"community_correlated","space_filling",8192,0.916666666666667,1,0.0202120825267709,NA
+"community_sparse","space_filling",NA,NA,NA,NA,NA
+"known_correlated","space_filling",8192,1,0,0.0142894594201678,0.297025384615904
+"known_independent","space_filling",4096,1,0.00166666666666667,0.0196267201648775,0.24633534531715
+"community_contrasting","species",8192,1,1,0.0334627570467036,NA
+"community_correlated","species",4096,0.916666666666667,1,0.0209977922762379,NA
+"community_sparse","species",NA,NA,NA,NA,NA
+"community_contrasting","uniform",8192,0.916666666666667,1,0.0337489872772308,NA
+"community_correlated","uniform",4096,1,1,0.0204067467357359,NA
+"community_sparse","uniform",NA,NA,NA,NA,NA
+"known_correlated","uniform",8192,0.916666666666667,0,0.01451803676609,0.297069581979761
+"known_independent","uniform",8192,1,0.00333333333333333,0.0199047474526165,0.2440979827693

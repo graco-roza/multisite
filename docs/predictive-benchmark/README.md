@@ -53,3 +53,7 @@ The archive command requires all 450 planned dataset, order and split results wi
 ## EPA full-data order-3 diagnostic
 
 A separate full-data analysis measures how in-sample deviance changes as one nested draw grows from 20% to 80% environmental coverage. [Results and reproduction instructions](results/epa-order3-coverage/README.md).
+
+## Sampling recovery in simulated communities
+
+A separate comparison uses simulated communities to assess which sampling designs and budgets stabilise fitted effects and how closely they recover known parameters. [Results and reproduction instructions](results/simulated-sampling-budget/README.md).
