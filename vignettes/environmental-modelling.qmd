@@ -49,22 +49,39 @@ response_labels <- c(
 percent_label <- function(x) paste0(round(100 * x), "%")
 ```
 
-Lake communities may differ because they occupy different parts of a nutrient gradient or because nutrient concentrations vary among the lakes in a group. MS-GDUM separates **environmental position**, the mean concentration on the scale supplied to the model, from **environmental spread**, the mean pairwise contrast on that scale. It lets us examine these relationships from lake pairs to groups sharing increasingly widespread species.
+Lake communities can differ because lakes sit at different points along an environmental gradient or because environmental conditions vary within a group of lakes. MS-GDUM separates **environmental position**, the group mean on the scale supplied to the model, from **environmental spread**, the contrast among lakes within a group.
 
-Before fitting the model, we decide which orders retain useful variation, how many combinations to draw and which combinations to sample.
-
-We use EPA National Lakes Assessment macroinvertebrates and three measures of lake chemistry and productivity. Total phosphorus (TP), total nitrogen (TN) and chlorophyll-a (Chla) are positive and span a wide range. On a log₁₀ scale, equal proportional changes have equal distances, so large absolute concentrations do not dominate the contrasts.
+Before fitting the model, we decide which orders retain useful variation, how many combinations to draw and which combinations to sample. The EPA National Lakes Assessment example uses phosphorus and nitrogen, pH, conductivity, dissolved organic carbon (DOC), lake area, air temperature and watershed agriculture.
 
 ```{r}
 #| code-fold: false
 library(multisite)
 data(epa_lakes)
-community <- epa_lakes$community
-coordinates <- epa_lakes$coordinates
-environment <- log10(
-  epa_lakes$environment[, c("TP", "TN", "Chla")]
+raw <- epa_lakes$environment
+environment <- data.frame(
+  TP = log10(raw$TP),
+  TN = log10(raw$TN),
+  pH = raw$pH,
+  conductivity = log10(raw$conductivity),
+  DOC = log1p(raw$DOC),
+  lake_area = log10(raw$lake_area),
+  air_temperature = raw$air_temperature,
+  agriculture = log1p(raw$agriculture)
+)
+rownames(environment) <- rownames(raw)
+keep <- apply(environment, 1, function(x) all(is.finite(x)))
+community <- epa_lakes$community[keep, , drop = FALSE]
+coordinates <- epa_lakes$coordinates[keep, , drop = FALSE]
+environment <- environment[keep, , drop = FALSE]
+stopifnot(
+  nrow(community) == nrow(environment),
+  nrow(environment) == nrow(coordinates),
+  identical(rownames(community), rownames(environment)),
+  identical(rownames(environment), rownames(coordinates))
 )
 ```
+
+All fits use the same **`r nrow(community)` of `r nrow(raw)` lakes** with finite values for all eight predictors. Log transformations reduce the right skew of the concentrations, conductivity and lake area. We use `log1p()` for DOC and agriculture to accommodate values at zero, including watersheds with no recorded agricultural land. We keep pH on its already logarithmic scale and temperature in degrees Celsius.
 
 ## Which zeta orders should we model?
 
@@ -100,7 +117,7 @@ plot(information)
 attr(information, "candidate_orders")
 ```
 
-Candidate status excludes structurally unsupported designs. All the displayed orders qualify here, including order 30, even though virtually none of its sampled groups share a species. The relative-abundance response retains about 23% of pairwise variance at order 3 and 1.3% at order 6. At order 6, about 70% of groups still share a species, position and spread retain about one-third and one-fifth of their pairwise variance, respectively, and the design remains full rank. At order 7, sharing falls to about 58%, relative-abundance variance to about 0.55% of pairwise variance, and the condition number continues to rise. We retain orders 2 and 3 and use 6 to illustrate a higher order with appreciable sharing before the responses become more compressed. This choice reflects the EPA profiles.
+Candidate status excludes structurally unsupported designs. All the displayed orders qualify here, including order 30, even though virtually none of its sampled groups share a species. The relative-abundance response retains about 24% of pairwise variance at order 3 and 1.2% at order 6. At order 6, about 70% of groups still share a species, position and spread retain about one-third and one-fifth of their pairwise variance, respectively, and the prospective design retains all 51 columns. At order 7, sharing falls to about 58%, relative-abundance variance drops to 0.59% of pairwise variance, and the condition number increases from about 122 to 148. We retain orders 2, 3 and 6 for the tutorial based on these pre-fit profiles.
 
 ```{r}
 #| code-fold: false
@@ -162,7 +179,7 @@ summary(design)
 plot(design, type = "coverage")
 ```
 
-The independent audits covered approximately 95.7%, 99.1% and 99.9% of the reference samples at orders 2, 3 and 6, respectively. All five pilot paths at orders 2 and 3 hit the 32,000-group cap before satisfying the stopping rule, even though the fresh samples cleared the 95% audit line. At order 6, the pilot paths satisfied the rule and selected a mean budget of 14,400 groups. Higher-order environmental configurations can become more concentrated, so coverage budgets need not grow with order.
+All five pilot paths at each order reached the 32,000-group cap before satisfying the stopping rule. Independent audits covered 29.2%, 47.9% and 96.4% of the reference samples at orders 2, 3 and 6. Orders 2 and 3 therefore missed the 95% target. The order-6 audit cleared the target while its pilot paths remained capped. Environmental configurations can be more concentrated at higher orders, so a higher order can cover a larger fraction of its reference configurations at the same budget.
 
 The ribbons describe empirical variation among the five sampling runs. They are separate from uncertainty about ecological parameters. For a larger analysis, increase the number of repetitions, reference and audit sizes, and the computational budget as needed. The cap here keeps the example inexpensive.
 
@@ -170,7 +187,7 @@ The ribbons describe empirical variation among the five sampling runs. They are 
 
 The coverage diagnostic addresses how many combinations we might draw. The sampling algorithm determines which groups are represented. Uniform random draws give every possible group an equal chance. Site-balanced sampling spreads participation more evenly among individual lakes. Environmental stratification balances participation within groups of lakes with similar predictors. Species-informed sampling deliberately includes more groups that share species. Exact enumeration is also possible when the full set of combinations is small enough.
 
-We compare 2,000 draws at order 6. For illustration, we form five strata along the first principal component of the three logged predictors. Other applications can define strata around their own ecological gradients.
+We compare 2,000 draws at order 6. For illustration, we form five strata along the first principal component of the eight transformed predictors. Other applications can define strata around their own ecological gradients.
 
 ```{r}
 #| code-fold: false
@@ -366,12 +383,14 @@ last_sharing <- subset(sharing_summary, order == largest_order)
 
 ## Fit MS-GDUM
 
-We fit relative-abundance dissimilarity with uniform draws, keeping the same nutrient predictors and geographic term at each order. To keep the example quick, each fit uses at most 12,000 combinations, below the budgets from the coverage diagnostic. Coverage gives guidance about representing environmental groups, and the smaller fitting budgets are an explicit tutorial choice.
+We fit relative-abundance dissimilarity with uniform draws, keeping the same eight predictors and geographic term at each order. To keep the example quick, each fit uses at most 12,000 combinations, below the budgets from the coverage diagnostic. Coverage gives guidance about representing environmental groups, and the smaller fitting budgets are an explicit tutorial choice.
 
 ```{r}
 #| code-fold: false
-budgets <- vapply(design$results, function(z) as.numeric(z$n_sets), numeric(1))
-names(budgets) <- vapply(design$results, function(z) as.character(z$order), character(1))
+budgets <- setNames(
+  vapply(design$results, function(z) as.numeric(z$n_sets), numeric(1)),
+  vapply(design$results, function(z) as.character(z$order), character(1))
+)
 fit_budgets <- pmin(budgets, 12000)
 models <- setNames(
   lapply(orders, function(k) {
@@ -389,74 +408,53 @@ summary(models[["2"]])
 
 ## Environmental position and spread
 
-We fit a linear position term so each nutrient has one coefficient per order. A positive coefficient means higher mean concentration is associated with greater logit dissimilarity after accounting for the other model terms. Concentrations enter the position term in training standard-deviation units on the log₁₀ scale.
-
-The GDUM view pairs these coefficients with continuous I-splines for spread. For each nutrient, the model transforms each lake's concentration and averages the absolute differences among the transformed values within a group. The curves begin at zero and use the original fitted knots. The rugs show the observed concentrations across individual lakes. Joint environmental support among groups is a separate question. This display follows the distinction between environmental transformations and position effects in [Hernández-Carrasco et al. (2026, Figure 5)](https://doi.org/10.1111/ele.70338).
+A linear position term gives one coefficient per predictor and order. The coefficient measures the change in logit dissimilarity per training standard deviation of the group's mean predictor, conditional on the other fitted terms. For spread, the model transforms each lake's predictor value with an I-spline. It then averages the absolute differences in those transformed values within the group. The curves use the original fitted knots and start at zero by construction. [Hernández-Carrasco et al. (2026, Figure 5)](https://doi.org/10.1111/ele.70338)
 
 ```{r}
 #| code-fold: false
-effects <- lapply(models, msgdum_effects)
+uncertainty <- msgdum_bootstrap(models, draws = 99L, level = 0.90, seed = 111)
 ```
 
-For illustrative intervals on the position coefficients, we use 99 Bayesian bootstrap draws of lake weights. Each draw uses the same lake weights at all three orders. Within a draw, we sample new groups with probability proportional to the product of their lake weights, then refit with the original transformations and penalty. This preserves the overlap among groups that reuse lakes. The central 90% intervals describe variation under this lake-weighting model and the finite group draws. They do not account for spatial dependence or the survey design.
-
-```{r}
-#| code-fold: false
-distance <- coords_dist(as.matrix(coordinates), lonlat = TRUE)
-site_weights <- sample_site_weights(nrow(community), ndraw = 99L, seed = 111)
-position_draws <- lapply(models, function(model) {
-  k <- model$settings$order
-  vapply(seq_len(ncol(site_weights)), function(b) {
-    idx <- sample_sets_weighted(
-      site_weights[, b], k, M = fit_budgets[as.character(k)], seed = 10000L + b
-    )
-    response <- msgdum_response(community, idx, component = "relative")
-    base <- msgdum_design(environment, idx, distance, ref = model$training$base)
-    design <- msgdum_position_design(base, environment, position = "linear")
-    fit <- msgdum_fit_position(
-      design, response$y, trials = response$trials,
-      ridge = model$settings$ridge, start = model$engine
-    )
-    if (fit$converged) unname(fit$coef[names(environment)]) else rep(NA_real_, ncol(environment))
-  }, numeric(ncol(environment)))
-})
-```
+Each Bayesian bootstrap draw assigns the same lake weights at all three orders. New groups are sampled in proportion to the product of those weights, and the models are refitted with the original transformations and penalty. This uses lakes as the resampling units. The spread ribbons give pointwise 90% intervals under the site-weighting model. The display is conditional on the fitted basis and does not account for spatial dependence or survey design.
 
 ```{r}
 #| code-fold: true
 #| code-summary: "Show GDUM figure construction"
-position_df <- do.call(rbind, lapply(names(effects), function(k) {
-  d <- effects[[k]]$position
-  draws <- position_draws[[k]]
-  if (sum(colSums(is.finite(draws)) == nrow(draws)) >= 95L) {
-    limits <- apply(draws, 1, stats::quantile, probs = c(0.05, 0.95), na.rm = TRUE)
-    d$lower <- limits[1, ]
-    d$upper <- limits[2, ]
-  }
-  d
-}))
-n_converged <- vapply(position_draws, function(d) sum(colSums(is.finite(d)) == nrow(d)), integer(1))
+predictor_labels <- c(
+  TP = "Total phosphorus", TN = "Total nitrogen", pH = "pH",
+  conductivity = "Conductivity", DOC = "Organic carbon",
+  lake_area = "Lake area", air_temperature = "Temperature",
+  agriculture = "Agriculture"
+)
+gradient_units <- c(
+  TP = "log₁₀ TP (µg/L)", TN = "log₁₀ TN (µg/L)", pH = "pH (standard units)",
+  conductivity = "log₁₀ conductivity (µS/cm)", DOC = "ln(1 + DOC in mg/L)",
+  lake_area = "log₁₀ lake area (ha)", air_temperature = "Temperature (°C)",
+  agriculture = "ln(1 + agriculture in %)"
+)
+n_converged <- vapply(uncertainty$results, function(x) sum(x$converged), integer(1))
 ```
 
 ```{r}
 #| label: fig-environmental-responses
 #| code-fold: false
-#| fig-width: 10
-#| fig-height: 7.5
-#| fig-cap: "GDUM-style environmental position coefficients and fitted spread transformations at orders 2, 3 and 6."
-#| fig-alt: "The upper purple forest plots show position coefficients and lake-level bootstrap intervals. The lower blue plots show continuous I-splines for phosphorus, nitrogen and chlorophyll-a, with rugs marking observed lake concentrations."
+#| fig-width: 11
+#| fig-height: 9
+#| fig-cap: "Environmental position and spread with lake-level Bayesian bootstrap uncertainty."
+#| fig-alt: "The forest plot shows three order-specific position coefficients and intervals for each of eight predictors. Eight panels show monotone spread splines with pointwise ribbons in matching order colours."
 plot(
   models[["2"]],
   type = "gdum",
-  compare = models[c("3", "6")],
-  position_intervals = position_df,
-  gradient_units = "log10 concentration"
+  compare = models[-1],
+  uncertainty = uncertainty,
+  predictor_labels = predictor_labels,
+  gradient_units = gradient_units
 )
 ```
 
-The position estimates are positive for phosphorus and negative for chlorophyll-a at all three orders. The nitrogen position estimate changes sign at order 6. The nitrogen spread transformation rises most across its observed gradient within each order. Compare curve shapes within their fitted ranges. Spline slopes across different zeta orders describe different multisite responses and should not be read as directly comparable rates of turnover.
+Phosphorus has a positive position estimate at every order, while temperature and agriculture have negative estimates. Nitrogen and pH position intervals include zero at all three orders. Phosphorus and nitrogen, and pH and conductivity, are correlated in these lakes, which limits how distinctly their associations can be interpreted. The agriculture spread curve is nearly flat across much of the supported range at order two. Each order has its own compositional response, which limits comparisons of spline slopes as ecological rates.
 
-Of 99 bootstrap refits, `r paste(n_converged, collapse = ", ")` converged for orders 2, 3 and 6, respectively. If fewer than 95 refits converge for an order, its panel displays point estimates only.
+`r if (all(n_converged == uncertainty$draws)) sprintf("All %d bootstrap refits converged at each order.", uncertainty$draws) else sprintf("At orders %s, respectively, %s of %d refits converged.", paste(orders, collapse = ", "), paste(n_converged, collapse = ", "), uncertainty$draws)`
 
 ## How well does the model predict dissimilarity?
 
@@ -558,4 +556,4 @@ performance <- data.frame(
 knitr::kable(performance, digits = 3, row.names = FALSE)
 ```
 
-Cross-validated explained deviance compares each split's predictions with the mean dissimilarity from its training groups. The median held-out explained deviance is about 10% at orders 2 and 3 and about 5.5% at order 6. The three order-6 scores range from roughly 0.6% to 6.2%. Predictions also span a narrower range than observations. These three splits illustrate [site-level cross-validation](sampling-validation.html). A predictive benchmark would require a validation design tailored to the intended use of the model.
+Cross-validated explained deviance compares predictions with the mean dissimilarity of each split's training groups. Median held-out D² was about 0.16 at orders 2 and 3 and 0.094 at order 6. The three splits illustrate [site-level cross-validation](sampling-validation.html). A predictive benchmark would require a validation design tailored to the intended use of the model.

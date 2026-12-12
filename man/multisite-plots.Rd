@@ -35,7 +35,9 @@
   density = TRUE,
   compare = NULL,
   position_intervals = NULL,
-  gradient_units = "model input units"
+  gradient_units = "model input units",
+  uncertainty = NULL,
+  predictor_labels = NULL
 )
 
 \method{plot}{msgdum_cv}(
@@ -95,7 +97,14 @@ models at distinct orders with the same predictors and position form.}
 interval limits supplied as a data frame with \code{predictor}, \code{order},
 \code{lower} and \code{upper} columns. By default coefficients are shown as points.}
 
-\item{gradient_units}{Label for the predictor units in GDUM curve panels.}
+\item{gradient_units}{Units for GDUM curve panels, as a common string or a
+named vector of full axis labels for individual predictors.}
+
+\item{uncertainty}{Optional result of \code{\link[=msgdum_bootstrap]{msgdum_bootstrap()}} for the displayed
+models. Displays position and spread intervals in a compact GDUM plot.}
+
+\item{predictor_labels}{Optional named display labels for the predictors
+in the compact GDUM plot.}
 }
 \value{
 A ggplot object.

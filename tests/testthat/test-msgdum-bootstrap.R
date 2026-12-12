@@ -1,0 +1,80 @@
+test_that("Bayesian bootstrap refits share site weights and retain the original basis", {
+  sim <- simulate_metacommunity(35, 40, seed = 12)
+  community <- cbind(sim$comm, persistent = 1)
+  models <- lapply(2:3, function(k) {
+    msgdum(community, sim$env, order = k, n_sets = 250, coordinates = sim$coords,
+           geographic = TRUE, position = "linear", seed = 12)
+  })
+  set.seed(9)
+  initial_seed <- .Random.seed
+  uncertainty <- msgdum_bootstrap(models, draws = 6, seed = 31)
+  expect_identical(.Random.seed, initial_seed)
+  expect_identical(names(uncertainty$results), c("2", "3"))
+  expect_equal(colMeans(uncertainty$site_weights), rep(1, 6))
+  for (model in models) {
+    k <- model$settings$order
+    draw <- uncertainty$results[[as.character(k)]]
+    expect_true(all(draw$converged))
+    expect_true(all(is.na(draw$failure)))
+    expect_identical(draw$estimate, model$engine$coef)
+    expect_identical(colnames(draw$coefficients), names(draw$estimate))
+    m <- nrow(model$training$design$idx)
+    group <- sample_sets_weighted(uncertainty$site_weights[, 1L], k, M = m,
+                                  seed = uncertainty$group_seeds[1L])
+    response <- msgdum_response(community, group, "relative")
+    base <- msgdum_design(sim$env, group, coords_dist(sim$coords), ref = model$training$base)
+    design <- msgdum_position_design(base, sim$env, "linear")
+    refit <- msgdum_fit_position(design, response$y, response$trials, ridge = model$settings$ridge,
+                                 start = model$engine)
+    expect_equal(draw$coefficients[1L, ], refit$coef)
+  }
+  expect_error(msgdum_bootstrap(c(models, models[1L]), draws = 2), "distinct orders")
+  different <- models[[2L]]
+  different$settings$environment[1L, 1L] <- -100
+  expect_error(msgdum_bootstrap(list(models[[1L]], different), draws = 2), "same site data")
+  expect_error(msgdum_bootstrap(structure(list(), class = "msgdum"), draws = 2), "additive")
+})
+
+test_that("pointwise GDUM intervals evaluate whole fitted curves", {
+  sim <- simulate_metacommunity(35, 40, seed = 14)
+  community <- cbind(1L * (sim$comm > 0), persistent = 1L)
+  model <- msgdum(community, sim$env, type = "incidence", order = 3, n_sets = 280,
+                  position = "nonlinear", coordinates = sim$coords, geographic = FALSE, seed = 14)
+  uncertainty <- msgdum_bootstrap(model, draws = 8, level = .8, seed = 31)
+  draw <- uncertainty$results[["3"]]
+  expect_true(all(draw$converged))
+  original <- msgdum_effects(model)
+  effects <- msgdum_effects(model, uncertainty = uncertainty)
+  expect_identical(effects$spread$transformation, original$spread$transformation)
+  expect_identical(effects$position$contribution, original$position$contribution)
+  d <- model$training$design
+  spline <- d$basis$splines[[1L]]
+  limits <- attr(spline, "Boundary.knots")
+  S <- predict(spline, seq(limits[1L], limits[2L], length.out = 200L))[, 1:3]
+  S <- sweep(S, 2L, S[1L, ], "-")
+  expected <- t(apply(S %*% t(draw$coefficients[, 2:4]), 1L, quantile,
+                      probs = c(.1, .9), names = FALSE))
+  first <- effects$spread[effects$spread$predictor == names(sim$env)[1L], ]
+  expect_equal(cbind(first$lower, first$upper), expected)
+  expect_equal(c(first$lower[1L], first$upper[1L]), c(0, 0))
+  expect_true(all(diff(first$lower) >= -1e-12 & diff(first$upper) >= -1e-12))
+  expect_s3_class(plot(model, type = "gdum", uncertainty = uncertainty), "patchwork")
+
+  changed <- model
+  changed$engine$coef[1L] <- changed$engine$coef[1L] + 1
+  expect_error(msgdum_effects(changed, uncertainty = uncertainty), "this fitted model")
+  uncertainty$results[["3"]]$converged[1L] <- FALSE
+  omitted <- msgdum_effects(model, uncertainty = uncertainty)
+  expect_true(all(is.na(omitted$spread$lower)))
+  expect_true(all(is.na(omitted$position$upper)))
+})
+
+test_that("failed Bayesian bootstrap refits are recorded", {
+  sim <- simulate_metacommunity(30, 40, seed = 13)
+  model <- msgdum(cbind(sim$comm, persistent = 1), sim$env, n_sets = 100, seed = 13)
+  local_mocked_bindings(msgdum_fit_position = function(...) stop("Mock failure"))
+  result <- msgdum_bootstrap(model, draws = 3)$results[["2"]]
+  expect_true(all(!result$converged))
+  expect_identical(result$failure, rep("Mock failure", 3L))
+  expect_true(all(is.na(result$coefficients)))
+})

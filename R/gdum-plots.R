@@ -8,14 +8,17 @@
 #' @param model An additive model fitted with [msgdum()].
 #' @param n_grid Number of evaluation points per predictor, including the
 #'   fitted boundary knots (default 200).
+#' @param uncertainty Optional result of [msgdum_bootstrap()] for this fit.
 #' @return A list with `position`, `spread` and `rug` data frames and a
 #'   `linear` indicator. All frames identify the predictor and order.
 #'   For linear position, `position` contains `estimate` per training
-#'   standard deviation and `lower` and `upper` placeholders set to `NA`.
+#'   standard deviation and `lower` and `upper` interval limits.
 #'   For nonlinear position it gives `gradient` and `contribution` for the
 #'   fitted site-level function. The `spread` frame gives `gradient` and
 #'   `transformation` anchored at the lower fitted boundary. The `rug`
-#'   frame gives observed site values in `gradient`.
+#'   frame gives observed site values in `gradient`. With a bootstrap result,
+#'   curve data include pointwise `lower` and `upper` limits. Intervals are
+#'   missing when fewer than 95% of the requested refits converge.
 #' @section Assumptions and limitations:
 #'   Gradients are in the units supplied to the model. The curves describe
 #'   individual fitted terms on the link scale. A site's nonlinear position
@@ -34,9 +37,8 @@
 #' plot(model, type = "gdum")
 #' @seealso [multisite-plots], [msgdum_position_design()]
 #' @export
-msgdum_effects <- function(model, n_grid = 200L) {
-  if (!inherits(model, "msgdum") || !inherits(model$engine, "ugdm_position_fit") ||
-      isTRUE(model$engine$spread_only)) {
+msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
+  if (!.gdum_is_additive(model)) {
     stop("Supply an additive model fitted with msgdum().", call. = FALSE)
   }
   n_grid <- .set_design_integer(n_grid, "n_grid", 2L)
@@ -46,6 +48,15 @@ msgdum_effects <- function(model, n_grid = 200L) {
   predictors <- design$vars
   order <- design$order
   linear <- design$position == "linear"
+  limits <- if (!is.null(uncertainty)) .gdum_effect_limits(model, uncertainty)
+  add_limits <- function(d, B, columns) {
+    if (!is.null(limits)) {
+      interval <- limits(B, columns)
+      d$lower <- interval[, 1L]
+      d$upper <- interval[, 2L]
+    }
+    d
+  }
   pieces <- lapply(seq_along(predictors), function(j) {
     p <- predictors[j]
     spline <- basis$splines[[j]]
@@ -57,14 +68,19 @@ msgdum_effects <- function(model, n_grid = 200L) {
     spread_columns <- 1L + 3L * (j - 1L) + seq_len(3L)
     spread <- data.frame(predictor = p, order = order, gradient = gradient,
                          transformation = drop(B %*% fit$coef[spread_columns]))
+    spread <- add_limits(spread, B, spread_columns)
     if (linear) {
+      column <- 1L + fit$nd + j
       position <- data.frame(predictor = p, order = order,
-        estimate = unname(fit$coef[1L + fit$nd + j]), lower = NA_real_, upper = NA_real_)
+        estimate = unname(fit$coef[column]), lower = NA_real_, upper = NA_real_)
+      position <- add_limits(position, matrix(1), column)
     } else {
       t <- (z - mean(bounds)) / (diff(bounds) / 2)
       columns <- 1L + fit$nd + 3L * (j - 1L) + seq_len(3L)
+      P <- cbind(z, t^2, t^3)
       position <- data.frame(predictor = p, order = order, gradient = gradient,
-                             contribution = drop(cbind(z, t^2, t^3) %*% fit$coef[columns]))
+                             contribution = drop(P %*% fit$coef[columns]))
+      position <- add_limits(position, P, columns)
     }
     rug <- data.frame(predictor = p, order = order, gradient = model$settings$environment[[p]])
     list(position = position, spread = spread, rug = rug)
@@ -75,8 +91,8 @@ msgdum_effects <- function(model, n_grid = 200L) {
   stats::setNames(c(result, list(linear)), c("position", "spread", "rug", "linear"))
 }
 
-.plot_msgdum_gdum <- function(models, position_intervals, gradient_units) {
-  effects <- lapply(models, msgdum_effects)
+.plot_msgdum_gdum <- function(models, position_intervals, gradient_units, uncertainty, predictor_labels) {
+  effects <- lapply(models, msgdum_effects, uncertainty = uncertainty)
   linear <- effects[[1L]]$linear
   predictors <- unique(effects[[1L]]$position$predictor)
   if (!all(vapply(effects, function(x) {
@@ -93,6 +109,10 @@ msgdum_effects <- function(model, n_grid = 200L) {
   if (!is.null(position_intervals)) {
     if (!linear) stop("Position coefficient intervals require linear position models.", call. = FALSE)
     position <- .gdum_position_intervals(position, position_intervals)
+  }
+  if (!is.null(uncertainty)) {
+    return(.plot_gdum_uncertainty(position, spread, predictors, orders, linear,
+                                  uncertainty$level, gradient_units, predictor_labels))
   }
   label_order <- function(k) factor(k, levels = orders, labels = paste("Order", orders))
   position$order <- label_order(position$order)
@@ -112,12 +132,13 @@ msgdum_effects <- function(model, n_grid = 200L) {
       predictor <- predictors[j]
       d <- data[data$predictor == predictor, , drop = FALSE]
       sites <- rug[rug$predictor == predictor, , drop = FALSE]
+      label <- .gdum_axis_label(predictor, gradient_units)
       p <- ggplot2::ggplot(d, ggplot2::aes(.data$gradient, .data[[value]])) +
         ggplot2::geom_line(colour = colour, linewidth = 1.1) +
         ggplot2::geom_rug(data = sites, ggplot2::aes(x = .data$gradient), inherit.aes = FALSE,
                           sides = "b", alpha = .12, linewidth = .25) +
         ggplot2::facet_grid(ggplot2::vars(.data$predictor), ggplot2::vars(.data$order)) +
-        ggplot2::labs(x = paste0(predictor, " (", gradient_units, ")"),
+        ggplot2::labs(x = label,
                       y = if (j == ceiling(length(predictors) / 2)) y_label,
                       title = if (j == 1L) title, tag = if (j == 1L) tag) +
         gdum_theme
@@ -179,4 +200,71 @@ msgdum_effects <- function(model, n_grid = 200L) {
   position$lower <- intervals$lower[i]
   position$upper <- intervals$upper[i]
   position
+}
+
+.gdum_axis_label <- function(predictor, gradient_units) {
+  if (is.null(names(gradient_units))) return(paste0(predictor, " (", gradient_units, ")"))
+  if (predictor %in% names(gradient_units)) gradient_units[[predictor]]
+  else paste0(predictor, " (model input units)")
+}
+
+.plot_gdum_uncertainty <- function(position, spread, predictors, orders, linear,
+                                   level, gradient_units, predictor_labels) {
+  labels <- stats::setNames(predictors, predictors)
+  labels[names(predictor_labels)] <- predictor_labels
+  colours <- c("#32788E", "#438B79", "#B7789B")
+  if (length(orders) > length(colours)) colours <- grDevices::colorRampPalette(colours)(length(orders))
+  colours <- stats::setNames(colours[seq_along(orders)], orders)
+  position$order <- factor(position$order, levels = orders)
+  spread$order <- factor(spread$order, levels = orders)
+  theme <- ggplot2::theme_classic(base_size = 11) +
+    ggplot2::theme(plot.title = ggplot2::element_text(face = "bold"))
+  order_scale <- ggplot2::scale_colour_manual(values = colours, name = "Zeta order")
+
+  curve_grid <- function(data, value, title, y_label, tag, legend) {
+    n_col <- min(4L, length(predictors))
+    panels <- lapply(seq_along(predictors), function(j) {
+      p <- predictors[j]
+      d <- data[data$predictor == p, , drop = FALSE]
+      bands <- d[is.finite(d$lower) & is.finite(d$upper), , drop = FALSE]
+      ggplot2::ggplot(d, ggplot2::aes(.data$gradient, .data[[value]], colour = .data$order)) +
+        ggplot2::geom_ribbon(data = bands,
+          ggplot2::aes(ymin = .data$lower, ymax = .data$upper, fill = .data$order),
+          alpha = .12, colour = NA) +
+        ggplot2::geom_line(linewidth = .9, show.legend = legend) +
+        order_scale +
+        ggplot2::scale_fill_manual(values = colours, guide = "none") +
+        ggplot2::labs(x = .gdum_axis_label(p, gradient_units), subtitle = labels[[p]],
+          y = if ((j - 1L) %% n_col == 0L) y_label,
+          title = if (j == 1L) title, tag = if (j == 1L) tag) +
+        theme +
+        ggplot2::theme(plot.subtitle = ggplot2::element_text(face = "bold", size = 10))
+    })
+    patchwork::wrap_plots(panels, ncol = n_col)
+  }
+  if (linear) {
+    position$predictor <- factor(position$predictor, levels = rev(predictors))
+    dodge <- ggplot2::position_dodge(width = .6)
+    p_position <- ggplot2::ggplot(position,
+      ggplot2::aes(.data$predictor, .data$estimate, colour = .data$order)) +
+      ggplot2::geom_hline(yintercept = 0, linetype = "dashed", colour = "grey55") +
+      ggplot2::geom_errorbar(ggplot2::aes(ymin = .data$lower, ymax = .data$upper),
+        position = dodge, width = .12, linewidth = .7, na.rm = TRUE, show.legend = FALSE) +
+      ggplot2::geom_point(position = dodge, size = 2.4, show.legend = FALSE) +
+      ggplot2::scale_x_discrete(labels = labels) + order_scale + ggplot2::coord_flip() +
+      ggplot2::labs(x = NULL, y = "Position coefficient", title = "Environmental position", tag = "A") +
+      theme
+  } else {
+    p_position <- curve_grid(position, "contribution", "Environmental position",
+                             "Fitted position contribution", "A", FALSE)
+  }
+  p_spread <- curve_grid(spread, "transformation", "Environmental spread",
+                         "Fitted I-spline transformation", "B", TRUE)
+  patchwork::wrap_plots(p_position, p_spread, ncol = 1L, guides = "collect",
+    heights = if (linear) c(1, 1.5) else c(1, 1)) +
+    patchwork::plot_annotation(
+      caption = paste0("Central ", scales::percent(level),
+        " site-level Bayesian bootstrap intervals. Spread ribbons are pointwise."),
+      theme = ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 9, colour = "grey35"))
+    ) & ggplot2::theme(legend.position = "bottom")
 }

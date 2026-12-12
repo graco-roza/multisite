@@ -49,7 +49,12 @@
 #' @param position_intervals For a GDUM plot with linear position, optional
 #'   interval limits supplied as a data frame with `predictor`, `order`,
 #'   `lower` and `upper` columns. By default coefficients are shown as points.
-#' @param gradient_units Label for the predictor units in GDUM curve panels.
+#' @param gradient_units Units for GDUM curve panels, as a common string or a
+#'   named vector of full axis labels for individual predictors.
+#' @param uncertainty Optional result of [msgdum_bootstrap()] for the displayed
+#'   models. Displays position and spread intervals in a compact GDUM plot.
+#' @param predictor_labels Optional named display labels for the predictors
+#'   in the compact GDUM plot.
 #' @param ... Additional arguments reserved for the generic.
 #' @returns A ggplot object.
 #' @examples
@@ -408,7 +413,8 @@ plot.local_marginal <- function(x, type = NULL, sites = NULL, ...) {
 #' @export
 plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...,
                         scales = c("free", "fixed"), density = TRUE,
-                        compare = NULL, position_intervals = NULL, gradient_units = "model input units") {
+                        compare = NULL, position_intervals = NULL, gradient_units = "model input units",
+                        uncertainty = NULL, predictor_labels = NULL) {
   component <- !is.null(x$settings$architecture)
   if (is.null(type)) type <- if (component) "observed" else "effects"
   type <- match.arg(type, c("effects", "observed", "gdum"))
@@ -416,7 +422,11 @@ plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...,
     if (!is.null(compare) && (!is.list(compare) || inherits(compare, "msgdum"))) {
       stop("Supply additional models as a list in compare.", call. = FALSE)
     }
-    return(.plot_msgdum_gdum(c(list(x), compare), position_intervals, gradient_units))
+    if (!is.null(uncertainty) && !is.null(position_intervals)) {
+      stop("Supply either uncertainty or position_intervals.", call. = FALSE)
+    }
+    return(.plot_msgdum_gdum(c(list(x), compare), position_intervals, gradient_units,
+                             uncertainty, predictor_labels))
   }
   if (type == "observed") {
     observed <- x$training$response

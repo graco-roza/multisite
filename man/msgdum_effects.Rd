@@ -4,23 +4,27 @@
 \alias{msgdum_effects}
 \title{Extract fitted GDUM position and spread effects}
 \usage{
-msgdum_effects(model, n_grid = 200L)
+msgdum_effects(model, n_grid = 200L, uncertainty = NULL)
 }
 \arguments{
 \item{model}{An additive model fitted with \code{\link[=msgdum]{msgdum()}}.}
 
 \item{n_grid}{Number of evaluation points per predictor, including the
 fitted boundary knots (default 200).}
+
+\item{uncertainty}{Optional result of \code{\link[=msgdum_bootstrap]{msgdum_bootstrap()}} for this fit.}
 }
 \value{
 A list with \code{position}, \code{spread} and \code{rug} data frames and a
 \code{linear} indicator. All frames identify the predictor and order.
 For linear position, \code{position} contains \code{estimate} per training
-standard deviation and \code{lower} and \code{upper} placeholders set to \code{NA}.
+standard deviation and \code{lower} and \code{upper} interval limits.
 For nonlinear position it gives \code{gradient} and \code{contribution} for the
 fitted site-level function. The \code{spread} frame gives \code{gradient} and
 \code{transformation} anchored at the lower fitted boundary. The \code{rug}
-frame gives observed site values in \code{gradient}.
+frame gives observed site values in \code{gradient}. With a bootstrap result,
+curve data include pointwise \code{lower} and \code{upper} limits. Intervals are
+missing when fewer than 95\% of the requested refits converge.
 }
 \description{
 Evaluate each environmental predictor's fitted I-spline transformation
