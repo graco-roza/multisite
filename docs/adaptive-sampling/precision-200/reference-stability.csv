@@ -1,0 +1,6 @@
+"order","smaller_budget","budget","term","scaled_difference"
+6,250000,5e+05,"intercept",0.286978987258409
+6,250000,5e+05,"position:env1",0.0586589804927563
+6,250000,5e+05,"position:env2",0.366187095201198
+6,250000,5e+05,"spread:env1",0.318312668969397
+6,250000,5e+05,"spread:env2",0.0734032559781864

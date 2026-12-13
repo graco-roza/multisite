@@ -1,0 +1,4 @@
+"order","recommended_sets","fresh_coverage_at_precision_budget","coverage_budget","fresh_audit_at_coverage_budget"
+2,19900,1,1000,0.919333333333333
+3,80728,1,1000,0.970333333333333
+6,72878,1,1000,0.996
