@@ -43,7 +43,6 @@
     participation <- integer(n)
     previous_budget <- 0
     previous_coverage <- NA_real_
-    stable <- 0L
     selected <- if (force_exact) total else NA_real_
     selected_at <- if (force_exact) length(grid) else NA_integer_
     termination <- if (force_exact) "complete_enumeration" else "maximum_budget"
@@ -84,8 +83,6 @@
       }
       if (budget %in% checkpoints) {
         improvement <- reference_coverage - previous_coverage
-        stable <- if (!is.na(improvement) && abs(improvement) <= control$stability)
-          stable + 1L else 0L
         previous_coverage <- reference_coverage
         if (is.na(selected)) {
           if (exact) {
@@ -93,7 +90,7 @@
             selected_at <- position
             termination <- "complete_enumeration"
           } else if (reference_coverage >= control$coverage &&
-                     mean(participation > 0) >= control$site_coverage && stable >= control$patience) {
+                     mean(participation > 0) >= control$site_coverage) {
             selected <- budget
             selected_at <- position
             termination <- if (mean(audit_best <= control$tolerance) < control$coverage)

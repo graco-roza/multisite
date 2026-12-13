@@ -1,0 +1,7 @@
+"order","replicate","selected_budget","termination","converged","reference_coverage","pilot_audit_coverage","site_coverage","improvement"
+2,1,128,"coverage_convergence",TRUE,0.945,0.93,1,0.18
+2,2,64,"audit_coverage_failed",FALSE,0.815,0.775,1,0.225
+2,3,64,"coverage_convergence",TRUE,0.8,0.83,1,0.31
+3,1,128,"coverage_convergence",TRUE,0.86,0.93,1,0.08
+3,2,128,"coverage_convergence",TRUE,0.89,0.915,1,0.15
+3,3,64,"coverage_convergence",TRUE,0.82,0.85,1,0.155

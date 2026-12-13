@@ -1,0 +1,3 @@
+"order","pilot_sets","pilot_converged","site_sets","site_draws","site_converged","site_failed","recommended_sets","possible","pilot_exact","exact","exceeds_index_limit","index_memory_gib","max_scaled_error","limiting_term","limiting_tolerance","status"
+2,128,12,276,20,20,0,276,276,FALSE,TRUE,FALSE,2.05636024475098e-06,9.09621709515151,"intercept","relative","exact_enumeration"
+3,128,12,512,20,20,0,2024,2024,FALSE,TRUE,FALSE,2.26199626922607e-05,13.6488959405372,"position:env1","relative","exact_enumeration"

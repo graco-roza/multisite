@@ -78,8 +78,8 @@ test_that("custom reporting budgets cannot advance adaptive stopping", {
   adaptive <- f(NULL)
   custom <- f(c(24, 2, 1, 10, 2, 100))
   expect_identical(adaptive$uncertainty$selection, custom$uncertainty$selection)
-  expect_true(all(custom$uncertainty$selection$selected_budget == 32))
-  expect_equal(sort(unique(custom$uncertainty$history$n_sets)), c(1, 2, 10, 24, 64))
+  expect_true(all(custom$uncertainty$selection$selected_budget == 8))
+  expect_equal(sort(unique(custom$uncertainty$history$n_sets)), c(1, 2, 10))
   expect_error(f(0), "positive integer")
 })
 
@@ -97,7 +97,7 @@ test_that("capping and failed independent audits are reported separately", {
   expect_identical(ok$history$reference_coverage, failed$history$reference_coverage)
   expect_identical(ok$selection$selected_budget, failed$selection$selected_budget)
   expect_true(all(failed$selection$termination == "audit_coverage_failed"))
-  expect_true(all(failed$selection$selected_budget == 20))
+  expect_true(all(failed$selection$selected_budget == 10))
   expect_equal(failed$selection_summary$audit_failure_rate, 1)
   expect_true(all(capped$selection$termination == "maximum_budget"))
   expect_true(all(capped$selection$selected_budget == 80))
@@ -181,7 +181,7 @@ test_that("the final mean budget is drawn and audited independently without enla
   expect_identical(final$fresh_sets, record$draws[[length(record$draws)]])
   expect_length(unique(record$audit_seeds), 2)
   expect_false(final$audit_passed)
-  expect_equal(final$n_sets, 20)
+  expect_equal(final$n_sets, 10)
 })
 
 test_that("bounded batches preserve seeded draws, stopping and exact audit results", {

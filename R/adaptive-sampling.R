@@ -336,7 +336,6 @@
       rm(reference)
       sampler <- coverage_sampler_cpp(N, k, log_total)
       budget <- min(control$min_sets, limit)
-      stable <- 0L
       previous <- NA_real_
       termination <- "maximum_budget"
       sets <- matrix(integer(), 0L, k)
@@ -377,8 +376,6 @@
         if (budget >= total) ref_distance[] <- 0
         metrics <- .coverage_metrics(ref_distance, tolerance)
         improvement <- unname(metrics["coverage"] - previous)
-        stable <- if (!is.na(improvement) && abs(improvement) <= control$stability)
-          stable + 1L else 0L
         history[[length(history) + 1L]] <- .coverage_history(k, used, metrics, participation, improvement)
         previous <- metrics["coverage"]
         if (used >= total) {
@@ -386,7 +383,7 @@
           break
         }
         if (metrics["coverage"] >= control$coverage &&
-            mean(participation > 0) >= control$site_coverage && stable >= control$patience) {
+            mean(participation > 0) >= control$site_coverage) {
           termination <- "coverage_convergence"
           break
         }
@@ -469,8 +466,9 @@
 #' @param reference_sets,audit_sets Independent uniform draws with replacement
 #'   for stopping and for final auditing. Their counts default to 100,000 each.
 #' @param growth Factor by which the budget grows between checks.
-#' @param stability Maximum absolute coverage gain counted as stable.
-#' @param patience Number of consecutive stable gains required for convergence.
+#' @param stability Legacy stability threshold retained for compatibility.
+#' @param patience Legacy argument retained for compatibility. Stability and
+#'   patience do not gate stopping.
 #' @param exact_pairwise Enumerate all pairs whenever they fit the maximum budget.
 #' @param strategy `"uniform"` draws nested uniform samples without replacement.
 #'   `"space_filling"` targets distant reference configurations from finite
@@ -511,7 +509,10 @@
 #' Coverage describes the observed environmental space. An independent audit
 #' can fail after reference-based convergence. It never changes the chosen
 #' budget. Adaptive stopping need not preserve equal inclusion probabilities.
-#' Coverage does not establish identifiability, power, or predictive convergence.
+#' Each adaptive path stops when reference coverage and site participation
+#' meet their targets, subject to the budget and enumeration settings.
+#' Coverage describes environmental representation. Use [msgdum_budget()]
+#' to diagnose numerical precision of fitted effects.
 #' Empirical intervals describe combination-sampling variability conditional on
 #' a common independent audit. The Monte Carlo standard error (`mcse`) describes
 #' precision of the estimated mean across repetitions. The history fields

@@ -76,7 +76,7 @@ test_that("audit failure preserves the selected budget and is explicit", {
   out <- msgdum_sampling_primary(e, 3, min_sets = 10, max_sets = 100, reference_sets = 13,
     audit_sets = 23, site_coverage = .01, patience = 1, transformed = FALSE, seed = 41)
   d <- out$results[[1L]]
-  expect_equal(d$n_sets, 20)
+  expect_equal(d$n_sets, 10)
   expect_equal(d$coverage, 1)
   expect_equal(d$audit_coverage, 0)
   expect_identical(d$termination, "audit_coverage_failed")

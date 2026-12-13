@@ -1,6 +1,6 @@
 # Adaptive environmental coverage sampling
 
-See the [streaming sampler benchmarks](performance/README.md) for numerical equivalence, runtime and peak memory.
+See the [streaming sampler benchmarks](performance/README.md) for numerical equivalence, runtime and peak memory. The [numerical precision benchmark](precision/README.md) uses independent model fits to assess a combination budget.
 
 `msgdum_sampling()` estimates a combination budget from the first order-specific sample that reaches the coverage, site representation and stability criteria. Training-site centring and scaling are shared across orders. The reference draw drives stopping. A separate audit tests the final budget. The main diagnostic also reports rank, condition number and audit coverage in the regression basis.
 

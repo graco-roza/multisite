@@ -57,9 +57,10 @@ for stopping and for final auditing. Their counts default to 100,000 each.}
 
 \item{growth}{Factor by which the budget grows between checks.}
 
-\item{stability}{Maximum absolute coverage gain counted as stable.}
+\item{stability}{Legacy stability threshold retained for compatibility.}
 
-\item{patience}{Number of consecutive stable gains required for convergence.}
+\item{patience}{Legacy argument retained for compatibility. Stability and
+patience do not gate stopping.}
 
 \item{exact_pairwise}{Enumerate all pairs whenever they fit the maximum budget.}
 
@@ -133,7 +134,10 @@ pairwise absolute difference. The same site scales are used at every order.
 Coverage describes the observed environmental space. An independent audit
 can fail after reference-based convergence. It never changes the chosen
 budget. Adaptive stopping need not preserve equal inclusion probabilities.
-Coverage does not establish identifiability, power, or predictive convergence.
+Each adaptive path stops when reference coverage and site participation
+meet their targets, subject to the budget and enumeration settings.
+Coverage describes environmental representation. Use \code{\link[=msgdum_budget]{msgdum_budget()}}
+to diagnose numerical precision of fitted effects.
 Empirical intervals describe combination-sampling variability conditional on
 a common independent audit. The Monte Carlo standard error (\code{mcse}) describes
 precision of the estimated mean across repetitions. The history fields
