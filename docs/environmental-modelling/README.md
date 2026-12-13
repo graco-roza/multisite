@@ -4,6 +4,8 @@ The tutorial fits all eight environmental predictors at orders 2, 3 and 6 on 1,0
 
 ## Reproduce the uncapped tutorial
 
+[Results and figures from the uncapped analysis](uncapped/README.md).
+
 The tutorial uses an 80% target for the full pool and for each training and validation pool. Full-data models and their 99 site-level bootstrap refits use the budgets selected by the full-pool search. The validation pools choose their own budgets from their environmental predictors and coordinates.
 
 Run the analysis from the repository root with this version of the package installed. The output folder stores stage checkpoints and CSVs with coverage audits, cross-validation results, comparisons with the 12,000-combination fits, bootstrap convergence and elapsed times.
