@@ -57,3 +57,5 @@ python3 docs/adaptive-sampling/performance/measure-job.py /tmp/multisite-epa/cov
 ```
 
 The diagnostic writes its runtime, coverage audit and checkpoints before the modelling workflow can start. `docs/environmental-modelling/run-uncapped.R` accepts its completed `design.rds`.
+
+[Measured EPA coverage results](epa/README.md).
