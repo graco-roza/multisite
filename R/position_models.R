@@ -71,6 +71,7 @@ msgdum_position_design <- function(design, env, position = c("linear", "nonlinea
 }
 
 .position_layout <- function(design, distance) {
+  design <- .gdum_materialize(design)
   has_geo <- distance && !is.null(design$geo)
   direction <- if (has_geo) cbind(design$dir, design$geo) else design$dir
   nd <- ncol(direction)
@@ -183,6 +184,7 @@ msgdum_fit_position <- function(design, y, trials = rep(1, length(y)),
                               spread_smooth = 0, position_smooth = 0, ridge = 0,
                               penalty_scale = c("native", "range"),
                               spread_null = 0, position_null = 0, start = NULL, spread_only = FALSE) {
+  design <- .gdum_materialize(design)
   penalty_scale <- match.arg(penalty_scale)
   if (!inherits(design, "ugdm_position_design")) stop("Supply a position design.")
   if (length(y) != nrow(design$idx) || any(!is.finite(y) | y < 0 | y > 1)) {
@@ -237,6 +239,10 @@ msgdum_fit_position <- function(design, y, trials = rep(1, length(y)),
       (!identical(design$dist_range, fit$dist_range) ||
        !identical(attributes(design$dist_basis)[names(fit$dist_basis)], fit$dist_basis)))) {
     stop("Supply a matching position design built with the training reference.")
+  }
+  if (inherits(design, "ugdm_compact_position_design") && !isTRUE(fit$spread_only) &&
+      identical(design$parameter_names, names(fit$coef))) {
+    return(.gdum_stream_predict(design, fit$coef, type))
   }
   X <- .position_layout(design, fit$has_distance)$X
   if (isTRUE(fit$spread_only)) X <- X[, c(1L, .position_layout(design, fit$has_distance)$dir), drop = FALSE]

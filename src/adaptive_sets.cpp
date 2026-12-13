@@ -243,6 +243,37 @@ IntegerMatrix coverage_reference_cpp(int n, int k, int size) {
 }
 
 // [[Rcpp::export]]
+IntegerMatrix uniform_model_sets_cpp(int n, int k, int size) {
+  IntegerMatrix out(no_init(size, k));
+  std::vector<int> locations(k), values(k);
+  for (int i = 0; i < size; ++i) {
+    if ((i & 65535) == 0) checkUserInterrupt();
+    int changed = 0;
+    for (int j = 0; j < k; ++j) {
+      // sample.int() exchanges the chosen index with the last active
+      // index. Keep only the changed indices in each independent draw.
+      int at = static_cast<int>(R_unif_index(n - j));
+      int last = n - j - 1;
+      int value = at, substitute = last, existing = -1;
+      for (int t = 0; t < changed; ++t) {
+        if (locations[t] == at) {
+          value = values[t];
+          existing = t;
+        }
+        if (locations[t] == last) substitute = values[t];
+      }
+      out(i, j) = value + 1;
+      if (existing < 0) {
+        existing = changed++;
+        locations[existing] = at;
+      }
+      values[existing] = substitute;
+    }
+  }
+  return out;
+}
+
+// [[Rcpp::export]]
 IntegerMatrix coverage_enumerate_cpp(int n, int k, int size) {
   IntegerMatrix out(no_init(size, k));
   std::vector<int> sites(k);

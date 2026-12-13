@@ -23,9 +23,10 @@ run <- function() switch(mode,
     dist <- coords_dist(coordinates, TRUE)
     multisite:::.coverage_regression(env, idx, NULL, dist, .25, "nonlinear")
   },
-  fit = {
+  fit = ,
+  "fit-large" = {
     c <- simulate_metacommunity(n, 40, seed=111)$comm
-    model <- msgdum(c, env, order=6, n_sets=500000L, coordinates=coordinates,
+    model <- msgdum(c, env, order=6, n_sets=if (mode == "fit") 500000L else 1500000L, coordinates=coordinates,
                     geographic=TRUE, lonlat=TRUE, position="linear", seed=123)
     summary(model)$metrics
   },

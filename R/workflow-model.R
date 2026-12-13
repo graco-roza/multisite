@@ -231,20 +231,27 @@ msgdum_components <- function(community, environment, order = 2L, coordinates = 
     return(c(list(design = design, response = msgdum_component_response(community, sets$idx),
                   weights = sets$weights), diagnostics))
   }
-  response <- msgdum_response(community, sets$idx, if (x$type == "abundance") "relative" else "total")
-  idx <- sets$idx[response$keep, , drop = FALSE]
+  response <- .gdum_group_response(community, sets$idx,
+                                   if (x$type == "abundance") "relative" else "total")
+  keep <- response$keep
+  if (!all(keep)) {
+    sets$idx <- sets$idx[keep, , drop = FALSE]
+    sets$weights <- sets$weights[keep]
+    response$y <- response$y[keep]
+    response$trials <- response$trials[keep]
+  }
   distance <- if (!is.null(xy)) coords_dist(xy, x$lonlat)
-  base <- msgdum_design(environment, idx, dist_matrix = distance, ref = reference,
-                      dist_range = if (!is.null(distance) && is.null(reference)) .pair_distance_range(distance))
-  c(list(base = base, design = msgdum_position_design(base, environment, x$position),
-         response = response$y[response$keep], trials = response$trials[response$keep],
-         weights = sets$weights[response$keep]), diagnostics)
+  design <- .gdum_prepare_position(environment, sets$idx, distance, reference, x$position)
+  c(design, list(response = response$y, trials = response$trials, weights = sets$weights), diagnostics)
 }
 
 .msgdum_fit <- function(x, prepared) {
   if (!is.null(x$architecture)) {
     msgdum_fit_components(prepared$design, prepared$response, architecture = x$architecture,
                         ridge = x$ridge, sampling_weights = prepared$weights)
+  } else if (inherits(prepared$design, "ugdm_compact_position_design")) {
+    .gdum_stream_fit(prepared$design, prepared$response, prepared$trials,
+                     prepared$weights, x$ridge)
   } else {
     msgdum_fit_position(prepared$design, prepared$response, trials = prepared$trials,
                       ridge = x$ridge, sampling_weights = prepared$weights)

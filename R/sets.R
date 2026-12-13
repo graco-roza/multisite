@@ -22,6 +22,9 @@ sample_sets <- function(n, k, M = 2e4, seed = NULL) {
   if (!is.null(seed)) set.seed(seed)
   if (k == 2 && choose(n, 2) <= M) {
     idx <- t(utils::combn(n, 2))
+  } else if (length(M) == 1L && is.finite(M) && M >= 100000L &&
+      M == floor(M) && M <= .Machine$integer.max && k <= 32L && n <= 1e7) {
+    idx <- uniform_model_sets_cpp(n, k, M)
   } else {
     idx <- t(vapply(seq_len(M), function(j) sample.int(n, k), integer(k)))
   }

@@ -58,6 +58,19 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// uniform_model_sets_cpp
+IntegerMatrix uniform_model_sets_cpp(int n, int k, int size);
+RcppExport SEXP _multisite_uniform_model_sets_cpp(SEXP nSEXP, SEXP kSEXP, SEXP sizeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type n(nSEXP);
+    Rcpp::traits::input_parameter< int >::type k(kSEXP);
+    Rcpp::traits::input_parameter< int >::type size(sizeSEXP);
+    rcpp_result_gen = Rcpp::wrap(uniform_model_sets_cpp(n, k, size));
+    return rcpp_result_gen;
+END_RCPP
+}
 // coverage_enumerate_cpp
 IntegerMatrix coverage_enumerate_cpp(int n, int k, int size);
 RcppExport SEXP _multisite_coverage_enumerate_cpp(SEXP nSEXP, SEXP kSEXP, SEXP sizeSEXP) {
@@ -122,6 +135,44 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type projected(projectedSEXP);
     Rcpp::traits::input_parameter< double >::type tolerance(toleranceSEXP);
     rcpp_result_gen = Rcpp::wrap(coverage_projected_update_cpp(index, sample, projected, tolerance));
+    return rcpp_result_gen;
+END_RCPP
+}
+// gdum_pairs_cpp
+IntegerMatrix gdum_pairs_cpp(int n);
+RcppExport SEXP _multisite_gdum_pairs_cpp(SEXP nSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type n(nSEXP);
+    rcpp_result_gen = Rcpp::wrap(gdum_pairs_cpp(n));
+    return rcpp_result_gen;
+END_RCPP
+}
+// gdum_stream_scale_cpp
+List gdum_stream_scale_cpp(List parts, NumericVector w);
+RcppExport SEXP _multisite_gdum_stream_scale_cpp(SEXP partsSEXP, SEXP wSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< List >::type parts(partsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type w(wSEXP);
+    rcpp_result_gen = Rcpp::wrap(gdum_stream_scale_cpp(parts, w));
+    return rcpp_result_gen;
+END_RCPP
+}
+// gdum_stream_score_cpp
+List gdum_stream_score_cpp(List parts, NumericVector b, NumericVector y, NumericVector w, int mode);
+RcppExport SEXP _multisite_gdum_stream_score_cpp(SEXP partsSEXP, SEXP bSEXP, SEXP ySEXP, SEXP wSEXP, SEXP modeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< List >::type parts(partsSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type b(bSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type w(wSEXP);
+    Rcpp::traits::input_parameter< int >::type mode(modeSEXP);
+    rcpp_result_gen = Rcpp::wrap(gdum_stream_score_cpp(parts, b, y, w, mode));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -291,11 +342,15 @@ static const R_CallMethodDef CallEntries[] = {
     {"_multisite_coverage_draw_cpp", (DL_FUNC) &_multisite_coverage_draw_cpp, 2},
     {"_multisite_coverage_close_cpp", (DL_FUNC) &_multisite_coverage_close_cpp, 1},
     {"_multisite_coverage_reference_cpp", (DL_FUNC) &_multisite_coverage_reference_cpp, 3},
+    {"_multisite_uniform_model_sets_cpp", (DL_FUNC) &_multisite_uniform_model_sets_cpp, 3},
     {"_multisite_coverage_enumerate_cpp", (DL_FUNC) &_multisite_coverage_enumerate_cpp, 3},
     {"_multisite_conditional_zeta_cpp", (DL_FUNC) &_multisite_conditional_zeta_cpp, 5},
     {"_multisite_local_marginal_cpp", (DL_FUNC) &_multisite_local_marginal_cpp, 3},
     {"_multisite_coverage_reference_index_cpp", (DL_FUNC) &_multisite_coverage_reference_index_cpp, 2},
     {"_multisite_coverage_projected_update_cpp", (DL_FUNC) &_multisite_coverage_projected_update_cpp, 4},
+    {"_multisite_gdum_pairs_cpp", (DL_FUNC) &_multisite_gdum_pairs_cpp, 1},
+    {"_multisite_gdum_stream_scale_cpp", (DL_FUNC) &_multisite_gdum_stream_scale_cpp, 2},
+    {"_multisite_gdum_stream_score_cpp", (DL_FUNC) &_multisite_gdum_stream_score_cpp, 5},
     {"_multisite_path_kernels_cpp", (DL_FUNC) &_multisite_path_kernels_cpp, 6},
     {"_multisite_score_inclusion_cpp", (DL_FUNC) &_multisite_score_inclusion_cpp, 5},
     {"_multisite_site_score_kernel_cpp", (DL_FUNC) &_multisite_site_score_kernel_cpp, 6},

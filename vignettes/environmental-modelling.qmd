@@ -556,32 +556,50 @@ stopifnot(
     length(intersect(z$train, z$test)) == 0L
   }, logical(1)))
 )
-training_df <- do.call(rbind, lapply(names(models), function(k) {
-  model <- models[[k]]
-  data.frame(order = as.integer(k), observed = model$training$response,
-             predicted = as.numeric(fitted_values[[k]]), dataset = "In-sample")
-}))
-validation_df <- do.call(rbind, lapply(names(validation), function(k) {
-  d <- validation[[k]]$predictions
-  d <- d[d$component == "total", ]
-  data.frame(order = as.integer(k), observed = d$observed,
-             predicted = d$predicted, dataset = "Out-of-sample")
-}))
-predictions <- rbind(training_df, validation_df)
-predictions <- predictions[is.finite(predictions$observed) & is.finite(predictions$predicted), ]
+prediction_series <- lapply(names(models), function(k) {
+  cv <- validation[[k]]$predictions
+  total <- cv$component == "total"
+  list(
+    "In-sample" = list(observed = models[[k]]$training$response,
+                       predicted = fitted_values[[k]]),
+    "Out-of-sample" = list(observed = cv$observed[total], predicted = cv$predicted[total])
+  )
+})
+names(prediction_series) <- names(models)
+
 make_prediction_panel <- function(k, dataset_name) {
-  both <- subset(predictions, order == k)
-  d <- subset(both, dataset == dataset_name)
-  limits <- range(c(both$observed, both$predicted), finite = TRUE)
+  series <- prediction_series[[as.character(k)]]
+  limits <- range(
+    range(series[[1L]]$observed, series[[1L]]$predicted, finite = TRUE),
+    range(series[[2L]]$observed, series[[2L]]$predicted, finite = TRUE)
+  )
   padding <- max(diff(limits) * 0.035, 0.0001)
   limits <- c(max(0, limits[1] - padding), min(1, limits[2] + padding))
-  ggplot(d, aes(observed, predicted)) +
-    geom_bin_2d(bins = 30) +
-    geom_abline(slope = 1, intercept = 0, colour = "grey40",
-                linetype = "dashed", linewidth = 0.6) +
+  axes <- ggplot() +
     scale_x_continuous(limits = limits, oob = scales::oob_keep) +
     scale_y_continuous(limits = limits, oob = scales::oob_keep) +
-    coord_equal(xlim = limits, ylim = limits, expand = FALSE) +
+    coord_equal(xlim = limits, ylim = limits, expand = FALSE)
+  values <- series[[dataset_name]]
+  n <- length(values$observed)
+  bins <- c("xmin", "xmax", "ymin", "ymax", "count")
+  # The scales fix the same bin edges in every batch. Sum their counts to
+  # draw the complete prediction distribution without copying it into a plot.
+  batches <- lapply(seq.int(1L, n, by = 100000L), function(first) {
+    idx <- seq.int(first, min(n, first + 99999L))
+    d <- data.frame(observed = values$observed[idx], predicted = values$predicted[idx])
+    d <- d[is.finite(d$observed) & is.finite(d$predicted), ]
+    if (!nrow(d)) return(NULL)
+    ggplot_build(axes + geom_bin_2d(data = d, aes(observed, predicted), bins = 30))$data[[1L]][bins]
+  })
+  counts <- aggregate(count ~ xmin + xmax + ymin + ymax, do.call(rbind, batches), sum)
+  stopifnot(sum(counts$count) == sum(is.finite(values$observed) & is.finite(values$predicted)))
+  axes +
+    geom_rect(
+      data = counts, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax, fill = count),
+      colour = NA
+    ) +
+    geom_abline(slope = 1, intercept = 0, colour = "grey40",
+                linetype = "dashed", linewidth = 0.6) +
     labs(x = "Observed dissimilarity", y = "Predicted dissimilarity",
          title = paste("Order", k), subtitle = dataset_name)
 }
@@ -589,10 +607,7 @@ panels <- c(
   lapply(orders, make_prediction_panel, dataset_name = "In-sample"),
   lapply(orders, make_prediction_panel, dataset_name = "Out-of-sample")
 )
-density_bins <- lapply(panels, function(p) ggplot_build(p)$data[[1]]$count)
-stopifnot(all(vapply(density_bins, sum, numeric(1)) ==
-  vapply(panels, function(p) nrow(p$data), integer(1))))
-max_count <- max(vapply(density_bins, max, numeric(1)))
+max_count <- max(vapply(panels, function(p) max(p$layers[[1L]]$data$count), numeric(1)))
 panels <- lapply(panels, function(p) {
   p + scale_fill_viridis_c(trans = "log10", option = "C", name = "Count",
                            limits = c(1, max_count))

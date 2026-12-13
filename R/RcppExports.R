@@ -17,6 +17,10 @@ coverage_reference_cpp <- function(n, k, size) {
     .Call(`_multisite_coverage_reference_cpp`, n, k, size)
 }
 
+uniform_model_sets_cpp <- function(n, k, size) {
+    .Call(`_multisite_uniform_model_sets_cpp`, n, k, size)
+}
+
 coverage_enumerate_cpp <- function(n, k, size) {
     .Call(`_multisite_coverage_enumerate_cpp`, n, k, size)
 }
@@ -35,6 +39,18 @@ coverage_reference_index_cpp <- function(reference, projected) {
 
 coverage_projected_update_cpp <- function(index, sample, projected, tolerance) {
     .Call(`_multisite_coverage_projected_update_cpp`, index, sample, projected, tolerance)
+}
+
+gdum_pairs_cpp <- function(n) {
+    .Call(`_multisite_gdum_pairs_cpp`, n)
+}
+
+gdum_stream_scale_cpp <- function(parts, w) {
+    .Call(`_multisite_gdum_stream_scale_cpp`, parts, w)
+}
+
+gdum_stream_score_cpp <- function(parts, b, y, w, mode = 0L) {
+    .Call(`_multisite_gdum_stream_score_cpp`, parts, b, y, w, mode)
 }
 
 path_kernels_cpp <- function(paths, counts, relative, spread_basis, position, distance) {

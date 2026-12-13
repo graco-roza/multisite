@@ -233,7 +233,8 @@ msgdum_importance <- function(model, permutations = 200L, seed = NULL) {
   training <- model$training
   calculate <- function() {
     if (is.null(model$settings$architecture)) {
-      result <- msgdum_within_order_importance(model$engine, training$design, training$response,
+      design <- .gdum_materialize(training$design)
+      result <- msgdum_within_order_importance(model$engine, design, training$response,
         trials = training$trials, sampling_weights = training$weights,
         permutations = permutations, exact_max = 4L, failure = "warn")
       predictors <- data.frame(predictor = names(result$predictors$absolute),

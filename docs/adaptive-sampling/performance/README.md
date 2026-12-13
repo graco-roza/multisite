@@ -13,9 +13,10 @@ Separate process-level measurements isolated the uniqueness state and the transf
 | Draw two million distinct triplets in 100,000-row batches | 1.15 | 1.12 | 223 | 139 |
 | Transformed diagnostic at 500,000 groups | 3.14 | 3.05 | 1,608 | 343 |
 | Linear-position model fit at 500,000 groups | 5.30 | 5.27 | 1,318 | 1,318 |
+| Linear-position model fit at 1.5 million groups | 17.31 | 12.77 | 2,623 | 591 |
 | Full 100-site adaptive benchmark | 10.34 | 8.90 | 1,062 | 823 |
 
-The transformed diagnostic factors each design block with QR, stacks only the small factors, and calculates singular values from the result. This retains the numerical rank and condition convention of the full design. The ordinary model fitter still materialises design matrices. Parallel pilot workers each keep their own combination stream, reference index and current batch, plus copies of the site predictors and distances. Their peak memory can therefore exceed the serial benchmark.
+The transformed diagnostic factors each design block with QR, stacks only the small factors, and calculates singular values from the result. This retains the numerical rank and condition convention of the full design. Ordinary additive fits use a compact design when a reusable site-pair table is smaller than the full group design. The loss, gradient and predictions are evaluated from the same site and pair contributions without storing a feature row per group. Compact and dense fits matched on predictions, coefficients and calibration in regression tests. Tiny differences at tied predictions can affect rank correlations. The model still retains group indices and response vectors, and advanced diagnostics that request the full design can use more memory. Parallel pilot workers each keep their own combination stream, reference index and current batch, plus copies of the site predictors and distances. Their peak memory can therefore exceed the serial benchmark.
 
 ## Search benchmark
 
@@ -45,7 +46,7 @@ R_LIBS=/path/to/revised python3 docs/adaptive-sampling/performance/run.py
 R_LIBS=/path/to/revised Rscript docs/adaptive-sampling/performance/figures.R /tmp/revised.rds
 ```
 
-The other isolated profile modes are `load`, `sets`, `raw`, `design` and `fit`. Benchmark comparisons control BLAS threads with `VECLIB_MAXIMUM_THREADS=1` on macOS and `OPENBLAS_NUM_THREADS=1` with OpenBLAS.
+The other isolated profile modes are `load`, `sets`, `raw`, `design` `fit` and `fit-large`. Benchmark comparisons control BLAS threads with `VECLIB_MAXIMUM_THREADS=1` on macOS and `OPENBLAS_NUM_THREADS=1` with OpenBLAS.
 
 To run just the uncapped EPA coverage diagnostic and record peak RSS across the parent and its two workers:
 

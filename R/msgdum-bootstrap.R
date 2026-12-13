@@ -116,6 +116,10 @@ msgdum_bootstrap <- function(models, draws = 99L, level = 0.90, seed = 111L, cor
   prepared <- list(order = d$order, env = env, component = component, groups = ref$groups,
     position = ref$position, ridge = ref$ridge, start = model$engine,
     base = base)
+  if (inherits(d, "ugdm_compact_position_design")) {
+    d$idx <- NULL
+    prepared$compact <- d
+  }
   b <- seq_len(ncol(weights))
   results <- if (is.null(cluster)) {
     lapply(b, .gdum_bootstrap_draw, prepared, community, distance, weights, seeds)
@@ -162,15 +166,31 @@ msgdum_bootstrap <- function(models, draws = 99L, level = 0.90, seed = 111L, cor
       multiplicity <- tabulate(match(keys, keys[unique_rows]), nbins = sum(unique_rows))
       idx <- idx[unique_rows, , drop = FALSE]
     }
-    response <- msgdum_response(community, idx, component = model$component)
+    response <- .gdum_group_response(community, idx, component = model$component)
     keep <- response$keep
-    base <- msgdum_design(model$env, idx[keep, , drop = FALSE], dist_matrix = distance, ref = model$base)
-    design <- msgdum_position_design(base, model$env, position = model$position)
-    rm(base, idx)
-    design$position_variance <- design$mean_position <- design$outside <- NULL
-    fit <- msgdum_fit_position(design, response$y[keep], trials = response$trials[keep],
-                               sampling_weights = multiplicity[keep],
-                               ridge = model$ridge, start = model$start)
+    if (!all(keep)) {
+      idx <- idx[keep, , drop = FALSE]
+      response$y <- response$y[keep]
+      response$trials <- response$trials[keep]
+      multiplicity <- multiplicity[keep]
+    }
+    if (!is.null(model$compact)) {
+      design <- model$compact
+      design$idx <- idx
+    } else {
+      prepared <- .gdum_prepare_position(model$env, idx, distance, model$base, model$position)
+      design <- prepared$design
+      rm(prepared, idx)
+    }
+    if (inherits(design, "ugdm_compact_position_design")) {
+      fit <- .gdum_stream_fit(design, response$y, response$trials, multiplicity,
+                              model$ridge, model$start, assessment = FALSE)
+    } else {
+      design$position_variance <- design$mean_position <- design$outside <- NULL
+      fit <- msgdum_fit_position(design, response$y, trials = response$trials,
+                                 sampling_weights = multiplicity,
+                                 ridge = model$ridge, start = model$start)
+    }
     if (!isTRUE(fit$converged)) stop("Optimizer did not converge.", call. = FALSE)
     if (!all(is.finite(fit$coef))) stop("Nonfinite fitted coefficients.", call. = FALSE)
     if (isTRUE(getOption("multisite.bootstrap.progress"))) {
