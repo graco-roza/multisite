@@ -417,7 +417,7 @@ last_sharing <- subset(sharing_summary, order == largest_order)
 
 ## Fit MS-GDUM
 
-We fit relative-abundance dissimilarity with uniform draws, keeping the same eight predictors and geographic term at each order. Each model uses the budget estimated by the coverage analysis.
+We fit relative-abundance dissimilarity with uniform draws, keeping the same eight predictors and geographic term at each order. Each model draws a new sample at the budget estimated by the coverage analysis. At order two the sampler uses every pair if the budget covers the full population.
 
 ```{r}
 #| label: epa-models

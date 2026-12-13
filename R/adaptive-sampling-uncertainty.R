@@ -163,7 +163,7 @@
   repetition_seeds <- matrix(seeds[-1L], ncol = 2L,
                              dimnames = list(NULL, c("sample", "reference")))
   apply_repeats <- if (is.null(cluster) || exact_only) lapply else
-    function(...) parallel::parLapply(cluster, ...)
+    function(...) parallel::parLapplyLB(cluster, ..., chunk.size = 1L)
   run <- function(which, until) apply_repeats(which, .coverage_uncertainty_repeat,
     seeds = repetition_seeds, environment = x, k = k, total = total, control = control, grid = grid,
     reporting = reporting, checkpoints = checkpoints, force_exact = force_exact,

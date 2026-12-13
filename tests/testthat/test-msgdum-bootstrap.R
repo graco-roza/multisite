@@ -105,3 +105,21 @@ test_that("the large-fit objective and score match the working binomial criterio
   expect_equal(fast$loss, sum(w * (multisite:::.softplus(eta) - y * eta)), tolerance = 1e-14)
   expect_equal(fast$score, drop(crossprod(X, w * (plogis(eta) - y))), tolerance = 1e-14)
 })
+
+test_that("weighted pair aggregation preserves a full-budget bootstrap refit", {
+  sim <- simulate_metacommunity(150, 40, seed = 12)
+  community <- cbind(sim$comm, persistent = 1)
+  model <- msgdum(community, sim$env, n_sets = 10000L,
+                  position = "linear", seed = 12)
+  uncertainty <- msgdum_bootstrap(model, draws = 2L, seed = 111L, cores = 1L)
+  draw <- uncertainty$results[["2"]]
+  idx <- withr::with_seed(uncertainty$group_seeds[1L],
+    cps_sets_dp_cpp(uncertainty$site_weights[, 1L], 2L, 10000L))
+  base <- msgdum_design(sim$env, idx, ref = model$training$base)
+  design <- msgdum_position_design(base, sim$env, "linear")
+  response <- msgdum_response(community, idx, "relative")
+  full <- msgdum_fit_position(design, response$y, response$trials,
+    ridge = model$settings$ridge, start = model$engine)
+  expect_true(full$converged && draw$converged[1L])
+  expect_equal(draw$coefficients[1L, ], full$coef, tolerance = 1e-7)
+})

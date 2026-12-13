@@ -25,8 +25,10 @@ if (length(args) > 1L && !file.exists(file.path(out, "coverage.rds"))) {
   eval(chunk("epa-coverage")[[1L]], envir = .GlobalEnv)
   proof <- readRDS(args[2L])
   d <- proof$design
+  distances <- as.dist(coords_dist(coordinates, lonlat = TRUE))
   stopifnot(identical(d$orders, orders), identical(d$seed, 123), d$target == .8,
     identical(as.vector(d$environmental_scaling$environment), as.vector(scale(environment))),
+    identical(d$geographic_scaling, c(mean(distances), sd(distances))),
     all(vapply(d$controls, function(z) {
       z$min_sets == 1000 && is.infinite(z$max_sets) && z$tolerance == .25 &&
         z$reference_sets == 3000 && z$audit_sets == 3000 && !z$exact_pairwise
@@ -84,7 +86,23 @@ validation_groups <- do.call(rbind, lapply(names(validation), function(k) {
 utils::write.csv(performance, file.path(out, "performance.csv"), row.names = FALSE)
 utils::write.csv(validation_groups, file.path(out, "validation-budgets.csv"), row.names = FALSE)
 
-run("epa-bootstrap")
+# Save each order separately during the long run. A common seed reproduces
+# the shared weights and draw seeds of the vignette's single multi-order call.
+bootstrap_settings <- list(design_settings, community, lapply(models, model_checkpoint), 99L, 0.90, 111)
+uncertainty <- analysis_stage("bootstrap", bootstrap_settings, {
+  pieces <- lapply(names(models), function(k) {
+    analysis_stage(paste0("bootstrap-", k),
+      list(design_settings, community, model_checkpoint(models[[k]]), 99L, 0.90, 111),
+      msgdum_bootstrap(models[[k]], draws = 99L, level = 0.90, seed = 111))
+  })
+  reference <- pieces[[1L]]
+  stopifnot(all(vapply(pieces, function(x) {
+    identical(x$site_weights, reference$site_weights) &&
+      identical(x$group_seeds, reference$group_seeds)
+  }, logical(1))))
+  reference$results <- do.call(c, lapply(pieces, "[[", "results"))
+  reference
+})
 bootstrap <- do.call(rbind, lapply(uncertainty$results, function(x) {
   data.frame(order = x$order, converged = sum(x$converged), draws = uncertainty$draws)
 }))
