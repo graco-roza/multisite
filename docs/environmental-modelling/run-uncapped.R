@@ -85,6 +85,10 @@ validation_groups <- do.call(rbind, lapply(names(validation), function(k) {
 }))
 utils::write.csv(performance, file.path(out, "performance.csv"), row.names = FALSE)
 utils::write.csv(validation_groups, file.path(out, "validation-budgets.csv"), row.names = FALSE)
+scores <- do.call(rbind, lapply(names(validation), function(k) {
+  data.frame(order = as.integer(k), validation[[k]]$scores)
+}))
+utils::write.csv(scores, file.path(out, "validation-scores.csv"), row.names = FALSE)
 
 # Save each order separately during the long run. A common seed reproduces
 # the shared weights and draw seeds of the vignette's single multi-order call.
@@ -107,6 +111,13 @@ bootstrap <- do.call(rbind, lapply(uncertainty$results, function(x) {
   data.frame(order = x$order, converged = sum(x$converged), draws = uncertainty$draws)
 }))
 utils::write.csv(bootstrap, file.path(out, "bootstrap-convergence.csv"), row.names = FALSE)
+effects <- lapply(models, msgdum_effects, uncertainty = uncertainty)
+position <- do.call(rbind, lapply(effects, "[[", "position"))
+spread <- do.call(rbind, lapply(effects, function(x) {
+  x$spread[!duplicated(x$spread$predictor, fromLast = TRUE), ]
+}))
+utils::write.csv(position, file.path(out, "position-intervals.csv"), row.names = FALSE)
+utils::write.csv(spread, file.path(out, "spread-endpoints.csv"), row.names = FALSE)
 timing <- do.call(rbind, lapply(list.files(out, pattern = "\\.rds$", full.names = TRUE), function(file) {
   data.frame(stage = tools::file_path_sans_ext(basename(file)),
              elapsed_seconds = readRDS(file)$elapsed[["elapsed"]])
