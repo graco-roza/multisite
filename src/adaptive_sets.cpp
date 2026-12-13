@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdint>
 #include <numeric>
+#include <memory>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -13,6 +14,48 @@ using namespace Rcpp;
 namespace {
 using Rank = std::uint64_t;
 constexpr Rank rank_limit = Rank(1) << 53;
+
+// A bit for each population rank, with a Fenwick index over 512-rank
+// blocks. Select the j-th surviving rank exactly, including near exhaustion.
+class AvailableRanks {
+  static constexpr int words = 8;
+  std::vector<Rank> bits;
+  std::vector<std::uint32_t> blocks;
+
+public:
+  explicit AvailableRanks(Rank size) :
+    bits((size + 63) / 64, ~Rank(0)), blocks((size + 511) / 512 + 1) {
+    if (size % 64) bits.back() = (Rank(1) << (size % 64)) - 1;
+    for (std::size_t i = 1; i < blocks.size(); ++i) {
+      std::size_t first = i - (i & -i);
+      blocks[i] = std::min<Rank>(i * 512, size) - first * 512;
+    }
+  }
+
+  Rank take(Rank target) {
+    std::size_t block = 0, stride = 1;
+    while (stride * 2 < blocks.size()) stride *= 2;
+    for (; stride; stride /= 2) {
+      std::size_t next = block + stride;
+      if (next < blocks.size() && blocks[next] <= target) {
+        target -= blocks[next];
+        block = next;
+      }
+    }
+    std::size_t word = block * words;
+    for (;; ++word) {
+      Rank population = __builtin_popcountll(bits[word]);
+      if (target < population) break;
+      target -= population;
+    }
+    Rank available = bits[word];
+    for (; target; --target) available &= available - 1;
+    int bit = __builtin_ctzll(available);
+    bits[word] &= ~(Rank(1) << bit);
+    for (std::size_t i = block + 1; i < blocks.size(); i += i & -i) --blocks[i];
+    return static_cast<Rank>(word) * 64 + bit;
+  }
+};
 
 struct SetHash {
   std::size_t operator()(const std::vector<int>& sites) const {
@@ -68,6 +111,7 @@ class UniqueSets {
   std::vector<Rank> binomial;
   std::unordered_map<Rank, Rank> swaps;
   std::vector<std::uint32_t> dense_swaps;
+  std::unique_ptr<AvailableRanks> available;
   std::unordered_set<std::vector<int>, SetHash> seen;
 
   Rank count(int a, int b) const {
@@ -122,6 +166,11 @@ public:
       }
       remaining = count(n, width);
       ranked = remaining <= rank_limit;
+      // The bitmap uses 24.7 MiB for the 1,055-site triplet population.
+      // Use sparse state for huge populations and preserve the original
+      // Fisher-Yates stream where the population is smaller.
+      if (remaining > (Rank(1) << 27) && remaining <= (Rank(1) << 29))
+        available.reset(new AvailableRanks(remaining));
     }
   }
 
@@ -132,17 +181,19 @@ public:
     for (int i = 0; i < rows; ++i) {
       if ((i & 8191) == 0) {
         checkUserInterrupt();
-        if (ranked) compact_swaps();
+        if (ranked && !available) compact_swaps();
       }
       if (ranked) {
         Rank selected = static_cast<Rank>(R_unif_index(static_cast<double>(remaining)));
-        Rank rank = value_at(selected);
+        Rank rank = available ? available->take(selected) : value_at(selected);
         --remaining;
-        if (dense_swaps.empty()) {
-          if (selected != remaining) swaps[selected] = value_at(remaining);
-          swaps.erase(remaining);
-        } else if (selected != remaining) {
-          dense_swaps[selected] = dense_swaps[remaining];
+        if (!available) {
+          if (dense_swaps.empty()) {
+            if (selected != remaining) swaps[selected] = value_at(remaining);
+            swaps.erase(remaining);
+          } else if (selected != remaining) {
+            dense_swaps[selected] = dense_swaps[remaining];
+          }
         }
         decode(rank, sites);
       } else {
@@ -171,6 +222,12 @@ SEXP coverage_sampler_cpp(int n, int k, double log_total) {
 // [[Rcpp::export]]
 IntegerMatrix coverage_draw_cpp(SEXP sampler, int size) {
   return XPtr<UniqueSets>(sampler)->draw(size);
+}
+
+// [[Rcpp::export]]
+void coverage_close_cpp(SEXP sampler) {
+  XPtr<UniqueSets> ptr(sampler);
+  ptr.release();
 }
 
 // [[Rcpp::export]]

@@ -35,6 +35,16 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// coverage_close_cpp
+void coverage_close_cpp(SEXP sampler);
+RcppExport SEXP _multisite_coverage_close_cpp(SEXP samplerSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type sampler(samplerSEXP);
+    coverage_close_cpp(sampler);
+    return R_NilValue;
+END_RCPP
+}
 // coverage_reference_cpp
 IntegerMatrix coverage_reference_cpp(int n, int k, int size);
 RcppExport SEXP _multisite_coverage_reference_cpp(SEXP nSEXP, SEXP kSEXP, SEXP sizeSEXP) {
@@ -86,6 +96,32 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< const IntegerVector& >::type orders(ordersSEXP);
     Rcpp::traits::input_parameter< bool >::type abundance(abundanceSEXP);
     rcpp_result_gen = Rcpp::wrap(local_marginal_cpp(x, orders, abundance));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coverage_reference_index_cpp
+SEXP coverage_reference_index_cpp(Rcpp::NumericMatrix reference, Rcpp::NumericMatrix projected);
+RcppExport SEXP _multisite_coverage_reference_index_cpp(SEXP referenceSEXP, SEXP projectedSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type reference(referenceSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type projected(projectedSEXP);
+    rcpp_result_gen = Rcpp::wrap(coverage_reference_index_cpp(reference, projected));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coverage_projected_update_cpp
+Rcpp::LogicalVector coverage_projected_update_cpp(SEXP index, Rcpp::NumericMatrix sample, Rcpp::NumericMatrix projected, double tolerance);
+RcppExport SEXP _multisite_coverage_projected_update_cpp(SEXP indexSEXP, SEXP sampleSEXP, SEXP projectedSEXP, SEXP toleranceSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type index(indexSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type sample(sampleSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type projected(projectedSEXP);
+    Rcpp::traits::input_parameter< double >::type tolerance(toleranceSEXP);
+    rcpp_result_gen = Rcpp::wrap(coverage_projected_update_cpp(index, sample, projected, tolerance));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -253,10 +289,13 @@ END_RCPP
 static const R_CallMethodDef CallEntries[] = {
     {"_multisite_coverage_sampler_cpp", (DL_FUNC) &_multisite_coverage_sampler_cpp, 3},
     {"_multisite_coverage_draw_cpp", (DL_FUNC) &_multisite_coverage_draw_cpp, 2},
+    {"_multisite_coverage_close_cpp", (DL_FUNC) &_multisite_coverage_close_cpp, 1},
     {"_multisite_coverage_reference_cpp", (DL_FUNC) &_multisite_coverage_reference_cpp, 3},
     {"_multisite_coverage_enumerate_cpp", (DL_FUNC) &_multisite_coverage_enumerate_cpp, 3},
     {"_multisite_conditional_zeta_cpp", (DL_FUNC) &_multisite_conditional_zeta_cpp, 5},
     {"_multisite_local_marginal_cpp", (DL_FUNC) &_multisite_local_marginal_cpp, 3},
+    {"_multisite_coverage_reference_index_cpp", (DL_FUNC) &_multisite_coverage_reference_index_cpp, 2},
+    {"_multisite_coverage_projected_update_cpp", (DL_FUNC) &_multisite_coverage_projected_update_cpp, 4},
     {"_multisite_path_kernels_cpp", (DL_FUNC) &_multisite_path_kernels_cpp, 6},
     {"_multisite_score_inclusion_cpp", (DL_FUNC) &_multisite_score_inclusion_cpp, 5},
     {"_multisite_site_score_kernel_cpp", (DL_FUNC) &_multisite_site_score_kernel_cpp, 6},

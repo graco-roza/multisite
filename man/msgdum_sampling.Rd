@@ -141,6 +141,14 @@ precision of the estimated mean across repetitions. The history fields
 uncertainty for each fixed sample using binomial Wilson limits. Exact
 enumeration has known coverage and needs no audit. Selected-budget quantiles
 include capped runs and describe realised computational budgets.
+Uniform pilots retain the sampler state and per-reference diagnostics between
+batches. With sufficiently many environmental dimensions, projected searches
+find candidate neighbours and verify them in the original standardised
+space. Exact nearest distances and transformed regression diagnostics are
+evaluated in batches. The final fixed-size samples still occupy memory.
+A compact rank sampler can produce different seeded draws from older
+versions for some combination populations, with the same uniform
+distribution without replacement.
 Constant predictors are omitted. When \code{transformed = FALSE} and every
 predictor is constant, environmental distances are zero. Geographic spread,
 when requested, uses the training pair-distance mean and standard deviation.

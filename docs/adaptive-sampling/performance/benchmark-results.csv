@@ -1,0 +1,106 @@
+method,dimensions,budget,seconds,peak_memory_mb
+Whole-sample exact,7,10000,0.029,97.0
+Streaming exact,7,10000,0.03,95.484
+Streaming exact with incumbents,7,10000,0.03,95.453
+Streaming radius,7,10000,0.03,95.922
+PCA 3,7,10000,0.027,94.703
+PCA 5,7,10000,0.027,94.797
+PCA 8,7,10000,0.027,94.797
+Whole-sample exact,7,50000,0.062,117.375
+Streaming exact,7,50000,0.068,108.922
+Streaming exact with incumbents,7,50000,0.066,111.125
+Streaming radius,7,50000,0.059,111.031
+PCA 3,7,50000,0.048,108.172
+PCA 5,7,50000,0.05,108.938
+PCA 8,7,50000,0.051,109.781
+Whole-sample exact,7,100000,0.101,143.984
+Streaming exact,7,100000,0.114,124.734
+Streaming exact with incumbents,7,100000,0.11,130.953
+Streaming radius,7,100000,0.091,130.188
+PCA 3,7,100000,0.075,125.594
+PCA 5,7,100000,0.078,127.266
+PCA 8,7,100000,0.082,128.672
+Whole-sample exact,7,500000,0.49,274.641
+Streaming exact,7,500000,0.488,151.094
+Streaming exact with incumbents,7,500000,0.439,149.531
+Streaming radius,7,500000,0.36,150.703
+PCA 3,7,500000,0.279,150.094
+PCA 5,7,500000,0.292,149.891
+PCA 8,7,500000,0.308,149.781
+Whole-sample exact,7,1000000,1.038,435.734
+Streaming exact,7,1000000,0.964,151.141
+Streaming exact with incumbents,7,1000000,0.83,150.469
+Streaming radius,7,1000000,0.684,150.688
+PCA 3,7,1000000,0.517,150.0
+PCA 5,7,1000000,0.546,150.188
+PCA 8,7,1000000,0.579,149.828
+Whole-sample exact,17,10000,0.043,103.266
+Streaming exact,17,10000,0.043,101.969
+Streaming exact with incumbents,17,10000,0.042,101.969
+Streaming radius,17,10000,0.038,103.203
+PCA 3,17,10000,0.031,98.531
+PCA 5,17,10000,0.032,98.688
+PCA 8,17,10000,0.032,98.922
+Whole-sample exact,17,50000,0.13,151.375
+Streaming exact,17,50000,0.126,136.531
+Streaming exact with incumbents,17,50000,0.122,142.484
+Streaming radius,17,50000,0.1,142.844
+PCA 3,17,50000,0.073,127.844
+PCA 5,17,50000,0.077,128.734
+PCA 8,17,50000,0.077,129.922
+Whole-sample exact,17,100000,0.236,207.609
+Streaming exact,17,100000,0.23,147.125
+Streaming exact with incumbents,17,100000,0.22,146.594
+Streaming radius,17,100000,0.176,147.078
+PCA 3,17,100000,0.124,145.328
+PCA 5,17,100000,0.129,145.406
+PCA 8,17,100000,0.131,145.375
+Whole-sample exact,17,500000,1.424,491.109
+Streaming exact,17,500000,1.061,156.969
+Streaming exact with incumbents,17,500000,0.957,152.578
+Streaming radius,17,500000,0.742,151.609
+PCA 3,17,500000,0.504,149.328
+PCA 5,17,500000,0.532,149.516
+PCA 8,17,500000,0.546,149.656
+Whole-sample exact,17,1000000,2.805,884.703
+Streaming exact,17,1000000,2.125,151.203
+Streaming exact with incumbents,17,1000000,1.86,152.641
+Streaming radius,17,1000000,1.427,151.953
+PCA 3,17,1000000,0.976,149.344
+PCA 5,17,1000000,1.025,150.672
+PCA 8,17,1000000,1.06,149.641
+Whole-sample exact,39,10000,0.07,117.031
+Streaming exact,39,10000,0.069,114.219
+Streaming exact with incumbents,39,10000,0.069,114.031
+Streaming radius,39,10000,0.06,116.906
+PCA 3,39,10000,0.042,107.719
+PCA 5,39,10000,0.042,107.906
+PCA 8,39,10000,0.043,107.906
+Whole-sample exact,39,50000,0.298,207.25
+Streaming exact,39,50000,0.265,146.125
+Streaming exact with incumbents,39,50000,0.263,161.547
+Streaming radius,39,50000,0.214,148.281
+PCA 3,39,50000,0.121,142.5
+PCA 5,39,50000,0.125,143.109
+PCA 8,39,50000,0.127,143.891
+Whole-sample exact,39,100000,0.616,273.672
+Streaming exact,39,100000,0.508,149.688
+Streaming exact with incumbents,39,100000,0.494,165.141
+Streaming radius,39,100000,0.402,148.281
+PCA 3,39,100000,0.216,148.906
+PCA 5,39,100000,0.225,149.406
+PCA 8,39,100000,0.227,150.281
+Whole-sample exact,39,500000,3.345,966.141
+Streaming exact,39,500000,2.448,151.938
+Streaming exact with incumbents,39,500000,2.361,168.188
+Streaming radius,39,500000,1.912,151.312
+PCA 3,39,500000,0.991,152.641
+PCA 5,39,500000,1.011,153.203
+PCA 8,39,500000,1.031,154.906
+Whole-sample exact,39,1000000,6.833,1834.891
+Streaming exact,39,1000000,4.934,152.203
+Streaming exact with incumbents,39,1000000,4.658,168.219
+Streaming radius,39,1000000,3.786,152.172
+PCA 3,39,1000000,1.928,152.641
+PCA 5,39,1000000,2.007,153.266
+PCA 8,39,1000000,2.044,156.281

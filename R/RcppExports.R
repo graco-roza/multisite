@@ -9,6 +9,10 @@ coverage_draw_cpp <- function(sampler, size) {
     .Call(`_multisite_coverage_draw_cpp`, sampler, size)
 }
 
+coverage_close_cpp <- function(sampler) {
+    invisible(.Call(`_multisite_coverage_close_cpp`, sampler))
+}
+
 coverage_reference_cpp <- function(n, k, size) {
     .Call(`_multisite_coverage_reference_cpp`, n, k, size)
 }
@@ -23,6 +27,14 @@ conditional_zeta_cpp <- function(x, k, abundance, pairs, include) {
 
 local_marginal_cpp <- function(x, orders, abundance) {
     .Call(`_multisite_local_marginal_cpp`, x, orders, abundance)
+}
+
+coverage_reference_index_cpp <- function(reference, projected) {
+    .Call(`_multisite_coverage_reference_index_cpp`, reference, projected)
+}
+
+coverage_projected_update_cpp <- function(index, sample, projected, tolerance) {
+    .Call(`_multisite_coverage_projected_update_cpp`, index, sample, projected, tolerance)
 }
 
 path_kernels_cpp <- function(paths, counts, relative, spread_basis, position, distance) {

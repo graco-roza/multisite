@@ -1,5 +1,7 @@
 # Adaptive environmental coverage sampling
 
+See the [streaming sampler benchmarks](performance/README.md) for numerical equivalence, runtime and peak memory.
+
 `msgdum_sampling()` estimates a combination budget from the first order-specific sample that reaches the coverage, site representation and stability criteria. Training-site centring and scaling are shared across orders. The reference draw drives stopping. A separate audit tests the final budget. The main diagnostic also reports rank, condition number and audit coverage in the regression basis.
 
 `sampling = "auto"` uses the selected budget and fits the model on an independent uniform sample of that size. The fit stores both the stopped-pilot and fresh-sample audit results. In cross-validation both draws use the training sites of the fold. The validation sampler and its seed are independent. The fixed-size default remains `sampling = "random"`. A model fitted at the budget cap can still be useful, and its diagnostics show whether the sampler reached its goals.

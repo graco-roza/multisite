@@ -1,0 +1,13 @@
+implementation,stage,wall_seconds,peak_resident_mib
+original,load,0.34,90.625
+original,sets,1.15,222.562
+original,raw,1.85,202.562
+original,design,3.14,1607.625
+original,fit,5.3,1318.156
+original,ecological,10.34,1061.609
+revised,load,0.29,90.703
+revised,sets,1.12,138.703
+revised,raw,1.83,202.422
+revised,design,3.05,342.547
+revised,fit,5.27,1318.062
+revised,ecological,8.9,823.016

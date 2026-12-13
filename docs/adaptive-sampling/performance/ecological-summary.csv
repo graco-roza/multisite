@@ -1,0 +1,4 @@
+"order","combinations","possible","coverage","audit_coverage","fresh_audit","site_coverage","design_rank","design_columns","design_condition","converged","exact","termination","mean_budget","median_budget","lower_budget","upper_budget","sd_budget","convergence_rate","cap_rate","audit_failure_rate","repeats"
+2,4950,4950,1,1,1,1,52,52,211.041256131319,TRUE,TRUE,"complete_enumeration",4950,4950,4950,4950,0,1,0,0,3
+3,161700,161700,1,1,1,1,52,52,300.081589920108,TRUE,TRUE,"complete_enumeration",161700,161700,161700,161700,0,1,0,0,3
+6,53334,1192052400,1,1,1,1,52,52,1037.10234834456,TRUE,FALSE,"mean_budget",53334,16000,16000,122400,64663.2301492381,1,0,0,3

@@ -97,6 +97,26 @@
   sqrt(rowSums((sampled[match, , drop = FALSE] - reference)^2)) / scale
 }
 
+# A prior exact winner is an actual sampled configuration. Including those
+# winners in the next index gives exact queries a tighter starting geometry.
+.coverage_nearest_update <- function(reference, sampled, state) {
+  if (!is.null(state$winners)) sampled <- rbind(sampled, state$winners)
+  search <- .coverage_search_space(sampled)
+  indices <- if (is.null(search)) {
+    RANN::nn2(sampled, reference, k = 1L, eps = 0)$nn.idx[, 1L]
+  } else {
+    RANN::nn2(search$data, reference %*% search$axes, k = 1L, eps = 0)$nn.idx[, 1L]
+  }
+  winners <- sampled[indices, , drop = FALSE]
+  best <- sqrt(rowSums((winners - reference)^2)) / sqrt(ncol(reference))
+  if (!is.null(state$best)) {
+    keep <- state$best < best
+    winners[keep, ] <- state$winners[keep, , drop = FALSE]
+    best <- pmin(best, state$best)
+  }
+  list(best = best, winners = winners)
+}
+
 .coverage_inside <- function(sampled, reference, search, tolerance) {
   # Allow a small guard for rotation round-off, then apply the original
   # tolerance to the distance recomputed from unrotated coordinates.
@@ -110,6 +130,46 @@
     found[found] <- sqrt(rowSums(original^2)) / sqrt(ncol(reference)) <= tolerance
   }
   found
+}
+
+.coverage_binary_update <- function(reference, sampled, covered, tolerance) {
+  remaining <- which(!covered)
+  if (!length(remaining)) return(covered)
+  search <- .coverage_search_space(sampled)
+  if (is.null(search)) {
+    # Use the same exact radius test when no rotation is needed.
+    search <- list(data = sampled, axes = diag(ncol(sampled)))
+  }
+  covered[remaining] <- .coverage_inside(sampled, reference[remaining, , drop = FALSE],
+                                         search, tolerance)
+  covered
+}
+
+.coverage_projection <- function(reference, q) {
+  fit <- stats::prcomp(reference, center = TRUE, scale. = FALSE,
+                       rank. = min(q, ncol(reference)))
+  list(center = fit$center, rotation = fit$rotation)
+}
+
+.coverage_project <- function(x, projection) {
+  sweep(x, 2L, projection$center, "-") %*% projection$rotation
+}
+
+.coverage_binary_index <- function(reference) {
+  projection <- .coverage_projection(reference, 3L)
+  list(projection = projection,
+       tree = coverage_reference_index_cpp(reference, .coverage_project(reference, projection)))
+}
+
+.coverage_binary_index_update <- function(index, sampled, tolerance) {
+  coverage_projected_update_cpp(index$tree, sampled,
+                                .coverage_project(sampled, index$projection), tolerance)
+}
+
+.coverage_sample <- function(n, k, log_total, size) {
+  sampler <- coverage_sampler_cpp(n, k, log_total)
+  on.exit(coverage_close_cpp(sampler))
+  coverage_draw_cpp(sampler, size)
 }
 
 # This bounds one temporary matrix and nearest-neighbour index. It does not
@@ -130,10 +190,16 @@
   nearest <- if (!is.null(audit_space)) {
     batch_rows <- .coverage_batch_rows(environment, ncol(sets), distance)
     best <- rep(Inf, nrow(audit_space))
+    state <- NULL
     for (first in seq.int(1, n, by = batch_rows)) {
       rows <- seq.int(first, min(n, first + batch_rows - 1))
       sampled <- .coverage_space(environment, sets[rows, , drop = FALSE], distance, geo_scale)
-      best <- pmin(best, .coverage_nearest(sampled, audit_space))
+      if (ncol(audit_space) >= 16L) {
+        state <- .coverage_nearest_update(audit_space, sampled, state)
+        best <- state$best
+      } else {
+        best <- pmin(best, .coverage_nearest(sampled, audit_space))
+      }
     }
     best
   }
@@ -189,27 +255,51 @@
 }
 
 .coverage_regression <- function(environment, sets, audit, distance, tolerance, position,
-                                 spread_only = FALSE) {
+                                 spread_only = FALSE, batch_cells = 2000000L) {
   if (nrow(environment) < 4L ||
       any(vapply(as.data.frame(environment), function(x) length(unique(x)) < 4L, logical(1)))) {
     return(list(reason = "Each training predictor needs at least four distinct values."))
   }
-  a <- msgdum_design(environment, sets, dist_matrix = distance,
+  # With three degree-two I-splines and fixed boundary knots there are no
+  # interior geographic knots. The environmental basis is site-level.
+  # Both are therefore identical regardless of which group initializes them.
+  a <- msgdum_design(environment, sets[1L, , drop = FALSE], dist_matrix = distance,
                      dist_range = if (!is.null(distance)) .pair_distance_range(distance))
-  X <- .coverage_fit_matrix(msgdum_position_design(a, environment, position), spread_only)
-  # Compute on the actual unweighted model matrix, including its intercept.
-  singular <- svd(X, nu = 0L, nv = 0L)$d
-  rank <- sum(singular > max(dim(X)) * .Machine$double.eps * singular[1L])
-  condition <- if (rank == ncol(X)) singular[1L] / singular[length(singular)] else Inf
-  distance_summary <- .coverage_metrics(0, tolerance)
-  if (!is.null(audit)) {
-    b <- msgdum_design(environment, audit, dist_matrix = distance, ref = a)
-    Y <- .coverage_fit_matrix(msgdum_position_design(b, environment, position), spread_only)
-    # Omit the intercept from the RMS denominator. It has no spatial variation.
-    distance_summary <- .coverage_metrics(.coverage_nearest(X[, -1L, drop = FALSE],
-                                                            Y[, -1L, drop = FALSE]), tolerance)
+  ref <- a[c("environment_basis", "dist_basis", "dist_range")]
+  matrix_for <- function(idx) {
+    base <- msgdum_design(environment, idx, dist_matrix = distance, ref = ref)
+    .coverage_fit_matrix(msgdum_position_design(base, environment, position), spread_only)
   }
-  list(rank = rank, columns = ncol(X), condition = condition, audit = distance_summary)
+  Y <- if (!is.null(audit)) matrix_for(audit)[, -1L, drop = FALSE]
+  best <- if (!is.null(Y)) rep(Inf, nrow(Y)) else 0
+  R <- NULL
+  state <- NULL
+  n <- nrow(sets)
+  columns <- 1L + ncol(environment) *
+    (3L + if (spread_only) 0L else if (position == "linear") 1L else 3L) +
+    if (is.null(distance)) 0L else 3L
+  batch <- max(1L, batch_cells %/% max(columns, ncol(sets)))
+  for (first in seq.int(1L, n, by = batch)) {
+    rows <- seq.int(first, min(n, first + batch - 1L))
+    X <- matrix_for(sets[rows, , drop = FALSE])
+    if (!is.null(Y)) {
+      if (ncol(Y) >= 16L) {
+        state <- .coverage_nearest_update(Y, X[, -1L, drop = FALSE], state)
+        best <- state$best
+      } else {
+        best <- pmin(best, .coverage_nearest(X[, -1L, drop = FALSE], Y))
+      }
+    }
+    # Stacked triangular factors preserve singular values without squaring
+    # the condition number. Undo each QR pivot before stacking.
+    decomposition <- qr(rbind(R, X), LAPACK = TRUE)
+    R <- qr.R(decomposition)[, order(decomposition$pivot), drop = FALSE]
+  }
+  singular <- svd(R, nu = 0L, nv = 0L)$d
+  rank <- sum(singular > max(n, columns) * .Machine$double.eps * singular[1L])
+  condition <- if (rank == columns) singular[1L] / singular[length(singular)] else Inf
+  list(rank = rank, columns = columns, condition = condition,
+       audit = .coverage_metrics(best, tolerance))
 }
 
 .coverage_order <- function(scaling, k, control, distance = NULL, geo_scale = NULL,
@@ -229,6 +319,8 @@
   # Isolate all streams up front, including the independent final audit.
   seeds <- sample.int(.Machine$integer.max, 4L)
   reference <- audit <- ref_space <- audit_space <- NULL
+  sampler <- NULL
+  on.exit(if (!is.null(sampler)) coverage_close_cpp(sampler))
 
   withr::with_seed(seeds[1L], {
     if (exact) {
@@ -260,7 +352,6 @@
           batch_rows <- .coverage_batch_rows(x, k, distance)
           for (first in seq.int(1L, additional, by = batch_rows)) {
             new <- coverage_draw_cpp(sampler, min(batch_rows, additional - first + 1L))
-            blocks[[length(blocks) + 1L]] <- new
             participation <- participation + tabulate(new, nbins = N)
             if (budget < total) {
               ref_distance <- pmin(ref_distance, .coverage_nearest(space(new), ref_space))
@@ -302,8 +393,13 @@
         if (used >= limit) break
         budget <- min(limit, ceiling(budget * control$growth))
       }
-      sets <- do.call(rbind, blocks)
-      rm(blocks)
+      coverage_close_cpp(sampler)
+      sampler <- NULL
+      # Materialise the reproducible pilot only after stopping. The fresh
+      # sample uses a distinct seed below.
+      sets <- if (strategy == "uniform") withr::with_seed(
+        seeds[1L], .coverage_sample(N, k, log_total, used)
+      ) else do.call(rbind, blocks)
     }
   })
   exact <- nrow(sets) == total
@@ -318,8 +414,7 @@
     audit_space <- space(audit)
     raw <- .coverage_raw_audit(x, sets, audit_space, distance, geo_scale, keep_space)
     audit_result <- .coverage_metrics(raw$nearest, tolerance)
-    fresh <- withr::with_seed(seeds[4L],
-      coverage_draw_cpp(coverage_sampler_cpp(N, k, log_total), nrow(sets)))
+    fresh <- withr::with_seed(seeds[4L], .coverage_sample(N, k, log_total, nrow(sets)))
     fresh_result <- .coverage_metrics(
       .coverage_raw_audit(x, fresh, audit_space, distance, geo_scale)$nearest, tolerance)
     if (termination == "coverage_convergence" && audit_result["coverage"] < control$coverage) {
@@ -424,6 +519,14 @@
 #' uncertainty for each fixed sample using binomial Wilson limits. Exact
 #' enumeration has known coverage and needs no audit. Selected-budget quantiles
 #' include capped runs and describe realised computational budgets.
+#' Uniform pilots retain the sampler state and per-reference diagnostics between
+#' batches. With sufficiently many environmental dimensions, projected searches
+#' find candidate neighbours and verify them in the original standardised
+#' space. Exact nearest distances and transformed regression diagnostics are
+#' evaluated in batches. The final fixed-size samples still occupy memory.
+#' A compact rank sampler can produce different seeded draws from older
+#' versions for some combination populations, with the same uniform
+#' distribution without replacement.
 #' Constant predictors are omitted. When `transformed = FALSE` and every
 #' predictor is constant, environmental distances are zero. Geographic spread,
 #' when requested, uses the training pair-distance mean and standard deviation.
