@@ -41,15 +41,18 @@
 }
 
 .coverage_controls <- function(coverage = .95, tolerance = .25, site_coverage = 1,
-    min_sets = 3000L, max_sets = 1000000L, reference_sets = 100000L,
+    min_sets = 3000L, max_sets = Inf, reference_sets = 100000L,
     growth = 2, stability = .005, patience = 2L, exact_pairwise = TRUE,
     audit_sets = reference_sets) {
+  min_sets <- .set_design_integer(min_sets, "min_sets")
+  if (!is.numeric(max_sets) || length(max_sets) != 1L || is.na(max_sets) ||
+      max_sets < min_sets || max_sets != floor(max_sets)) {
+    stop("Supply max_sets as Inf or an integer at least as large as min_sets.", call. = FALSE)
+  }
   list(coverage = .coverage_fraction(coverage, "coverage"),
        tolerance = .coverage_scalar(tolerance, "tolerance", 0),
        site_coverage = .coverage_fraction(site_coverage, "site_coverage"),
-       min_sets = .set_design_integer(min_sets, "min_sets"),
-       max_sets = .set_design_integer(max_sets, "max_sets",
-                                      .set_design_integer(min_sets, "min_sets")),
+       min_sets = min_sets, max_sets = max_sets,
        reference_sets = .set_design_integer(reference_sets, "reference_sets"),
        growth = .coverage_scalar(growth, "growth", 1),
        stability = .coverage_scalar(stability, "stability", 0, inclusive = TRUE),
@@ -74,8 +77,67 @@
   values
 }
 
-.coverage_nearest <- function(sampled, reference) {
-  RANN::nn2(sampled, reference, k = 1L, eps = 0)$nn.dists[, 1L] / sqrt(ncol(reference))
+# An orthogonal rotation preserves Euclidean distances. Aligning the
+# axes with the sample covariance makes exact tree queries cheaper when
+# position and spread features are correlated.
+.coverage_search_space <- function(sampled) {
+  if (ncol(sampled) < 16L || nrow(sampled) < 8192L) return(NULL)
+  covariance <- stats::cov(sampled)
+  if (any(!is.finite(covariance))) return(NULL)
+  axes <- eigen(covariance, symmetric = TRUE)$vectors
+  list(data = sampled %*% axes, axes = axes)
+}
+
+.coverage_nearest <- function(sampled, reference, search = .coverage_search_space(sampled)) {
+  scale <- sqrt(ncol(reference))
+  if (is.null(search)) {
+    return(RANN::nn2(sampled, reference, k = 1L, eps = 0)$nn.dists[, 1L] / scale)
+  }
+  match <- RANN::nn2(search$data, reference %*% search$axes, k = 1L, eps = 0)$nn.idx[, 1L]
+  sqrt(rowSums((sampled[match, , drop = FALSE] - reference)^2)) / scale
+}
+
+.coverage_inside <- function(sampled, reference, search, tolerance) {
+  # Allow a small guard for rotation round-off, then apply the original
+  # tolerance to the distance recomputed from unrotated coordinates.
+  radius <- tolerance * sqrt(ncol(reference))
+  guard <- 128 * .Machine$double.eps * (1 + radius + max(abs(reference), abs(search$data)))
+  match <- RANN::nn2(search$data, reference %*% search$axes, k = 1L, eps = 0,
+                     searchtype = "radius", radius = radius + guard)$nn.idx[, 1L]
+  found <- match > 0L
+  if (any(found)) {
+    original <- sampled[match[found], , drop = FALSE] - reference[found, , drop = FALSE]
+    found[found] <- sqrt(rowSums(original^2)) / sqrt(ncol(reference)) <= tolerance
+  }
+  found
+}
+
+# This bounds one temporary matrix and nearest-neighbour index. It does not
+# bound the total combination budget.
+.coverage_batch_rows <- function(environment, k, distance) {
+  max(1L, as.integer(4000000 / max(k, 2L * ncol(environment) + !is.null(distance))))
+}
+
+# An exact nearest-neighbour query over several batches is the minimum of
+# the exact queries over each batch. Retain only the requested plot rows.
+.coverage_raw_audit <- function(environment, sets, audit_space = NULL, distance = NULL,
+                                geo_scale = NULL, keep_space = FALSE) {
+  n <- nrow(sets)
+  plot_rows <- if (keep_space) unique(round(seq(1, n, length.out = min(n, 20000L)))) else integer()
+  plot_space <- if (length(plot_rows)) {
+    .coverage_space(environment, sets[plot_rows, , drop = FALSE], distance, geo_scale)
+  }
+  nearest <- if (!is.null(audit_space)) {
+    batch_rows <- .coverage_batch_rows(environment, ncol(sets), distance)
+    best <- rep(Inf, nrow(audit_space))
+    for (first in seq.int(1, n, by = batch_rows)) {
+      rows <- seq.int(first, min(n, first + batch_rows - 1))
+      sampled <- .coverage_space(environment, sets[rows, , drop = FALSE], distance, geo_scale)
+      best <- pmin(best, .coverage_nearest(sampled, audit_space))
+    }
+    best
+  }
+  list(nearest = nearest, space = plot_space)
 }
 
 .coverage_metrics <- function(distance, tolerance) {
@@ -102,6 +164,12 @@
 .coverage_fit_matrix <- function(design, spread_only = FALSE) {
   a <- .position_layout(design, TRUE)
   if (spread_only) a$X[, -a$pos, drop = FALSE] else a$X
+}
+
+.coverage_check_size <- function(budget, k) {
+  if (any(budget > .Machine$integer.max %/% k)) {
+    stop("The required budget exceeds the supported set matrix size for this order.", call. = FALSE)
+  }
 }
 
 .coverage_budget_grid <- function(minimum, maximum, total, growth = 2, budgets = NULL) {
@@ -152,13 +220,9 @@
   total <- round(choose(N, k))
   limit <- min(control$max_sets, total)
   exact <- total <= control$min_sets || (control$exact_pairwise && k == 2L && total <= limit)
-  matrix_sizes <- if (exact) limit else c(limit, control$reference_sets, control$audit_sets)
-  if (any(matrix_sizes * as.double(k) > .Machine$integer.max)) {
-    stop("The requested budgets and order exceed the supported set matrix size.", call. = FALSE)
-  }
+  .coverage_check_size(if (exact) total else c(control$reference_sets, control$audit_sets), k)
   tolerance <- control$tolerance
   space <- function(sets) .coverage_space(x, sets, distance, geo_scale)
-  evaluate <- function(a, b) .coverage_metrics(.coverage_nearest(a, b), tolerance)
   log_total <- lchoose(N, k)
   participation <- integer(N)
   history <- list()
@@ -169,7 +233,7 @@
   withr::with_seed(seeds[1L], {
     if (exact) {
       sets <- coverage_enumerate_cpp(N, k, total)
-      sampled <- if (keep_space) space(sets)
+      sampled <- NULL
       metrics <- .coverage_metrics(0, tolerance)
       participation <- tabulate(sets, nbins = N)
       history <- list(.coverage_history(k, nrow(sets), metrics, participation, NA_real_))
@@ -184,18 +248,27 @@
       previous <- NA_real_
       termination <- "maximum_budget"
       sets <- matrix(integer(), 0L, k)
+      blocks <- list()
+      used <- 0L
       sampled <- NULL
       candidates <- matrix(integer(), 0L, k)
       ref_distance <- rep(Inf, nrow(ref_space))
       repeat {
-        additional <- budget - nrow(sets)
+        .coverage_check_size(budget, k)
+        additional <- budget - used
         if (strategy == "uniform") {
-          new <- coverage_draw_cpp(sampler, additional)
-          new_space <- space(new)
+          batch_rows <- .coverage_batch_rows(x, k, distance)
+          for (first in seq.int(1L, additional, by = batch_rows)) {
+            new <- coverage_draw_cpp(sampler, min(batch_rows, additional - first + 1L))
+            blocks[[length(blocks) + 1L]] <- new
+            participation <- participation + tabulate(new, nbins = N)
+            if (budget < total) {
+              ref_distance <- pmin(ref_distance, .coverage_nearest(space(new), ref_space))
+            }
+          }
         } else {
-          # Carry unused proposals forward. Exhausting the candidate generator
-          # cannot strand combinations or cause duplicates in the selected sample.
-          draw <- max(0, min(total - nrow(sets) - nrow(candidates),
+          # Carry unused proposals forward, without allocating the full population.
+          draw <- max(0, min(total - used - nrow(candidates),
                              2 * additional + 256 - nrow(candidates),
                              .Machine$integer.max %/% k - nrow(candidates)))
           if (draw > 0) candidates <- rbind(candidates, coverage_draw_cpp(sampler, draw))
@@ -204,23 +277,20 @@
           new <- candidates[pick, , drop = FALSE]
           new_space <- candidate_space[pick, , drop = FALSE]
           candidates <- candidates[-pick, , drop = FALSE]
-          rm(candidate_space)
+          blocks[[length(blocks) + 1L]] <- new
+          sampled <- rbind(sampled, new_space)
+          participation <- participation + tabulate(new, nbins = N)
+          if (budget < total) ref_distance <- pmin(ref_distance, .coverage_nearest(new_space, ref_space))
         }
-        sets <- rbind(sets, new)
-        sampled <- rbind(sampled, new_space)
-        participation <- participation + tabulate(new, nbins = N)
-        # Query only the new batch. This is equivalent to querying the full
-        # growing sample and makes the monotonicity of coverage explicit.
-        ref_distance <- if (budget >= total) rep(0, length(ref_distance))
-          else pmin(ref_distance, .coverage_nearest(new_space, ref_space))
+        used <- budget
+        if (budget >= total) ref_distance[] <- 0
         metrics <- .coverage_metrics(ref_distance, tolerance)
         improvement <- unname(metrics["coverage"] - previous)
         stable <- if (!is.na(improvement) && abs(improvement) <= control$stability)
           stable + 1L else 0L
-        history[[length(history) + 1L]] <- .coverage_history(k, nrow(sets), metrics,
-                                                            participation, improvement)
+        history[[length(history) + 1L]] <- .coverage_history(k, used, metrics, participation, improvement)
         previous <- metrics["coverage"]
-        if (nrow(sets) >= total) {
+        if (used >= total) {
           termination <- "complete_enumeration"
           break
         }
@@ -229,23 +299,29 @@
           termination <- "coverage_convergence"
           break
         }
-        if (nrow(sets) >= limit) break
+        if (used >= limit) break
         budget <- min(limit, ceiling(budget * control$growth))
       }
+      sets <- do.call(rbind, blocks)
+      rm(blocks)
     }
   })
   exact <- nrow(sets) == total
   if (exact) {
     audit_result <- fresh_result <- .coverage_metrics(0, tolerance)
     fresh <- sets
+    raw <- .coverage_raw_audit(x, sets, distance = distance, geo_scale = geo_scale,
+                               keep_space = keep_space)
   } else {
     # Audit is first generated after stopping and cannot change the budget.
     audit <- withr::with_seed(seeds[3L], coverage_reference_cpp(N, k, control$audit_sets))
     audit_space <- space(audit)
-    audit_result <- evaluate(sampled, audit_space)
+    raw <- .coverage_raw_audit(x, sets, audit_space, distance, geo_scale, keep_space)
+    audit_result <- .coverage_metrics(raw$nearest, tolerance)
     fresh <- withr::with_seed(seeds[4L],
       coverage_draw_cpp(coverage_sampler_cpp(N, k, log_total), nrow(sets)))
-    fresh_result <- evaluate(space(fresh), audit_space)
+    fresh_result <- .coverage_metrics(
+      .coverage_raw_audit(x, fresh, audit_space, distance, geo_scale)$nearest, tolerance)
     if (termination == "coverage_convergence" && audit_result["coverage"] < control$coverage) {
       termination <- "audit_coverage_failed"
     }
@@ -265,7 +341,7 @@
        history = do.call(rbind, history), exact = exact,
        converged = termination %in% c("complete_enumeration", "coverage_convergence"),
        termination = termination, regression = rank,
-       space = if (keep_space) sampled, audit_space = if (keep_space) audit_space)
+       space = raw$space, audit_space = if (keep_space) .coverage_thin(audit_space))
 }
 
 .coverage_history <- function(k, count, metrics, participation, improvement) {
@@ -289,8 +365,11 @@
 #' @param tolerance Maximum RMS nearest-neighbour distance. The default 0.25
 #'   is provisional and should be calibrated for the application.
 #' @param site_coverage Required fraction of sites occurring in a sampled group.
-#' @param min_sets,max_sets Initial and maximum group counts. A small population
-#'   can be enumerated below the initial count. The initial count can be a
+#' @param min_sets,max_sets Initial group count and optional user-defined
+#'   cap. The default `max_sets = Inf` allows sampling up to the number of
+#'   possible groups. Small populations can be enumerated below the initial
+#'   count. If a necessary allocation exceeds R's supported set-matrix size,
+#'   the search reports an error. The initial count can be a
 #'   vector matching `order`.
 #' @param reference_sets,audit_sets Independent uniform draws with replacement
 #'   for stopping and for final auditing. Their counts default to 100,000 each.
@@ -356,7 +435,7 @@
 #' plot(design)
 #' @export
 msgdum_sampling <- function(environment, order = 2L, coverage = .95, tolerance = .25,
-    site_coverage = 1, min_sets = 3000L, max_sets = 1000000L,
+    site_coverage = 1, min_sets = 3000L, max_sets = Inf,
     reference_sets = 100000L, growth = 2, stability = .005, patience = 2L,
     exact_pairwise = TRUE, seed = NULL, coordinates = NULL, lonlat = FALSE,
     geographic = FALSE, strategy = c("uniform", "space_filling"),

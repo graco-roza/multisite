@@ -67,6 +67,7 @@ class UniqueSets {
   bool ranked;
   std::vector<Rank> binomial;
   std::unordered_map<Rank, Rank> swaps;
+  std::vector<std::uint32_t> dense_swaps;
   std::unordered_set<std::vector<int>, SetHash> seen;
 
   Rank count(int a, int b) const {
@@ -74,8 +75,22 @@ class UniqueSets {
   }
 
   Rank value_at(Rank index) const {
+    if (!dense_swaps.empty()) return dense_swaps[index];
     auto entry = swaps.find(index);
     return entry == swaps.end() ? index : entry->second;
+  }
+
+  void compact_swaps() {
+    // When the sparse Fisher-Yates table grows large, its hash nodes are
+    // costlier than a dense table for moderate-sized finite populations.
+    // The rank at every active index and the RNG stream are unchanged.
+    constexpr Rank max_dense_ranks = Rank(1) << 27;
+    if (!dense_swaps.empty() || count(n, width) > max_dense_ranks ||
+        swaps.size() < 65536 || swaps.size() < remaining / 8) return;
+    dense_swaps.resize(static_cast<std::size_t>(remaining));
+    std::iota(dense_swaps.begin(), dense_swaps.end(), std::uint32_t{0});
+    for (const auto& entry : swaps) dense_swaps[entry.first] = entry.second;
+    decltype(swaps)().swap(swaps);
   }
 
   void decode(Rank rank, std::vector<int>& sites) const {
@@ -115,13 +130,20 @@ public:
     IntegerMatrix out(no_init(rows, k));
     std::vector<int> sites(ranked ? width : k);
     for (int i = 0; i < rows; ++i) {
-      if ((i & 8191) == 0) checkUserInterrupt();
+      if ((i & 8191) == 0) {
+        checkUserInterrupt();
+        if (ranked) compact_swaps();
+      }
       if (ranked) {
         Rank selected = static_cast<Rank>(R_unif_index(static_cast<double>(remaining)));
         Rank rank = value_at(selected);
         --remaining;
-        if (selected != remaining) swaps[selected] = value_at(remaining);
-        swaps.erase(remaining);
+        if (dense_swaps.empty()) {
+          if (selected != remaining) swaps[selected] = value_at(remaining);
+          swaps.erase(remaining);
+        } else if (selected != remaining) {
+          dense_swaps[selected] = dense_swaps[remaining];
+        }
         decode(rank, sites);
       } else {
         do { uniform_set(n, k, sites); } while (!seen.insert(sites).second);

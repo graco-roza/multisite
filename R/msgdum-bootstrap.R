@@ -12,6 +12,7 @@
 #' @param level Central pointwise interval probability in `(0, 1)`
 #'   (default 0.90).
 #' @param seed Optional seed for the site weights and group draws.
+#' @param cores Number of parallel workers for refits (default two).
 #' @return A `msgdum_bootstrap` object. `results` is a list named by order,
 #'   each with a draw-by-coefficient matrix, the original `estimate`,
 #'   a logical `converged` vector and a parallel `failure` vector of
@@ -36,13 +37,14 @@
 #' uncertainty <- msgdum_bootstrap(model, draws = 9)
 #' msgdum_effects(model, uncertainty = uncertainty)$position
 #' @export
-msgdum_bootstrap <- function(models, draws = 99L, level = 0.90, seed = 111L) {
+msgdum_bootstrap <- function(models, draws = 99L, level = 0.90, seed = 111L, cores = 2L) {
   if (inherits(models, "msgdum")) models <- list(models)
   if (!is.list(models) || !length(models) ||
       !all(vapply(models, .gdum_is_additive, logical(1)))) {
     stop("Supply additive models fitted with msgdum().", call. = FALSE)
   }
   draws <- .set_design_integer(draws, "draws", 2L)
+  cores <- .set_design_integer(cores, "cores", 1L)
   if (!is.numeric(level) || length(level) != 1L || !is.finite(level) || level <= 0 || level >= 1) {
     stop("Supply an interval level strictly between zero and one.", call. = FALSE)
   }
@@ -56,10 +58,24 @@ msgdum_bootstrap <- function(models, draws = 99L, level = 0.90, seed = 111L) {
   distance <- if (settings$geographic) {
     coords_dist(as.matrix(settings$coordinates), lonlat = settings$lonlat)
   }
+  cluster <- NULL
+  if (cores > 1L) {
+    progress <- isTRUE(getOption("multisite.bootstrap.progress"))
+    cluster_args <- list(names = min(cores, draws))
+    if (progress) cluster_args$outfile <- ""
+    cluster <- withr::with_preserve_seed(do.call(parallel::makePSOCKcluster, cluster_args))
+    on.exit(parallel::stopCluster(cluster), add = TRUE)
+    parallel::clusterCall(cluster, function(paths, rng, progress) {
+      .libPaths(paths)
+      do.call(RNGkind, as.list(rng))
+      options(multisite.bootstrap.progress = progress)
+      NULL
+    }, .libPaths(), RNGkind(), progress)
+  }
   draw <- function() {
     weights <- sample_site_weights(n, ndraw = draws)
     seeds <- sample.int(.Machine$integer.max, draws)
-    results <- lapply(models, .gdum_bootstrap_refits, settings$community, distance, weights, seeds)
+    results <- lapply(models, .gdum_bootstrap_refits, settings$community, distance, weights, seeds, cluster)
     names(results) <- as.character(orders)
     structure(list(results = results, site_weights = weights, group_seeds = seeds,
                    draws = draws, level = level, settings = settings),
@@ -85,33 +101,83 @@ msgdum_bootstrap <- function(models, draws = 99L, level = 0.90, seed = 111L) {
        ridge = model$engine$strengths[["ridge"]], groups = nrow(d$idx))
 }
 
-.gdum_bootstrap_refits <- function(model, community, distance, weights, seeds) {
+.gdum_bootstrap_refits <- function(model, community, distance, weights, seeds, cluster) {
   d <- model$training$design
   ref <- .gdum_bootstrap_reference(model)
   env <- model$settings$environment[, d$vars, drop = FALSE]
   component <- if (model$settings$type == "abundance") "relative" else "total"
   estimate <- model$engine$coef
-  output <- matrix(NA_real_, nrow = ncol(weights), ncol = length(estimate),
-                   dimnames = list(NULL, names(estimate)))
-  failure <- rep(NA_character_, ncol(weights))
-  for (b in seq_len(ncol(weights))) {
-    result <- tryCatch({
-      idx <- sample_sets_weighted(weights[, b], d$order, M = ref$groups, seed = seeds[b])
-      response <- msgdum_response(community, idx, component = component)
-      keep <- response$keep
-      base <- msgdum_design(env, idx[keep, , drop = FALSE], dist_matrix = distance,
-                            ref = model$training$base)
-      design <- msgdum_position_design(base, env, position = ref$position)
-      fit <- msgdum_fit_position(design, response$y[keep], trials = response$trials[keep],
-                                 ridge = ref$ridge, start = model$engine)
-      if (!isTRUE(fit$converged)) stop("Optimizer did not converge.", call. = FALSE)
-      if (!all(is.finite(fit$coef))) stop("Nonfinite fitted coefficients.", call. = FALSE)
-      fit$coef
-    }, error = function(e) conditionMessage(e))
-    if (is.character(result)) failure[b] <- result else output[b, ] <- result
+  base <- model$training$base[c("environment_basis", "dist_basis", "dist_range")]
+  if (!is.null(base$dist_basis)) {
+    # Keep the original knots and range without sending the training-sized
+    # array of evaluated distances to each worker.
+    base$dist_basis <- stats::predict(base$dist_basis, c(0, 1))
   }
-  list(order = d$order, coefficients = output, converged = is.na(failure), failure = failure,
+  prepared <- list(order = d$order, env = env, component = component, groups = ref$groups,
+    position = ref$position, ridge = ref$ridge, start = model$engine,
+    base = base)
+  b <- seq_len(ncol(weights))
+  results <- if (is.null(cluster)) {
+    lapply(b, .gdum_bootstrap_draw, prepared, community, distance, weights, seeds)
+  } else {
+    # Load the fixed data and basis once per worker. Send only the draw index
+    # during the load-balanced fit.
+    parallel::clusterCall(cluster, .gdum_bootstrap_install,
+                          prepared, community, distance, weights, seeds)
+    parallel::parLapplyLB(cluster, b, .gdum_bootstrap_worker, chunk.size = 1L)
+  }
+  failure <- vapply(results, function(x) if (is.character(x)) x else NA_character_, character(1))
+  output <- matrix(NA_real_, nrow = length(b), ncol = length(estimate),
+                   dimnames = list(NULL, names(estimate)))
+  good <- is.na(failure)
+  if (any(good)) output[good, ] <- do.call(rbind, results[good])
+  list(order = d$order, coefficients = output, converged = good, failure = failure,
        estimate = estimate, reference = ref)
+}
+
+.gdum_bootstrap_install <- function(model, community, distance, weights, seeds) {
+  assign(".multisite_bootstrap_refit", function(j) {
+    .gdum_bootstrap_draw(j, model, community, distance, weights, seeds)
+  }, envir = .GlobalEnv)
+  NULL
+}
+
+.gdum_bootstrap_worker <- function(j) {
+  get(".multisite_bootstrap_refit", envir = .GlobalEnv, inherits = FALSE)(j)
+}
+
+.gdum_bootstrap_draw <- function(b, model, community, distance, weights, seeds) {
+  tryCatch({
+    idx <- if (model$groups < 10000L) {
+      sample_sets_weighted(weights[, b], model$order, M = model$groups, seed = seeds[b])
+    } else {
+      withr::with_seed(seeds[b], cps_sets_dp_cpp(weights[, b], model$order, model$groups))
+    }
+    multiplicity <- NULL
+    if (model$order == 2L && nrow(idx) >= 10000L && nrow(community) <= 2^26) {
+      # Identical pair rows have identical features and responses. Accumulate
+      # their contributions as weights while retaining the full draw budget.
+      keys <- as.double(idx[, 1L] - 1L) * nrow(community) + idx[, 2L]
+      unique_rows <- !duplicated(keys)
+      multiplicity <- tabulate(match(keys, keys[unique_rows]), nbins = sum(unique_rows))
+      idx <- idx[unique_rows, , drop = FALSE]
+    }
+    response <- msgdum_response(community, idx, component = model$component)
+    keep <- response$keep
+    base <- msgdum_design(model$env, idx[keep, , drop = FALSE], dist_matrix = distance, ref = model$base)
+    design <- msgdum_position_design(base, model$env, position = model$position)
+    rm(base, idx)
+    design$position_variance <- design$mean_position <- design$outside <- NULL
+    fit <- msgdum_fit_position(design, response$y[keep], trials = response$trials[keep],
+                               sampling_weights = multiplicity[keep],
+                               ridge = model$ridge, start = model$start)
+    if (!isTRUE(fit$converged)) stop("Optimizer did not converge.", call. = FALSE)
+    if (!all(is.finite(fit$coef))) stop("Nonfinite fitted coefficients.", call. = FALSE)
+    if (isTRUE(getOption("multisite.bootstrap.progress"))) {
+      message(sprintf("Order %d, bootstrap draw %d/%d converged", model$order, b, ncol(weights)))
+    }
+    fit$coef
+  }, error = function(e) conditionMessage(e))
 }
 
 .gdum_effect_limits <- function(model, uncertainty) {

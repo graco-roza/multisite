@@ -35,6 +35,8 @@
 #'   `repeats`, `interval`, `uncertainty_budgets` and `cores`. Use
 #'   `list(repeats = 1L)` for a single adaptive path. Repetitions select a
 #'   numerical budget for one fit and are separate from the Bayesian bootstrap.
+#'   With the default `max_sets = Inf`, the search can exhaust the combination
+#'   population. Supply a finite maximum only when a computational cap is needed.
 #'   The fit retains the sampler status in `training$sampling_diagnostics` even
 #'   when the budget cap or independent audit prevents convergence.
 #' @param seed Optional random seed. Defaults to the current R random state.

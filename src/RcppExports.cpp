@@ -197,6 +197,19 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// cps_sets_dp_cpp
+IntegerMatrix cps_sets_dp_cpp(NumericVector omega, int k, int M);
+RcppExport SEXP _multisite_cps_sets_dp_cpp(SEXP omegaSEXP, SEXP kSEXP, SEXP MSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type omega(omegaSEXP);
+    Rcpp::traits::input_parameter< int >::type k(kSEXP);
+    Rcpp::traits::input_parameter< int >::type M(MSEXP);
+    rcpp_result_gen = Rcpp::wrap(cps_sets_dp_cpp(omega, k, M));
+    return rcpp_result_gen;
+END_RCPP
+}
 // mean_pair_isp_cpp
 NumericMatrix mean_pair_isp_cpp(NumericMatrix B, NumericVector z, IntegerMatrix idx);
 RcppExport SEXP _multisite_mean_pair_isp_cpp(SEXP BSEXP, SEXP zSEXP, SEXP idxSEXP) {
@@ -222,6 +235,20 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// gdum_loss_score_cpp
+List gdum_loss_score_cpp(NumericMatrix design, NumericVector y, NumericVector w, NumericVector coef);
+RcppExport SEXP _multisite_gdum_loss_score_cpp(SEXP designSEXP, SEXP ySEXP, SEXP wSEXP, SEXP coefSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type design(designSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type y(ySEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type w(wSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type coef(coefSEXP);
+    rcpp_result_gen = Rcpp::wrap(gdum_loss_score_cpp(design, y, w, coef));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_multisite_coverage_sampler_cpp", (DL_FUNC) &_multisite_coverage_sampler_cpp, 3},
@@ -238,8 +265,10 @@ static const R_CallMethodDef CallEntries[] = {
     {"_multisite_meanpair_dist_cpp", (DL_FUNC) &_multisite_meanpair_dist_cpp, 2},
     {"_multisite_log_esym_cpp", (DL_FUNC) &_multisite_log_esym_cpp, 2},
     {"_multisite_cps_sets_cpp", (DL_FUNC) &_multisite_cps_sets_cpp, 3},
+    {"_multisite_cps_sets_dp_cpp", (DL_FUNC) &_multisite_cps_sets_dp_cpp, 3},
     {"_multisite_mean_pair_isp_cpp", (DL_FUNC) &_multisite_mean_pair_isp_cpp, 3},
     {"_multisite_relative_partition_cpp", (DL_FUNC) &_multisite_relative_partition_cpp, 2},
+    {"_multisite_gdum_loss_score_cpp", (DL_FUNC) &_multisite_gdum_loss_score_cpp, 4},
     {NULL, NULL, 0}
 };
 

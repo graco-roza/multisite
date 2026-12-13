@@ -1,5 +1,7 @@
 # multisite 0.1.0
 
+* Lets adaptive MS-GDUM sampling reach the full combination population by default. Coverage audits process batches, and site-level Bayesian bootstrap refits can run in parallel at the fitted combination budget.
+
 * Places the public EPA chemistry, physical, land-cover and climate variables and ecoregion in `epa_lakes$environment`, aligned with the original 1,077 sites.
 
 * Uses repeated adaptive budgets and independent audits for MS-GDUM fits and cross-validation. Adds fold-level prediction diagnostics and redesigned sampling and observed-versus-predicted figures.

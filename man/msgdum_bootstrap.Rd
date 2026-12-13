@@ -4,7 +4,7 @@
 \alias{msgdum_bootstrap}
 \title{Bayesian bootstrap of fitted MS-GDUM coefficients}
 \usage{
-msgdum_bootstrap(models, draws = 99L, level = 0.9, seed = 111L)
+msgdum_bootstrap(models, draws = 99L, level = 0.9, seed = 111L, cores = 2L)
 }
 \arguments{
 \item{models}{An additive model fitted with \code{\link[=msgdum]{msgdum()}}, or a list of such
@@ -17,6 +17,8 @@ Component models are unsupported.}
 (default 0.90).}
 
 \item{seed}{Optional seed for the site weights and group draws.}
+
+\item{cores}{Number of parallel workers for refits (default two).}
 }
 \value{
 A \code{msgdum_bootstrap} object. \code{results} is a list named by order,

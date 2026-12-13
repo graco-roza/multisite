@@ -9,6 +9,7 @@ test_that("Bayesian bootstrap refits share site weights and retain the original 
   initial_seed <- .Random.seed
   uncertainty <- msgdum_bootstrap(models, draws = 6, seed = 31)
   expect_identical(.Random.seed, initial_seed)
+  expect_identical(uncertainty, msgdum_bootstrap(models, draws = 6, seed = 31, cores = 1))
   expect_identical(names(uncertainty$results), c("2", "3"))
   expect_equal(colMeans(uncertainty$site_weights), rep(1, 6))
   for (model in models) {
@@ -73,8 +74,34 @@ test_that("failed Bayesian bootstrap refits are recorded", {
   sim <- simulate_metacommunity(30, 40, seed = 13)
   model <- msgdum(cbind(sim$comm, persistent = 1), sim$env, n_sets = 100, seed = 13)
   local_mocked_bindings(msgdum_fit_position = function(...) stop("Mock failure"))
-  result <- msgdum_bootstrap(model, draws = 3)$results[["2"]]
+  result <- msgdum_bootstrap(model, draws = 3, cores = 1)$results[["2"]]
   expect_true(all(!result$converged))
   expect_identical(result$failure, rep("Mock failure", 3L))
   expect_true(all(is.na(result$coefficients)))
+})
+
+test_that("large bootstrap draws preserve the product-weighted law", {
+  w <- c(.25, 1, 2, 4, 0)
+  set.seed(23)
+  idx <- multisite:::cps_sets_dp_cpp(w, 2L, 40000L)
+  expect_true(all(idx[, 1L] < idx[, 2L] & idx[, 2L] < 5L))
+  pairs <- t(combn(4L, 2L))
+  expected <- w[pairs[, 1L]] * w[pairs[, 2L]]
+  observed <- vapply(seq_len(nrow(pairs)), function(i) {
+    mean(idx[, 1L] == pairs[i, 1L] & idx[, 2L] == pairs[i, 2L])
+  }, numeric(1L))
+  expect_lt(max(abs(observed - expected / sum(expected))), .01)
+})
+
+test_that("the large-fit objective and score match the working binomial criterion", {
+  set.seed(19)
+  X <- cbind(1, matrix(rnorm(6000), 1000))
+  y <- runif(1000)
+  w <- runif(1000)
+  w <- w / sum(w)
+  coef <- c(-2, rnorm(6))
+  eta <- drop(X %*% coef)
+  fast <- multisite:::gdum_loss_score_cpp(X, y, w, coef)
+  expect_equal(fast$loss, sum(w * (multisite:::.softplus(eta) - y * eta)), tolerance = 1e-14)
+  expect_equal(fast$score, drop(crossprod(X, w * (plogis(eta) - y))), tolerance = 1e-14)
 })

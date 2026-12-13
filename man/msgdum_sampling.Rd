@@ -11,7 +11,7 @@ msgdum_sampling(
   tolerance = 0.25,
   site_coverage = 1,
   min_sets = 3000L,
-  max_sets = 1000000L,
+  max_sets = Inf,
   reference_sets = 100000L,
   growth = 2,
   stability = 0.005,
@@ -45,8 +45,11 @@ is provisional and should be calibrated for the application.}
 
 \item{site_coverage}{Required fraction of sites occurring in a sampled group.}
 
-\item{min_sets, max_sets}{Initial and maximum group counts. A small population
-can be enumerated below the initial count. The initial count can be a
+\item{min_sets, max_sets}{Initial group count and optional user-defined
+cap. The default \code{max_sets = Inf} allows sampling up to the number of
+possible groups. Small populations can be enumerated below the initial
+count. If a necessary allocation exceeds R's supported set-matrix size,
+the search reports an error. The initial count can be a
 vector matching \code{order}.}
 
 \item{reference_sets, audit_sets}{Independent uniform draws with replacement

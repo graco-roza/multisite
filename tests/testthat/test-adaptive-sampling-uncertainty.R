@@ -183,3 +183,61 @@ test_that("the final mean budget is drawn and audited independently without enla
   expect_false(final$audit_passed)
   expect_equal(final$n_sets, 20)
 })
+
+test_that("bounded batches preserve seeded draws, stopping and exact audit results", {
+  e <- cbind(pH = sqrt(1:24), nitrogen = sin(1:24))
+  run <- function() suppressWarnings(msgdum_sampling(e, order = 3, min_sets = 9,
+    max_sets = 75, reference_sets = 36, audit_sets = 29, repeats = 3L,
+    cores = 1L, transformed = FALSE, seed = 193L))
+  whole <- run()
+  testthat::local_mocked_bindings(.package = "multisite",
+    .coverage_batch_rows = function(environment, k, distance) 5L)
+  expect_identical(run(), whole)
+})
+
+test_that("rank table compaction preserves a uniform stream across batch sizes", {
+  n <- 105L
+  k <- 3L
+  total <- as.integer(choose(n, k))
+  draw <- function(sizes) withr::with_seed(193L, {
+    sampler <- coverage_sampler_cpp(n, k, lchoose(n, k))
+    do.call(rbind, lapply(sizes, function(size) coverage_draw_cpp(sampler, size)))
+  })
+  one <- draw(total)
+  expect_identical(draw(c(rep(15000L, 10L), total - 150000L)), one)
+  expect_equal(anyDuplicated(one, MARGIN = 1L), 0L)
+})
+
+test_that("rotated exact searches preserve distances and coverage membership", {
+  withr::local_seed(32L)
+  x <- matrix(stats::rnorm(8500 * 20), ncol = 20)
+  x <- x + x[, 1L] %o% seq_len(ncol(x))
+  query <- rbind(x[1:12, ], x[13:40, ] + .25)
+  baseline <- .coverage_nearest(x, query, NULL)
+  rotated <- .coverage_search_space(x)
+  expect_false(is.null(rotated))
+  expect_equal(.coverage_nearest(x, query, rotated), baseline, tolerance = 1e-12)
+  expect_identical(.coverage_inside(x, query, rotated, .25 + 1e-8), baseline <= .25 + 1e-8)
+  for (tol in c(.1, .3)) {
+    expect_identical(.coverage_inside(x, query, rotated, tol), baseline <= tol)
+  }
+})
+
+test_that("uncapped coverage can stop early or exhaust a finite population", {
+  env <- cbind(gradient = seq_len(10L))
+  exhaustive <- function(repeats) suppressWarnings(msgdum_sampling(
+    env, order = 3L, coverage = 1, tolerance = 1e-8, min_sets = 5L,
+    reference_sets = 40L, transformed = FALSE, repeats = repeats, cores = 1L, seed = 51))
+  for (repeats in c(1L, 3L)) {
+    z <- exhaustive(repeats)$results[["3"]]
+    expect_true(z$exact)
+    expect_equal(z$n_sets, choose(10L, 3L))
+    expect_equal(z$fresh_audit[["coverage"]], 1)
+    expect_identical(z$termination, "complete_enumeration")
+  }
+  large <- msgdum_sampling(matrix(1, 80L, 1L), order = 30L, min_sets = 100L,
+    reference_sets = 25L, transformed = FALSE, repeats = 2L, cores = 1L, seed = 20)
+  expect_gt(large$results[["30"]]$total_combinations, .Machine$integer.max)
+  expect_true(large$results[["30"]]$converged)
+  expect_false(large$results[["30"]]$exact)
+})

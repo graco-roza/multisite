@@ -33,7 +33,8 @@
       rm(reference)
       sampler <- coverage_sampler_cpp(n, k, lchoose(n, k))
       audit_best <- rep(Inf, nrow(audit_space))
-      reference_best <- rep(Inf, nrow(reference_space))
+      reference_hit <- rep(FALSE, nrow(reference_space))
+      batch_rows <- .coverage_batch_rows(environment, k, distance)
     }
     participation <- integer(n)
     previous_budget <- 0
@@ -46,6 +47,7 @@
     line <- 0L
     for (position in seq_along(grid)) {
       budget <- grid[position]
+      .coverage_check_size(budget, k)
       exact <- budget == total
       improvement <- NA_real_
       if (exact) {
@@ -53,12 +55,30 @@
         reference_coverage <- 1
         participation[] <- round(choose(n - 1L, k - 1L))
       } else {
-        new <- coverage_draw_cpp(sampler, budget - previous_budget)
-        sampled <- .coverage_space(environment, new, distance, geo_scale)
-        participation <- participation + tabulate(new, nbins = n)
-        audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space))
-        reference_best <- pmin(reference_best, .coverage_nearest(sampled, reference_space))
-        reference_coverage <- mean(reference_best <= control$tolerance)
+        for (first in seq.int(previous_budget + 1, budget, by = batch_rows)) {
+          new <- coverage_draw_cpp(sampler, min(batch_rows, budget - first + 1))
+          sampled <- .coverage_space(environment, new, distance, geo_scale)
+          participation <- participation + tabulate(new, nbins = n)
+          search <- .coverage_search_space(sampled)
+          if (is.null(search)) {
+            audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space))
+            reference_hit <- reference_hit |
+              .coverage_nearest(sampled, reference_space) <= control$tolerance
+          } else {
+            audit_best <- pmin(audit_best, .coverage_nearest(sampled, audit_space, search))
+            remaining <- !reference_hit
+            if (any(remaining)) {
+              reference_hit[remaining] <- .coverage_inside(sampled, reference_space[remaining, , drop = FALSE],
+                                                           search, control$tolerance)
+            }
+          }
+        }
+        reference_coverage <- mean(reference_hit)
+        if (isTRUE(getOption("multisite.coverage.progress"))) {
+          message(sprintf("Order %d, path %d, %s groups: reference %.2f%%, audit %.2f%%",
+            k, r, format(budget, scientific = FALSE), 100 * reference_coverage,
+            100 * mean(audit_best <= control$tolerance)))
+        }
         rm(new, sampled)
       }
       if (budget %in% checkpoints) {
@@ -92,7 +112,8 @@
       previous_budget <- budget
       # Continue past the stopping point: `extra` further budgets for this
       # path, and at least to the common evaluation budget.
-      if (!is.na(selected_at) && position >= max(min(length(grid), selected_at + extra), until)) break
+      if (!is.na(selected_at) && (position >= max(min(length(grid), selected_at + extra), until) ||
+          (position < length(grid) && grid[position + 1L] > .Machine$integer.max %/% k))) break
     }
     if (is.na(selected)) {
       selected <- max(checkpoints)
@@ -110,9 +131,13 @@
   x <- scaling$environment
   n <- nrow(x)
   total <- round(choose(n, k))
-  checkpoints <- .coverage_budget_grid(control$min_sets, control$max_sets, total, control$growth)
+  # Keep a first nonrepresentable checkpoint so reaching R's allocation limit
+  # raises an error, even when the mathematical population is enormous.
+  maximum <- min(control$max_sets, .Machine$integer.max %/% k + 1)
+  checkpoints <- .coverage_budget_grid(control$min_sets, maximum, total, control$growth)
   force_exact <- total <= control$min_sets ||
     (control$exact_pairwise && k == 2L && total <= control$max_sets)
+  if (force_exact) .coverage_check_size(total, k)
   grid <- checkpoints
   if (force_exact && length(grid) == 1L && total > 1) {
     # Enumeration is feasible, but evaluate a sampled budget below it so the
@@ -120,11 +145,10 @@
     grid <- c(max(1, floor(total / control$growth)), grid)
   }
   if (!is.null(budgets)) {
-    grid <- sort(unique(c(grid, .coverage_budget_grid(control$min_sets, control$max_sets,
-                                                      total, control$growth, budgets))))
+    grid <- sort(unique(c(grid, .coverage_budget_grid(control$min_sets, maximum, total, control$growth, budgets))))
   }
   reporting <- if (is.null(budgets)) grid else sort(unique(c(
-    .coverage_budget_grid(control$min_sets, control$max_sets, total, control$growth, budgets),
+    .coverage_budget_grid(control$min_sets, maximum, total, control$growth, budgets),
     if (force_exact) total)))
   exact_only <- min(grid) == total
   if (!exact_only && any(c(control$audit_sets, control$reference_sets) * as.double(k) >
@@ -151,7 +175,8 @@
   # own seeds (an identical prefix) and continued to that common budget, so
   # early convergence cannot bias the accumulation curves.
   latest <- max(vapply(out, "[[", integer(1L), "selected_at"))
-  common <- max(match(reporting[1L], grid), min(length(grid), latest + extra))
+  supported <- sum(grid <= .Machine$integer.max %/% k)
+  common <- max(match(reporting[1L], grid), min(supported, latest + extra))
   short <- which(vapply(out, "[[", integer(1L), "end") < common)
   if (length(short)) out[short] <- run(short, common)
   history <- do.call(rbind, lapply(out, "[[", "history"))
@@ -164,13 +189,17 @@
                                   distance, geo_scale, cores) {
   cluster <- NULL
   if (cores > 1L) {
-    cluster <- withr::with_preserve_seed(parallel::makePSOCKcluster(min(cores, repeats)))
+    progress <- isTRUE(getOption("multisite.coverage.progress"))
+    cluster_args <- list(names = min(cores, repeats))
+    if (progress) cluster_args$outfile <- ""
+    cluster <- withr::with_preserve_seed(do.call(parallel::makePSOCKcluster, cluster_args))
     on.exit(parallel::stopCluster(cluster), add = TRUE)
-    parallel::clusterCall(cluster, function(paths, rng) {
+    parallel::clusterCall(cluster, function(paths, rng, progress) {
       .libPaths(paths)
       do.call(RNGkind, as.list(rng))
+      options(multisite.coverage.progress = progress)
       NULL
-    }, .libPaths(), RNGkind())
+    }, .libPaths(), RNGkind(), progress)
   }
   out <- Map(function(k, control) .coverage_uncertainty_order(scaling, k, control,
     repeats, interval, budgets, distance, geo_scale, cluster), orders, controls)
@@ -245,11 +274,12 @@
   space <- function(sets) .coverage_space(x, sets, distance, geo_scale)
   seeds <- sample.int(.Machine$integer.max, 2L)
   exact <- budget >= total
-  audit <- audit_space <- sampled <- NULL
+  audit <- audit_space <- NULL
   if (exact) {
     sets <- coverage_enumerate_cpp(N, k, total)
     audit_result <- .coverage_metrics(0, tolerance)
-    if (keep_space) sampled <- space(sets)
+    raw <- .coverage_raw_audit(x, sets, distance = distance, geo_scale = geo_scale,
+                               keep_space = keep_space)
   } else {
     if (any(c(budget, control$audit_sets) * as.double(k) > .Machine$integer.max)) {
       stop("The final budget and order exceed the supported set matrix size.", call. = FALSE)
@@ -257,15 +287,15 @@
     sets <- withr::with_seed(seeds[1L],
       coverage_draw_cpp(coverage_sampler_cpp(N, k, lchoose(N, k)), budget))
     audit <- withr::with_seed(seeds[2L], coverage_reference_cpp(N, k, control$audit_sets))
-    sampled <- space(sets)
     audit_space <- space(audit)
-    audit_result <- .coverage_metrics(.coverage_nearest(sampled, audit_space), tolerance)
+    raw <- .coverage_raw_audit(x, sets, audit_space, distance, geo_scale, keep_space)
+    audit_result <- .coverage_metrics(raw$nearest, tolerance)
   }
   passed <- exact || audit_result[["coverage"]] >= control$coverage
   if (!passed) {
     warning(sprintf(paste0("Order %d: the independent audit of the final %s-group sample covered ",
                            "%.2f%% of reference groups, below the %.0f%% target. The mean budget ",
-                           "was not increased; consider a larger max_sets or tolerance."),
+                           "was not increased."),
                     k, format(budget, big.mark = ","), 100 * audit_result[["coverage"]],
                     100 * control$coverage), call. = FALSE)
   }
@@ -284,7 +314,7 @@
        fresh_participation = participation, history = history, exact = exact,
        converged = passed, termination = if (exact) "complete_enumeration" else "mean_budget",
        regression = regression,
-       space = if (keep_space) .coverage_thin(sampled),
+       space = raw$space,
        audit_space = if (keep_space) .coverage_thin(audit_space))
 }
 

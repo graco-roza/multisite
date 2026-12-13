@@ -80,23 +80,54 @@ msgdum_curvature_penalty <- function(design) {
     return(list(coef = c(a, rep(0, ncol(X) - 1L)), converged = TRUE,
                 deviance = null, null_deviance = null, projected_gradient = 0, constant = TRUE))
   }
-  m <- colSums(X * w)
-  m[1L] <- 0
-  S <- sweep(X, 2L, m)
-  scale <- sqrt(colSums(S^2 * w))
-  scale[!is.finite(scale) | scale < 1e-12] <- 1
-  Z <- sweep(S, 2L, scale, "/")
+  if (length(X) > 4000000L) {
+    # Standardise column-wise to avoid several full-size temporary matrices.
+    Z <- X
+    m <- numeric(ncol(X))
+    scale <- rep(1, ncol(X))
+    for (j in seq_len(ncol(X))) {
+      column <- X[, j]
+      if (j > 1L) m[j] <- sum(column * w)
+      column <- column - m[j]
+      spread <- sqrt(sum(column^2 * w))
+      if (is.finite(spread) && spread >= 1e-12) scale[j] <- spread
+      Z[, j] <- column / scale[j]
+    }
+  } else {
+    m <- colSums(X * w)
+    m[1L] <- 0
+    S <- sweep(X, 2L, m)
+    scale <- sqrt(colSums(S^2 * w))
+    scale[!is.finite(scale) | scale < 1e-12] <- 1
+    Z <- sweep(S, 2L, scale, "/")
+  }
   Pscaled <- P / outer(scale, scale)
   shift <- if (is.null(score_shift)) rep(0, ncol(X)) else
     (score_shift - score_shift[1L] * m) / scale
   lower <- rep(-Inf, ncol(X))
   lower[nonnegative] <- 0
-  fn <- function(b) {
-    eta <- drop(Z %*% b)
-    sum(w * (.softplus(eta) - y * eta)) + drop(crossprod(b, Pscaled %*% b)) / 2 - sum(shift * b)
-  }
-  gr <- function(b) {
-    drop(crossprod(Z, w * (stats::plogis(drop(Z %*% b)) - y)) + Pscaled %*% b - shift)
+  if (length(X) > 4000000L) {
+    last <- NULL
+    current <- NULL
+    loss_score <- function(b) {
+      if (!identical(last, b)) {
+        current <<- gdum_loss_score_cpp(Z, y, w, b)
+        last <<- b * 1
+      }
+      current
+    }
+    fn <- function(b) {
+      loss_score(b)$loss + drop(crossprod(b, Pscaled %*% b)) / 2 - sum(shift * b)
+    }
+    gr <- function(b) drop(loss_score(b)$score + Pscaled %*% b - shift)
+  } else {
+    fn <- function(b) {
+      eta <- drop(Z %*% b)
+      sum(w * (.softplus(eta) - y * eta)) + drop(crossprod(b, Pscaled %*% b)) / 2 - sum(shift * b)
+    }
+    gr <- function(b) {
+      drop(crossprod(Z, w * (stats::plogis(drop(Z %*% b)) - y)) + Pscaled %*% b - shift)
+    }
   }
   initial <- if (is.null(start)) c(a, rep(0, ncol(X) - 1L)) else {
     c(sum(start * c(1, m[-1L])), start[-1L] * scale[-1L])

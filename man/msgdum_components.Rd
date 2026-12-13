@@ -72,6 +72,8 @@ for \code{"auto"}: \code{tolerance}, \code{site_coverage}, \code{max_sets}, \cod
 \code{repeats}, \code{interval}, \code{uncertainty_budgets} and \code{cores}. Use
 \code{list(repeats = 1L)} for a single adaptive path. Repetitions select a
 numerical budget for one fit and are separate from the Bayesian bootstrap.
+With the default \code{max_sets = Inf}, the search can exhaust the combination
+population. Supply a finite maximum only when a computational cap is needed.
 The fit retains the sampler status in \code{training$sampling_diagnostics} even
 when the budget cap or independent audit prevents convergence.}
 }

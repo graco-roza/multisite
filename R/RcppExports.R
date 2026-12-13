@@ -57,11 +57,19 @@ cps_sets_cpp <- function(omega, k, M) {
     .Call(`_multisite_cps_sets_cpp`, omega, k, M)
 }
 
+cps_sets_dp_cpp <- function(omega, k, M) {
+    .Call(`_multisite_cps_sets_dp_cpp`, omega, k, M)
+}
+
 mean_pair_isp_cpp <- function(B, z, idx) {
     .Call(`_multisite_mean_pair_isp_cpp`, B, z, idx)
 }
 
 relative_partition_cpp <- function(q, idx) {
     .Call(`_multisite_relative_partition_cpp`, q, idx)
+}
+
+gdum_loss_score_cpp <- function(design, y, w, coef) {
+    .Call(`_multisite_gdum_loss_score_cpp`, design, y, w, coef)
 }
 
