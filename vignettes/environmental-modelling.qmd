@@ -47,6 +47,29 @@ response_labels <- c(
   "occupancy" = "Occupancy-associated", "heterogeneity" = "Abundance heterogeneity"
 )
 percent_label <- function(x) paste0(round(100 * x), "%")
+
+# An optional local checkpoint folder lets an interrupted long render resume.
+# The default evaluates every model and diagnostic in the article.
+analysis_stage <- function(key, settings, value) {
+  folder <- Sys.getenv("MULTISITE_EPA_CHECKPOINT_DIR")
+  if (!nzchar(folder)) return(force(value))
+  dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+  path <- file.path(folder, paste0(key, ".rds"))
+  if (file.exists(path)) {
+    previous <- readRDS(path)
+    if (identical(previous$settings, settings)) return(previous$value)
+  }
+  message("Running EPA analysis stage: ", key)
+  elapsed <- system.time(result <- force(value))
+  temporary <- tempfile(tmpdir = folder)
+  saveRDS(list(settings = settings, value = result, elapsed = elapsed), temporary, compress = FALSE)
+  stopifnot(file.rename(temporary, path))
+  result
+}
+model_checkpoint <- function(model) {
+  list(order = model$settings$order, budget = model$settings$n_sets,
+       coefficients = model$engine$coef, basis = model$engine$basis)
+}
 ```
 
 Lake communities can differ because lakes sit at different points along an environmental gradient or because environmental conditions vary within a group of lakes. MS-GDUM separates **environmental position**, the group mean on the scale supplied to the model, from **environmental spread**, the contrast among lakes within a group.
@@ -54,6 +77,7 @@ Lake communities can differ because lakes sit at different points along an envir
 Before fitting the model, we decide which orders retain useful variation, how many combinations to draw and which combinations to sample. The EPA National Lakes Assessment example uses phosphorus and nitrogen, pH, conductivity, dissolved organic carbon (DOC), lake area, air temperature and watershed agriculture.
 
 ```{r}
+#| label: epa-data
 #| code-fold: false
 library(multisite)
 data(epa_lakes)
@@ -120,6 +144,7 @@ attr(information, "candidate_orders")
 Candidate status excludes structurally unsupported designs. All the displayed orders qualify here, including order 30, even though virtually none of its sampled groups share a species. The relative-abundance response retains about 24% of pairwise variance at order 3 and 1.2% at order 6. At order 6, about 70% of groups still share a species, position and spread retain about one-third and one-fifth of their pairwise variance, respectively, and the prospective design retains all 51 columns. At order 7, sharing falls to about 58%, relative-abundance variance drops to 0.59% of pairwise variance, and the condition number increases from about 122 to 148. We retain orders 2, 3 and 6 for the tutorial based on these pre-fit profiles.
 
 ```{r}
+#| label: epa-orders
 #| code-fold: false
 k_max <- 6L
 orders <- c(2L, 3L, k_max)
@@ -149,24 +174,31 @@ knitr::kable(rank_table, caption = "Selected and comparison orders for relative-
 The number of possible site groups grows combinatorially over the orders we consider. An environmental coverage diagnostic compares a growing sample with independently drawn reference groups in environmental position and spread. It gives a sense of how many groups represent that space at a stated tolerance. It does not calculate the minimum number of groups needed to estimate a model.
 
 ```{r}
+#| label: epa-coverage
 #| code-fold: false
-design <- msgdum_sampling(
+design_settings <- list(
+  environment = environment, order = orders, coordinates = coordinates,
+  geographic = TRUE, lonlat = TRUE, coverage = 0.80, tolerance = 0.25,
+  min_sets = 1000, max_sets = Inf, reference_sets = 3000, audit_sets = 3000,
+  repeats = 5, exact_pairwise = FALSE, cores = 2, seed = 123
+)
+design <- analysis_stage("coverage", design_settings, msgdum_sampling(
   environment,
   order = orders,
   coordinates = coordinates,
   geographic = TRUE,
   lonlat = TRUE,
-  coverage = 0.95,
+  coverage = 0.80,
   tolerance = 0.25,
   min_sets = 1000,
-  max_sets = 32000,
+  max_sets = Inf,
   reference_sets = 3000,
   audit_sets = 3000,
   repeats = 5,
   exact_pairwise = FALSE,
   cores = 2,
   seed = 123
-)
+))
 summary(design)
 ```
 
@@ -179,9 +211,11 @@ summary(design)
 plot(design, type = "coverage")
 ```
 
-All five pilot paths at each order reached the 32,000-group cap before satisfying the stopping rule. Independent audits covered 29.2%, 47.9% and 96.4% of the reference samples at orders 2, 3 and 6. Orders 2 and 3 therefore missed the 95% target. The order-6 audit cleared the target while its pilot paths remained capped. Environmental configurations can be more concentrated at higher orders, so a higher order can cover a larger fraction of its reference configurations at the same budget.
+The example uses **80% environmental coverage**. Each accumulation curve describes repeated reference comparisons, and each diamond audits a fresh sample at the selected budget. Higher-order environmental configurations can become more concentrated, so an order with more possible groups may need fewer draws to represent its environmental space. An audit that falls short of 80% is reported separately from the stopping result.
 
-The ribbons describe empirical variation among the five sampling runs. They are separate from uncertainty about ecological parameters. For a larger analysis, increase the number of repetitions, reference and audit sizes, and the computational budget as needed. The cap here keeps the example inexpensive.
+The selected budgets for orders 2, 3 and 6 are `r paste(format(vapply(design$results, function(z) z$n_sets, numeric(1)), big.mark = ",", trim = TRUE), collapse = ", ")` combinations, respectively. Their audited coverage is `r paste(vapply(design$results, function(z) scales::percent(z$fresh_audit[["coverage"]], accuracy = 0.1), character(1)), collapse = ", ")`. When every possible combination is used, coverage is known exactly.
+
+The ribbons describe variation among sampling runs. The search can use the entire combination population if necessary. Increase repetitions or reference sample sizes to assess sampling precision more closely.
 
 ## Which combinations should we sample?
 
@@ -383,23 +417,24 @@ last_sharing <- subset(sharing_summary, order == largest_order)
 
 ## Fit MS-GDUM
 
-We fit relative-abundance dissimilarity with uniform draws, keeping the same eight predictors and geographic term at each order. To keep the example quick, each fit uses at most 12,000 combinations, below the budgets from the coverage diagnostic. Coverage gives guidance about representing environmental groups, and the smaller fitting budgets are an explicit tutorial choice.
+We fit relative-abundance dissimilarity with uniform draws, keeping the same eight predictors and geographic term at each order. Each model uses the budget estimated by the coverage analysis.
 
 ```{r}
+#| label: epa-models
 #| code-fold: false
-budgets <- setNames(
+fit_budgets <- setNames(
   vapply(design$results, function(z) as.numeric(z$n_sets), numeric(1)),
   vapply(design$results, function(z) as.character(z$order), character(1))
 )
-fit_budgets <- pmin(budgets, 12000)
 models <- setNames(
   lapply(orders, function(k) {
-    msgdum(
-      community, environment, order = k, type = "abundance",
-      coordinates = coordinates, geographic = TRUE, lonlat = TRUE,
-      position = "linear",
-      sampling = "random", n_sets = fit_budgets[as.character(k)], seed = 123
-    )
+    budget <- fit_budgets[as.character(k)]
+    analysis_stage(paste0("fit-", k), list(design_settings, community, budget, "linear"),
+      msgdum(
+        community, environment, order = k, type = "abundance",
+        coordinates = coordinates, geographic = TRUE, lonlat = TRUE,
+        position = "linear", sampling = "random", n_sets = budget, seed = 123
+      ))
   }),
   orders
 )
@@ -411,11 +446,13 @@ summary(models[["2"]])
 A linear position term gives one coefficient per predictor and order. The coefficient measures the change in logit dissimilarity per training standard deviation of the group's mean predictor, conditional on the other fitted terms. For spread, the model transforms each lake's predictor value with an I-spline. It then averages the absolute differences in those transformed values within the group. The curves use the original fitted knots and start at zero by construction. [Hernández-Carrasco et al. (2026, Figure 5)](https://doi.org/10.1111/ele.70338)
 
 ```{r}
+#| label: epa-bootstrap
 #| code-fold: false
-uncertainty <- msgdum_bootstrap(models, draws = 99L, level = 0.90, seed = 111)
+uncertainty <- analysis_stage("bootstrap", list(design_settings, community, lapply(models, model_checkpoint), 99L, 0.90, 111),
+  msgdum_bootstrap(models, draws = 99L, level = 0.90, seed = 111))
 ```
 
-Each Bayesian bootstrap draw assigns the same lake weights at all three orders. New groups are sampled in proportion to the product of those weights, and the models are refitted with the original transformations and penalty. This uses lakes as the resampling units. The spread ribbons give pointwise 90% intervals under the site-weighting model. The display is conditional on the fitted basis and does not account for spatial dependence or survey design.
+Each Bayesian bootstrap draw assigns the same lake weights at all three orders. Each refit draws the model's full fitting budget. New groups are sampled in proportion to the product of their lake weights, and the models are refitted with the original transformations and penalty. This uses lakes as the resampling units. The spread ribbons give pointwise 90% intervals under the site-weighting model. The display is conditional on the fitted basis and does not account for spatial dependence or survey design.
 
 ```{r}
 #| code-fold: true
@@ -452,25 +489,51 @@ plot(
 )
 ```
 
-Phosphorus has a positive position estimate at every order, while temperature and agriculture have negative estimates. Nitrogen and pH position intervals include zero at all three orders. Phosphorus and nitrogen, and pH and conductivity, are correlated in these lakes, which limits how distinctly their associations can be interpreted. The agriculture spread curve is nearly flat across much of the supported range at order two. Each order has its own compositional response, which limits comparisons of spline slopes as ecological rates.
+The forest plot shows which position estimates and intervals lie on either side of zero. The spline panels show how much each predictor's transformation rises across the observed range. Each order has its own compositional response, which limits comparisons of spline slopes as ecological rates.
+
+```{r}
+#| code-fold: false
+effects <- lapply(models, msgdum_effects, uncertainty = uncertainty)
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show effect summary code"
+spread_order_two <- effects[["2"]]$spread
+height <- tapply(
+  spread_order_two$transformation, spread_order_two$predictor, max
+)
+largest_spread <- predictor_labels[names(which.max(height))]
+```
+
+At order two, the fitted spread transformation rises most across the observed range of **`r largest_spread`**. This height describes one fitted term on the link scale and depends on the environmental range represented by the sampled lakes.
 
 `r if (all(n_converged == uncertainty$draws)) sprintf("All %d bootstrap refits converged at each order.", uncertainty$draws) else sprintf("At orders %s, respectively, %s of %d refits converged.", paste(orders, collapse = ", "), paste(n_converged, collapse = ", "), uncertainty$draws)`
 
 ## How well does the model predict dissimilarity?
 
-We split the **sites** before forming combinations, so a group used to assess prediction contains only lakes absent from its training set. We use three repeated random 70:30 splits, the same partitions at each order, and fixed uniform training and validation budgets. The pre-fit coverage analysis is run only once in this tutorial.
+We split the **sites** before forming combinations. The models use the same three random 70:30 site partitions at each order. Within each split, the training and validation pools each run a separate 80% coverage search based on their environmental predictors and coordinates. Only training responses contribute to fitting the model, and validation responses are used to score predictions.
 
 ```{r}
+#| label: epa-validation
 #| code-fold: false
+cv_control <- list(
+  tolerance = 0.25, max_sets = Inf, reference_sets = 3000,
+  audit_sets = 3000, repeats = 1L, exact_pairwise = FALSE
+)
 validation <- lapply(models, function(model) {
-  msgdum_cv(
-    model, method = "repeated_random", repeats = 3, test_fraction = 0.3,
-    sampling = "random", n_sets = 3000, validation_sampling = "random",
-    validation_n_sets = 3000, seed = 123
-  )
+  analysis_stage(paste0("cv-", model$settings$order), list(design_settings, community, model_checkpoint(model), cv_control, 0.80, 123),
+    msgdum_cv(
+      model, method = "repeated_random", repeats = 3, test_fraction = 0.3,
+      sampling = "auto", n_sets = 1000L,
+      validation_sampling = "auto", validation_n_sets = 1000L,
+      coverage = 0.80, sampling_control = cv_control,
+      validation_sampling_control = cv_control, seed = 123
+    ))
 })
 summary(validation[["2"]])
 ```
+
 
 ```{r}
 #| code-fold: false
@@ -551,9 +614,13 @@ performance <- data.frame(
   `Median held-out D²` = vapply(validation, function(x) {
     median(x$scores$D2[x$scores$component == "total"])
   }, numeric(1)),
+  `Full-data RMSE` = vapply(model_summaries, function(x) x$metrics$RMSE, numeric(1)),
+  `Median held-out RMSE` = vapply(validation, function(x) {
+    median(x$scores$RMSE[x$scores$component == "total"])
+  }, numeric(1)),
   check.names = FALSE
 )
 knitr::kable(performance, digits = 3, row.names = FALSE)
 ```
 
-Cross-validated explained deviance compares predictions with the mean dissimilarity of each split's training groups. Median held-out D² was about 0.16 at orders 2 and 3 and 0.094 at order 6. The three splits illustrate [site-level cross-validation](sampling-validation.html). A predictive benchmark would require a validation design tailored to the intended use of the model.
+Cross-validated explained deviance compares predictions with the mean dissimilarity of each split's training groups. The three splits illustrate [site-level cross-validation](sampling-validation.html). A predictive benchmark would require a validation design tailored to the intended use of the model.
