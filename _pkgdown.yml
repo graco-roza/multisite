@@ -124,6 +124,7 @@ reference:
   - msgdum_sampling
   - msgdum_budget
   - multisite-sampling-diagnostics
+  - multisite-joint-sampling-plots
   - site_coverage_curve
   - sample_sets
   - sample_sets_balanced

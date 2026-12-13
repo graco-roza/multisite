@@ -493,7 +493,26 @@
 #'   memory is limited. Seeded results agree across worker counts.
 #' @param spread_only Omit position columns from transformed diagnostics for a
 #'   spread-only design. Raw-space coverage still considers position and spread.
-#' @returns A `multisite_sampling` object. Its `results` list has one entry per
+#' @param community Optional sites-by-taxa matrix of nonnegative abundances.
+#'   With a community, assess joint response and predictor representation,
+#'   using `"uniform"`, `"species"` and/or `"environmental"` strategies
+#'   (default all three).
+#' @param type Response for the community-aware diagnostic, either
+#'   `"abundance"` (default) or `"incidence"`.
+#' @param response_coverage,joint_coverage Community-aware geometric coverage
+#'   targets for dissimilarity and for the combined configuration space.
+#'   Both default to `coverage`.
+#' @param distribution_tolerance Maximum empirical CDF distance for each
+#'   marginal and projected distribution in the community-aware diagnostic.
+#' @param strata Fixed stratum labels for environmental sampling. By default
+#'   this sampler uses quartiles of the first environmental predictor.
+#' @returns With a community, a `multisite_joint_sampling` object with
+#'   `summary`, `history`, `repetitions`, `audit`,
+#'   `reference_diagnostics` and `settings`. Summary metrics come from the
+#'   independent audit when available, or the last common pilot checkpoint.
+#'   Use `plot(x, type = "budget")` for estimated budgets and intervals.
+#'
+#'   With environmental data alone, a `multisite_sampling` object. Its `results` list has one entry per
 #'   order with the stopped sample (`sets`), independent same-size uniform
 #'   sample (`fresh_sets`), audit coverage for both, site participation,
 #'   stopping history, termination status and regression diagnostics. With
@@ -505,6 +524,43 @@
 #'   With repeated sampling, `uncertainty` contains repetition-level audit
 #'   `history`, grouped summaries in `summary`, replicate stopping outcomes in
 #'   `selection`, and budget and termination summaries in `selection_summary`.
+#' @section Community-aware diagnostic:
+#' The dissimilarity response is the same as in additive MS-GDUM. It is
+#' one minus shared relative abundance or shared richness divided by mean
+#' richness. Environmental position, environmental spread, geographic spread,
+#' and response are standardised from a common uniform reference. Constant
+#' reference columns are excluded from distances. The environmental block
+#' uses RMS distance, and the joint distance is the RMS of environmental
+#' and response distances, with an inactive block omitted. This describes
+#' ecological configurations before fitting.
+#'
+#' Geometric coverage uses observed configurations without weights. Marginal
+#' and fixed projected CDF discrepancies use the analysis weights, including
+#' species-informed importance weights. Environmental sampling uses the same
+#' uncorrected unit weights as the fitting workflow, so its agreement is
+#' assessed empirically. The projections approximate joint distributional
+#' agreement. Effective sample size describes weight concentration among
+#' groups of the observed sites.
+#'
+#' A path stops when all coverage, distribution and site targets pass.
+#' At least 90 percent of paths must pass before their rounded-up mean budget
+#' is recommended. A fresh draw is then evaluated against the common
+#' independent audit. A reference/audit discrepancy above tolerance is reported
+#' as insufficient reference precision before any pilot is run. Constant
+#' response is reported even when representation criteria pass.
+#'
+#' If the full population fits the requested reference count, it replaces both
+#' empirical references. Otherwise each reference uses independent uniform
+#' draws. When enumeration fits a supported index matrix and costs no more
+#' than the next checkpoint, the diagnostic offers it as a common alternative.
+#' Environmental paths can also flag persistent distribution discrepancy after
+#' three consecutive checkpoints with sufficient geometric support and CDF
+#' changes no larger than half the excess discrepancy. This is a practical
+#' stopping rule for an unweighted design.
+#'
+#' The controls `stability`, `patience`, `exact_pairwise`, `transformed`,
+#' `position`, `spread_only`, and `uncertainty_budgets` apply only to the
+#' environmental-only diagnostic.
 #' @section Assumptions and limitations:
 #' Coverage describes the observed environmental space. An independent audit
 #' can fail after reference-based convergence. It never changes the chosen
@@ -545,12 +601,34 @@ msgdum_sampling <- function(environment, order = 2L, coverage = .95, tolerance =
     geographic = FALSE, strategy = c("uniform", "space_filling"),
     transformed = TRUE, position = c("nonlinear", "linear"), spread_only = FALSE,
     audit_sets = reference_sets, repeats = 30L, interval = .95,
-    uncertainty_budgets = NULL, cores = 2L) {
+    uncertainty_budgets = NULL, cores = 2L, community = NULL,
+    type = c("abundance", "incidence"), response_coverage = coverage,
+    joint_coverage = coverage, distribution_tolerance = .10, strata = NULL) {
   repeats <- .set_design_integer(repeats, "repeats", maximum = (.Machine$integer.max - 1L) %/% 2L)
   cores <- .set_design_integer(cores, "cores")
   if (!is.numeric(interval) || length(interval) != 1L || !is.finite(interval) ||
       interval <= 0 || interval >= 1) {
     stop("`interval` must be in (0, 1).", call. = FALSE)
+  }
+  if (!is.null(community)) {
+    if (!length(min_sets) || !length(min_sets) %in% c(1L, length(order))) {
+      stop("Supply one min_sets value or one per order.", call. = FALSE)
+    }
+    starts <- vapply(rep_len(min_sets, length(order)), .set_design_integer, integer(1L),
+                     name = "min_sets")
+    controls <- .coverage_controls(coverage, tolerance, site_coverage, max(starts),
+      max_sets, reference_sets, growth, audit_sets = audit_sets)
+    controls$min_sets <- starts
+    controls$repeats <- repeats
+    controls$cores <- cores
+    controls$interval <- interval
+    controls$response_coverage <- .coverage_fraction(response_coverage, "response_coverage")
+    controls$joint_coverage <- .coverage_fraction(joint_coverage, "joint_coverage")
+    controls$distribution_tolerance <- .coverage_fraction(distribution_tolerance, "distribution_tolerance")
+    strategies <- c("uniform", "species", "environmental")
+    if (!missing(strategy)) strategies <- match.arg(strategy, strategies, several.ok = TRUE)
+    return(.msgdum_joint_sampling(community, environment, order, match.arg(type), coordinates,
+                                   lonlat, geographic, unique(strategies), strata, controls, seed))
   }
   scaling <- .coverage_scaling(environment, allow_constant = !transformed)
   n <- nrow(scaling$environment)

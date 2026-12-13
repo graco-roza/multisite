@@ -29,7 +29,13 @@ msgdum_sampling(
   repeats = 30L,
   interval = 0.95,
   uncertainty_budgets = NULL,
-  cores = 2L
+  cores = 2L,
+  community = NULL,
+  type = c("abundance", "incidence"),
+  response_coverage = coverage,
+  joint_coverage = coverage,
+  distribution_tolerance = 0.1,
+  strata = NULL
 )
 }
 \arguments{
@@ -106,9 +112,33 @@ stopping checkpoints unchanged.}
 \item{cores}{Number of parallel worker processes for the uncertainty
 repetitions. Defaults to two. Use one for serial execution or when
 memory is limited. Seeded results agree across worker counts.}
+
+\item{community}{Optional sites-by-taxa matrix of nonnegative abundances.
+With a community, assess joint response and predictor representation,
+using \code{"uniform"}, \code{"species"} and/or \code{"environmental"} strategies
+(default all three).}
+
+\item{type}{Response for the community-aware diagnostic, either
+\code{"abundance"} (default) or \code{"incidence"}.}
+
+\item{response_coverage, joint_coverage}{Community-aware geometric coverage
+targets for dissimilarity and for the combined configuration space.
+Both default to \code{coverage}.}
+
+\item{distribution_tolerance}{Maximum empirical CDF distance for each
+marginal and projected distribution in the community-aware diagnostic.}
+
+\item{strata}{Fixed stratum labels for environmental sampling. By default
+this sampler uses quartiles of the first environmental predictor.}
 }
 \value{
-A \code{multisite_sampling} object. Its \code{results} list has one entry per
+With a community, a \code{multisite_joint_sampling} object with
+\code{summary}, \code{history}, \code{repetitions}, \code{audit},
+\code{reference_diagnostics} and \code{settings}. Summary metrics come from the
+independent audit when available, or the last common pilot checkpoint.
+Use \code{plot(x, type = "budget")} for estimated budgets and intervals.
+
+With environmental data alone, a \code{multisite_sampling} object. Its \code{results} list has one entry per
 order with the stopped sample (\code{sets}), independent same-size uniform
 sample (\code{fresh_sets}), audit coverage for both, site participation,
 stopping history, termination status and regression diagnostics. With
@@ -129,6 +159,46 @@ sampled group falls within a root-mean-square distance on training-site
 standardised predictors. Position is the group mean. Spread is the mean
 pairwise absolute difference. The same site scales are used at every order.
 }
+\section{Community-aware diagnostic}{
+
+The dissimilarity response is the same as in additive MS-GDUM. It is
+one minus shared relative abundance or shared richness divided by mean
+richness. Environmental position, environmental spread, geographic spread,
+and response are standardised from a common uniform reference. Constant
+reference columns are excluded from distances. The environmental block
+uses RMS distance, and the joint distance is the RMS of environmental
+and response distances, with an inactive block omitted. This describes
+ecological configurations before fitting.
+
+Geometric coverage uses observed configurations without weights. Marginal
+and fixed projected CDF discrepancies use the analysis weights, including
+species-informed importance weights. Environmental sampling uses the same
+uncorrected unit weights as the fitting workflow, so its agreement is
+assessed empirically. The projections approximate joint distributional
+agreement. Effective sample size describes weight concentration among
+groups of the observed sites.
+
+A path stops when all coverage, distribution and site targets pass.
+At least 90 percent of paths must pass before their rounded-up mean budget
+is recommended. A fresh draw is then evaluated against the common
+independent audit. A reference/audit discrepancy above tolerance is reported
+as insufficient reference precision before any pilot is run. Constant
+response is reported even when representation criteria pass.
+
+If the full population fits the requested reference count, it replaces both
+empirical references. Otherwise each reference uses independent uniform
+draws. When enumeration fits a supported index matrix and costs no more
+than the next checkpoint, the diagnostic offers it as a common alternative.
+Environmental paths can also flag persistent distribution discrepancy after
+three consecutive checkpoints with sufficient geometric support and CDF
+changes no larger than half the excess discrepancy. This is a practical
+stopping rule for an unweighted design.
+
+The controls \code{stability}, \code{patience}, \code{exact_pairwise}, \code{transformed},
+\code{position}, \code{spread_only}, and \code{uncertainty_budgets} apply only to the
+environmental-only diagnostic.
+}
+
 \section{Assumptions and limitations}{
 
 Coverage describes the observed environmental space. An independent audit

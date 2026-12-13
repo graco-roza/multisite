@@ -1,0 +1,4 @@
+"order","reference_sets","audit_sets","exact","marginal_distance","projected_distance","reference_shared_fraction","audit_shared_fraction","constant_response","constant_environment","constant_dimensions","directions","sufficient_precision","runtime_seconds"
+2,3000,3000,FALSE,0.032,0.0423333333333333,1,1,FALSE,FALSE,"",45,TRUE,0.154
+3,3000,3000,FALSE,0.0276666666666667,0.0306666666666667,1,1,FALSE,FALSE,"",45,TRUE,0.188
+6,3000,3000,FALSE,0.025,0.0286666666666667,1,1,FALSE,FALSE,"",45,TRUE,0.154
