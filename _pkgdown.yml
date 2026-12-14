@@ -124,6 +124,7 @@ reference:
   - msgdum_sampling
   - msgdum_start
   - msgdum_budget
+  - msgdum_information
   - multisite-sampling-diagnostics
   - multisite-joint-sampling-plots
   - site_coverage_curve

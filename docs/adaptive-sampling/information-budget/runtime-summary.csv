@@ -1,0 +1,7 @@
+"cohort","order","median_diagnostic_seconds","median_recommended_fit_seconds","conditions_with_recommended_fit","cumulative_condition_seconds"
+"development",2,0.0410000000000001,0.017999999999998,20,2.651
+"independent",2,0.0349999999999997,0.0175000000000016,20,2.49899999999999
+"development",3,0.038,0.266,20,17.351
+"independent",3,0.0374999999999999,0.275500000000005,20,36.252
+"development",6,0.0425,NA,0,145.857
+"independent",6,0.0409999999999999,NA,0,155.614
