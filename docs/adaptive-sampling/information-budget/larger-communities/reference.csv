@@ -1,0 +1,5 @@
+"seed","sites","order","possible","stable","cold_status","warm_status","initializer_status","max_effect_difference","cold_gradient","warm_gradient","reference_seconds","warnings"
+810201,140,3,447580,TRUE,"converged","converged","converged",7.10733113942763e-06,2.23478322777265e-08,1.66650987855943e-08,1.993," |  | "
+810202,140,3,447580,TRUE,"converged","converged","converged",1.43011223168732e-05,3.638788226036e-08,1.66945783776918e-08,1.952," |  | "
+810203,180,3,955860,TRUE,"converged","converged","converged",9.8395907049964e-06,1.94512978504348e-08,1.03749530362824e-08,4.136," |  | "
+810204,180,3,955860,TRUE,"converged","converged","converged",2.52444637816041e-06,2.42645360425571e-08,2.54914725129998e-08,4.13," |  | "

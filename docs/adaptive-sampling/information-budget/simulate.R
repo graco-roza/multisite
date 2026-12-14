@@ -1,7 +1,7 @@
-simulate_information_community <- function(scenario, seed) {
+simulate_information_community <- function(scenario, seed, n_sites = 80L) {
   stopifnot(scenario %in% LETTERS[1:4])
   withr::with_seed(seed, {
-    n <- 80L
+    n <- n_sites
     taxa <- 60L
     sparse <- scenario %in% c("B", "D")
     dimensional <- scenario %in% c("C", "D")
