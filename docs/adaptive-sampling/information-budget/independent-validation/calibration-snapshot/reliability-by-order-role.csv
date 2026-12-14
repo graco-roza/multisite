@@ -1,0 +1,25 @@
+"key","role","random_communities","exact_communities","unassessed_communities","random_recovery","lower","upper","recovery_if_unassessed_fail","median_draws"
+"full","Order 2",0,14,74,NA,NA,NA,0,NA
+"prediction","Order 2",9,5,74,1,1,1,0.108433734939759,4096
+"supported-0.9-maximum","Order 2",0,14,74,NA,NA,NA,0,NA
+"supported-0.9-rms","Order 2",4,10,74,1,1,1,0.0512820512820513,6963
+"supported-0.95-maximum","Order 2",0,14,74,NA,NA,NA,0,NA
+"supported-0.95-rms","Order 2",4,10,74,0.975,0.925,1,0.05,9633.5
+"supported-0.99-maximum","Order 2",0,14,74,NA,NA,NA,0,NA
+"supported-0.99-rms","Order 2",2,12,74,1,1,1,0.0263157894736842,14249.5
+"full","Order 3",4,10,74,1,1,1,0.0512820512820513,371821
+"prediction","Order 3",14,0,74,1,1,1,0.159090909090909,4096
+"supported-0.9-maximum","Order 3",8,6,74,1,1,1,0.0975609756097561,153802.5
+"supported-0.9-rms","Order 3",9,5,74,1,1,1,0.108433734939759,76342
+"supported-0.95-maximum","Order 3",5,9,74,1,1,1,0.0632911392405063,59933
+"supported-0.95-rms","Order 3",9,5,74,1,1,1,0.108433734939759,105569
+"supported-0.99-maximum","Order 3",4,10,74,1,1,1,0.0512820512820513,99577.5
+"supported-0.99-rms","Order 3",9,5,74,1,1,1,0.108433734939759,172816
+"full","Maximum informative",0,1,87,NA,NA,NA,0,NA
+"prediction","Maximum informative",1,0,87,0.8,NA,NA,0.00909090909090909,4096
+"supported-0.9-maximum","Maximum informative",0,1,87,NA,NA,NA,0,NA
+"supported-0.9-rms","Maximum informative",0,1,87,NA,NA,NA,0,NA
+"supported-0.95-maximum","Maximum informative",0,1,87,NA,NA,NA,0,NA
+"supported-0.95-rms","Maximum informative",0,1,87,NA,NA,NA,0,NA
+"supported-0.99-maximum","Maximum informative",0,1,87,NA,NA,NA,0,NA
+"supported-0.99-rms","Maximum informative",0,1,87,NA,NA,NA,0,NA
