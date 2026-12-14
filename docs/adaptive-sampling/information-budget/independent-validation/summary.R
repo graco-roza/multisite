@@ -24,7 +24,7 @@ validation_summary <- function(store, cohort) {
           max_environmental_order = if (length(p$selection$max_environmental_order)) p$selection$max_environmental_order else NA_integer_,
           original_analytical_maximum = if (length(p$selection$original_analytical_maximum)) p$selection$original_analytical_maximum else NA_integer_,
           selection = if (!is.null(p$selection$error)) "diagnostic_error" else if (!length(p$selection$orders)) {
-            "no_informative_order"
+            "no_feasible_order"
           } else "feasible", elapsed = p$elapsed))))
   selected <- do.call(rbind, lapply(profiles, function(p) {
     if (length(p$selection$orders)) attach_case(p$case, data.frame(order = p$selection$orders,

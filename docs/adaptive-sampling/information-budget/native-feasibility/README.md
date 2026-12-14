@@ -25,3 +25,11 @@ The minimum payload accounts for selected live arrays. Peak RSS includes the R s
 ## Simulation handoff
 
 The [original analytical maxima](original-analytical-maxima.csv) and [screening counts](original-analytical-order-counts.csv) preserve the earlier calibration cohort's order selection before applying planning. The resumed workflow keeps that checkpoint, records the new compositional and feasible maxima separately, and exports per-order status, reason and inclusion counts. It reuses regression fit checkpoints only where the community, order, budget and verification stream match. The new recommended supported budget comes from the planner itself. Comparator pilots share its combination seed.
+
+### Calibration planning snapshot
+
+All 240 existing calibration communities were screened using a 16 GiB minimum-storage budget. Their original compositional maxima ranged from order 4 to 39. The feasible maxima ranged from 4 to 31. The feasibility screen moved the maximum down for 121 communities, with 120 original maxima excluded by the supported index limit and one by unresolved environmental pilots. Every community retained feasible orders two and three.
+
+Across all 21,631 orders examined, 2,123 were feasible, 235 exceeded the supported index limit, 19,272 had unresolved compositional evidence and one had unresolved environmental precision. No examined budget was rejected solely by the minimum-storage check. Counts for orders outside the structural range and counts for feasible orders omitted from the requested three-order subset are also in the [per-order exclusion table](planning-snapshot/order-exclusion-counts.csv). The [community maxima](planning-snapshot/maximum-order-comparison.csv) preserve the earlier analytical maximum alongside the new compositional, environmental and feasible maxima. The planner recorded zero model fits across 2,359 environmental diagnostics.
+
+The resumed verification had completed 18 fit conditions at this snapshot. Numerical calibration and independent validation are still running or queued. A feasible result records a resolved forecast within the supported storage bounds. Numerical verification and predictive performance are assessed separately.

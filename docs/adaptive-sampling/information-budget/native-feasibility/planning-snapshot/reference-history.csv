@@ -1,0 +1,19 @@
+"sites","predictors","richness","occupancy","filtering","heterogeneity","rarity","correlation","scenario","replicate","seed","cohort","community_id","order","maximum_order","max_compositional_order","original_analytical_maximum","id","size","gap","status","seconds"
+80,2,"high","high","strong","high","many rare","correlated","S01",1,4300101,"calibration","calibration-S01-01",2,12,12,12,"calibration-S01-01-k2",3160,0,"converged",0.0109999999999999
+80,2,"high","high","strong","high","many rare","correlated","S01",1,4300101,"calibration","calibration-S01-01",3,12,12,12,"calibration-S01-01-k3",82160,0,"converged",0.287
+140,2,"high","low","weak","high","many rare","independent","S02",1,4300201,"calibration","calibration-S02-01",2,8,8,8,"calibration-S02-01-k2",9730,0,"converged",0.0289999999999999
+140,2,"high","low","weak","high","many rare","independent","S02",1,4300201,"calibration","calibration-S02-01",3,8,8,8,"calibration-S02-01-k3",447580,0,"converged",1.446
+180,2,"high","high","weak","high","many widespread","independent","S03",1,4300301,"calibration","calibration-S03-01",2,18,18,18,"calibration-S03-01-k2",16110,0,"converged",0.0499999999999998
+180,2,"high","high","weak","high","many widespread","independent","S03",1,4300301,"calibration","calibration-S03-01",3,18,18,18,"calibration-S03-01-k3",955860,0,"converged",3.39
+300,2,"low","high","strong","low","many widespread","independent","S04",1,4300401,"calibration","calibration-S04-01",2,14,15,15,"calibration-S04-01-k2",44850,0,"converged",0.148
+300,2,"low","high","strong","low","many widespread","independent","S04",1,4300401,"calibration","calibration-S04-01",3,14,15,15,"calibration-S04-01-k3",4455100,0,"converged",17.516
+80,5,"low","low","weak","low","many rare","independent","S05",1,4300501,"calibration","calibration-S05-01",2,5,5,5,"calibration-S05-01-k2",3160,0,"converged",0.0119999999999998
+80,5,"low","low","weak","low","many rare","independent","S05",1,4300501,"calibration","calibration-S05-01",3,5,5,5,"calibration-S05-01-k3",82160,0,"converged",0.282
+140,5,"low","high","weak","high","many widespread","correlated","S06",1,4300601,"calibration","calibration-S06-01",2,18,21,21,"calibration-S06-01-k2",9730,0,"converged",0.0399999999999996
+140,5,"low","high","weak","high","many widespread","correlated","S06",1,4300601,"calibration","calibration-S06-01",3,18,21,21,"calibration-S06-01-k3",447580,0,"converged",2.039
+180,5,"high","low","strong","low","many widespread","correlated","S07",1,4300701,"calibration","calibration-S07-01",2,6,6,6,"calibration-S07-01-k2",16110,0,"converged",0.0700000000000003
+180,5,"high","low","strong","low","many widespread","correlated","S07",1,4300701,"calibration","calibration-S07-01",3,6,6,6,"calibration-S07-01-k3",955860,0,"converged",4.229
+300,5,"low","low","strong","high","many rare","correlated","S08",1,4300801,"calibration","calibration-S08-01",2,6,7,7,"calibration-S08-01-k2",44850,0,"converged",0.182
+80,10,"low","low","strong","high","many widespread","independent","S09",1,4300901,"calibration","calibration-S09-01",5,5,5,5,"calibration-S09-01-k5",24040016,0,"converged",125.715
+80,10,"low","low","strong","high","many widespread","independent","S09",7,4300907,"calibration","calibration-S09-07",4,4,4,4,"calibration-S09-07-k4",1581580,0,"converged",6.88
+80,10,"low","low","strong","high","many widespread","independent","S09",8,4300908,"calibration","calibration-S09-08",4,4,4,4,"calibration-S09-08-k4",1581580,0,"converged",7.316

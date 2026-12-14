@@ -50,6 +50,8 @@ if (!is.null(planning)) {
   counted <- rbind(planning[columns], off_grid)
   counts <- aggregate(rep(1L, nrow(counted)), counted, sum)
   names(counts)[6L] <- "communities"
+  counts$total_communities <- ave(counts$communities, counts$order, FUN = sum)
+  counts$fraction <- counts$communities / counts$total_communities
   table_file(counts[order(counts$order, counts$status), ], "order-exclusion-counts")
   maxima <- merge(a$profiles, planning[c("community_id", "order", "status", "reason")],
     by.x = c("community_id", "max_compositional_order"), by.y = c("community_id", "order"),
