@@ -6,7 +6,16 @@
 #'
 #' @inheritParams msgdum
 #' @param pilot_sets Number of independent uniform draws in each pilot.
-#' @param tolerance Target maximum change on the logit scale.
+#' @param tolerance Numerical error tolerance. Environmental effects use logit
+#'   units. The prediction target uses absolute dissimilarity units.
+#' @param target Use `"full"` for the existing full environmental gradients,
+#'   `"supported"` for order-specific marginal intervals, or `"prediction"`
+#'   for fitted dissimilarity on actual joint configurations.
+#' @param support Central probability for the supported gradients. The default
+#'   is 0.95. Used only for `target = "supported"`.
+#' @param error Use `"maximum"` (default) or `"rms"`. RMS weights the
+#'   environmental grid by its empirical distribution and controls the largest
+#'   term-level RMS. RMS requires `method = "gaussian"`.
 #' @param level Working normal probability level.
 #' @param method Use `"pointwise"` (default), `"bonferroni"` or `"gaussian"`.
 #'   A vector compares several methods using the same two pilots.
@@ -19,7 +28,8 @@
 #' @returns A `msgdum_information` list with `summary` (the planning decision),
 #'   `terms` (effect-specific forecast and conservative spread bounds),
 #'   `pilots` (rank, response statistics and conditioning), and `critical`
-#'   (critical values by pilot and method). Use [summary()]
+#'   (critical values by pilot and method). The supported target adds `support`
+#'   (intervals in original predictor units). Use [summary()]
 #'   to retrieve the planning decision.
 #' @details
 #' A weighted intercept-only working probability is calculated directly from
@@ -34,7 +44,25 @@
 #' grid contrasts and the upper endpoint of each linear position effect. The
 #' joint Gaussian method draws coefficient errors with the estimated sandwich
 #' covariance and takes the quantile of the maximum absolute contrast error.
-#' Both methods target the same absolute tolerance across the full grid.
+#' Both methods target the same absolute tolerance across the chosen grid.
+#'
+#' The supported target estimates marginal intervals from a third, independent
+#' uniform draw of combinations. Position uses group means. Environmental
+#' spread uses mean pairwise differences on the original predictor scale. The
+#' environmental I-splines are functions of site predictor values, so the
+#' supported spread curve averages the model's actual aggregated spline
+#' basis within bins of raw group spread, then interpolates those summaries.
+#' Curves are anchored at the lower interval bound. Geographic spread uses its
+#' original I-spline of mean group distance. Marginal intervals give no joint
+#' support guarantee. With RMS, quantile-spaced evaluation points approximate
+#' equal probability mass, using site values for full-gradient effects and
+#' group values for supported effects.
+#'
+#' The prediction target uses complete predictor rows of independent uniform
+#' combinations. It includes the intercept and applies the inverse-logit
+#' derivative at the working probability. This common local derivative can
+#' miss variation in sensitivity across configurations, particularly near
+#' saturation. A maximum controls the evaluated configurations only.
 #' The per-effect forecasts use a common scaling factor so that their maximum
 #' gives the simultaneous budget. The methods apply to the working distribution
 #' and do not provide a guarantee for finite samples.
@@ -66,10 +94,20 @@ msgdum_information <- function(community, environment, order = 2L,
                                pilot_sets = 4096L, tolerance = .05, level = .95,
                                safety = 2, exact_limit = 10000L, n_grid = 101L,
                                seed = 123L, method = "pointwise",
-                               gaussian_draws = 4096L) {
+                               gaussian_draws = 4096L, target = c("full", "supported", "prediction"),
+                               support = .95, error = c("maximum", "rms")) {
   started <- proc.time()[["elapsed"]]
   type <- match.arg(type)
+  target <- match.arg(target)
+  error <- match.arg(error)
+  if (target == "supported") {
+    .coverage_fraction(support, "support")
+    if (support >= 1) stop("`support` must be less than one.", call. = FALSE)
+  }
   method <- unique(match.arg(method, c("pointwise", "bonferroni", "gaussian"), several.ok = TRUE))
+  if (error == "rms" && !identical(method, "gaussian")) {
+    stop("RMS precision requires the Gaussian method.", call. = FALSE)
+  }
   if ("gaussian" %in% method) {
     gaussian_draws <- .set_design_integer(gaussian_draws, "gaussian_draws", 128L)
   }
@@ -86,6 +124,8 @@ msgdum_information <- function(community, environment, order = 2L,
                      order, "random", pilot_sets, NULL, ridge = 0)
   x$type <- type
   x$position <- "linear"
+  metadata <- list(target = target, error = error,
+                   support_level = if (target == "supported") support else NA_real_)
   n <- nrow(x$community)
   total <- round(choose(n, x$order))
   distinct <- vapply(x$environment, function(z) length(unique(z)), integer(1L))
@@ -107,10 +147,10 @@ msgdum_information <- function(community, environment, order = 2L,
       detail = paste("Predictors with fewer than four distinct site values:",
                      paste(names(distinct)[distinct < 4L], collapse = ", "))
     )
-    summary <- do.call(rbind, lapply(method, function(m) cbind(result, method = m)))
+    summary <- do.call(rbind, lapply(method, function(m) cbind(result, method = m, metadata)))
     terms <- do.call(rbind, lapply(method, function(m) cbind(terms, method = m)))
     return(structure(list(summary = summary, terms = terms, pilots = data.frame(),
-                          critical = data.frame()), class = "msgdum_information"))
+                          critical = data.frame(), support = NULL), class = "msgdum_information"))
   }
   exact_allowed <- total <= exact_limit && total <= .Machine$integer.max %/% x$order
   .coverage_check_size(pilot_sets, x$order)
@@ -122,26 +162,44 @@ msgdum_information <- function(community, environment, order = 2L,
                            x$environment, "linear")
   }
   template <- design(matrix(seq_len(x$order), nrow = 1L))
-  contrasts <- .information_contrasts(template, n_grid)
   exact <- exact_allowed && total <= pilot_sets
   draw <- function() {
     ids <- if (exact) list(coverage_enumerate_cpp(n, x$order, total)) else
       replicate(2L, uniform_model_sets_cpp(n, x$order, pilot_sets), simplify = FALSE)
-    results <- lapply(ids, function(idx) {
+    evaluation_idx <- if (target != "full" || (error == "rms" && geographic)) {
+      if (exact) ids[[1L]] else uniform_model_sets_cpp(n, x$order, pilot_sets)
+    }
+    evaluation <- if (target != "full") design(evaluation_idx)
+    contrast <- switch(target,
+      full = .information_contrasts(template, n_grid,
+                                    environment = if (error == "rms") x$environment,
+                                    group_distance = if (!is.null(evaluation_idx) && geographic) {
+                                      meanpair_dist_cpp(distance, evaluation_idx)
+                                    }),
+      supported = .information_supported(evaluation, x$environment, distance,
+                                          support, n_grid, error),
+      prediction = .information_prediction(evaluation))
+    contrast$error <- error
+
+    pilots <- lapply(ids, function(idx) {
       response <- .gdum_group_response(x$community, idx,
                                       if (type == "abundance") "relative" else "total")
       d <- design(idx[response$keep, , drop = FALSE])
       .information_pilot(.position_layout(d, geographic)$X, response$y[response$keep],
-                         response$trials[response$keep], contrasts)
+                         response$trials[response$keep], contrast)
     })
-    lapply(results, function(p) {
+    for (j in seq_along(pilots)) {
+      p <- pilots[[j]]
       p$critical <- if (p$diagnostics$status == "ok") {
-        .information_critical(p, contrasts, method, level, gaussian_draws)
+        .information_critical(p, contrast, method, level, gaussian_draws)
       } else setNames(rep(NA_real_, length(method)), method)
-      p
-    })
+      pilots[[j]] <- p
+    }
+    list(pilots = pilots, contrast = contrast)
   }
-  pilots <- if (is.null(seed)) draw() else withr::with_seed(seed, draw())
+  result <- if (is.null(seed)) draw() else withr::with_seed(seed, draw())
+  pilots <- result$pilots
+  contrasts <- result$contrast
   checks <- do.call(rbind, lapply(pilots, `[[`, "diagnostics"))
   checks$pilot <- seq_len(nrow(checks))
   term_identity <- unique(contrasts$grid[c("effect", "predictor")])
@@ -183,19 +241,20 @@ msgdum_information <- function(community, environment, order = 2L,
         if (enumeration) "exact" else if (!is.finite(recommended)) "unresolved_forecast" else "extrapolated",
       detail = NA_character_, method = m
     )
+    result <- cbind(result, metadata)
     list(summary = result, terms = cbind(terms, method = m))
   })
   elapsed <- unname(proc.time()[["elapsed"]] - started)
   result <- do.call(rbind, lapply(forecast, `[[`, "summary"))
   result$runtime_seconds <- elapsed
   structure(list(summary = result, terms = do.call(rbind, lapply(forecast, `[[`, "terms")),
-                 pilots = checks, critical = critical), class = "msgdum_information")
+                 pilots = checks, critical = critical, support = contrasts$support), class = "msgdum_information")
 }
 
 #' @export
 summary.msgdum_information <- function(object, ...) object$summary
 
-.information_contrasts <- function(design, n_grid) {
+.information_contrasts <- function(design, n_grid, environment = NULL, group_distance = NULL) {
   layout <- .position_layout(design, TRUE)
   n <- ncol(layout$X)
   position <- spread <- vector("list", length(design$vars))
@@ -209,7 +268,10 @@ summary.msgdum_information <- function(object, ...) object$summary
     predictor <- design$vars[j]
     spline <- design$basis$splines[[j]]
     bounds <- attr(spline, "Boundary.knots")
-    z <- seq(bounds[1L], bounds[2L], length.out = n_grid)
+    z <- if (is.null(environment)) seq(bounds[1L], bounds[2L], length.out = n_grid) else {
+      (stats::quantile(environment[[predictor]], seq(0, 1, length.out = n_grid), names = FALSE) -
+         design$basis$center[j]) / design$basis$scale[j]
+    }
     original <- z * design$basis$scale[j] + design$basis$center[j]
     position[[j]] <- block("position", predictor, layout$pos[j], matrix(z, ncol = 1L), original)
     cols <- layout$dir[3L * (j - 1L) + seq_len(3L)]
@@ -218,7 +280,10 @@ summary.msgdum_information <- function(object, ...) object$summary
   }
   blocks <- c(position, spread)
   if (layout$distance) {
-    z <- seq(0, 1, length.out = n_grid)
+    z <- if (is.null(group_distance)) seq(0, 1, length.out = n_grid) else {
+      (stats::quantile(group_distance, seq(0, 1, length.out = n_grid), names = FALSE) -
+        design$dist_range[1L]) / max(diff(design$dist_range), 1e-12)
+    }
     blocks[[length(blocks) + 1L]] <- block(
       "geographic", "distance", utils::tail(layout$dir, 3L),
       stats::predict(design$dist_basis, z)[, seq_len(3L), drop = FALSE],
@@ -241,7 +306,7 @@ summary.msgdum_information <- function(object, ...) object$summary
     diagnostics$status <- status
     list(diagnostics = diagnostics)
   }
-  if (!is.finite(p) || p <= 0 || p >= 1) return(unresolved("unresolved_boundary_response"))
+  if (m < 2L || !is.finite(p) || p <= 0 || p >= 1) return(unresolved("unresolved_boundary_response"))
   if (diff(range(y)) == 0) return(unresolved("unresolved_constant_response"))
   norms <- sqrt(colMeans(X^2 * w))
   if (m <= ncol(X) || any(!is.finite(norms) | norms <= 0)) {
@@ -265,14 +330,15 @@ summary.msgdum_information <- function(object, ...) object$summary
   score_cov <- stats::cov(Z * (w * (y - working)))
   V <- H_inverse %*% score_cov %*% H_inverse / outer(norms, norms)
   if (any(!is.finite(V))) return(unresolved("unresolved_covariance"))
-  variance <- bound <- numeric(length(contrasts$blocks))
+  if (isTRUE(contrasts$response_scale)) V <- V * (p * (1 - p))^2
+  summarise <- if (identical(contrasts$error, "rms")) mean else max
   coef_sd <- sqrt(pmax(0, diag(V)))
-  for (j in seq_along(contrasts$blocks)) {
-    b <- contrasts$blocks[[j]]
-    variance[j] <- max(0, rowSums((b$C %*% V) * b$C))
-    bound[j] <- sum(apply(abs(b$C[, b$columns, drop = FALSE]), 2L, max) *
-                      coef_sd[b$columns])^2
-  }
+  variance <- vapply(contrasts$blocks, function(b) {
+    max(0, summarise(rowSums((b$C %*% V) * b$C)))
+  }, numeric(1L))
+  bound <- vapply(contrasts$blocks, function(b) {
+    sum(apply(abs(b$C[, b$columns, drop = FALSE]), 2L, max) * coef_sd[b$columns])^2
+  }, numeric(1L))
   list(diagnostics = diagnostics, variance = variance, bound = bound, covariance = V)
 }
 
@@ -281,8 +347,10 @@ summary.msgdum_information <- function(object, ...) object$summary
   critical <- setNames(rep(pointwise, length(methods)), methods)
   if (identical(methods, "pointwise") || max(pilot$variance) <= 0) return(critical)
 
+  rms <- identical(contrasts$error, "rms")
   # A linear effect attains its largest absolute error at the upper endpoint.
   C <- do.call(rbind, lapply(contrasts$blocks, function(b) {
+    if (rms || b$grid$effect[1L] == "prediction") return(b$C)
     if (b$grid$effect[1L] == "position") b$C[nrow(b$C), , drop = FALSE] else b$C[-1L, , drop = FALSE]
   }))
   bonferroni <- stats::qnorm((1 - level) / (2 * nrow(C)), lower.tail = FALSE)
@@ -292,14 +360,20 @@ summary.msgdum_information <- function(object, ...) object$summary
     basis <- sweep(eigen_cov$vectors, 2L, sqrt(pmax(eigen_cov$values, 0)), "*")
     Z <- C %*% basis / sqrt(max(pilot$variance))
     maxima <- numeric(draws)
+    ends <- cumsum(vapply(contrasts$blocks, function(b) nrow(b$C), integer(1L)))
+    starts <- c(1L, utils::head(ends, -1L) + 1L)
     for (first in seq.int(1L, draws, by = 256L)) {
       rows <- seq.int(first, min(first + 255L, draws))
       G <- matrix(stats::rnorm(ncol(Z) * length(rows)), nrow = ncol(Z))
-      maxima[rows] <- apply(abs(Z %*% G), 2L, max)
+      value <- Z %*% G
+      maxima[rows] <- if (rms) {
+        Reduce(pmax, Map(function(a, b) sqrt(colMeans(value[a:b, , drop = FALSE]^2)),
+                         starts, ends))
+      } else apply(abs(value), 2L, max)
     }
     # Bound simulation noise by the pointwise lower and Bonferroni upper bounds.
     q <- stats::quantile(maxima, probs = level, names = FALSE, type = 8L)
-    critical[["gaussian"]] <- min(bonferroni, max(pointwise, q))
+    critical[["gaussian"]] <- if (rms) q else min(bonferroni, max(pointwise, q))
   }
   critical
 }

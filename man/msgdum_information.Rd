@@ -20,7 +20,10 @@ msgdum_information(
   n_grid = 101L,
   seed = 123L,
   method = "pointwise",
-  gaussian_draws = 4096L
+  gaussian_draws = 4096L,
+  target = c("full", "supported", "prediction"),
+  support = 0.95,
+  error = c("maximum", "rms")
 )
 }
 \arguments{
@@ -45,7 +48,8 @@ in site order, for spatial cross-validation or a geographic distance term.}
 
 \item{pilot_sets}{Number of independent uniform draws in each pilot.}
 
-\item{tolerance}{Target maximum change on the logit scale.}
+\item{tolerance}{Numerical error tolerance. Environmental effects use logit
+units. The prediction target uses absolute dissimilarity units.}
 
 \item{level}{Working normal probability level.}
 
@@ -63,12 +67,24 @@ A vector compares several methods using the same two pilots.}
 
 \item{gaussian_draws}{Number of coefficient draws for the joint Gaussian
 approximation (default 4,096).}
+
+\item{target}{Use \code{"full"} for the existing full environmental gradients,
+\code{"supported"} for order-specific marginal intervals, or \code{"prediction"}
+for fitted dissimilarity on actual joint configurations.}
+
+\item{support}{Central probability for the supported gradients. The default
+is 0.95. Used only for \code{target = "supported"}.}
+
+\item{error}{Use \code{"maximum"} (default) or \code{"rms"}. RMS weights the
+environmental grid by its empirical distribution and controls the largest
+term-level RMS. RMS requires \code{method = "gaussian"}.}
 }
 \value{
 A \code{msgdum_information} list with \code{summary} (the planning decision),
 \code{terms} (effect-specific forecast and conservative spread bounds),
 \code{pilots} (rank, response statistics and conditioning), and \code{critical}
-(critical values by pilot and method). Use \code{\link[=summary]{summary()}}
+(critical values by pilot and method). The supported target adds \code{support}
+(intervals in original predictor units). Use \code{\link[=summary]{summary()}}
 to retrieve the planning decision.
 }
 \description{
@@ -89,7 +105,25 @@ The Bonferroni method adjusts the normal critical value over nonzero spread
 grid contrasts and the upper endpoint of each linear position effect. The
 joint Gaussian method draws coefficient errors with the estimated sandwich
 covariance and takes the quantile of the maximum absolute contrast error.
-Both methods target the same absolute tolerance across the full grid.
+Both methods target the same absolute tolerance across the chosen grid.
+
+The supported target estimates marginal intervals from a third, independent
+uniform draw of combinations. Position uses group means. Environmental
+spread uses mean pairwise differences on the original predictor scale. The
+environmental I-splines are functions of site predictor values, so the
+supported spread curve averages the model's actual aggregated spline
+basis within bins of raw group spread, then interpolates those summaries.
+Curves are anchored at the lower interval bound. Geographic spread uses its
+original I-spline of mean group distance. Marginal intervals give no joint
+support guarantee. With RMS, quantile-spaced evaluation points approximate
+equal probability mass, using site values for full-gradient effects and
+group values for supported effects.
+
+The prediction target uses complete predictor rows of independent uniform
+combinations. It includes the intercept and applies the inverse-logit
+derivative at the working probability. This common local derivative can
+miss variation in sensitivity across configurations, particularly near
+saturation. A maximum controls the evaluated configurations only.
 The per-effect forecasts use a common scaling factor so that their maximum
 gives the simultaneous budget. The methods apply to the working distribution
 and do not provide a guarantee for finite samples.

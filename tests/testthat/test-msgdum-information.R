@@ -129,3 +129,66 @@ test_that("the joint Gaussian approach accounts for identical contrasts", {
   expect_equal(critical[["gaussian"]], qnorm(.975), tolerance = .04)
   expect_lt(critical[["gaussian"]], critical[["bonferroni"]])
 })
+
+test_that("support uses order-specific group means and raw spread", {
+  sim <- simulate_metacommunity(35, 40, seed = 12)
+  n <- nrow(sim$comm)
+  k <- 5L
+  m <- 512L
+  seed <- 419L
+  local_mocked_bindings(
+    msgdum = function(...) stop("unexpected fit"),
+    .gdum_stream_fit = function(...) stop("unexpected fit"),
+    msgdum_fit_position = function(...) stop("unexpected fit")
+  )
+  result <- msgdum_information(sim$comm, sim$env, order = k, pilot_sets = m, seed = seed,
+                              exact_limit = 0, target = "supported", support = .90,
+                              method = "gaussian", gaussian_draws = 128L)
+  idx <- withr::with_seed(seed, {
+    uniform_model_sets_cpp(n, k, m)
+    uniform_model_sets_cpp(n, k, m)
+    uniform_model_sets_cpp(n, k, m)
+  })
+  x <- sim$env[[1L]]
+  sets <- matrix(x[idx], nrow = m)
+  means <- rowMeans(sets)
+  gaps <- apply(sets, 1, function(z) mean(as.dist(dist(z))))
+  expect_equal(as.numeric(result$support[1L, c("lower", "upper")]),
+               as.numeric(quantile(means, c(.05, .95))))
+  row <- which(result$support$effect == "spread")[1L]
+  expect_equal(as.numeric(result$support[row, c("lower", "upper")]),
+               as.numeric(quantile(gaps, c(.05, .95))))
+  expect_equal(result$summary$model_fits, 0)
+})
+
+test_that("supported spread anchors the actual aggregated basis", {
+  sim <- simulate_metacommunity(40, 35, seed = 34)
+  idx <- sample_sets(40, 3, 512, seed = 19)
+  base <- msgdum_design(sim$env, idx)
+  design <- msgdum_position_design(base, sim$env, "linear")
+  support <- .information_supported(design, sim$env, NULL, .95, 31L, "rms")
+  expect_true(all(vapply(support$blocks, function(b) all(b$C[1L, ] == 0), logical(1))))
+  b <- support$blocks[[ncol(sim$env) + 1L]]
+  expect_true(all(b$C[, -b$columns] == 0))
+  expect_equal(unname(.information_spread_summary(rep(1, 5), matrix(2, 5, 3),
+                                                  rep(1, 4), c(1, 1))),
+               matrix(2, 4, 3))
+})
+
+test_that("prediction contrasts use whole design rows and the inverse-link derivative", {
+  sim <- simulate_metacommunity(40, 35, seed = 34)
+  idx <- sample_sets(40, 3, 512, seed = 19)
+  design <- msgdum_position_design(msgdum_design(sim$env, idx), sim$env, "linear")
+  contrast <- .information_prediction(design)
+  X <- .position_layout(design, TRUE)$X
+  y <- msgdum_response(sim$comm, idx, "relative")$y
+  original <- contrast
+  original$response_scale <- FALSE
+  a <- .information_pilot(X, y, rep(1, nrow(X)), original)
+  b <- .information_pilot(X, y, rep(1, nrow(X)), contrast)
+  expect_identical(contrast$matrix, X)
+  expect_equal(b$variance / a$variance, (mean(y) * (1 - mean(y)))^2)
+  expect_error(msgdum_information(sim$comm, sim$env, error = "rms"), "Gaussian")
+  expect_error(msgdum_information(sim$comm, sim$env, target = "supported", support = 1),
+               "less than one")
+})
