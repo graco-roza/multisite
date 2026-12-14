@@ -6,6 +6,32 @@ A third independent uniform pilot estimates marginal support. Position is the me
 
 The maximum criterion applies to the evaluated grids or joint configurations. The distribution-weighted criterion uses the maximum term-level RMS with equal-mass quantile grids. Response-scale prediction uses complete rows of the existing model design on uniform combinations. It linearises the inverse logit at a single working probability; it may differ from the actual response change when fitted probabilities vary considerably or lie close to 0 or 1. Marginal environmental intervals do not establish joint environmental support.
 
+## Development snapshot
+
+The [archived snapshot](development-snapshot/) contains all 32 development pilots and 17 fitted conditions. The fits include all eight pairwise cases, seven triplet cases, and one condition each at orders 5 and 8. The distribution and interval figures illustrate E1. The interval tables contain every predictor.
+
+Median forecasts across the eight simulated communities per order are shown before substituting exact enumeration. An order-specific criterion reduced the budget at every order in this snapshot. Both the supported maximum and the supported RMS budgets still increased with order.
+
+| Order | Full-gradient maximum | 95% supported maximum | 95% supported RMS | Prediction maximum |
+|---:|---:|---:|---:|---:|
+| 2 | 362,992 | 89,613 | 28,593 | 9,471 |
+| 3 | 980,654 | 165,600 | 52,529 | 4,096 |
+| 5 | 5,221,226 | 504,896 | 152,174 | 4,096 |
+| 8 | 34,443,220 | 2,135,641 | 634,511 | 4,096 |
+
+For the first completed order-8 case, two independent reference fits of 4,194,304 draws each agreed within 0.0056 logits on the full gradient. The reference sequence used about 89 seconds of fit time. All five nested verification fits met their respective 0.05 tolerance at each of the following recommended budgets.
+
+| Precision target | Draws | Worst target error across five fits | Mean maximum full-gradient error (logits) |
+|---|---:|---:|---:|
+| Full maximum | 2,671,084 | 0.0301 logits | 0.0211 |
+| Supported maximum at 95% | 200,888 | 0.0343 logits | 0.0737 |
+| Supported RMS at 95% | 58,538 | 0.0268 logits | 0.1231 |
+| Prediction maximum | 4,096 | 0.00843 dissimilarity | 0.4112 |
+
+In that case, 8,080 of 8,192 audited configurations had reference predictions at or above 0.95. At 4,096 draws, the working derivative's median RMS discrepancy from the actual response change across those configurations was 0.00023 dissimilarity. A derivative using the fitted reference probability reduced that discrepancy to 0.000016. In the archived pairwise saturation cases, the pooled median working-derivative discrepancy was about 0.010. The dependence on working probability warrants checking actual predictions even when the response-scale forecast is small.
+
+Median diagnostic times were 0.113 s for the full maximum, 0.108 s for the 95% supported maximum, 0.123 s for the 95% supported RMS, and 0.675 s for the prediction maximum. These include pilot generation and covariance estimation. Calibration and independent validation remain pending. The empirical runs depend on simulation calibration and are outside this snapshot.
+
 ## Benchmark protocol
 
 The simulation benchmark reuses the established generator and independent cohort seeds from the simultaneous-forecast campaign. It uses two communities per cell in four selected cells of the earlier fractional design. Each cohort has 32 community–order conditions spanning site counts of 80, 140, 180 and 300, and orders 2, 3, 5 and 8. This is a staged comparison of precision targets, with a smaller set of simulation cells and repetitions per cell than the earlier full-gradient calibration.
