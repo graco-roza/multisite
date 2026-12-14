@@ -2,6 +2,12 @@
 
 This experiment asks whether independently sampled combinations produce consistent environmental curves at a budget recommended by `msgdum_information()`. The package and regression architecture are unchanged. The diagnostic uses the joint Gaussian approximation and fits zero regressions. All numerical verification fits use the existing additive MS-GDUM objective with linear position, monotone spread splines and zero ridge.
 
+## Feasibility-based continuation
+
+The calibration snapshot below is the original analytical campaign and remains a historical reference. The resumed campaign uses the planning result from `zeta_order_information()` to select order two, order three and the maximum feasible order. It retains the analytical maximum previously archived, the new compositional maximum, and the maximum feasible order. The planning table exports per-order eligibility and exclusion reasons. The study retains the original response, verification targets and ten nested sampling repetitions.
+
+For a resumed run, set `MULTISITE_ANALYTICAL_CACHE` to the earlier checkpoint directory, use a fresh checkpoint directory for the new plan, and retain the same simulated communities. Previous analytical profiles and matching reference or verification fits are eligible for reuse. The planning pilot has its own deterministic seed. The test at the supported 95% maximum-error setting uses the recommendation in the plan directly. The feasibility screen accepts a per-fit budget via `MULTISITE_FEASIBILITY_MEMORY_GIB` and uses physical RAM on macOS and Linux when this is unset. This is a minimum-storage test. A feasible planning result can still exceed available resources during a fit.
+
 ## Calibration snapshot
 
 Both 240-community cohorts were generated. The [calibration snapshot](calibration-snapshot/) covers 88 profiled communities and 29 completed community–order fit conditions across the calibration cohort. Maximum informative orders in those profiles ranged from 5 to 39. The independent cohort has not been evaluated. These partial results cannot establish 90% reliability.
@@ -27,7 +33,7 @@ The study crosses four site counts with three predictor counts. A 12-run orthogo
 
 There are 20 independent communities per scenario per cohort, with 240 planned for calibration and 240 for validation. Each cohort uses a separate seed range. The earlier fixed-order results inform the workflow. They use different seed ranges and ecological settings, so their curves and five-draw verification results do not enter these success estimates.
 
-Before any fit, `zeta_order_information()` evaluates the orders from two through the maximum observed species occupancy, excluding any order with only one possible group. Above that bound, no combination can share a species. The study treats candidates as informative when estimated response variance exceeds twice its Monte Carlo standard error, at least one sampled group has shared species, and the sampled diagnostic design is full rank. This is a pre-fit screening rule for this experiment. It does not impose a common maximum order or use prediction scores. Only orders two, three and the highest informative order are fitted. An order serving two roles is fitted once and reported in both relevant role summaries. The future empirical preparation script uses the same order selector.
+Before any fit, `zeta_order_information()` evaluates the orders from two through the maximum observed species occupancy, excluding any order with only one possible group. Above that bound, no combination can share a species. The study treats candidates as informative when estimated response variance exceeds twice its Monte Carlo standard error, at least one sampled group has shared species, and the sampled diagnostic design is full rank. This is a pre-fit screening rule for this experiment. It does not impose a common maximum order or use prediction scores. Only orders two, three and the highest informative order are fitted. An order serving two roles is fitted once and reported in both relevant role summaries. The earlier campaign used this pre-fit selector. Future empirical runs use the feasibility-based selector.
 
 ## Reference, matching and evaluation
 

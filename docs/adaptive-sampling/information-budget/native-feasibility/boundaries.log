@@ -1,0 +1,7 @@
+Public random row limit: `n_sets` must be an integer in [1, 2147483647].
+Public exact cell limit: There are too many groups to enumerate. Choose a sampling method.
+Native invalid dimension: negative extents to matrix
+Native uniform prefix and exact enumeration checks passed.
+R long integer matrix read beyond INT_MAX cells succeeded (ALTREP).
+Native INT_MAX rows reached the controlled allocation limit: vector memory limit of 512.0 Mb reached, see mem.maxVSize()
+Native INT_MAX + 1 rows failed as an invalid extent: negative extents to matrix

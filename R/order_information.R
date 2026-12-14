@@ -1,77 +1,4 @@
-#' Pre-fit compositional and environmental information by zeta order
-#'
-#' Profiles the finite community under uniform sampling of distinct sites.
-#' Relative information divides each response variance by its order-two
-#' variance. It can exceed one, rise with order, or be undefined. Exact zeta
-#' moments use occupancy counts and sorted relative abundances. McGeoch et al. (2019,
-#' doi:10.1002/ecy.2832) established incidence-based zeta variance.
-#'
-#' Incidence is one minus shared richness divided by mean set richness.
-#' Relative abundance is one minus the sum of within-set minima of species
-#' proportions. Its occupancy component sums mean proportions for species
-#' missing from at least one site. Its heterogeneity component sums mean
-#' minus minimum proportions for species occurring at every site. The two
-#' components add to relative-abundance dissimilarity. Their variances also
-#' depend on their covariance. These are descriptive partitions of the response.
-#'
-#' Environmental position is a set mean. Linear and nonlinear position
-#' variances are computed with the finite-population correction. Spread is
-#' the mean pairwise difference, with exact variance from edge inclusion
-#' probabilities. Joint rank and conditioning use centred, unit-scaled
-#' design columns. Geographic splines use a common distance range across orders.
-#' Raw predictor-specific variances and the nonlinear basis variances are
-#' returned in the `environment_detail` attribute.
-#'
-#' The pre-fit flags identify provable degeneracy and otherwise indicate
-#' candidates for model checking. They do not establish ecological inference
-#' or set a transferable threshold. Use [msgdum_validate_components()] or
-#' [msgdum_validate()] to check performance on held-out sites.
-#' Numerical standard errors quantify combination integration on fixed sites.
-#'
-#' @param community Numeric sites by species matrix. Every site must have
-#'   a positive finite total for the abundance diagnostics.
-#' @param environment Optional numeric sites by predictors data frame or matrix
-#'   in community order. Predictors with fewer than four distinct values
-#'   are reported as unsupported by the spline design.
-#' @param coordinates Optional two-column site coordinates, used with
-#'   environmental predictors for the geographic distance term.
-#' @param orders Distinct orders from two to the number of sites. The default
-#'   stops at the smaller of 30 and the number of sites.
-#' @param response One of `"relative"`, `"incidence"`, `"occupancy"`,
-#'   `"heterogeneity"`, or `"all"`.
-#' @param method `"auto"` uses analytical moments and enumerates small
-#'   populations when other quantities require integration. `"sample"` uses
-#'   independent pools for non-analytical quantities. `"exact"` requires
-#'   enumeration of quantities without an analytical result, within `exact_limit`.
-#' @param combinations Number of IID uniform combinations per numerical pool.
-#' @param pools Number of independent numerical pools, at least two.
-#' @param exact_limit Maximum number of combinations to enumerate at an order.
-#' @param threshold_limit Maximum number of nonzero abundance thresholds for
-#'   exact covariance of minimum-abundance indicators. Zero disables that
-#'   calculation. Its memory use is quadratic in the retained thresholds.
-#' @param seed Optional random seed.
-#' @param lonlat Interpret coordinates as longitude and latitude in degrees.
-#' @return An order data frame of class `zeta_order_information`. Multiple
-#'   responses give one row per response and order with shared ecological and
-#'   environmental columns. The `candidate_orders` attribute contains the
-#'   pre-fit candidate orders by response. Exact numerical errors are zero.
-#'   Sharing bounds and the sharing interval are both reported.
-#' @export
-#'
-#' @section Plotting:
-#' When environmental predictors and order two are available, `plot()` displays
-#' sharing, relative compositional and environmental variance, and design
-#' conditioning. Use `type = "diagnostics"` for the detailed panels.
-#' @section Assumptions and limitations:
-#'   Comparisons share a finite observed pool. Low sharing or a poorly conditioned design can limit modelling at a given order. Candidate flags do not replace site-level validation.
-#' @references
-#'   McGeoch, M. A. et al. (2019). Measuring continuous compositional change using decline and decay in zeta diversity. *Ecology* 100, e02832. \doi{10.1002/ecy.2832}.
-#' @examples
-#' x <- cbind(diatom = c(5, 2, 1, 4, 3, 5), green = c(0, 3, 0, 1, 2, 0),
-#'            flagellate = c(2, 0, 3, 0, 1, 2))
-#' info <- zeta_order_information(x, orders = 2:4)
-#' info[c("order", "sharing_probability", "response_variance")]
-zeta_order_information <- function(community, environment = NULL, coordinates = NULL,
+.zeta_order_information_base <- function(community, environment = NULL, coordinates = NULL,
     orders = 2:30, response = "relative", method = "auto", combinations = 1000L,
     pools = 4L, exact_limit = 5000L, seed = NULL, lonlat = FALSE, threshold_limit = 256L) {
   types <- c("incidence", "relative", "occupancy", "heterogeneity")
@@ -427,7 +354,8 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
 #' @param x A profile from [zeta_order_information()].
 #' @param ... Reserved for future use.
 #' @param type Four-panel `"information"` overview when environmental predictors
-#'   and order two are available, or detailed `"diagnostics"` panels.
+#'   and order two are available, detailed `"diagnostics"` panels, or
+#'   `"feasibility"` for planned combination budgets and their status.
 #' @return An editable ggplot object.
 #' @export
 #'
@@ -440,9 +368,11 @@ zeta_order_information <- function(community, environment = NULL, coordinates = 
 #'            flagellate = c(2, 0, 3, 0, 1, 2))
 #' info <- zeta_order_information(x, orders = 2:4)
 #' plot(info)
-plot.zeta_order_information <- function(x, ..., type = c("information", "diagnostics")) {
+plot.zeta_order_information <- function(x, ..., type = c("information", "diagnostics", "feasibility")) {
+  type <- match.arg(type)
+  if (type == "feasibility") return(plot_order_feasibility(x))
   has_env <- any(is.finite(x$position_variance))
-  if (match.arg(type) == "information" && has_env && 2L %in% x$order) {
+  if (type == "information" && has_env && 2L %in% x$order) {
     return(.plot_order_information(x))
   }
   profile <- x[order(x$order, x$response), ]

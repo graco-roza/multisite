@@ -30,7 +30,7 @@ stopifnot(identical(draw(64L), draw(128L)[seq_len(64L), , drop = FALSE]))
 d <- data.frame(order = c(2L, 3L, 9L), maximum_order = 3L)
 q <- role_rows(d)
 stopifnot(nrow(q) == 3L, sum(q$order == 3L) == 2L,
-          q$order[q$role == "Maximum informative"] == 3L)
+          q$order[q$role == "Maximum feasible"] == 3L)
 r <- data.frame(key = "full", role = "Order 3", scenario = rep("S01", 4L),
   outcome = c("random", "random", "exact", "storage_unresolved"), fits = c(10L, 10L, 1L, NA_integer_),
   successes = c(9L, 10L, 1L, NA_integer_), budget = 100L)

@@ -24,6 +24,38 @@ table_file <- function(data, name, compress = FALSE) {
 a <- validation_summary(store, cohort)
 profiles <- lapply(validation_paths(store, "profiles", cohort), readRDS)
 table_file(a$profiles, "communities")
+planning <- do.call(rbind, lapply(profiles, function(p) {
+  d <- p$selection$planning
+  if (is.null(d)) return(NULL)
+  d$selected <- d$order %in% p$selection$orders
+  d$selection_reason <- ifelse(d$selected, "recommended",
+    ifelse(d$feasible, "feasible outside the three requested order roles", d$status))
+  attach_case(p$case, d)
+}))
+table_file(planning, "order-planning", compress = TRUE)
+if (!is.null(planning)) {
+  columns <- c("order", "status", "reason", "selected", "selection_reason")
+  off_grid <- do.call(rbind, lapply(profiles, function(p) {
+    d <- p$selection$planning
+    orders <- setdiff(seq.int(2L, p$case$sites), d$order)
+    if (!length(orders)) return(NULL)
+    status <- if (is.null(d)) rep("planning_unresolved", length(orders)) else
+      ifelse(orders == p$case$sites, "single_population_group", "outside_structural_range")
+    reason <- if (is.null(d)) rep("No completed planning table.", length(orders)) else
+      ifelse(orders == p$case$sites, "The population contains one group.",
+             "No species can be shared at this order.")
+    data.frame(order = orders, status = status, reason = reason, selected = FALSE,
+               selection_reason = status)
+  }))
+  counted <- rbind(planning[columns], off_grid)
+  counts <- aggregate(rep(1L, nrow(counted)), counted, sum)
+  names(counts)[6L] <- "communities"
+  table_file(counts[order(counts$order, counts$status), ], "order-exclusion-counts")
+  maxima <- merge(a$profiles, planning[c("community_id", "order", "status", "reason")],
+    by.x = c("community_id", "max_compositional_order"), by.y = c("community_id", "order"),
+    all.x = TRUE)
+  table_file(maxima, "maximum-order-comparison")
+}
 table_file(do.call(rbind, lapply(profiles, function(p) attach_case(p$case, p$selection$profile))),
            "order-information", compress = TRUE)
 table_file(a$selected, "verification-status")
@@ -58,11 +90,26 @@ save("fig-informative-orders", ggplot(subset(a$profiles, is.finite(maximum_order
   geom_boxplot(width = .45, outlier.shape = NA, colour = "#438B79") +
   geom_point(position = position_jitter(width = .12, height = 0, seed = 120),
              alpha = .5, colour = "#32788E") +
-  labs(x = "Simulation scenario", y = "Maximum informative zeta order",
-       caption = "Each point represents an independently simulated community."))
+  labs(x = "Simulation scenario", y = "Maximum feasible zeta order",
+       caption = "Each point represents an independently simulated community with a feasible order."))
+example <- Filter(function(p) {
+  d <- p$selection
+  length(d$maximum) && length(d$max_compositional_order) &&
+    is.finite(d$maximum) && is.finite(d$max_compositional_order) &&
+    d$maximum < d$max_compositional_order
+}, profiles)
+if (length(example)) {
+  p <- example[[1L]]
+  d <- p$selection
+  save("fig-order-feasibility", plot_order_feasibility(d$profile) +
+    coord_cartesian(xlim = c(2L, d$max_compositional_order + 2L)) +
+    labs(title = p$case$community_id,
+         subtitle = paste("Compositional maximum", d$max_compositional_order,
+                          "| Feasible maximum", d$maximum)))
+}
 if (is.null(a$selected)) quit(save = "no")
 roles <- role_rows(a$selected)
-role_levels <- c("Order 2", "Order 3", "Maximum informative")
+role_levels <- c("Order 2", "Order 3", "Maximum feasible")
 roles$role <- factor(roles$role, role_levels)
 reliability <- community_reliability(roles)
 per_scenario <- community_reliability(roles, c("scenario", "key", "role"))

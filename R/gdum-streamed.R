@@ -1,8 +1,12 @@
 .gdum_use_compact <- function(environment, groups) {
+  .gdum_use_compact_shape(groups, ncol(environment), nrow(environment))
+}
+
+.gdum_use_compact_shape <- function(groups, n_predictors, n_sites) {
   # Switch when group-by-predictor storage dominates a reusable site-pair
   # table. These dimensions select a representation for the same fit.
-  ncol(environment) * as.double(groups) >= 1e7 &&
-    choose(nrow(environment), 2) * 3 * ncol(environment) <= 2e7
+  is.finite(groups) && n_predictors * as.double(groups) >= 1e7 &&
+    choose(n_sites, 2) * 3 * n_predictors <= 2e7
 }
 
 .gdum_prepare_position <- function(environment, idx, distance, reference, position) {

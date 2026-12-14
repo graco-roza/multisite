@@ -22,7 +22,7 @@ select_informative <- function(sim, seed) {
   # At order n there is one group and no between-group variation.
   limit <- min(n - 1L, max(colSums(sim$community > 0)))
   if (limit < 2L) return(list(profile = NULL, orders = integer(), maximum = NA_integer_))
-  p <- zeta_order_information(sim$community, sim$environment, coordinates = sim$coordinates,
+  p <- multisite:::.zeta_order_information_base(sim$community, sim$environment, coordinates = sim$coordinates,
     orders = seq.int(2L, limit), response = if (sim$type == "incidence") "incidence" else "relative",
     combinations = 512L, pools = 4L, threshold_limit = 0L,
     lonlat = !is.null(sim$coordinates), seed = seed)
@@ -56,4 +56,46 @@ load_validation_community <- function(case, store) {
   rownames(data$case) <- rownames(case) <- NULL
   stopifnot(identical(data$case, case))
   data$data
+}
+
+host_memory_gib <- function() {
+  configured <- Sys.getenv("MULTISITE_FEASIBILITY_MEMORY_GIB")
+  if (nzchar(configured)) {
+    value <- as.numeric(configured)
+    if (is.na(value) || value <= 0) stop("Invalid MULTISITE_FEASIBILITY_MEMORY_GIB.")
+    return(value)
+  }
+  bytes <- if (file.exists("/proc/meminfo")) {
+    line <- grep("^MemTotal:", readLines("/proc/meminfo"), value = TRUE)
+    as.numeric(strsplit(trimws(line), "[[:space:]]+")[[1L]][2L]) * 1024
+  } else if (Sys.info()[["sysname"]] == "Darwin") {
+    as.numeric(system2("sysctl", c("-n", "hw.memsize"), stdout = TRUE, stderr = FALSE)[1L])
+  } else NA_real_
+  if (is.finite(bytes) && bytes > 0) bytes / 1024^3 else Inf
+}
+
+select_feasible <- function(sim, seed, original = NULL, memory_gib = host_memory_gib()) {
+  ms <- asNamespace("multisite")
+  previous <- original$profile
+  geographic <- !is.null(sim$coordinates)
+  response <- if (sim$type == "incidence") "incidence" else "relative"
+  if (is.null(previous)) {
+    limit <- min(nrow(sim$community) - 1L, max(colSums(sim$community > 0)))
+    previous <- ms$.zeta_order_information_base(sim$community, sim$environment,
+      coordinates = sim$coordinates, orders = seq.int(2L, max(2L, limit)),
+      response = response, combinations = 512L, pools = 4L, threshold_limit = 0L,
+      lonlat = geographic, seed = seed)
+  }
+  # The analytical checkpoint is unchanged. The planning pilots have their own
+  # recorded seed, separate from the analytical pools and verification fits.
+  p <- withr::with_seed(seed + 50000L, ms$.zeta_order_information_plan(previous,
+    sim$community, sim$environment, sim$coordinates, previous$order, response,
+    geographic, geographic, pilot_sets = 4096L, support = .95, tolerance = .05,
+    level = .95, safety = 2, error = "maximum", memory_gib = memory_gib))
+  plan <- summary(p)
+  list(profile = p, orders = plan$recommended_orders, maximum = plan$max_feasible_order,
+       max_compositional_order = plan$max_compositional_order,
+       max_environmental_order = plan$max_environmental_order,
+       original_analytical_maximum = if (is.null(original$maximum)) NA_integer_ else original$maximum,
+       planning = plan$planning, pilot_seed = seed + 50000L)
 }

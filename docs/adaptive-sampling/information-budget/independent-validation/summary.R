@@ -6,7 +6,7 @@ role_rows <- function(d) {
   if (is.null(d) || !nrow(d)) return(NULL)
   rbind(cbind(subset(d, order == 2L), role = rep("Order 2", sum(d$order == 2L))),
         cbind(subset(d, order == 3L), role = rep("Order 3", sum(d$order == 3L))),
-        cbind(subset(d, order == maximum_order), role = rep("Maximum informative",
+        cbind(subset(d, order == maximum_order), role = rep("Maximum feasible",
                                                            sum(d$order == d$maximum_order))))
 }
 
@@ -20,12 +20,17 @@ validation_summary <- function(store, cohort) {
   }
   profile_table <- do.call(rbind, lapply(profiles, function(p) attach_case(p$case,
     cbind(p$ecology, maximum_order = p$selection$maximum,
+          max_compositional_order = if (length(p$selection$max_compositional_order)) p$selection$max_compositional_order else NA_integer_,
+          max_environmental_order = if (length(p$selection$max_environmental_order)) p$selection$max_environmental_order else NA_integer_,
+          original_analytical_maximum = if (length(p$selection$original_analytical_maximum)) p$selection$original_analytical_maximum else NA_integer_,
           selection = if (!is.null(p$selection$error)) "diagnostic_error" else if (!length(p$selection$orders)) {
             "no_informative_order"
-          } else "informative", elapsed = p$elapsed))))
+          } else "feasible", elapsed = p$elapsed))))
   selected <- do.call(rbind, lapply(profiles, function(p) {
     if (length(p$selection$orders)) attach_case(p$case, data.frame(order = p$selection$orders,
-                                                                maximum_order = p$selection$maximum))
+      maximum_order = p$selection$maximum,
+      max_compositional_order = if (length(p$selection$max_compositional_order)) p$selection$max_compositional_order else NA_integer_,
+      original_analytical_maximum = if (length(p$selection$original_analytical_maximum)) p$selection$original_analytical_maximum else NA_integer_))
   }))
   forecast <- do.call(rbind, lapply(results, function(r) attach_case(r$case, r$budgets)))
   if (!is.null(selected)) {

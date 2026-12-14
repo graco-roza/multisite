@@ -59,11 +59,12 @@
   bin <- findInterval(x, cuts, all.inside = TRUE)
   means <- rowsum(cbind(x, basis[inside, , drop = FALSE]), bin, reorder = TRUE)
   means <- means / as.vector(table(bin))
-  if (nrow(means) == 1L) {
-    return(matrix(rep(means[1L, -1L], each = length(grid)), nrow = length(grid)))
+  if (length(unique(means[, 1L])) == 1L) {
+    value <- colMeans(means[, -1L, drop = FALSE])
+    return(matrix(rep(value, each = length(grid)), nrow = length(grid)))
   }
   vapply(seq_len(ncol(basis)), function(j) {
-    stats::approx(means[, 1L], means[, j + 1L], xout = grid, rule = 2)$y
+    stats::approx(means[, 1L], means[, j + 1L], xout = grid, rule = 2, ties = mean)$y
   }, numeric(length(grid)))
 }
 

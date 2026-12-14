@@ -4,7 +4,7 @@
 \alias{plot.zeta_order_information}
 \title{Plot the zeta order information profile}
 \usage{
-\method{plot}{zeta_order_information}(x, ..., type = c("information", "diagnostics"))
+\method{plot}{zeta_order_information}(x, ..., type = c("information", "diagnostics", "feasibility"))
 }
 \arguments{
 \item{x}{A profile from \code{\link[=zeta_order_information]{zeta_order_information()}}.}
@@ -12,7 +12,8 @@
 \item{...}{Reserved for future use.}
 
 \item{type}{Four-panel \code{"information"} overview when environmental predictors
-and order two are available, or detailed \code{"diagnostics"} panels.}
+and order two are available, detailed \code{"diagnostics"} panels, or
+\code{"feasibility"} for planned combination budgets and their status.}
 }
 \value{
 An editable ggplot object.

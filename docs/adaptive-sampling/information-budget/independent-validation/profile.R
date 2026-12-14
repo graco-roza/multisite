@@ -7,6 +7,7 @@ args <- commandArgs(TRUE)
 stopifnot(length(args) %in% 2:3)
 store <- args[1L]
 cohort <- args[2L]
+previous_store <- Sys.getenv("MULTISITE_ANALYTICAL_CACHE")
 if (cohort == "validation") stopifnot(file.exists(file.path(store, "frozen.rds")))
 d <- if (cohort == "empirical") readRDS(file.path(store, "empirical-communities.rds")) else
   validation_communities(cohort)
@@ -25,12 +26,20 @@ for (i in seq_len(nrow(d))) {
   }
   p <- checkpoint(path, {
     sim <- load_validation_community(case, store)
-    elapsed <- system.time(selection <- tryCatch(select_informative(sim, case$seed + 120000L),
+    old <- if (nzchar(previous_store)) {
+      file <- file.path(previous_store, "profiles", paste0(case$community_id, ".rds"))
+      if (file.exists(file)) readRDS(file)
+    }
+    if (!is.null(old)) {
+      rownames(old$case) <- NULL
+      if (!identical(old$case, case)) stop("Analytical checkpoint does not match the scenario.")
+    }
+    elapsed <- system.time(selection <- tryCatch(select_feasible(sim, case$seed + 120000L, old$selection),
       error = function(e) list(profile = NULL, orders = integer(), maximum = NA_integer_,
         error = conditionMessage(e))))[["elapsed"]]
     list(case = case, ecology = ecological_summary(sim$community), selection = selection,
          elapsed = elapsed)
   })
   message(case$community_id, "  orders ", paste(p$selection$orders, collapse = ", "),
-          "  max ", p$selection$maximum, "  ", p$elapsed, " s")
+          "  max feasible ", p$selection$maximum, "  max compositional ", p$selection$max_compositional_order, "  ", p$elapsed, " s")
 }

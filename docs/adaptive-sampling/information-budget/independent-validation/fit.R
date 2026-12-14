@@ -14,6 +14,8 @@ stopifnot(k %in% p$selection$orders)
 case <- p$case
 case$order <- k
 case$maximum_order <- p$selection$maximum
+case$max_compositional_order <- p$selection$max_compositional_order
+case$original_analytical_maximum <- p$selection$original_analytical_maximum
 case$id <- paste0(case$community_id, "-k", k)
 targets <- validation_targets()
 if (case$cohort != "calibration") {
@@ -29,17 +31,33 @@ population <- round(choose(n, k))
 tolerance <- .05
 jobs <- file.path(store, "fits", case$id)
 dir.create(jobs, showWarnings = FALSE, recursive = TRUE)
+old_store <- Sys.getenv("MULTISITE_ANALYTICAL_CACHE")
+if (nzchar(old_store)) {
+  previous <- file.path(old_store, "fits", case$id)
+  files <- list.files(previous, pattern = "[.]rds$", full.names = TRUE)
+  files <- files[basename(files) != "forecast.rds" & !file.exists(file.path(jobs, basename(files)))]
+  # Comparison fits and their reference use unchanged inputs, objective and
+  # random streams. Community-level result files are regenerated for new roles.
+  if (length(files)) file.copy(files, jobs)
+}
 pid_path <- file.path(jobs, "active")
 checkpoint_status <- function(task) writeLines(task, pid_path)
 
+environmental_pilot <- attr(p$selection$profile, "information_diagnostics")[[as.character(k)]]
+planner_seed <- withr::with_seed(p$selection$pilot_seed,
+  sample.int(.Machine$integer.max, length(p$selection$profile$order)))[match(k, p$selection$profile$order)]
 forecasts <- checkpoint(file.path(jobs, "forecast.rds"), {
   out <- lapply(seq_len(nrow(targets)), function(j) {
     t <- targets[j, ]
+    if (t$key == "supported-0.95-maximum" && !is.null(environmental_pilot)) {
+      stopifnot(all(environmental_pilot$summary$model_fits == 0L))
+      return(environmental_pilot)
+    }
     info <- msgdum_information(sim$community, env, order = k, type = sim$type,
       coordinates = sim$coordinates, geographic = geographic, lonlat = geographic,
       target = t$target, support = if (is.na(t$support)) .95 else t$support, error = t$error,
-      method = "gaussian", tolerance = tolerance, exact_limit = 0,
-      seed = case$seed + k * 5000L + 500000L)
+      method = "gaussian", tolerance = tolerance, exact_limit = min(4096L, floor(.Machine$integer.max / k)),
+      seed = planner_seed)
     stopifnot(all(info$summary$model_fits == 0L))
     info
   })

@@ -23,7 +23,8 @@ with (store / f"jobs-{args.cohort}.csv").open() as job_file:
 if args.lane == "lower":
     jobs = [job for job in jobs if int(job["order"]) <= 3]
 elif args.lane == "higher":
-    jobs = [job for job in jobs if int(job["order"]) > 3]
+    jobs = sorted((job for job in jobs if int(job["order"]) > 3),
+                  key=lambda job: int(job["order"]))
 env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
            VECLIB_MAXIMUM_THREADS="1", MKL_NUM_THREADS="1")
 

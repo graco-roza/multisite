@@ -134,6 +134,7 @@ reference:
   - coords_dist
   - zeta_order_information
   - plot.zeta_order_information
+  - plot_order_feasibility
   - msgdum_component_support
   - msgdum_component_surface
   - msgdum_validate
