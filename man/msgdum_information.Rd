@@ -18,7 +18,9 @@ msgdum_information(
   safety = 2,
   exact_limit = 10000L,
   n_grid = 101L,
-  seed = 123L
+  seed = 123L,
+  method = "pointwise",
+  gaussian_draws = 4096L
 )
 }
 \arguments{
@@ -45,7 +47,7 @@ in site order, for spatial cross-validation or a geographic distance term.}
 
 \item{tolerance}{Target maximum change on the logit scale.}
 
-\item{level}{Working normal probability level for each contrast.}
+\item{level}{Working normal probability level.}
 
 \item{safety}{Multiplier for the estimated draw count.}
 
@@ -55,11 +57,18 @@ Use zero to evaluate the random-sampling forecast even for small pools.}
 \item{n_grid}{Number of evaluation points per environmental gradient.}
 
 \item{seed}{Optional random seed. Defaults to the current R random state.}
+
+\item{method}{Use \code{"pointwise"} (default), \code{"bonferroni"} or \code{"gaussian"}.
+A vector compares several methods using the same two pilots.}
+
+\item{gaussian_draws}{Number of coefficient draws for the joint Gaussian
+approximation (default 4,096).}
 }
 \value{
 A \code{msgdum_information} list with \code{summary} (the planning decision),
-\code{terms} (effect-specific forecast and conservative spread bounds), and
-\code{pilots} (rank, response statistics and conditioning). Use \code{\link[=summary]{summary()}}
+\code{terms} (effect-specific forecast and conservative spread bounds),
+\code{pilots} (rank, response statistics and conditioning), and \code{critical}
+(critical values by pilot and method). Use \code{\link[=summary]{summary()}}
 to retrieve the planning decision.
 }
 \description{
@@ -76,6 +85,15 @@ by the additive model. Position contrasts cover the full observed predictor
 range in native standardised units. Spread contrasts evaluate the original
 I-splines on a grid, anchored at the lower boundary.
 
+The Bonferroni method adjusts the normal critical value over nonzero spread
+grid contrasts and the upper endpoint of each linear position effect. The
+joint Gaussian method draws coefficient errors with the estimated sandwich
+covariance and takes the quantile of the maximum absolute contrast error.
+Both methods target the same absolute tolerance across the full grid.
+The per-effect forecasts use a common scaling factor so that their maximum
+gives the simultaneous budget. The methods apply to the working distribution
+and do not provide a guarantee for finite samples.
+
 The forecast assumes contrast variance declines inversely with the number
 of draws. It uses the worst contrast and the larger forecast across pilots.
 The sum of coefficient standard deviations gives a conservative comparison
@@ -85,15 +103,16 @@ and fits within \code{exact_limit}.
 
 This approximation does not account for variation in working probabilities
 along strong gradients, active coefficient constraints, bias or ecological
-parameter uncertainty. The normal level is pointwise and does not guarantee
-the stated probability across all effects. Predictors with insufficient
+parameter uncertainty. Pointwise forecasts do not target the stated
+probability across all effects. Predictors with insufficient
 variation, singular designs and constant or boundary responses receive
 explicit unresolved statuses. No models are fitted.
 }
 \examples{
 sim <- simulate_metacommunity(35, 40, seed = 12)
 info <- msgdum_information(sim$comm, sim$env, order = 3,
-                           pilot_sets = 512, exact_limit = 0)
+                           pilot_sets = 512, exact_limit = 0,
+                           method = c("pointwise", "gaussian"))
 summary(info)
 }
 \seealso{

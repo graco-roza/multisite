@@ -93,3 +93,39 @@ test_that("a degenerate site predictor returns an unresolved basis decision", {
   expect_true(is.na(info$summary$recommended_sets))
   expect_identical(info$summary$model_fits, 0L)
 })
+
+test_that("simultaneous forecasts use common pilots and preserve the caller seed", {
+  sim <- simulate_metacommunity(35, 40, seed = 12)
+  methods <- c("pointwise", "bonferroni", "gaussian")
+  local_mocked_bindings(
+    msgdum = function(...) stop("unexpected fit"),
+    .gdum_stream_fit = function(...) stop("unexpected fit"),
+    msgdum_fit_position = function(...) stop("unexpected fit")
+  )
+  set.seed(778)
+  before <- .Random.seed
+  common <- list(community = sim$comm, environment = sim$env, order = 3,
+                 pilot_sets = 512, exact_limit = 0, seed = 12)
+  both <- do.call(msgdum_information, c(common, list(method = methods)))
+  single <- do.call(msgdum_information, common)
+  again <- do.call(msgdum_information, c(common, list(method = methods)))
+  expect_identical(before, .Random.seed)
+  expect_identical(both$pilots, single$pilots)
+  expect_identical(both$critical, again$critical)
+  expect_identical(both$summary$recommended_sets[1], single$summary$recommended_sets)
+  expect_true(all(both$summary$model_fits == 0))
+  observed <- setNames(both$summary$recommended_sets, both$summary$method)
+  expect_gte(observed[["gaussian"]], observed[["pointwise"]])
+  expect_lte(observed[["gaussian"]], observed[["bonferroni"]])
+})
+
+test_that("the joint Gaussian approach accounts for identical contrasts", {
+  C <- matrix(rep(c(0, 1, 0), 20), ncol = 3, byrow = TRUE)
+  contrasts <- list(blocks = list(list(C = rbind(0, C), grid = data.frame(effect = "spread"))))
+  set.seed(112)
+  critical <- .information_critical(list(variance = 1, covariance = diag(3)),
+                                    contrasts, c("pointwise", "gaussian", "bonferroni"),
+                                    .95, 16000L)
+  expect_equal(critical[["gaussian"]], qnorm(.975), tolerance = .04)
+  expect_lt(critical[["gaussian"]], critical[["bonferroni"]])
+})

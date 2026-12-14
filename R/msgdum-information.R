@@ -7,14 +7,19 @@
 #' @inheritParams msgdum
 #' @param pilot_sets Number of independent uniform draws in each pilot.
 #' @param tolerance Target maximum change on the logit scale.
-#' @param level Working normal probability level for each contrast.
+#' @param level Working normal probability level.
+#' @param method Use `"pointwise"` (default), `"bonferroni"` or `"gaussian"`.
+#'   A vector compares several methods using the same two pilots.
+#' @param gaussian_draws Number of coefficient draws for the joint Gaussian
+#'   approximation (default 4,096).
 #' @param safety Multiplier for the estimated draw count.
 #' @param exact_limit Enumerate small combination populations up to this size.
 #'   Use zero to evaluate the random-sampling forecast even for small pools.
 #' @param n_grid Number of evaluation points per environmental gradient.
 #' @returns A `msgdum_information` list with `summary` (the planning decision),
-#'   `terms` (effect-specific forecast and conservative spread bounds), and
-#'   `pilots` (rank, response statistics and conditioning). Use [summary()]
+#'   `terms` (effect-specific forecast and conservative spread bounds),
+#'   `pilots` (rank, response statistics and conditioning), and `critical`
+#'   (critical values by pilot and method). Use [summary()]
 #'   to retrieve the planning decision.
 #' @details
 #' A weighted intercept-only working probability is calculated directly from
@@ -25,6 +30,15 @@
 #' range in native standardised units. Spread contrasts evaluate the original
 #' I-splines on a grid, anchored at the lower boundary.
 #'
+#' The Bonferroni method adjusts the normal critical value over nonzero spread
+#' grid contrasts and the upper endpoint of each linear position effect. The
+#' joint Gaussian method draws coefficient errors with the estimated sandwich
+#' covariance and takes the quantile of the maximum absolute contrast error.
+#' Both methods target the same absolute tolerance across the full grid.
+#' The per-effect forecasts use a common scaling factor so that their maximum
+#' gives the simultaneous budget. The methods apply to the working distribution
+#' and do not provide a guarantee for finite samples.
+#'
 #' The forecast assumes contrast variance declines inversely with the number
 #' of draws. It uses the worst contrast and the larger forecast across pilots.
 #' The sum of coefficient standard deviations gives a conservative comparison
@@ -34,15 +48,16 @@
 #'
 #' This approximation does not account for variation in working probabilities
 #' along strong gradients, active coefficient constraints, bias or ecological
-#' parameter uncertainty. The normal level is pointwise and does not guarantee
-#' the stated probability across all effects. Predictors with insufficient
+#' parameter uncertainty. Pointwise forecasts do not target the stated
+#' probability across all effects. Predictors with insufficient
 #' variation, singular designs and constant or boundary responses receive
 #' explicit unresolved statuses. No models are fitted.
 #' @seealso [msgdum()], [msgdum_effects()], [msgdum_budget()]
 #' @examples
 #' sim <- simulate_metacommunity(35, 40, seed = 12)
 #' info <- msgdum_information(sim$comm, sim$env, order = 3,
-#'                            pilot_sets = 512, exact_limit = 0)
+#'                            pilot_sets = 512, exact_limit = 0,
+#'                            method = c("pointwise", "gaussian"))
 #' summary(info)
 #' @export
 msgdum_information <- function(community, environment, order = 2L,
@@ -50,9 +65,14 @@ msgdum_information <- function(community, environment, order = 2L,
                                coordinates = NULL, lonlat = FALSE, geographic = FALSE,
                                pilot_sets = 4096L, tolerance = .05, level = .95,
                                safety = 2, exact_limit = 10000L, n_grid = 101L,
-                               seed = 123L) {
+                               seed = 123L, method = "pointwise",
+                               gaussian_draws = 4096L) {
   started <- proc.time()[["elapsed"]]
   type <- match.arg(type)
+  method <- unique(match.arg(method, c("pointwise", "bonferroni", "gaussian"), several.ok = TRUE))
+  if ("gaussian" %in% method) {
+    gaussian_draws <- .set_design_integer(gaussian_draws, "gaussian_draws", 128L)
+  }
   .coverage_flag(lonlat, "lonlat")
   .coverage_flag(geographic, "geographic")
   pilot_sets <- .set_design_integer(pilot_sets, "pilot_sets", 2L)
@@ -75,7 +95,7 @@ msgdum_information <- function(community, environment, order = 2L,
                  if (geographic) "geographic"),
       predictor = c(rep(names(x$environment), 2L), if (geographic) "distance"),
       pilot_1_sets = NA_real_, pilot_2_sets = NA_real_,
-      required_sets = NA_real_, conservative_sets = NA_real_
+      required_sets = NA_real_, conservative_sets = NA_real_, raw_required_sets = NA_real_
     )
     result <- data.frame(
       order = x$order, possible = total, recommended_sets = NA_real_,
@@ -87,8 +107,10 @@ msgdum_information <- function(community, environment, order = 2L,
       detail = paste("Predictors with fewer than four distinct site values:",
                      paste(names(distinct)[distinct < 4L], collapse = ", "))
     )
-    return(structure(list(summary = result, terms = terms, pilots = data.frame()),
-                     class = "msgdum_information"))
+    summary <- do.call(rbind, lapply(method, function(m) cbind(result, method = m)))
+    terms <- do.call(rbind, lapply(method, function(m) cbind(terms, method = m)))
+    return(structure(list(summary = summary, terms = terms, pilots = data.frame(),
+                          critical = data.frame()), class = "msgdum_information"))
   }
   exact_allowed <- total <= exact_limit && total <= .Machine$integer.max %/% x$order
   .coverage_check_size(pilot_sets, x$order)
@@ -105,12 +127,18 @@ msgdum_information <- function(community, environment, order = 2L,
   draw <- function() {
     ids <- if (exact) list(coverage_enumerate_cpp(n, x$order, total)) else
       replicate(2L, uniform_model_sets_cpp(n, x$order, pilot_sets), simplify = FALSE)
-    lapply(ids, function(idx) {
+    results <- lapply(ids, function(idx) {
       response <- .gdum_group_response(x$community, idx,
                                       if (type == "abundance") "relative" else "total")
       d <- design(idx[response$keep, , drop = FALSE])
       .information_pilot(.position_layout(d, geographic)$X, response$y[response$keep],
                          response$trials[response$keep], contrasts)
+    })
+    lapply(results, function(p) {
+      p$critical <- if (p$diagnostics$status == "ok") {
+        .information_critical(p, contrasts, method, level, gaussian_draws)
+      } else setNames(rep(NA_real_, length(method)), method)
+      p
     })
   }
   pilots <- if (is.null(seed)) draw() else withr::with_seed(seed, draw())
@@ -118,40 +146,50 @@ msgdum_information <- function(community, environment, order = 2L,
   checks$pilot <- seq_len(nrow(checks))
   term_identity <- unique(contrasts$grid[c("effect", "predictor")])
   valid <- all(checks$status == "ok")
-  scale <- safety * (stats::qnorm((1 + level) / 2) / tolerance)^2
-  term_identity$pilot_1_sets <- if (valid) ceiling(scale * pilots[[1L]]$variance) else NA_real_
-  term_identity$pilot_2_sets <- if (valid && !exact) ceiling(scale * pilots[[2L]]$variance) else NA_real_
-  term_identity$required_sets <- if (valid) {
-    ceiling(scale * Reduce(pmax, lapply(pilots, `[[`, "variance")))
-  } else NA_real_
-  term_identity$conservative_sets <- if (valid) {
-    ceiling(scale * Reduce(pmax, lapply(pilots, `[[`, "bound")))
-  } else NA_real_
-  extrapolated <- if (valid && !exact) max(pilot_sets, term_identity$required_sets) else NA_real_
-  enumeration <- valid && exact_allowed && (exact || total <= extrapolated)
-  recommended <- if (enumeration) total else extrapolated
-  agreement <- if (valid && !exact) {
-    r <- vapply(pilots, function(p) max(p$variance), numeric(1L))
-    if (max(r) == 0) 1 else min(r) / max(r)
-  } else NA_real_
-  limiting <- if (valid && !exact) {
-    i <- which.max(term_identity$required_sets)
-    paste(term_identity$effect[i], term_identity$predictor[i])
-  } else NA_character_
-  result <- data.frame(
-    order = x$order, possible = total, recommended_sets = recommended,
-    extrapolated_sets = extrapolated, exact = enumeration,
-    limiting_effect = limiting, pilot_agreement = agreement,
-    condition_number = max(checks$condition_number),
-    response_mean = mean(checks$response_mean), response_variance = mean(checks$response_variance),
-    sharing_fraction = mean(checks$sharing_fraction), model_fits = 0L,
-    runtime_seconds = unname(proc.time()[["elapsed"]] - started),
-    status = if (!valid) checks$status[which(checks$status != "ok")[1L]] else
-      if (enumeration) "exact" else if (!is.finite(recommended)) "unresolved_forecast" else "extrapolated",
-    detail = NA_character_
-  )
-  structure(list(summary = result, terms = term_identity, pilots = checks),
-            class = "msgdum_information")
+  critical <- do.call(rbind, lapply(seq_along(pilots), function(j) {
+    data.frame(pilot = j, method = method, critical_value = unname(pilots[[j]]$critical))
+  }))
+  forecast <- lapply(method, function(m) {
+    scales <- safety * (critical$critical_value[critical$method == m] / tolerance)^2
+    terms <- term_identity
+    raw <- Map(function(scale, p) scale * p$variance, scales, pilots)
+    required <- lapply(raw, ceiling)
+    terms$pilot_1_sets <- if (valid) required[[1L]] else NA_real_
+    terms$pilot_2_sets <- if (valid && !exact) required[[2L]] else NA_real_
+    terms$required_sets <- if (valid) Reduce(pmax, required) else NA_real_
+    terms$raw_required_sets <- if (valid) Reduce(pmax, raw) else NA_real_
+    terms$conservative_sets <- if (valid) {
+      Reduce(pmax, Map(function(scale, p) ceiling(scale * p$bound), scales, pilots))
+    } else NA_real_
+    extrapolated <- if (valid && !exact) max(pilot_sets, terms$required_sets) else NA_real_
+    enumeration <- valid && exact_allowed && (exact || total <= extrapolated)
+    recommended <- if (enumeration) total else extrapolated
+    agreement <- if (valid && !exact) {
+      r <- vapply(raw, max, numeric(1L))
+      if (max(r) == 0) 1 else min(r) / max(r)
+    } else NA_real_
+    limiting <- if (valid && !exact) {
+      i <- which.max(terms$required_sets)
+      paste(terms$effect[i], terms$predictor[i])
+    } else NA_character_
+    result <- data.frame(
+      order = x$order, possible = total, recommended_sets = recommended,
+      extrapolated_sets = extrapolated, exact = enumeration,
+      limiting_effect = limiting, pilot_agreement = agreement,
+      condition_number = max(checks$condition_number),
+      response_mean = mean(checks$response_mean), response_variance = mean(checks$response_variance),
+      sharing_fraction = mean(checks$sharing_fraction), model_fits = 0L,
+      status = if (!valid) checks$status[which(checks$status != "ok")[1L]] else
+        if (enumeration) "exact" else if (!is.finite(recommended)) "unresolved_forecast" else "extrapolated",
+      detail = NA_character_, method = m
+    )
+    list(summary = result, terms = cbind(terms, method = m))
+  })
+  elapsed <- unname(proc.time()[["elapsed"]] - started)
+  result <- do.call(rbind, lapply(forecast, `[[`, "summary"))
+  result$runtime_seconds <- elapsed
+  structure(list(summary = result, terms = do.call(rbind, lapply(forecast, `[[`, "terms")),
+                 pilots = checks, critical = critical), class = "msgdum_information")
 }
 
 #' @export
@@ -235,5 +273,33 @@ summary.msgdum_information <- function(object, ...) object$summary
     bound[j] <- sum(apply(abs(b$C[, b$columns, drop = FALSE]), 2L, max) *
                       coef_sd[b$columns])^2
   }
-  list(diagnostics = diagnostics, variance = variance, bound = bound)
+  list(diagnostics = diagnostics, variance = variance, bound = bound, covariance = V)
+}
+
+.information_critical <- function(pilot, contrasts, methods, level, draws) {
+  pointwise <- stats::qnorm((1 + level) / 2)
+  critical <- setNames(rep(pointwise, length(methods)), methods)
+  if (identical(methods, "pointwise") || max(pilot$variance) <= 0) return(critical)
+
+  # A linear effect attains its largest absolute error at the upper endpoint.
+  C <- do.call(rbind, lapply(contrasts$blocks, function(b) {
+    if (b$grid$effect[1L] == "position") b$C[nrow(b$C), , drop = FALSE] else b$C[-1L, , drop = FALSE]
+  }))
+  bonferroni <- stats::qnorm((1 - level) / (2 * nrow(C)), lower.tail = FALSE)
+  if ("bonferroni" %in% methods) critical[["bonferroni"]] <- bonferroni
+  if ("gaussian" %in% methods) {
+    eigen_cov <- eigen((pilot$covariance + t(pilot$covariance)) / 2, symmetric = TRUE)
+    basis <- sweep(eigen_cov$vectors, 2L, sqrt(pmax(eigen_cov$values, 0)), "*")
+    Z <- C %*% basis / sqrt(max(pilot$variance))
+    maxima <- numeric(draws)
+    for (first in seq.int(1L, draws, by = 256L)) {
+      rows <- seq.int(first, min(first + 255L, draws))
+      G <- matrix(stats::rnorm(ncol(Z) * length(rows)), nrow = ncol(Z))
+      maxima[rows] <- apply(abs(Z %*% G), 2L, max)
+    }
+    # Bound simulation noise by the pointwise lower and Bonferroni upper bounds.
+    q <- stats::quantile(maxima, probs = level, names = FALSE, type = 8L)
+    critical[["gaussian"]] <- min(bonferroni, max(pointwise, q))
+  }
+  critical
 }
