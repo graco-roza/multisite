@@ -1,0 +1,127 @@
+"order","budget","predictor","sign_change_fraction"
+2,12000,"agriculture",0
+3,12000,"agriculture",0
+6,12000,"agriculture",0
+2,50452,"agriculture",0
+2,126130,"agriculture",0
+2,252259,"agriculture",0
+2,504517,"agriculture",0
+2,555985,"agriculture",0
+3,1691120,"agriculture",0
+3,4227800,"agriculture",0
+3,8455599,"agriculture",0
+3,16911197,"agriculture",0
+3,33822394,"agriculture",0
+3,67644788,"agriculture",0
+2,12000,"air_temperature",0
+3,12000,"air_temperature",0
+6,12000,"air_temperature",0
+2,50452,"air_temperature",0
+2,126130,"air_temperature",0
+2,252259,"air_temperature",0
+2,504517,"air_temperature",0
+2,555985,"air_temperature",0
+3,1691120,"air_temperature",0
+3,4227800,"air_temperature",0
+3,8455599,"air_temperature",0
+3,16911197,"air_temperature",0
+3,33822394,"air_temperature",0
+3,67644788,"air_temperature",0
+2,12000,"All predictors",0.025
+3,12000,"All predictors",0
+6,12000,"All predictors",0.05
+2,50452,"All predictors",0
+2,126130,"All predictors",0
+2,252259,"All predictors",0
+2,504517,"All predictors",0
+2,555985,"All predictors",0
+3,1691120,"All predictors",0
+3,4227800,"All predictors",0
+3,8455599,"All predictors",0
+3,16911197,"All predictors",0
+3,33822394,"All predictors",0
+3,67644788,"All predictors",0
+2,12000,"conductivity",0
+3,12000,"conductivity",0
+6,12000,"conductivity",0.4
+2,50452,"conductivity",0
+2,126130,"conductivity",0
+2,252259,"conductivity",0
+2,504517,"conductivity",0
+2,555985,"conductivity",0
+3,1691120,"conductivity",0
+3,4227800,"conductivity",0
+3,8455599,"conductivity",0
+3,16911197,"conductivity",0
+3,33822394,"conductivity",0
+3,67644788,"conductivity",0
+2,12000,"DOC",0
+3,12000,"DOC",0
+6,12000,"DOC",0
+2,50452,"DOC",0
+2,126130,"DOC",0
+2,252259,"DOC",0
+2,504517,"DOC",0
+2,555985,"DOC",0
+3,1691120,"DOC",0
+3,4227800,"DOC",0
+3,8455599,"DOC",0
+3,16911197,"DOC",0
+3,33822394,"DOC",0
+3,67644788,"DOC",0
+2,12000,"lake_area",0.2
+3,12000,"lake_area",0
+6,12000,"lake_area",0
+2,50452,"lake_area",0
+2,126130,"lake_area",0
+2,252259,"lake_area",0
+2,504517,"lake_area",0
+2,555985,"lake_area",0
+3,1691120,"lake_area",0
+3,4227800,"lake_area",0
+3,8455599,"lake_area",0
+3,16911197,"lake_area",0
+3,33822394,"lake_area",0
+3,67644788,"lake_area",0
+2,12000,"pH",0
+3,12000,"pH",0
+6,12000,"pH",0
+2,50452,"pH",0
+2,126130,"pH",0
+2,252259,"pH",0
+2,504517,"pH",0
+2,555985,"pH",0
+3,1691120,"pH",0
+3,4227800,"pH",0
+3,8455599,"pH",0
+3,16911197,"pH",0
+3,33822394,"pH",0
+3,67644788,"pH",0
+2,12000,"TN",0
+3,12000,"TN",0
+6,12000,"TN",0
+2,50452,"TN",0
+2,126130,"TN",0
+2,252259,"TN",0
+2,504517,"TN",0
+2,555985,"TN",0
+3,1691120,"TN",0
+3,4227800,"TN",0
+3,8455599,"TN",0
+3,16911197,"TN",0
+3,33822394,"TN",0
+3,67644788,"TN",0
+2,12000,"TP",0
+3,12000,"TP",0
+6,12000,"TP",0
+2,50452,"TP",0
+2,126130,"TP",0
+2,252259,"TP",0
+2,504517,"TP",0
+2,555985,"TP",0
+3,1691120,"TP",0
+3,4227800,"TP",0
+3,8455599,"TP",0
+3,16911197,"TP",0
+3,33822394,"TP",0
+3,67644788,"TP",0
