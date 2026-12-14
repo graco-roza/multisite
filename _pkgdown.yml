@@ -122,6 +122,7 @@ reference:
   desc: Design site sets, assess support and assess cross-validation.
   contents:
   - msgdum_sampling
+  - msgdum_start
   - msgdum_budget
   - multisite-sampling-diagnostics
   - multisite-joint-sampling-plots

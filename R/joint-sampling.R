@@ -130,13 +130,17 @@
        weight = 0, weight_squared = 0, shared = 0, weighted_shared = 0)
 }
 
-.joint_update <- function(state, batch, weights, target, scales, directions, tolerance) {
+.joint_update <- function(state, batch, weights, target, scales, directions, tolerance,
+                          indices = NULL) {
   if (!length(weights)) return(state)
   config <- .joint_config(batch$raw, scales)
   for (metric in names(state$hit)) {
     cutoff <- if (metric == "joint") tolerance / sqrt(ncol(config$joint)) else tolerance
-    state$hit[[metric]] <- .coverage_binary_update(target$config[[metric]], config[[metric]],
-                                                    state$hit[[metric]], cutoff)
+    state$hit[[metric]] <- if (is.null(indices)) {
+      .coverage_binary_update(target$config[[metric]], config[[metric]], state$hit[[metric]], cutoff)
+    } else {
+      .coverage_binary_index_update(indices[[metric]], config[[metric]], cutoff)
+    }
   }
   values <- cbind(batch$raw, config$joint %*% directions)
   state$counts <- lapply(seq_along(target$cdf), function(j) {
