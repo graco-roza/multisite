@@ -1,0 +1,565 @@
+"order","status","reason","selected","selection_reason","communities","total_communities","fraction"
+2,"feasible","Complete enumeration recommended.",TRUE,"recommended",240,240,1
+3,"feasible","Complete enumeration recommended.",TRUE,"recommended",135,240,0.5625
+3,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",105,240,0.4375
+4,"feasible","Complete enumeration recommended.",FALSE,"feasible outside the three requested order roles",47,240,0.195833333333333
+4,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",189,240,0.7875
+4,"feasible","Complete enumeration recommended.",TRUE,"recommended",3,240,0.0125
+4,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",1,240,0.00416666666666667
+5,"feasible","Complete enumeration recommended.",FALSE,"feasible outside the three requested order roles",6,240,0.025
+5,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",203,240,0.845833333333333
+5,"feasible","Complete enumeration recommended.",TRUE,"recommended",11,240,0.0458333333333333
+5,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",16,240,0.0666666666666667
+5,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",4,240,0.0166666666666667
+6,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",1,240,0.00416666666666667
+6,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",176,240,0.733333333333333
+6,"feasible","Complete enumeration recommended.",TRUE,"recommended",3,240,0.0125
+6,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",30,240,0.125
+6,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",30,240,0.125
+7,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",13,240,0.0541666666666667
+7,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",145,240,0.604166666666667
+7,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",31,240,0.129166666666667
+7,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",51,240,0.2125
+8,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",12,240,0.05
+8,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",104,240,0.433333333333333
+8,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",40,240,0.166666666666667
+8,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",84,240,0.35
+9,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",20,240,0.0833333333333333
+9,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",92,240,0.383333333333333
+9,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",13,240,0.0541666666666667
+9,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",115,240,0.479166666666667
+10,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",8,240,0.0333333333333333
+10,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",76,240,0.316666666666667
+10,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",15,240,0.0625
+10,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",141,240,0.5875
+11,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",5,240,0.0208333333333333
+11,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",70,240,0.291666666666667
+11,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",7,240,0.0291666666666667
+11,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",158,240,0.658333333333333
+12,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",6,240,0.025
+12,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",60,240,0.25
+12,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",9,240,0.0375
+12,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",165,240,0.6875
+13,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",10,240,0.0416666666666667
+13,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",53,240,0.220833333333333
+13,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",7,240,0.0291666666666667
+13,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",170,240,0.708333333333333
+14,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",10,240,0.0416666666666667
+14,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",42,240,0.175
+14,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",12,240,0.05
+14,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",176,240,0.733333333333333
+15,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",11,240,0.0458333333333333
+15,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",32,240,0.133333333333333
+15,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",9,240,0.0375
+15,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",188,240,0.783333333333333
+16,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",18,240,0.075
+16,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",29,240,0.120833333333333
+16,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",3,240,0.0125
+16,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",190,240,0.791666666666667
+17,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",18,240,0.075
+17,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",22,240,0.0916666666666667
+17,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",5,240,0.0208333333333333
+17,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",195,240,0.8125
+18,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",17,240,0.0708333333333333
+18,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",16,240,0.0666666666666667
+18,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",9,240,0.0375
+18,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",198,240,0.825
+19,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",18,240,0.075
+19,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",13,240,0.0541666666666667
+19,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",3,240,0.0125
+19,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",206,240,0.858333333333333
+20,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",14,240,0.0583333333333333
+20,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",11,240,0.0458333333333333
+20,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",2,240,0.00833333333333333
+20,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",213,240,0.8875
+21,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",10,240,0.0416666666666667
+21,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",6,240,0.025
+21,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",5,240,0.0208333333333333
+21,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",219,240,0.9125
+22,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",9,240,0.0375
+22,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",3,240,0.0125
+22,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",3,240,0.0125
+22,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",225,240,0.9375
+23,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",12,240,0.05
+23,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",1,240,0.00416666666666667
+23,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",1,240,0.00416666666666667
+23,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",2,240,0.00833333333333333
+23,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",224,240,0.933333333333333
+24,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",6,240,0.025
+24,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",1,240,0.00416666666666667
+24,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",1,240,0.00416666666666667
+24,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",2,240,0.00833333333333333
+24,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",230,240,0.958333333333333
+25,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",8,240,0.0333333333333333
+25,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",1,240,0.00416666666666667
+25,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",4,240,0.0166666666666667
+25,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",227,240,0.945833333333333
+26,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",2,240,0.00833333333333333
+26,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",1,240,0.00416666666666667
+26,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",5,240,0.0208333333333333
+26,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",232,240,0.966666666666667
+27,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",2,240,0.00833333333333333
+27,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",1,240,0.00416666666666667
+27,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",10,240,0.0416666666666667
+27,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",227,240,0.945833333333333
+28,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",1,240,0.00416666666666667
+28,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",1,240,0.00416666666666667
+28,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",10,240,0.0416666666666667
+28,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",228,240,0.95
+29,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",1,240,0.00416666666666667
+29,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",13,240,0.0541666666666667
+29,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",226,240,0.941666666666667
+30,"feasible","Supported-gradient precision forecast available.",FALSE,"feasible outside the three requested order roles",1,240,0.00416666666666667
+30,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",15,240,0.0625
+30,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",224,240,0.933333333333333
+31,"feasible","Supported-gradient precision forecast available.",TRUE,"recommended",1,240,0.00416666666666667
+31,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",16,240,0.0666666666666667
+31,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",223,240,0.929166666666667
+32,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",1,240,0.00416666666666667
+32,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",16,240,0.0666666666666667
+32,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",223,240,0.929166666666667
+33,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",1,240,0.00416666666666667
+33,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",17,240,0.0708333333333333
+33,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",222,240,0.925
+34,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",1,240,0.00416666666666667
+34,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",19,240,0.0791666666666667
+34,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",220,240,0.916666666666667
+35,"computationally_infeasible","Native combination matrix limit exceeded.",FALSE,"computationally_infeasible",1,240,0.00416666666666667
+35,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",21,240,0.0875
+35,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",218,240,0.908333333333333
+36,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",24,240,0.1
+36,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",216,240,0.9
+37,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",26,240,0.108333333333333
+37,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",214,240,0.891666666666667
+38,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",32,240,0.133333333333333
+38,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",208,240,0.866666666666667
+39,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",33,240,0.1375
+39,"unresolved_boundary_response","Environmental precision unresolved.",FALSE,"unresolved_boundary_response",1,240,0.00416666666666667
+39,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",206,240,0.858333333333333
+40,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",36,240,0.15
+40,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",204,240,0.85
+41,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",37,240,0.154166666666667
+41,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",203,240,0.845833333333333
+42,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",38,240,0.158333333333333
+42,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",202,240,0.841666666666667
+43,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",38,240,0.158333333333333
+43,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",202,240,0.841666666666667
+44,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",41,240,0.170833333333333
+44,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",199,240,0.829166666666667
+45,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",41,240,0.170833333333333
+45,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",199,240,0.829166666666667
+46,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",44,240,0.183333333333333
+46,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",196,240,0.816666666666667
+47,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",46,240,0.191666666666667
+47,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",194,240,0.808333333333333
+48,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",49,240,0.204166666666667
+48,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",191,240,0.795833333333333
+49,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",52,240,0.216666666666667
+49,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",188,240,0.783333333333333
+50,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",53,240,0.220833333333333
+50,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",187,240,0.779166666666667
+51,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",54,240,0.225
+51,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",186,240,0.775
+52,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",54,240,0.225
+52,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",186,240,0.775
+53,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",56,240,0.233333333333333
+53,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",184,240,0.766666666666667
+54,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",56,240,0.233333333333333
+54,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",184,240,0.766666666666667
+55,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",57,240,0.2375
+55,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",183,240,0.7625
+56,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,240,0.25
+56,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",180,240,0.75
+57,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",62,240,0.258333333333333
+57,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",178,240,0.741666666666667
+58,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",62,240,0.258333333333333
+58,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",178,240,0.741666666666667
+59,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",65,240,0.270833333333333
+59,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",175,240,0.729166666666667
+60,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",68,240,0.283333333333333
+60,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",172,240,0.716666666666667
+61,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",70,240,0.291666666666667
+61,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",170,240,0.708333333333333
+62,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",75,240,0.3125
+62,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",165,240,0.6875
+63,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",78,240,0.325
+63,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",162,240,0.675
+64,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",84,240,0.35
+64,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",156,240,0.65
+65,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",89,240,0.370833333333333
+65,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",151,240,0.629166666666667
+66,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",92,240,0.383333333333333
+66,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",148,240,0.616666666666667
+67,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",94,240,0.391666666666667
+67,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",146,240,0.608333333333333
+68,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",100,240,0.416666666666667
+68,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",140,240,0.583333333333333
+69,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",102,240,0.425
+69,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",138,240,0.575
+70,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",104,240,0.433333333333333
+70,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",136,240,0.566666666666667
+71,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",106,240,0.441666666666667
+71,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",134,240,0.558333333333333
+72,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",108,240,0.45
+72,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",132,240,0.55
+73,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",111,240,0.4625
+73,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",129,240,0.5375
+74,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,240,0.466666666666667
+74,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",128,240,0.533333333333333
+75,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",113,240,0.470833333333333
+75,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",127,240,0.529166666666667
+76,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",115,240,0.479166666666667
+76,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",125,240,0.520833333333333
+77,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",115,240,0.479166666666667
+77,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",125,240,0.520833333333333
+78,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",116,240,0.483333333333333
+78,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",124,240,0.516666666666667
+79,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",118,240,0.491666666666667
+79,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",122,240,0.508333333333333
+80,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,240,0.241666666666667
+80,"single_population_group","The population contains one group.",FALSE,"single_population_group",60,240,0.25
+80,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",122,240,0.508333333333333
+81,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,180,0.322222222222222
+81,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",122,180,0.677777777777778
+82,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",59,180,0.327777777777778
+82,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",121,180,0.672222222222222
+83,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",59,180,0.327777777777778
+83,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",121,180,0.672222222222222
+84,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",59,180,0.327777777777778
+84,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",121,180,0.672222222222222
+85,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",59,180,0.327777777777778
+85,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",121,180,0.672222222222222
+86,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,180,0.333333333333333
+86,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",120,180,0.666666666666667
+87,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,180,0.333333333333333
+87,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",120,180,0.666666666666667
+88,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,180,0.333333333333333
+88,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",120,180,0.666666666666667
+89,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",61,180,0.338888888888889
+89,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",119,180,0.661111111111111
+90,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",61,180,0.338888888888889
+90,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",119,180,0.661111111111111
+91,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",61,180,0.338888888888889
+91,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",119,180,0.661111111111111
+92,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",62,180,0.344444444444444
+92,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",118,180,0.655555555555556
+93,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",63,180,0.35
+93,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",117,180,0.65
+94,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",63,180,0.35
+94,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",117,180,0.65
+95,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",64,180,0.355555555555556
+95,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",116,180,0.644444444444444
+96,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",64,180,0.355555555555556
+96,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",116,180,0.644444444444444
+97,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",65,180,0.361111111111111
+97,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",115,180,0.638888888888889
+98,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",66,180,0.366666666666667
+98,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",114,180,0.633333333333333
+99,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",68,180,0.377777777777778
+99,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",112,180,0.622222222222222
+100,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",68,180,0.377777777777778
+100,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",112,180,0.622222222222222
+101,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",70,180,0.388888888888889
+101,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",110,180,0.611111111111111
+102,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",70,180,0.388888888888889
+102,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",110,180,0.611111111111111
+103,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",72,180,0.4
+103,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",108,180,0.6
+104,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",73,180,0.405555555555556
+104,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",107,180,0.594444444444444
+105,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",76,180,0.422222222222222
+105,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",104,180,0.577777777777778
+106,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",78,180,0.433333333333333
+106,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",102,180,0.566666666666667
+107,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",78,180,0.433333333333333
+107,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",102,180,0.566666666666667
+108,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",79,180,0.438888888888889
+108,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",101,180,0.561111111111111
+109,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",82,180,0.455555555555556
+109,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",98,180,0.544444444444444
+110,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",82,180,0.455555555555556
+110,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",98,180,0.544444444444444
+111,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",84,180,0.466666666666667
+111,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",96,180,0.533333333333333
+112,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",86,180,0.477777777777778
+112,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",94,180,0.522222222222222
+113,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",88,180,0.488888888888889
+113,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",92,180,0.511111111111111
+114,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",88,180,0.488888888888889
+114,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",92,180,0.511111111111111
+115,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",91,180,0.505555555555556
+115,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",89,180,0.494444444444444
+116,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",96,180,0.533333333333333
+116,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",84,180,0.466666666666667
+117,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",97,180,0.538888888888889
+117,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",83,180,0.461111111111111
+118,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",97,180,0.538888888888889
+118,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",83,180,0.461111111111111
+119,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",98,180,0.544444444444444
+119,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",82,180,0.455555555555556
+120,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",99,180,0.55
+120,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",81,180,0.45
+121,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",99,180,0.55
+121,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",81,180,0.45
+122,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",101,180,0.561111111111111
+122,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",79,180,0.438888888888889
+123,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",103,180,0.572222222222222
+123,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",77,180,0.427777777777778
+124,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",103,180,0.572222222222222
+124,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",77,180,0.427777777777778
+125,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",108,180,0.6
+125,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",72,180,0.4
+126,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",110,180,0.611111111111111
+126,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",70,180,0.388888888888889
+127,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",111,180,0.616666666666667
+127,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",69,180,0.383333333333333
+128,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",114,180,0.633333333333333
+128,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",66,180,0.366666666666667
+129,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",115,180,0.638888888888889
+129,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",65,180,0.361111111111111
+130,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",118,180,0.655555555555556
+130,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",62,180,0.344444444444444
+131,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",122,180,0.677777777777778
+131,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",58,180,0.322222222222222
+132,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",126,180,0.7
+132,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",54,180,0.3
+133,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",129,180,0.716666666666667
+133,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",51,180,0.283333333333333
+134,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",134,180,0.744444444444444
+134,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",46,180,0.255555555555556
+135,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",137,180,0.761111111111111
+135,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",43,180,0.238888888888889
+136,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",140,180,0.777777777777778
+136,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",40,180,0.222222222222222
+137,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",141,180,0.783333333333333
+137,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",39,180,0.216666666666667
+138,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",143,180,0.794444444444444
+138,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",37,180,0.205555555555556
+139,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",145,180,0.805555555555556
+139,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",35,180,0.194444444444444
+140,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",88,180,0.488888888888889
+140,"single_population_group","The population contains one group.",FALSE,"single_population_group",60,180,0.333333333333333
+140,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",32,180,0.177777777777778
+141,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",90,120,0.75
+141,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",30,120,0.25
+142,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",95,120,0.791666666666667
+142,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",25,120,0.208333333333333
+143,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",97,120,0.808333333333333
+143,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",23,120,0.191666666666667
+144,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",97,120,0.808333333333333
+144,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",23,120,0.191666666666667
+145,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",99,120,0.825
+145,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",21,120,0.175
+146,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",99,120,0.825
+146,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",21,120,0.175
+147,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",99,120,0.825
+147,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",21,120,0.175
+148,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",99,120,0.825
+148,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",21,120,0.175
+149,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",100,120,0.833333333333333
+149,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",20,120,0.166666666666667
+150,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",101,120,0.841666666666667
+150,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",19,120,0.158333333333333
+151,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",102,120,0.85
+151,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",18,120,0.15
+152,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",103,120,0.858333333333333
+152,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",17,120,0.141666666666667
+153,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",104,120,0.866666666666667
+153,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",16,120,0.133333333333333
+154,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",107,120,0.891666666666667
+154,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",13,120,0.108333333333333
+155,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",107,120,0.891666666666667
+155,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",13,120,0.108333333333333
+156,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",107,120,0.891666666666667
+156,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",13,120,0.108333333333333
+157,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",107,120,0.891666666666667
+157,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",13,120,0.108333333333333
+158,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",110,120,0.916666666666667
+158,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",10,120,0.0833333333333333
+159,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",110,120,0.916666666666667
+159,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",10,120,0.0833333333333333
+160,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",110,120,0.916666666666667
+160,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",10,120,0.0833333333333333
+161,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",110,120,0.916666666666667
+161,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",10,120,0.0833333333333333
+162,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",110,120,0.916666666666667
+162,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",10,120,0.0833333333333333
+163,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",110,120,0.916666666666667
+163,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",10,120,0.0833333333333333
+164,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",111,120,0.925
+164,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",9,120,0.075
+165,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+165,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+166,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+166,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+167,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+167,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+168,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+168,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+169,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+169,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+170,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+170,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+171,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+171,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+172,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+172,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+173,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+173,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+174,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+174,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+175,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",112,120,0.933333333333333
+175,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",8,120,0.0666666666666667
+176,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",113,120,0.941666666666667
+176,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,120,0.0583333333333333
+177,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",113,120,0.941666666666667
+177,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,120,0.0583333333333333
+178,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",113,120,0.941666666666667
+178,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,120,0.0583333333333333
+179,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",113,120,0.941666666666667
+179,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,120,0.0583333333333333
+180,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",53,120,0.441666666666667
+180,"single_population_group","The population contains one group.",FALSE,"single_population_group",60,120,0.5
+180,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,120,0.0583333333333333
+181,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",53,60,0.883333333333333
+181,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,60,0.116666666666667
+182,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",53,60,0.883333333333333
+182,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,60,0.116666666666667
+183,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",53,60,0.883333333333333
+183,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,60,0.116666666666667
+184,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",53,60,0.883333333333333
+184,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",7,60,0.116666666666667
+185,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",54,60,0.9
+185,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",6,60,0.1
+186,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",54,60,0.9
+186,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",6,60,0.1
+187,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",56,60,0.933333333333333
+187,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",4,60,0.0666666666666667
+188,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",56,60,0.933333333333333
+188,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",4,60,0.0666666666666667
+189,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",57,60,0.95
+189,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",3,60,0.05
+190,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",57,60,0.95
+190,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",3,60,0.05
+191,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",57,60,0.95
+191,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",3,60,0.05
+192,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",57,60,0.95
+192,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",3,60,0.05
+193,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,60,0.966666666666667
+193,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",2,60,0.0333333333333333
+194,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,60,0.966666666666667
+194,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",2,60,0.0333333333333333
+195,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,60,0.966666666666667
+195,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",2,60,0.0333333333333333
+196,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,60,0.966666666666667
+196,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",2,60,0.0333333333333333
+197,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,60,0.966666666666667
+197,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",2,60,0.0333333333333333
+198,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,60,0.966666666666667
+198,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",2,60,0.0333333333333333
+199,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",58,60,0.966666666666667
+199,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",2,60,0.0333333333333333
+200,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",59,60,0.983333333333333
+200,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",1,60,0.0166666666666667
+201,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",59,60,0.983333333333333
+201,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",1,60,0.0166666666666667
+202,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",59,60,0.983333333333333
+202,"unresolved_composition","Compositional variation not resolved by pilot.",FALSE,"unresolved_composition",1,60,0.0166666666666667
+203,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+204,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+205,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+206,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+207,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+208,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+209,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+210,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+211,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+212,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+213,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+214,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+215,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+216,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+217,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+218,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+219,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+220,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+221,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+222,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+223,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+224,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+225,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+226,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+227,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+228,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+229,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+230,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+231,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+232,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+233,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+234,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+235,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+236,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+237,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+238,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+239,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+240,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+241,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+242,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+243,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+244,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+245,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+246,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+247,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+248,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+249,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+250,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+251,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+252,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+253,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+254,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+255,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+256,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+257,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+258,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+259,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+260,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+261,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+262,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+263,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+264,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+265,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+266,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+267,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+268,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+269,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+270,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+271,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+272,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+273,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+274,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+275,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+276,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+277,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+278,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+279,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+280,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+281,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+282,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+283,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+284,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+285,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+286,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+287,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+288,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+289,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+290,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+291,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+292,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+293,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+294,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+295,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+296,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+297,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+298,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+299,"outside_structural_range","No species can be shared at this order.",FALSE,"outside_structural_range",60,60,1
+300,"single_population_group","The population contains one group.",FALSE,"single_population_group",60,60,1

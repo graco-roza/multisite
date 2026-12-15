@@ -33,3 +33,7 @@ All 240 existing calibration communities were screened using a 16 GiB minimum-st
 Across all 21,631 orders examined, 2,123 were feasible, 235 exceeded the supported index limit, 19,272 had unresolved compositional evidence and one had unresolved environmental precision. No examined budget was rejected solely by the minimum-storage check. Counts for orders outside the structural range and counts for feasible orders omitted from the requested three-order subset are also in the [per-order exclusion table](planning-snapshot/order-exclusion-counts.csv). The [community maxima](planning-snapshot/maximum-order-comparison.csv) preserve the earlier analytical maximum alongside the new compositional, environmental and feasible maxima. The planner recorded zero model fits across 2,359 environmental diagnostics.
 
 The resumed verification had completed 18 fit conditions at this snapshot. Numerical calibration and independent validation are still running or queued. A feasible result records a resolved forecast within the supported storage bounds. Numerical verification and predictive performance are assessed separately.
+
+### Run stopped on 15 December 2026
+
+The resumed calibration was stopped with 497 of 720 conditions checkpointed. The [stopped-calibration archive](stopped-calibration/README.md) contains the results, reference failures, timing and saved checkpoints. No calibration was frozen and independent validation had not started.
