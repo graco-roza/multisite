@@ -15,3 +15,6 @@ vignettes/*.R
 /site/
 /multisite_*.tar.gz
 /*.Rcheck/
+
+# the website sidebar is written in HTML
+!pkgdown/sidebar.html
