@@ -1,0 +1,60 @@
+---
+title: "Multisite diversity and species contributions"
+vignette: >
+  %\VignetteIndexEntry{Multisite diversity and species contributions}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(fig.width = 7.2, fig.height = 4.4, dpi = 180,
+                      fig.align = "center", out.width = "100%", collapse = TRUE,
+                      comment = "#>")
+```
+
+Zeta diversity traces how geographical commonness shapes shared composition. When we compare lake pairs, any taxon found in both contributes. When we compare eight lakes, a taxon must occur in all eight to contribute. Raising the order shifts attention toward taxa that occur widely across the survey.
+
+Incidence-based zeta counts shared taxa. Abundance-based zeta also reflects how numerous they are in the lakes where they occur.
+
+```{r}
+#| code-fold: false
+library(multisite)
+data(epa_lakes)
+community <- epa_lakes$community
+incidence <- zeta_diversity(community, max_order = 8, type = "incidence")
+abundance <- zeta_diversity(community, max_order = 8, type = "abundance")
+```
+
+```{r}
+#| label: incidence-decline
+#| code-fold: false
+#| fig-alt: "Mean richness declines from about 38 taxa in individual lakes to 14 shared in pairs and fewer than one shared in groups of eight."
+plot(incidence)
+```
+
+A single lake contains about 38 taxa on average, while pairs share about 14. Even when little abundance is shared at higher orders, the retention curve shows how much of what remains persists when another lake joins the group.
+
+```{r}
+#| label: abundance-retention
+#| code-fold: false
+#| fig-alt: "The fraction of shared relative abundance retained from one order to the next rises from 0.18 at order two to 0.62 at order eight."
+plot(abundance, type = "retention")
+```
+
+The fraction retained grows as the groups get larger. At high orders, much of the original shared abundance has already been lost, leaving the fraction most likely to persist as lakes are added.
+
+## Which taxa account for sharing?
+
+A taxon can occur in many lakes and still account for little shared abundance if it is scarce in many of them. The contribution plot ranks taxa by the relative abundance they have in common at the selected order.
+
+```{r}
+#| label: taxon-contributions
+#| code-fold: false
+#| fig-alt: "Hyalella and Caenis make the largest contributions to shared relative abundance in groups of three lakes."
+contributions <- zeta_species(community, order = 3)
+plot(contributions, top = 8)
+```
+
+*Hyalella* and *Caenis* contribute the most shared abundance in lake triplets. Each contribution combines how often the taxon occurs throughout a group with how abundant it is across those lakes. The original labels include several taxonomic ranks, so the bars represent taxa at the resolution used in the survey analysis.

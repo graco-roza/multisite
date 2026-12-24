@@ -1,0 +1,158 @@
+url: https://graco-roza.github.io/multisite/
+destination: site
+development:
+  mode: release
+template:
+  bootstrap: 5
+  light-switch: false
+  bslib:
+    primary: "#164B38"
+    secondary: "#226866"
+    bg: "#FDFEFD"
+    fg: "#263A33"
+    link-color: "#226866"
+    code-color: "#164B38"
+    font-size-base: 1.04rem
+home:
+  sidebar:
+    html: pkgdown/sidebar.html
+  title: "multisite • Multisite Community Ecology"
+navbar:
+  structure:
+    left: [intro, cheatsheet, articles, advanced, reference, publications, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/multisite.html
+    cheatsheet:
+      text: Cheat sheet
+      href: multisite-cheatsheet.pdf
+    advanced:
+      text: Advanced methods
+      menu:
+      - text: Mathematical foundations
+        href: articles/foundations.html
+      - text: Sampling and environmental support
+        href: articles/sampling-support.html
+      - text: Fitting, optimisation and validation
+        href: articles/fitting-validation.html
+    publications:
+      text: Publications
+      href: articles/publications.html
+    news:
+      text: Changelog
+      href: news/index.html
+    github:
+      text: GitHub
+      icon: fab fa-github
+      href: https://github.com/graco-roza/multisite
+      aria-label: GitHub
+articles:
+- title: Applications
+  navbar: Applications
+  contents:
+  - multisite
+  - multisite-diversity
+  - compositional-decomposition
+  - local-distinctiveness
+  - environmental-modelling
+  - sampling-validation
+- title: Advanced methods
+  contents:
+  - articles/foundations
+  - articles/sampling-support
+  - articles/fitting-validation
+- title: Publications
+  contents:
+  - articles/publications
+reference:
+- title: Core workflows
+  desc: Start with these functions to analyse a site-by-taxon table.
+  contents:
+  - bci_1985
+  - epa_lakes
+  - zeta_diversity
+  - zeta_species
+  - zeta_partition
+  - lczd
+  - local_retention
+  - local_marginal
+  - zeta_order_information
+  - msgdum
+  - msgdum_components
+  - msgdum_orders
+  - msgdum_bootstrap
+  - msgdum_effects
+  - msgdum_variance_partition
+  - msgdum_importance
+  - msgdum_cv
+  - multisite-plots
+- title: Advanced diversity tools
+  desc: Shared composition, retention ratios and species contributions.
+  contents:
+  - multisite-package
+  - zeta_decompose
+  - zeta_weights
+  - zeta_species_sets
+  - zeta_dominance_matrix
+  - zeta_break
+- title: Advanced compositional decomposition
+  desc: Shared abundance and partitions of variation in composition.
+  contents:
+  - msgdum_component_response
+  - zeta_sets
+  - zeta_pair_partition
+- title: Advanced local distinctiveness
+  desc: Site contributions and conditional retention across orders.
+  contents:
+  - zeta_conditional
+  - zeta_conditional_dissimilarity
+- title: Advanced environmental modelling
+  desc: Additive models, predictions and predictive attribution.
+  contents:
+  - msgdum_response
+  - msgdum_design
+  - msgdum_fit
+  - msgdum_position_design
+  - msgdum_fit_position
+  - msgdum_predict
+  - msgdum_position_contrast
+  - msgdum_within_order_importance
+  - msgdum_component_design
+  - msgdum_fit_components
+  - msgdum_predict_components
+  - msgdum_component_importance
+- title: Advanced sampling and diagnostics
+  desc: Design site sets, assess support and assess cross-validation.
+  contents:
+  - msgdum_sampling
+  - msgdum_start
+  - msgdum_budget
+  - msgdum_information
+  - multisite-sampling-diagnostics
+  - site_coverage_curve
+  - sample_sets
+  - sample_sets_balanced
+  - sample_sets_stratified
+  - site_distances
+  - zeta_sampling_sets
+  - plot.zeta_order_information
+  - msgdum_component_support
+  - msgdum_component_surface
+  - msgdum_validate
+  - msgdum_validate_components
+  - msgdum_folds
+  - msgdum_position_diagnostics
+  - msgdum_component_diagnostics
+  - sample_sets_species
+  - sample_sets_weighted
+  - sample_set_weights
+  - sample_site_weights
+  - simulate_metacommunity
+  - simulate_species_pool
+- title: Additional datasets
+  contents:
+  - amazon_fish
+news:
+  cran_dates: false

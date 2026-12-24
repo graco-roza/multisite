@@ -1,0 +1,13 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^vignettes/.*\.html$
+^vignettes/.*_files$
+^vignettes/\.quarto$
+^vignettes/.*\.quarto_ipynb$
+^\.github$
+^_pkgdown\.yml$
+^pkgdown$
+^CITATION\.cff$
+^site$
+^vignettes/articles$
+^\.git$

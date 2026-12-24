@@ -1,0 +1,23 @@
+Package: multisite
+Type: Package
+Title: Multisite Community Ecology
+Version: 0.1.0
+Authors@R: person("Caio", "Graco-Roza", email = "caio.roza@helsinki.fi", role = c("aut", "cre"))
+Description: A unified framework for quantifying, decomposing and modelling
+    biodiversity across multiple ecological communities, integrating species
+    occurrence, relative abundance, local compositional distinctiveness and
+    environmental associations. Provides tools for studying zeta diversity and
+    for additive multisite generalised dissimilarity uniqueness modelling.
+License: MIT + file LICENSE
+URL: https://github.com/graco-roza/multisite,
+    https://graco-roza.github.io/multisite/
+BugReports: https://github.com/graco-roza/multisite/issues
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: ggplot2 (>= 3.4.0), rlang, scales, withr, Rcpp (>= 1.0.0), nnls, patchwork, RANN, splines2, grDevices, stats, utils, parallel
+LinkingTo: Rcpp
+Suggests: testthat (>= 3.0.0), knitr, quarto (>= 1.5.1), ragg, vegan
+Roxygen: list(markdown = TRUE)
+VignetteBuilder: quarto
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
