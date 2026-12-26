@@ -10,7 +10,12 @@
 #'   effects describe total dissimilarity.
 #' @param n_grid Number of evaluation points per predictor, including the
 #'   fitted boundary knots (default 200).
-#' @param uncertainty Optional result of [msgdum_bootstrap()] for this fit.
+#' @param uncertainty Optional result of [msgdum_bootstrap()] for this fit, used
+#'   for the intervals of spread. Position intervals do not need it.
+#' @param standardise Put the effects of different zeta orders on a comparable
+#'   scale (default `FALSE`). See the section on comparing orders.
+#' @param level Interval probability of position effects. By default the level of
+#'   `uncertainty`, or 0.90 without it.
 #' @return A list with `position`, `spread`, `magnitude` and `rug` data frames
 #'   and a `linear` indicator. All frames identify the predictor and order.
 #'   For linear position, `position` contains `estimate` per training
@@ -23,8 +28,27 @@
 #'   curve in `spread` and `magnitude`. The `rug`
 #'   frame gives observed site values in `gradient`, and up to 200 mean
 #'   distances of the fitted groups for geographic distance. With a bootstrap result,
-#'   curve data include pointwise `lower` and `upper` limits. Intervals are
+#'   spread data include pointwise `lower` and `upper` limits, which are
 #'   missing when fewer than 95% of the requested refits converge.
+#' @section Uncertainty of position:
+#'   Position intervals are calculated from the fitted model, without refitting.
+#'   Combinations that share sites are not independent. The influence of each
+#'   site on a coefficient is therefore obtained from the mean influence of the
+#'   combinations that include it, and the variance of a coefficient from the
+#'   variation of these influences among sites, with an addition for the
+#'   sampling of combinations. The intervals use a t distribution with one degree
+#'   of freedom less than the number of sites. They are approximate and can be too narrow with few
+#'   sites at high orders.
+#' @section Comparing zeta orders:
+#'   Coefficients grow with the number of sites in a group, even when each site
+#'   has the same effect at every order. With `standardise = TRUE`, position
+#'   effects are multiplied by the mean dissimilarity of the fitted groups and
+#'   divided by the order. They approximate the proportional loss of shared
+#'   composition when one site of the group moves by one standard deviation.
+#'   Spread effects are multiplied by the same mean and divided by the order
+#'   minus one. The standardisation is approximate. Large changes between
+#'   orders can be interpreted and small ones cannot. It is meant for orders
+#'   of the same dataset.
 #' @section Assumptions and limitations:
 #'   Gradients are in the units supplied to the model. The curves describe
 #'   individual fitted terms on the link scale. A site's nonlinear position
@@ -40,12 +64,15 @@
 #' model <- msgdum(sim$community, sim$environment, order = 3, n_sets = 250,
 #'                 position = "linear", seed = 12)
 #' msgdum_effects(model)$position
+#' msgdum_effects(model, standardise = TRUE)$position
 #' plot(model, type = "gdum")
 #' @seealso [multisite-plots], [msgdum_position_design()]
 #' @export
-msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
+msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL, standardise = FALSE,
+                           level = NULL) {
   if (inherits(model, "msgdum_orders")) {
-    each <- lapply(unclass(model), msgdum_effects, n_grid = n_grid, uncertainty = uncertainty)
+    each <- lapply(unclass(model), msgdum_effects, n_grid = n_grid, uncertainty = uncertainty, standardise = standardise,
+                   level = level)
     frames <- c("position", "spread", "magnitude", "rug")
     out <- lapply(stats::setNames(frames, frames), function(f) do.call(rbind, unname(lapply(each, "[[", f))))
     return(c(out, list(linear = each[[1L]]$linear)))
@@ -61,6 +88,16 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
   order <- design$order
   linear <- design$position == "linear"
   limits <- if (!is.null(uncertainty)) .gdum_effect_limits(model, uncertainty)
+  if (is.null(level)) level <- if (is.null(uncertainty)) .9 else uncertainty$level
+  .open_fraction(level, "level")
+  covariance <- .position_covariance(model)$total$covariance
+  reach <- stats::qt((1 + level) / 2, nrow(model$settings$community) - 1)
+  add_position_limits <- function(d, value, B, columns) {
+    half <- reach * sqrt(rowSums((B %*% covariance[columns, columns, drop = FALSE]) * B))
+    d$lower <- d[[value]] - half
+    d$upper <- d[[value]] + half
+    d
+  }
   add_limits <- function(d, B, columns) {
     if (!is.null(limits)) {
       interval <- limits(B, columns)
@@ -86,15 +123,15 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
     if (linear) {
       column <- 1L + fit$nd + j
       position <- data.frame(predictor = p, order = order,
-        estimate = unname(fit$coef[column]), lower = NA_real_, upper = NA_real_)
-      position <- add_limits(position, matrix(1), column)
+        estimate = unname(fit$coef[column]))
+      position <- add_position_limits(position, "estimate", matrix(1), j)
     } else {
       t <- (z - mean(bounds)) / (diff(bounds) / 2)
       columns <- 1L + fit$nd + 3L * (j - 1L) + seq_len(3L)
       P <- cbind(z, t^2, t^3)
       position <- data.frame(predictor = p, order = order, gradient = gradient,
                              contribution = drop(P %*% fit$coef[columns]))
-      position <- add_limits(position, P, columns)
+      position <- add_position_limits(position, "contribution", P, columns - 1L - fit$nd)
     }
     rug <- data.frame(predictor = p, order = order, gradient = model$settings$environment[[p]])
     list(position = position, spread = spread, magnitude = magnitude, rug = rug)
@@ -119,14 +156,32 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
   result <- lapply(c("position", "spread", "magnitude", "rug"), function(name) {
     do.call(rbind, lapply(pieces, "[[", name))
   })
-  stats::setNames(c(result, list(linear)), c("position", "spread", "magnitude", "rug", "linear"))
+  names(result) <- c("position", "spread", "magnitude", "rug")
+  if (standardise) {
+    # d log(1 - D) = -D d logit(D), so this gives the change in shared composition.
+    y <- model$training$response
+    if (is.matrix(y)) y <- y[, 1L]
+    rate <- stats::weighted.mean(as.numeric(y), model$training$weights)
+    rescale <- function(d, by) {
+      columns <- intersect(c("estimate", "contribution", "transformation", "lower", "upper"), names(d))
+      d[columns] <- lapply(d[columns], `*`, by)
+      d
+    }
+    result$position <- rescale(result$position, rate / order)
+    result$spread <- rescale(result$spread, rate / (order - 1))
+    result$magnitude <- rescale(result$magnitude, rate / (order - 1))
+  }
+  c(result, list(linear = linear))
 }
 
 # The GDM display: rising spread curves with a forest plot of position, one row
 # per order. Without overlay, the orders share one panel per predictor.
 .plot_msgdum_gdum <- function(models, position_intervals, gradient_units, uncertainty, predictor_labels,
-                              overlay = NULL) {
-  effects <- lapply(models, msgdum_effects, uncertainty = uncertainty)
+                              overlay = NULL, standardise = FALSE) {
+  if (standardise && !is.null(position_intervals)) {
+    stop("Use uncertainty instead of position_intervals with standardise = TRUE.", call. = FALSE)
+  }
+  effects <- lapply(models, msgdum_effects, uncertainty = uncertainty, standardise = standardise)
   linear <- effects[[1L]]$linear
   curves <- unique(effects[[1L]]$spread$predictor)
   if (!all(vapply(effects, function(x) {
@@ -164,7 +219,7 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
   if (is.null(overlay)) overlay <- linear
   if (overlay) {
     if (!linear) stop("A forest plot needs linear position. Use overlay = FALSE.", call. = FALSE)
-    return(.gdum_overlay_plot(position, spread, magnitude, rug, labels, uncertainty$level))
+    return(.gdum_overlay_plot(position, spread, magnitude, rug, labels, standardise))
   }
   colours <- if (length(orders) == 1L) "#32788E" else
     grDevices::colorRampPalette(c("#6DB3A3", "#32788E", "#1B2F4B"))(length(orders))
@@ -176,7 +231,7 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
                  ggplot2::scale_fill_manual(values = colours, guide = "none"))
   legend <- length(orders) > 1L
 
-  curve_grid <- function(data, value, predictors, title, y_label, tag, rising, legend) {
+  curve_grid <- function(data, value, predictors, y_label, tag, rising, legend) {
     n_col <- min(4L, length(predictors))
     panels <- lapply(seq_along(predictors), function(j) {
       p <- predictors[j]
@@ -199,7 +254,7 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
         scales +
         ggplot2::labs(x = axis, subtitle = if (axis != labels[[p]]) labels[[p]],
                       y = if ((j - 1L) %% n_col == 0L) y_label,
-                      title = if (j == 1L) title, tag = if (j == 1L) tag) + theme
+                      tag = if (j == 1L) tag) + theme
     })
     patchwork::wrap_plots(panels, ncol = n_col)
   }
@@ -214,27 +269,22 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
         position = dodge, width = .12, linewidth = .7, na.rm = TRUE, show.legend = FALSE) +
       ggplot2::geom_point(position = dodge, size = 2.4, show.legend = FALSE) +
       ggplot2::scale_x_discrete(labels = labels) + scales + ggplot2::coord_flip() +
-      ggplot2::labs(x = NULL, y = "Change in dissimilarity as the group average increases (logit per SD)",
-                    title = "Environmental position", tag = "A") + theme
+      ggplot2::labs(x = NULL, y = if (standardise) "Standardised position effect" else
+                      "Change in dissimilarity as the group average increases (logit per SD)",
+                    tag = "A") + theme
   } else {
-    p_position <- curve_grid(position, "contribution", predictors, "Environmental position",
-                             "Effect of position", "A", FALSE, FALSE)
+    p_position <- curve_grid(position, "contribution", predictors,
+                             if (standardise) "Standardised effect of position" else "Effect of position",
+                             "A", FALSE, FALSE)
   }
-  p_spread <- curve_grid(spread, "transformation", curves, "Environmental spread",
-                         "Partial ecological distance", "B", TRUE, legend)
+  p_spread <- curve_grid(spread, "transformation", curves,
+                         if (standardise) "Standardised ecological distance" else "Partial ecological distance",
+                         "B", TRUE, legend)
   rows <- function(k) ceiling(k / min(4L, k))
   heights <- c(if (linear) max(.8, .11 * length(predictors) * sqrt(length(orders))) else rows(length(predictors)),
                rows(length(curves)))
-  caption <- paste0(
-    if (linear) "A. Right of zero, groups become more dissimilar as their average increases. " else
-      "A. Higher curves mean more dissimilar groups at that average. ",
-    "\nB. Steep sections show where composition changes fastest along the gradient. ",
-    "The sum is the height of a curve, the change over the whole gradient. Dots mark observed values.",
-    if (!is.null(uncertainty)) paste0("\nIntervals cover ", scales::percent(uncertainty$level), " of site-level bootstrap draws."))
-  patchwork::wrap_plots(p_position, p_spread, ncol = 1L, guides = "collect", heights = heights) +
-    patchwork::plot_annotation(caption = caption,
-      theme = ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 9, colour = "grey35"))
-    ) & ggplot2::theme(legend.position = "bottom")
+  patchwork::wrap_plots(p_position, p_spread, ncol = 1L, guides = "collect", heights = heights) &
+    ggplot2::theme(legend.position = "bottom", plot.tag = ggplot2::element_text(face = "bold"))
 }
 
 # The height of each curve at the observed values, one dot per distinct value.
@@ -272,7 +322,8 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
 
 # All predictors together, one row per order: spread curves on a common
 # standardised axis, named at their ends, beside position in the same colours.
-.gdum_overlay_plot <- function(position, spread, magnitude, rug, labels, level) {
+# Explanations are in the help page, because figures get a caption in the text.
+.gdum_overlay_plot <- function(position, spread, magnitude, rug, labels, standardised = FALSE) {
   geographic <- "Geographic distance"
   orders <- levels(position$order)
   first <- magnitude[magnitude$order == orders[1L] & magnitude$predictor != geographic, , drop = FALSE]
@@ -296,24 +347,19 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
     curves[curves$order == k, , drop = FALSE], position[position$order == k, , drop = FALSE],
     distance[distance$order == k, , drop = FALSE], near[near$order == k, , drop = FALSE],
     far[far$order == k, , drop = FALSE], colours, labels,
-    prefix = if (length(orders) > 1L) paste0("Order ", k, ": "), last = k == orders[length(orders)]))
-  caption <- paste0(
-    "Spread: steep sections show where composition changes fastest along a gradient. ",
-    "The height is the change over the whole gradient. ",
-    "Dots mark the values of the sites", if (nrow(far)) " or the distances within groups", ".\n",
-    "Position: right of zero, groups become more dissimilar as their average increases.",
-    if (!is.null(level)) paste0(" Bars cover ", scales::percent(level), " of bootstrap draws."))
+    title = if (length(orders) > 1L) paste("Order", k), last = k == orders[length(orders)],
+    limits = if (standardised) list(y = 1.05 * max(spread$transformation),
+      x = range(0, position$estimate, position$lower, position$upper, na.rm = TRUE))))
   panels <- length(rows[[1L]])
   patchwork::wrap_plots(do.call(c, rows), ncol = panels, widths = c(1.6, 1, .8)[seq_len(panels)]) +
-    patchwork::plot_annotation(caption = caption,
-      theme = ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 9, colour = "grey35")))
+    patchwork::plot_annotation(tag_levels = "A") & ggplot2::theme(plot.tag = ggplot2::element_text(face = "bold"))
 }
 
-.gdum_overlay_row <- function(curves, position, distance, near, far, colours, labels, prefix, last) {
+.gdum_overlay_row <- function(curves, position, distance, near, far, colours, labels, title, last, limits = NULL) {
   theme <- ggplot2::theme_classic(base_size = 11) +
     ggplot2::theme(plot.title = ggplot2::element_text(face = "bold", size = 12), legend.position = "none")
-  title <- function(x) if (is.null(prefix)) x else paste0(prefix, tolower(x))
   top <- 1.05 * max(curves$transformation, distance$transformation, .Machine$double.eps)
+  if (!is.null(limits)) top <- limits$y
   ends <- do.call(rbind, lapply(split(curves, curves$predictor), function(d) d[which.max(d$z), ]))
   width <- diff(range(curves$z))
   ends$at <- max(curves$z) + .05 * width
@@ -330,18 +376,20 @@ msgdum_effects <- function(model, n_grid = 200L, uncertainty = NULL) {
     ggplot2::scale_colour_manual(values = colours) + ggplot2::scale_fill_manual(values = colours) + y_scale +
     ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(.02, 0), add = c(0, room))) +
     ggplot2::labs(x = if (last) "Predictor value (standard deviations from the mean)",
-                  y = "Partial ecological distance", title = title("Spread")) + theme
+                  y = if (is.null(limits)) "Partial ecological distance" else "Standardised ecological distance", title = title) + theme
   p_position <- ggplot2::ggplot(position, ggplot2::aes(.data$estimate, .data$predictor, colour = .data$predictor)) +
     ggplot2::geom_vline(xintercept = 0, linetype = "dashed", colour = "grey55") +
     ggplot2::geom_linerange(ggplot2::aes(xmin = .data$lower, xmax = .data$upper), linewidth = .9, na.rm = TRUE) +
     ggplot2::geom_point(size = 2.6) + ggplot2::scale_colour_manual(values = colours) +
     ggplot2::scale_y_discrete(labels = labels) +
-    ggplot2::labs(x = if (last) "Position effect (per standard deviation)", y = NULL, title = title("Position")) + theme
+    ggplot2::labs(x = if (last) (if (is.null(limits)) "Position effect (per standard deviation)" else
+      "Standardised position effect"), y = NULL) + theme
+  if (!is.null(limits)) p_position <- p_position + ggplot2::coord_cartesian(xlim = limits$x)
   if (!nrow(distance)) return(list(p_spread, p_position))
   p_distance <- ggplot2::ggplot(distance, ggplot2::aes(.data$gradient, .data$transformation)) +
     ggplot2::geom_line(linewidth = .6, colour = "grey40") +
     .gdum_dots(far, "gradient", "transformation", colour = "grey40") + y_scale +
-    ggplot2::labs(x = if (last) labels[["Geographic distance"]], y = NULL, title = title("Geographic distance")) + theme
+    ggplot2::labs(x = if (last) labels[["Geographic distance"]], y = NULL) + theme
   list(p_spread, p_position, p_distance)
 }
 

@@ -4,7 +4,13 @@
 \alias{msgdum_effects}
 \title{Extract fitted GDUM position and spread effects}
 \usage{
-msgdum_effects(model, n_grid = 200L, uncertainty = NULL)
+msgdum_effects(
+  model,
+  n_grid = 200L,
+  uncertainty = NULL,
+  standardise = FALSE,
+  level = NULL
+)
 }
 \arguments{
 \item{model}{An additive model fitted with \code{\link[=msgdum]{msgdum()}} or
@@ -14,7 +20,14 @@ effects describe total dissimilarity.}
 \item{n_grid}{Number of evaluation points per predictor, including the
 fitted boundary knots (default 200).}
 
-\item{uncertainty}{Optional result of \code{\link[=msgdum_bootstrap]{msgdum_bootstrap()}} for this fit.}
+\item{uncertainty}{Optional result of \code{\link[=msgdum_bootstrap]{msgdum_bootstrap()}} for this fit, used
+for the intervals of spread. Position intervals do not need it.}
+
+\item{standardise}{Put the effects of different zeta orders on a comparable
+scale (default \code{FALSE}). See the section on comparing orders.}
+
+\item{level}{Interval probability of position effects. By default the level of
+\code{uncertainty}, or 0.90 without it.}
 }
 \value{
 A list with \code{position}, \code{spread}, \code{magnitude} and \code{rug} data frames
@@ -29,7 +42,7 @@ spread curve. A model with geographic distance has a \verb{Geographic distance}
 curve in \code{spread} and \code{magnitude}. The \code{rug}
 frame gives observed site values in \code{gradient}, and up to 200 mean
 distances of the fitted groups for geographic distance. With a bootstrap result,
-curve data include pointwise \code{lower} and \code{upper} limits. Intervals are
+spread data include pointwise \code{lower} and \code{upper} limits, which are
 missing when fewer than 95\% of the requested refits converge.
 }
 \description{
@@ -38,6 +51,31 @@ using the training basis and its fitted spread coefficients. The mean
 pairwise absolute difference in transformed values gives the predictor's
 contribution to a group's logit dissimilarity.
 }
+\section{Uncertainty of position}{
+
+Position intervals are calculated from the fitted model, without refitting.
+Combinations that share sites are not independent. The influence of each
+site on a coefficient is therefore obtained from the mean influence of the
+combinations that include it, and the variance of a coefficient from the
+variation of these influences among sites, with an addition for the
+sampling of combinations. The intervals use a t distribution with one degree
+of freedom less than the number of sites. They are approximate and can be too narrow with few
+sites at high orders.
+}
+
+\section{Comparing zeta orders}{
+
+Coefficients grow with the number of sites in a group, even when each site
+has the same effect at every order. With \code{standardise = TRUE}, position
+effects are multiplied by the mean dissimilarity of the fitted groups and
+divided by the order. They approximate the proportional loss of shared
+composition when one site of the group moves by one standard deviation.
+Spread effects are multiplied by the same mean and divided by the order
+minus one. The standardisation is approximate. Large changes between
+orders can be interpreted and small ones cannot. It is meant for orders
+of the same dataset.
+}
+
 \section{Assumptions and limitations}{
 
 Gradients are in the units supplied to the model. The curves describe
@@ -52,6 +90,7 @@ sim <- simulate_metacommunity(35, 40, seed = 12)
 model <- msgdum(sim$community, sim$environment, order = 3, n_sets = 250,
                 position = "linear", seed = 12)
 msgdum_effects(model)$position
+msgdum_effects(model, standardise = TRUE)$position
 plot(model, type = "gdum")
 }
 \references{

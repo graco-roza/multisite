@@ -16,7 +16,12 @@
 #' @param max_points Maximum number of plotted groups per source and order in
 #'   the space plot. The display limit does not affect coverage calculations.
 #' @param ... Additional print arguments.
-#' @return A summary data frame or editable ggplot object.
+#' @return A summary data frame or editable ggplot object. In coverage plots,
+#'   lines are the growing samples, ribbons describe variation among sampling
+#'   runs, the dashed line is the target and diamonds are independent coverage
+#'   audits. In budget plots, filled points are the selected numbers of
+#'   combinations, bars their intervals and open points all possible
+#'   combinations. Condition numbers that are not finite are written as text.
 #' @name multisite-sampling-diagnostics
 NULL
 
@@ -148,7 +153,6 @@ plot.multisite_sampling <- function(x, type = c("overview", "coverage", "space",
     p <- p + ggplot2::geom_ribbon(data = growing, ggplot2::aes(ymin = .data$lower, ymax = .data$upper),
                                   alpha = .16, colour = NA)
   }
-  caption <- if (!is.null(x$uncertainty)) "Ribbons describe variation among sampling runs."
   p + ggplot2::geom_line(data = growing, linewidth = .9) +
     ggplot2::geom_point(size = 1.8) +
     ggplot2::geom_hline(yintercept = x$target, linetype = "dashed", colour = "grey45") +
@@ -160,8 +164,7 @@ plot.multisite_sampling <- function(x, type = c("overview", "coverage", "space",
     ggplot2::scale_colour_manual(values = colours) +
     ggplot2::scale_fill_manual(values = colours) +
     ggplot2::labs(x = "Sampled combinations", y = "Environmental coverage",
-                  colour = "Zeta order", fill = "Zeta order",
-                  caption = paste(c(caption, "Diamonds show independent coverage audits."), collapse = " "))
+                  colour = "Zeta order", fill = "Zeta order")
 }
 
 .plot_sampling_design <- function(x) {
@@ -173,16 +176,13 @@ plot.multisite_sampling <- function(x, type = c("overview", "coverage", "space",
   h <- h[h$metric == "coverage", , drop = FALSE]
   h$order <- factor(h$order, levels = orders)
   interval <- x$uncertainty$interval
-  description <- if (is.null(interval)) "Single adaptive path." else
-    paste0("Means and central ", scales::percent(interval), " empirical intervals across runs.")
   coverage <- .sampling_curve(h, palette, interval) +
     ggplot2::geom_hline(yintercept = x$target, linetype = "dashed", colour = "grey50") +
     ggplot2::geom_point(data = final,
       ggplot2::aes(x = .data$combinations, y = .data$fresh_audit, fill = .data$order),
       inherit.aes = FALSE, shape = 23, size = 3, stroke = .45) +
     ggplot2::scale_y_continuous(labels = scales::label_percent()) +
-    ggplot2::labs(title = "Environmental coverage", y = "Coverage",
-      caption = paste(description, "Diamonds show the final independent audit.", sep = "\n"))
+    ggplot2::labs(title = "Environmental coverage", y = "Coverage")
   count <- ggplot2::ggplot(final, ggplot2::aes(.data$order, colour = .data$order)) +
     ggplot2::geom_linerange(ggplot2::aes(ymin = .data$combinations, ymax = .data$possible),
                             colour = "grey72", linewidth = .65) +
@@ -191,8 +191,7 @@ plot.multisite_sampling <- function(x, type = c("overview", "coverage", "space",
     ggplot2::scale_y_log10(labels = scales::label_log()) +
     ggplot2::scale_colour_manual(values = palette, guide = "none") +
     ggplot2::labs(title = "Selected and possible combinations", x = "Zeta order",
-      y = "Combinations (log scale)", caption = if (is.null(interval)) "Filled points show selected budgets." else
-        "Filled points show selected budgets. Bars show empirical intervals.") +
+      y = "Combinations (log scale)") +
     .multisite_theme()
   if (!is.null(interval)) {
     count <- count + ggplot2::geom_errorbar(
@@ -216,8 +215,7 @@ plot.multisite_sampling <- function(x, type = c("overview", "coverage", "space",
     ggplot2::scale_x_discrete(drop = FALSE, limits = as.character(orders)) +
     ggplot2::scale_y_log10(expand = ggplot2::expansion(mult = c(.08, .27))) +
     ggplot2::labs(title = "Numerical conditioning", x = "Zeta order",
-      y = "Condition number",
-      caption = "Log scale. Nonfinite conditions are labelled.") +
+      y = "Condition number (log scale)") +
     .multisite_theme()
   patchwork::wrap_plots(A = coverage, B = count, C = conditioning,
     design = "AA\nBC", heights = c(1.35, 1)) + patchwork::plot_annotation(tag_levels = "A")

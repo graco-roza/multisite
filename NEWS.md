@@ -1,5 +1,23 @@
 # multisite 0.1.0
 
+* `zeta_order_information()` now calculates the combinations for models from the number of predictors, the smallest explained variation of interest (`min_r2`) and the agreement with a model fitted to all combinations (`agreement`). This replaces the fixed factor of four (`model_factor`). `msgdum_combinations()` gives the same number without data.
+
+* `plot(zeta_species(x), type = "occupancy")` shows the abundance-occupancy relationship and the taxa that carry shared composition. `zeta_species()` now returns the occupancy and local abundance of each taxon.
+
+* Position effects now have intervals without a bootstrap in `msgdum_effects()` and `plot()`. They are calculated from the influence of each site on the fitted model, and replace the percentiles of bootstrap refits, which were too narrow at high orders.
+
+* `msgdum_wald()` tests whether the spread and position of each predictor differ from zero. Position is tested from the fitted model alone. Spread uses the site bootstrap, as in the bbgdm package.
+
+* `msgdum_precision()` reports how closely a fitted model agrees with the model fitted to all combinations, and how much wider its bootstrap intervals are because combinations were sampled.
+
+* `msgdum_bootstrap()` has the arguments `n_sets`, for more combinations per refit than the model used, and `checks`, for the refits that measure the variation due to combinations.
+
+* `zeta_gradient()` and its plot show how occupancy-associated dissimilarity and abundance heterogeneity change as the sites of a group become environmentally more different, for one or several orders.
+
+* `plot(models, standardise = TRUE)` and `msgdum_effects(models, standardise = TRUE)` standardise position and spread effects for the number of sites, so that zeta orders can be compared on common axes.
+
+* Plots no longer contain explanatory text, so that it can be written in the caption of a document. The help pages explain the symbols. Model plots have panel letters.
+
 * A two-page cheat sheet shows the main functions with their figures.
 
 * `plot(lczd(...), type = "surface")` maps LCZD as a surface interpolated between sites, for one or several orders.
@@ -32,7 +50,7 @@
 
 * MS-GDUM fits are no longer penalised by default. `ridge` is now 0 in `msgdum()`, `msgdum_components()`, `msgdum_fit_components()`, `msgdum_validate_components()`, `msgdum_start()` and `msgdum_budget()`. The former default of 0.001 suppressed environmental effects at higher orders, so refitted models can differ from earlier results.
 
-* `zeta_order_information()` now recommends how many site combinations to use when fitting models at each zeta order, and which sampling method needs the fewest. It fits no model itself. The number is four times the smallest representative sample (`model_factor`). `environment` is optional. The result can be passed as `sampling` to `msgdum()`, `msgdum_components()` and `zeta_partition()`, or expanded with the new `zeta_sampling_sets()`. Its former model-precision arguments (`pilot_sets`, `support`, `level`, `safety`, `error`) are removed. Use `msgdum_information()` for the precision of MS-GDUM transformations.
+* `zeta_order_information()` now recommends how many site combinations to use when fitting models at each zeta order, and which sampling method needs the fewest. It fits no model itself. `environment` is optional. The result can be passed as `sampling` to `msgdum()`, `msgdum_components()` and `zeta_partition()`, or expanded with the new `zeta_sampling_sets()`. Its former model-precision arguments (`pilot_sets`, `support`, `level`, `safety`, `error`) are removed. Use `msgdum_information()` for the precision of MS-GDUM transformations.
 
 * Lets adaptive MS-GDUM sampling reach the full combination population by default. Coverage audits process batches, and site-level Bayesian bootstrap refits can run in parallel at the fitted combination budget.
 

@@ -22,7 +22,10 @@ and its empirical interval for each strategy.}
 }
 \value{
 \code{summary()} returns the order-by-strategy table. \code{plot()} returns
-an editable ggplot. \code{print()} returns the object invisibly.
+an editable ggplot. \code{print()} returns the object invisibly. Open points
+are independent audits, and ribbons describe variation among repetitions.
+In the budget plot, open points failed the audit, and text marks strategies
+without a recommended budget.
 }
 \description{
 Summarise and plot joint representation diagnostics

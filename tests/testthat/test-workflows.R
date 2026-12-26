@@ -171,3 +171,18 @@ test_that("position is linear by default", {
     expect_identical(eval(formals(f)$position)[1L], "linear")
   }
 })
+
+test_that("the abundance-occupancy plot uses the observed taxa", {
+  sim <- simulate_metacommunity(30, 25, seed = 3)
+  species <- zeta_species(sim$community, order = 3)
+  x <- sim$community; q <- x / rowSums(x)
+  expect_equal(species$occupancy, unname(colMeans(x > 0)))
+  s <- which(species$occupancy > 0)[1L]
+  expect_equal(species$local_abundance[s], mean(q[x[, s] > 0, s]))
+  p <- plot(species, type = "occupancy", top = 4, highlight = species$species[s])
+  expect_s3_class(p, "ggplot")
+  expect_equal(sum(p$data$share), 1)
+  expect_no_error(ggplot2::ggplot_build(p))
+  expect_error(plot(species, type = "occupancy", highlight = "nothing"), "names of taxa")
+  expect_error(plot(zeta_species(x, 3, type = "incidence"), type = "occupancy"), "abundance")
+})

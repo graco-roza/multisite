@@ -214,6 +214,15 @@ plot(inc_species, top = 10) + ggplot2::labs(title = "Incidence")
 plot(abu_species, top = 10) + ggplot2::labs(title = "Relative abundance")
 ```
 
+Widespread taxa tend to be locally abundant, but not always. The abundance-occupancy relationship shows which taxa are both, and the size of the points shows how much each taxon contributes to shared composition.
+
+```{r}
+#| label: abundance-occupancy
+#| code-fold: false
+#| fig-alt: "Relative abundance where present against the proportion of lakes occupied, with points sized by their share of shared composition."
+plot(abu_species, type = "occupancy", top = 6)
+```
+
 The taxa contributing most to shared richness are not necessarily those contributing most to shared relative abundance.
 
 To investigate these differences, we express each taxon's contribution as a proportion of total zeta diversity.
@@ -293,7 +302,7 @@ models <- msgdum(community, nutrients, sampling = plan, seed = 123)
 models
 ```
 
-The site-level Bayesian bootstrap shows how strongly the results depend on the observed lakes. The figure shows the change in dissimilarity along each gradient (position) and with environmental differences within a group (spread).
+The figure shows the change in dissimilarity along each gradient (position) and with environmental differences within a group (spread). Intervals show how strongly the results depend on the observed lakes. Those of position are calculated from the fitted model, and those of spread need the site-level Bayesian bootstrap.
 
 ```{r}
 #| label: fig-models

@@ -58,14 +58,13 @@
 #' and spread. The remaining quantities use Monte Carlo error.
 #'
 #' **Combinations for models.** The smallest representative sample describes the
-#' population, but regression terms need more. The recommended number is
-#' `model_factor` times that sample, or every combination when fewer exist. In
-#' simulated communities with 2 to 10 predictors, unpenalised MS-GDUM fits to
-#' four times the representative sample had predictions correlated at 0.95 or
-#' more with a fit to 100,000 combinations in 98% of cases, compared with about
-#' two thirds at the representative sample. With linear position, the default,
-#' these shares were above 99% and 89%. The factor is empirical. Individual
-#' curves and the ranking of similarly important predictors remain less certain.
+#' population, but a model with many coefficients or a weak signal needs more.
+#' [msgdum_combinations()] gives the number at which the predictions of a model
+#' that explains `min_r2` of the variation agree with those of the model fitted
+#' to all combinations. The recommendation is the larger of the two numbers, or
+#' every combination when fewer exist. Individual curves, the ranking of
+#' similarly important predictors and narrow intervals can need more. Check a
+#' fitted model with [msgdum_precision()].
 #'
 #' **Stopping.** Draws accumulate until every criterion is met. The error
 #' probability at check `j` is `(1 - level) / (j (j + 1))`, shared across
@@ -121,8 +120,13 @@
 #' @param distribution_tolerance Largest accepted difference in cumulative
 #'   probability.
 #' @param level Joint confidence of all criteria over all checks.
-#' @param model_factor Multiple of the smallest representative sample
-#'   recommended for fitting models. Use 1 to only describe composition.
+#' @param min_r2 Smallest explained variation that a model should represent
+#'   reliably, used with the number of predictors to find the combinations for
+#'   models. Use `NULL` for the smallest representative sample.
+#' @param agreement Correlation between the predictions of a model fitted to the
+#'   recommended combinations and those of a model fitted to all combinations.
+#' @param position Environmental position of the planned model, `"linear"` or
+#'   `"nonlinear"`.
 #' @param min_information Smallest response variance, relative to pairs,
 #'   that counts as informative. Zero accepts any variation.
 #' @param min_sharing Smallest share of combinations with a species in common
@@ -173,7 +177,7 @@ zeta_order_information <- function(community, environment = NULL,
     geographic = !is.null(coordinates), sampling = type %in% c("abundance", "incidence"),
     methods = c("uniform", "species", "environmental"),
     tolerance = .1, distribution_tolerance = .05, level = .95,
-    model_factor = 4, min_information = 1e-4, min_sharing = .15, min_groups = 15,
+    min_r2 = .05, agreement = .95, position = c("linear", "nonlinear"), min_information = 1e-4, min_sharing = .15, min_groups = 15,
     max_sets = Inf, memory_gib = NULL, control = list()) {
   type <- match.arg(type, c("abundance", "incidence", "occupancy", "heterogeneity", "all"))
   response <- if (type == "abundance") "relative" else type
@@ -184,10 +188,11 @@ zeta_order_information <- function(community, environment = NULL,
   .coverage_flag(geographic, "geographic")
   .coverage_flag(sampling, "sampling")
   if (geographic && is.null(coordinates)) stop("Geographic spread requires coordinates.")
+  position <- match.arg(position)
   xy <- if (geographic) coordinates
   settings <- if (sampling) .rep_settings(methods, tolerance, distribution_tolerance, level,
-                                          min_information, max_sets, memory_gib, control, model_factor,
-                                          min_sharing, min_groups)
+                                          min_information, max_sets, memory_gib, control, min_r2,
+                                          agreement, position, min_sharing, min_groups)
   # No species can be shared above maximum occupancy, and one set has no variation.
   upper <- max(2L, min(n - 1L, max(colSums(community > 0))))
   automatic <- is.null(order)
@@ -230,14 +235,16 @@ zeta_order_information <- function(community, environment = NULL,
 
 .rep_settings <- function(methods, tolerance, distribution_tolerance, confidence,
                           min_information, max_sets, memory_gib, control,
-                          model_factor = 4, min_sharing = .15, min_groups = 15) {
+                          min_r2 = .05, agreement = .95, position = "linear",
+                          min_sharing = .15, min_groups = 15) {
   methods <- match.arg(methods, c("uniform", "species", "environmental"), several.ok = TRUE)
   .coverage_fraction(confidence, "level")
   if (confidence == 1) stop("`level` must be less than one.")
   .coverage_scalar(tolerance, "tolerance", 0)
   .coverage_fraction(distribution_tolerance, "distribution_tolerance")
   .coverage_scalar(min_information, "min_information", 0, TRUE)
-  .coverage_scalar(model_factor, "model_factor", 1, TRUE)
+  if (!is.null(min_r2)) .open_fraction(min_r2, "min_r2")
+  .open_fraction(agreement, "agreement")
   .coverage_scalar(min_sharing, "min_sharing", 0, TRUE)
   if (min_sharing > 1) stop("`min_sharing` must not exceed one.")
   .coverage_scalar(min_groups, "min_groups", 0, TRUE)
@@ -260,8 +267,8 @@ zeta_order_information <- function(community, environment = NULL,
   .coverage_fraction(defaults$cell_support, "cell_support")
   .coverage_flag(defaults$forecast, "forecast")
   c(list(methods = methods, tolerance = tolerance, distribution_tolerance = distribution_tolerance,
-         confidence = confidence, min_information = min_information, model_factor = model_factor, max_sets = max_sets,
-         min_sharing = min_sharing, min_groups = min_groups,
+         confidence = confidence, min_information = min_information, max_sets = max_sets,
+         min_r2 = min_r2, agreement = agreement, position = position, min_sharing = min_sharing, min_groups = min_groups,
          memory_gib = memory_gib, alpha = .5), defaults)
 }
 
@@ -377,7 +384,7 @@ zeta_order_information <- function(community, environment = NULL,
   index_limit <- floor(.Machine$integer.max / k)
   row <- data.frame(order = k, possible = possible, information = NA_character_,
     information_ratio = NA_real_, sharing_probability = NA_real_, method = NA_character_,
-    required_sets = NA_real_, representative_sets = NA_real_, effective_sets = NA_real_, representative = NA,
+    required_sets = NA_real_, representative_sets = NA_real_, model_sets = NA_real_, effective_sets = NA_real_, representative = NA,
     composition_error = NA_real_, environment_error = NA_real_, joint_error = NA_real_,
     distribution_bound = NA_real_, joint_cells = NA_real_, sharing_draws = NA_real_,
     looks = NA_integer_, index_limit = index_limit, index_feasible = NA,
@@ -545,7 +552,12 @@ zeta_order_information <- function(community, environment = NULL,
       resource_limit = paste("The next budget exceeds", limit_reason)), extra))
   }
   # The model budget extends the checked sample with blocks from the same seed.
-  row$required_sets <- .rep_block * ceiling(settings$model_factor * best$run$draws / .rep_block)
+  # Species-informed weights cannot exceed 1 / alpha, which bounds the variance.
+  p <- .precision_coefficients(if (is.null(ctx$env)) 0 else ncol(ctx$env), settings$position,
+                               !is.null(ctx$distance))
+  row$model_sets <- if (is.null(settings$min_r2)) 0 else
+    .precision_sets(p, settings$min_r2, settings$agreement, if (row$method == "species") 1 / settings$alpha else 1)
+  row$required_sets <- .rep_block * ceiling(max(best$run$draws, row$model_sets) / .rep_block)
   row$effective_sets <- row$effective_sets * row$required_sets / best$run$draws
   if (possible <= row$required_sets && possible <= limit) return(enumerate(methods))
   methods$selected[best$i] <- TRUE
@@ -738,15 +750,16 @@ print.summary_zeta_sampling_plan <- function(x, details = FALSE, ...) {
     cat("Largest informative order evaluated:", show(x$max_compositional_order), "\n")
     cat("Largest order with representative sampling:", show(x$max_representative_order), "\n\n")
     out <- data.frame(order = d$order, status = d$status,
-      minimum = count(d$representative_sets), effective = count(round(d$effective_sets)),
+      representative = count(d$representative_sets), model = count(d$model_sets), effective = count(round(d$effective_sets)),
       composition = digits(d$composition_error), environment = digits(d$environment_error),
       joint = digits(d$joint_error), distribution = digits(d$distribution_bound, 3L),
       memory_gib = digits(d$minimum_memory_gib, 3L))
     if (all(out$environment == "")) out$environment <- out$joint <- NULL
     print(out, row.names = FALSE)
-    cat("\n`minimum` is the smallest representative sample. The recommendation is ", s$model_factor,
-        " times larger.\n", sep = "")
-    cat("Errors are upper bounds at `minimum`. Limits: ", s$tolerance, " SD (composition, environment, joint), ",
+    cat("\n`representative` is the smallest representative sample. `model` is the number for ",
+        if (is.null(s$min_r2)) "models, which was not requested.\n" else
+          paste0("a model that explains ", 100 * s$min_r2, "% (agreement ", s$agreement, ").\n"), sep = "")
+    cat("The recommendation is the larger of the two. Errors are upper bounds at `representative`. Limits: ", s$tolerance, " SD (composition, environment, joint), ",
         s$distribution_tolerance, " (distribution), ", 100 * s$confidence, "% joint confidence.\n", sep = "")
   }
   bad <- d[!d$modelling, , drop = FALSE]

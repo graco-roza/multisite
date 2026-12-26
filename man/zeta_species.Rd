@@ -21,7 +21,11 @@ model per order. Defaults to two, or to the recommended orders when
 One row per taxon. \code{expected_minimum} is its contribution to
 zeta. \code{dissimilarity} is the difference between the marginal mean
 and expected minimum. For incidence, these quantities are in richness
-units. Use \code{\link[=plot]{plot()}} to display the largest contributions.
+units. \code{occupancy} is the proportion of sites with the taxon and
+\code{local_abundance} its mean relative abundance where it is present.
+Use \code{\link[=plot]{plot()}} to display the largest contributions, or
+\code{plot(x, type = "occupancy")} to see how the relationship between abundance
+and occupancy shapes shared composition.
 }
 \description{
 Calculate each taxon's exact expected contribution at a selected order.
@@ -31,7 +35,9 @@ much of its relative abundance is shared.
 }
 \examples{
 data(epa_lakes)
-plot(zeta_species(epa_lakes$community, order = 3))
+species <- zeta_species(epa_lakes$community, order = 3)
+plot(species)
+plot(species, type = "occupancy", top = 6)
 }
 \seealso{
 \code{\link[=zeta_diversity]{zeta_diversity()}}, \code{\link[=zeta_species_sets]{zeta_species_sets()}}

@@ -80,14 +80,18 @@ test_that("plans reproduce their combinations and pass to later analyses", {
   plan <- summary(info)
   expect_true(all(plan$table$feasible))
   expect_true(all(plan$table$composition_error <= .1 & plan$table$joint_error <= .1))
-  expect_equal(plan$table$required_sets, 4 * plan$table$representative_sets)
+  # Species-informed weights can double the variance.
+  model <- vapply(plan$table$method, function(m) msgdum_combinations(2, sampling = if (m == "species") m else "random"), 0)
+  expect_equal(plan$table$model_sets, unname(model))
+  expect_equal(plan$table$required_sets, 250 * ceiling(pmax(plan$table$representative_sets, model) / 250))
   sets <- zeta_sampling_sets(info, 3)
   # The checked sample is the start of the recommended one.
-  checked <- zeta_order_information(sim$community, sim$environment, order = 3:4, seed = 12, model_factor = 1)
+  checked <- zeta_order_information(sim$community, sim$environment, order = 3:4, seed = 12, min_r2 = NULL)
   minimum <- zeta_sampling_sets(checked, 3)
   expect_equal(nrow(minimum$idx), plan$table$representative_sets[1])
   expect_identical(minimum$idx, sets$idx[seq_len(nrow(minimum$idx)), ])
-  over <- summary(zeta_order_information(sim$community, sim$environment, order = 3L, seed = 12, max_sets = 3000))
+  over <- summary(zeta_order_information(sim$community, sim$environment, order = 3L, seed = 12,
+    max_sets = 3000, min_r2 = .01))
   expect_identical(over$table$status, "resource_limit")
   expect_true(over$table$representative)
   expect_match(over$table$reason, "recommended for models")

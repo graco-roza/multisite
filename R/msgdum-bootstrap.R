@@ -13,12 +13,20 @@
 #'   (default 0.90).
 #' @param seed Optional seed for the site weights and group draws.
 #' @param cores Number of parallel workers for refits (default two).
+#' @param n_sets Combinations per refit, one value or one per model. By default,
+#'   as many as the model was fitted to. More combinations give narrower
+#'   intervals until only the uncertainty due to sites remains.
+#' @param checks Number of draws that are refitted with the same site weights and
+#'   new combinations (default 20). [msgdum_precision()] uses them to show how
+#'   much wider the intervals are because combinations are sampled. Zero omits
+#'   the check.
 #' @return A `msgdum_bootstrap` object. `results` is a list named by order,
 #'   each with a draw-by-coefficient matrix, the original `estimate`,
 #'   a logical `converged` vector and a parallel `failure` vector of
 #'   diagnostic messages (`NA` for success). `partition` holds the explained
 #'   deviance and term variances of each draw, used by
-#'   [msgdum_variance_partition()]. The output also records the
+#'   [msgdum_variance_partition()]. `repeats` has the coefficients of the
+#'   checks and `n_sets` the combinations per refit. The output also records the
 #'   shared `site_weights` matrix, per-draw `group_seeds`, `draws` and
 #'   `level`. Failed fits have missing coefficient rows.
 #'
@@ -28,7 +36,7 @@
 #' @section Assumptions and limitations:
 #'   The bootstrap assumes exchangeable sites and conditions on the fitted
 #'   basis, regularisation, and observed lake pool. Finite group sampling
-#'   contributes numerical variability. Independent site weights do not
+#'   contributes numerical variability, which [msgdum_precision()] measures. Independent site weights do not
 #'   account for spatial dependence or complex survey designs. Use
 #'   [msgdum_effects()] for pointwise intervals and inspect the convergence
 #'   record before interpretation.
@@ -41,9 +49,10 @@
 #' model <- msgdum(sim$community, sim$environment, order = 3, n_sets = 250,
 #'                 position = "linear", seed = 12)
 #' uncertainty <- msgdum_bootstrap(model, draws = 9)
-#' msgdum_effects(model, uncertainty = uncertainty)$position
+#' msgdum_effects(model, uncertainty = uncertainty)$magnitude
 #' @export
-msgdum_bootstrap <- function(model, draws = 99L, level = 0.90, seed = 111L, cores = 2L) {
+msgdum_bootstrap <- function(model, draws = 99L, level = 0.90, seed = 111L, cores = 2L,
+                             n_sets = NULL, checks = 20L) {
   if (inherits(model, "msgdum")) model <- list(model)
   if (!is.list(model) || !length(model) ||
       !all(vapply(model, function(m) .gdum_is_additive(m) || .gdum_is_component(m), logical(1)))) {
@@ -51,6 +60,11 @@ msgdum_bootstrap <- function(model, draws = 99L, level = 0.90, seed = 111L, core
   }
   draws <- .set_design_integer(draws, "draws", 2L)
   cores <- .set_design_integer(cores, "cores", 1L)
+  checks <- min(.set_design_integer(checks, "checks", 0L), draws)
+  if (!is.null(n_sets)) {
+    if (!length(n_sets) %in% c(1L, length(model))) stop("Supply one n_sets value or one per model.", call. = FALSE)
+    n_sets <- rep_len(vapply(n_sets, .set_design_integer, integer(1L), name = "n_sets"), length(model))
+  }
   if (!is.numeric(level) || length(level) != 1L || !is.finite(level) || level <= 0 || level >= 1) {
     stop("Supply an interval level strictly between zero and one.", call. = FALSE)
   }
@@ -81,7 +95,11 @@ msgdum_bootstrap <- function(model, draws = 99L, level = 0.90, seed = 111L, core
   draw <- function() {
     weights <- sample_site_weights(n, draws = draws)
     seeds <- sample.int(.Machine$integer.max, draws)
-    results <- lapply(model, .gdum_bootstrap_refits, settings$community, distance, weights, seeds, cluster)
+    check_seeds <- if (checks) sample.int(.Machine$integer.max, checks)
+    results <- lapply(seq_along(model), function(i) {
+      .gdum_bootstrap_refits(model[[i]], settings$community, distance, weights, seeds, cluster,
+                             n_sets[i], check_seeds)
+    })
     names(results) <- as.character(orders)
     structure(list(results = results, site_weights = weights, group_seeds = seeds,
                    draws = draws, level = level, settings = settings),
@@ -142,10 +160,16 @@ print.msgdum_bootstrap <- function(x, ...) {
   }))
 }
 
-.gdum_bootstrap_refits <- function(model, community, distance, weights, seeds, cluster) {
+.gdum_bootstrap_refits <- function(model, community, distance, weights, seeds, cluster,
+                                   n_sets = NULL, check_seeds = NULL) {
   prepared <- if (.gdum_is_component(model)) .component_bootstrap_prepare(model, distance) else
     .gdum_bootstrap_prepare(model)
+  if (!is.null(n_sets)) prepared$groups <- n_sets
   estimate <- .gdum_bootstrap_estimate(model)
+  draws <- ncol(weights)
+  # Checks repeat the first draws with the same site weights and new groups.
+  weights <- cbind(weights, weights[, seq_along(check_seeds), drop = FALSE])
+  seeds <- c(seeds, check_seeds)
   b <- seq_len(ncol(weights))
   results <- if (is.null(cluster)) {
     lapply(b, .gdum_bootstrap_draw, prepared, community, distance, weights, seeds)
@@ -156,6 +180,13 @@ print.msgdum_bootstrap <- function(x, ...) {
                           prepared, community, distance, weights, seeds)
     parallel::parLapplyLB(cluster, b, .gdum_bootstrap_worker, chunk.size = 1L)
   }
+  repeats <- if (length(check_seeds)) {
+    do.call(rbind, lapply(results[-seq_len(draws)], function(x) {
+      stats::setNames(if (is.character(x)) rep(NA_real_, length(estimate)) else x$coef, names(estimate))
+    }))
+  }
+  results <- results[seq_len(draws)]
+  b <- seq_len(draws)
   failure <- vapply(results, function(x) if (is.character(x)) x else NA_character_, character(1))
   output <- matrix(NA_real_, nrow = length(b), ncol = length(estimate),
                    dimnames = list(NULL, names(estimate)))
@@ -168,7 +199,8 @@ print.msgdum_bootstrap <- function(x, ...) {
     partition[good, ] <- values
   }
   list(order = prepared$order, coefficients = output, partition = partition, converged = good, failure = failure,
-       estimate = estimate, reference = .gdum_bootstrap_reference(model))
+       estimate = estimate, reference = .gdum_bootstrap_reference(model), repeats = repeats,
+       n_sets = prepared$groups)
 }
 
 .gdum_bootstrap_prepare <- function(model) {

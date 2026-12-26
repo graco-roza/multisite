@@ -75,6 +75,7 @@ reference:
   - zeta_diversity
   - zeta_species
   - zeta_partition
+  - zeta_gradient
   - lczd
   - local_retention
   - local_marginal
@@ -83,6 +84,9 @@ reference:
   - msgdum_components
   - msgdum_orders
   - msgdum_bootstrap
+  - msgdum_wald
+  - msgdum_precision
+  - msgdum_combinations
   - msgdum_effects
   - msgdum_variance_partition
   - msgdum_importance

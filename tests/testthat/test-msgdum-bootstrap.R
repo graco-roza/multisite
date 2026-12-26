@@ -67,7 +67,8 @@ test_that("pointwise GDUM intervals evaluate whole fitted curves", {
   uncertainty$results[["3"]]$converged[1L] <- FALSE
   omitted <- msgdum_effects(model, uncertainty = uncertainty)
   expect_true(all(is.na(omitted$spread$lower)))
-  expect_true(all(is.na(omitted$position$upper)))
+  # Position intervals do not depend on the refits.
+  expect_equal(omitted$position$upper, effects$position$upper)
 })
 
 test_that("failed Bayesian bootstrap refits are recorded", {

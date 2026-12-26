@@ -19,7 +19,9 @@ limits. \code{"information"} is the overview of compositional and environmental
 variance (default without a plan), and \code{"diagnostics"} shows detailed panels.}
 }
 \value{
-An editable ggplot object.
+An editable ggplot object. In the panel of condition numbers, crosses
+mark orders whose design is rank deficient and open circles mark orders
+without a condition number.
 }
 \description{
 Plot the zeta order information profile

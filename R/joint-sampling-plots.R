@@ -7,7 +7,10 @@
 #'   and its empirical interval for each strategy.
 #' @param ... Additional arguments, currently unused.
 #' @return `summary()` returns the order-by-strategy table. `plot()` returns
-#'   an editable ggplot. `print()` returns the object invisibly.
+#'   an editable ggplot. `print()` returns the object invisibly. Open points
+#'   are independent audits, and ribbons describe variation among repetitions.
+#'   In the budget plot, open points failed the audit, and text marks strategies
+#'   without a recommended budget.
 #' @export
 summary.multisite_joint_sampling <- function(object, ...) {
   object$summary
@@ -52,7 +55,7 @@ plot.multisite_joint_sampling <- function(x, type = c("coverage", "budget"), ...
                                                      labels = c("Failed", "Passed")) +
       ggplot2::scale_y_discrete(drop = FALSE) +
       ggplot2::labs(x = "Estimated combinations", y = NULL, shape = "Independent audit",
-                   colour = NULL, caption = "Text marks strategies without a recommended budget.") +
+                   colour = NULL) +
       theme)
   }
   metrics <- c(environmental_coverage = "Environmental coverage",
@@ -97,7 +100,5 @@ plot.multisite_joint_sampling <- function(x, type = c("coverage", "budget"), ...
     ggplot2::geom_point(data = audit, ggplot2::aes(y = .data$value), shape = 1, size = 3) +
     ggplot2::facet_grid(metric ~ order, scales = "free_y") + x_scale + strategy_scale +
     ggplot2::scale_fill_manual(values = colours) +
-    ggplot2::labs(x = "Sampled combinations", y = NULL, colour = NULL, fill = NULL,
-      caption = paste0("Each plotted checkpoint has ", x$settings$repeats,
-        " repetitions per strategy. Open points show independent audits.")) + theme
+    ggplot2::labs(x = "Sampled combinations", y = NULL, colour = NULL, fill = NULL) + theme
 }

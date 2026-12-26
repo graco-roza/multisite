@@ -477,7 +477,7 @@ n_converged <- vapply(uncertainty$results, function(x) sum(x$converged), integer
 #| code-fold: false
 #| fig-width: 11
 #| fig-height: 9
-#| fig-cap: "Environmental position and spread with lake-level Bayesian bootstrap uncertainty."
+#| fig-cap: "Environmental position and spread with their uncertainty."
 #| fig-alt: "The forest plot shows three order-specific position coefficients and intervals for each of eight predictors. Eight panels show monotone spread splines with pointwise ribbons in matching order colours."
 plot(
   models[["2"]],

@@ -4,7 +4,15 @@
 \alias{msgdum_bootstrap}
 \title{Bayesian bootstrap of fitted MS-GDUM coefficients}
 \usage{
-msgdum_bootstrap(model, draws = 99L, level = 0.9, seed = 111L, cores = 2L)
+msgdum_bootstrap(
+  model,
+  draws = 99L,
+  level = 0.9,
+  seed = 111L,
+  cores = 2L,
+  n_sets = NULL,
+  checks = 20L
+)
 }
 \arguments{
 \item{model}{An additive model fitted with \code{\link[=msgdum]{msgdum()}} or
@@ -19,6 +27,15 @@ distinct orders fitted to the same sites, data and response.}
 \item{seed}{Optional seed for the site weights and group draws.}
 
 \item{cores}{Number of parallel workers for refits (default two).}
+
+\item{n_sets}{Combinations per refit, one value or one per model. By default,
+as many as the model was fitted to. More combinations give narrower
+intervals until only the uncertainty due to sites remains.}
+
+\item{checks}{Number of draws that are refitted with the same site weights and
+new combinations (default 20). \code{\link[=msgdum_precision]{msgdum_precision()}} uses them to show how
+much wider the intervals are because combinations are sampled. Zero omits
+the check.}
 }
 \value{
 A \code{msgdum_bootstrap} object. \code{results} is a list named by order,
@@ -26,7 +43,8 @@ each with a draw-by-coefficient matrix, the original \code{estimate},
 a logical \code{converged} vector and a parallel \code{failure} vector of
 diagnostic messages (\code{NA} for success). \code{partition} holds the explained
 deviance and term variances of each draw, used by
-\code{\link[=msgdum_variance_partition]{msgdum_variance_partition()}}. The output also records the
+\code{\link[=msgdum_variance_partition]{msgdum_variance_partition()}}. \code{repeats} has the coefficients of the
+checks and \code{n_sets} the combinations per refit. The output also records the
 shared \code{site_weights} matrix, per-draw \code{group_seeds}, \code{draws} and
 \code{level}. Failed fits have missing coefficient rows.
 
@@ -44,7 +62,7 @@ ridge penalty and coefficients as starting values.
 
 The bootstrap assumes exchangeable sites and conditions on the fitted
 basis, regularisation, and observed lake pool. Finite group sampling
-contributes numerical variability. Independent site weights do not
+contributes numerical variability, which \code{\link[=msgdum_precision]{msgdum_precision()}} measures. Independent site weights do not
 account for spatial dependence or complex survey designs. Use
 \code{\link[=msgdum_effects]{msgdum_effects()}} for pointwise intervals and inspect the convergence
 record before interpretation.
@@ -55,7 +73,7 @@ sim <- simulate_metacommunity(35, 40, seed = 12)
 model <- msgdum(sim$community, sim$environment, order = 3, n_sets = 250,
                 position = "linear", seed = 12)
 uncertainty <- msgdum_bootstrap(model, draws = 9)
-msgdum_effects(model, uncertainty = uncertainty)$position
+msgdum_effects(model, uncertainty = uncertainty)$magnitude
 }
 \references{
 Rubin, D. B. (1981). The Bayesian bootstrap. \emph{Annals of Statistics} 9,

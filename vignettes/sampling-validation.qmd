@@ -46,7 +46,7 @@ plot(cv, type = "observed", scales = "free", density = TRUE)
 
 ## How many combinations should a model use?
 
-Zeta diversity itself has an exact solution, but a model needs a sample of site combinations. `zeta_order_information()` recommends how many to use at each order and how to sample them. It finds the smallest sample that represents composition and environment, then recommends four times that number because regression terms need more. It fits no model. It also gives the largest order worth modelling, where at least 15% of combinations still share a species and the sites can form at least 15 combinations without a site in common.
+Zeta diversity itself has an exact solution, but a model needs a sample of site combinations. `zeta_order_information()` recommends how many to use at each order and how to sample them. It finds the smallest sample that represents composition and environment, and the number that a model with these predictors needs so that its predictions agree with those of a model fitted to all combinations. It recommends the larger of the two. By default, the model is assumed to explain at least 5% of the variation (`min_r2`). It fits no model. It also gives the largest order worth modelling, where at least 15% of combinations still share a species and the sites can form at least 15 combinations without a site in common.
 
 ```{r}
 #| label: sampling-plan
@@ -59,11 +59,12 @@ information
 plot(information)
 ```
 
-In simulated communities, models fitted to this number of combinations predicted almost the same dissimilarities as models fitted to 100,000. More combinations do not add lakes, and similarly important predictors can still swap rank. Pass the result as `sampling` to analyse the same combinations and weights.
+More combinations do not add lakes, and similarly important predictors can still swap rank. Pass the result as `sampling` to analyse the same combinations and weights. `msgdum_precision()` then uses the variation that the model explains to show how closely it agrees with a model fitted to all combinations.
 
 ```{r}
 #| code-fold: false
 planned <- msgdum(community, environment, order = 3, sampling = information)
+msgdum_precision(planned)
 ```
 
 ## Choosing how many groups to sample

@@ -9,7 +9,8 @@
 #' so a section with few dots rests on few sites. Position is shown as a forest plot. The
 #' curves of all predictors are drawn together on standardised axes, with one
 #' row per order. Nonlinear position, or `overlay = FALSE`, uses one panel per
-#' predictor in its own units. For a
+#' predictor in its own units. Right of zero, groups become more dissimilar as
+#' their average increases. Bars and ribbons are bootstrap intervals. For a
 #' model from [msgdum_components()] the curves describe total dissimilarity.
 #' Use the plot of [msgdum_variance_partition()] for its two parts.
 #'
@@ -21,7 +22,7 @@
 #' patterns across panels and use quantitative plots to compare magnitudes.
 #'
 #' `plot(x, type = "surface")` for [lczd()] interpolates between sites, which
-#' is easier to read when many sites overlap. Each cell is a mean of all sites,
+#' is easier to read when many sites overlap. Dots are sites. Each cell is a mean of all sites,
 #' weighted by a Gaussian function of distance. The smoothing distance is the
 #' one that best predicts each site from the others, and is shared by all
 #' orders. Colours saturate at one standard deviation of the sites of an order,
@@ -29,15 +30,24 @@
 #' regions. It is not a prediction of LCZD for a new site.
 #'
 #' Cross-validation score plots keep negative scores. Repeated validation
-#' displays a boxplot with individual scores superimposed.
+#' displays a boxplot with individual scores superimposed. The numbers on
+#' observed-versus-predicted plots are the median fold D² and Pearson r.
+#'
+#' Figures contain no explanatory text, so that it can be written in the
+#' caption of a document.
 #'
 #' @param x Output from [zeta_diversity()], [zeta_species()], [zeta_partition()],
-#'   [lczd()], [local_retention()], [local_marginal()], [msgdum()], [msgdum_cv()]
-#'   or [msgdum_importance()].
+#'   [zeta_gradient()], [lczd()], [local_retention()], [local_marginal()],
+#'   [msgdum()], [msgdum_cv()] or [msgdum_importance()].
 #' @param type What to plot. For diversity use `"decline"` or `"retention"`.
-#'   For species use `"shared"` or `"dissimilarity"`. For a partition use
+#'   For species use `"shared"`, `"dissimilarity"` or `"occupancy"`, which shows
+#'   the local abundance and the occupancy of every taxon, with points sized by
+#'   its share of shared composition. For a partition use
 #'   `"composition"` for stacked bars (default) or `"dissimilarity"` for
-#'   component trajectories and dashed total dissimilarity. For LCZD use
+#'   component trajectories and dashed total dissimilarity. For
+#'   [zeta_gradient()] use `"components"` (default) for occupancy-associated
+#'   dissimilarity and abundance heterogeneity, or `"share"` for the part of
+#'   dissimilarity due to abundance heterogeneity. For LCZD use
 #'   `"sites"` or `"surface"`, a map interpolated between sites. For marginal loss
 #'   use `"sites"`, `"profile"`, `"components"` or `"map"`. The default is
 #'   `"sites"` at a single order and `"profile"` for several orders. Maps
@@ -45,7 +55,9 @@
 #'   curve per predictor, the default), `"effects"` (binned contributions) or
 #'   `"observed"` (observed against predicted dissimilarity). For
 #'   cross-validation use `"scores"` or `"observed"`.
-#' @param top Maximum number of taxa to show (default 12).
+#' @param top Maximum number of taxa to show, or to name with
+#'   `type = "occupancy"` (default 12).
+#' @param highlight For `type = "occupancy"`, optional names of other taxa to name.
 #' @param outline For an LCZD surface, optional polygons that limit and outline
 #'   the map: a data frame with `x` and `y`, or `long` and `lat`, in the units of
 #'   the coordinates, and `group` for several polygons. The result of
@@ -68,17 +80,21 @@
 #'   models at distinct orders with the same predictors and position form.
 #' @param position_intervals For a GDUM plot with linear position, optional
 #'   interval limits supplied as a data frame with `predictor`, `order`,
-#'   `lower` and `upper` columns. By default coefficients are shown as points.
+#'   `lower` and `upper` columns, shown instead of those of [msgdum_effects()].
 #' @param gradient_units Optional axis labels for the predictor curves: a named
 #'   vector of full labels such as `c(TP = "Total phosphorus (ug/L)")`, or one
 #'   unit for all predictors. By default each axis has the predictor's name.
 #' @param uncertainty Optional result of [msgdum_bootstrap()] for the displayed
-#'   models. Displays position and spread intervals in a compact GDUM plot.
+#'   models. Adds spread intervals to a compact GDUM plot, and sets the level of
+#'   the position intervals.
 #' @param predictor_labels Optional named display labels for the predictors
 #'   in the compact GDUM plot and in plots of [msgdum_variance_partition()].
 #' @param overlay For `type = "gdum"`, draw the curves of all predictors in one
 #'   panel (`TRUE`) or in one panel per predictor (`FALSE`). By default, curves
 #'   are drawn together when position is linear.
+#' @param standardise For `type = "gdum"`, standardise the effects for the number
+#'   of sites in a group, so that zeta orders of the same dataset can be compared
+#'   on common axes (default `FALSE`). See [msgdum_effects()].
 #' @param ... Additional arguments reserved for the generic.
 #' @returns A ggplot object.
 #' @examples
@@ -136,9 +152,10 @@ plot.zeta_diversity <- function(x, type = c("decline", "retention"), ...) {
 
 #' @rdname multisite-plots
 #' @export
-plot.zeta_species <- function(x, type = c("shared", "dissimilarity"), top = 12L, ...) {
+plot.zeta_species <- function(x, type = c("shared", "dissimilarity", "occupancy"), top = 12L, highlight = NULL, ...) {
   type <- match.arg(type)
   top <- .set_design_integer(top, "top")
+  if (type == "occupancy") return(.occupancy_plot(as.data.frame(x), top, highlight))
   quantity <- if (type == "shared") "expected_minimum" else "dissimilarity"
   d <- utils::head(x[order(x[[quantity]], decreasing = TRUE), ], top)
   d$species <- gsub("_", " ", d$species, fixed = TRUE)
@@ -147,6 +164,35 @@ plot.zeta_species <- function(x, type = c("shared", "dissimilarity"), top = 12L,
   ggplot2::ggplot(d, ggplot2::aes(x = .data[[quantity]], y = .data$species)) +
     ggplot2::geom_col(fill = "#226866", width = .74) +
     ggplot2::labs(x = label, y = NULL) + .multisite_theme()
+}
+
+# Local abundance against occupancy, with the share of shared composition as size.
+.occupancy_plot <- function(d, top, highlight) {
+  if (all(is.na(d$local_abundance))) stop("This plot needs `type = \"abundance\"` in zeta_species().", call. = FALSE)
+  if (!all(highlight %in% d$species)) stop("`highlight` must contain names of taxa.", call. = FALSE)
+  d <- d[d$occupancy > 0, ]
+  total <- sum(d$expected_minimum)
+  d$share <- if (total > 0) d$expected_minimum / total else 0
+  d$name <- gsub("_", " ", d$species, fixed = TRUE)
+  d <- d[order(d$share), ]
+  named <- utils::tail(d[d$share > 0, ], top)
+  other <- d[d$species %in% setdiff(highlight, named$species), ]
+  y <- log10(range(d$local_abundance))
+  # Names of the main taxa are listed to the right, joined to their points.
+  named$at <- 10^.spread_labels(log10(named$local_abundance), .065 * diff(y))
+  colour <- .component_plot_colours[["heterogeneity"]]
+  ggplot2::ggplot(d, ggplot2::aes(.data$occupancy, .data$local_abundance)) +
+    ggplot2::geom_point(data = d[d$share < .001, ], colour = "grey72", size = .7) +
+    ggplot2::geom_point(data = d[d$share >= .001, ], ggplot2::aes(size = .data$share), shape = 21, fill = colour,
+                        colour = "white", stroke = .25, alpha = .8) +
+    ggplot2::geom_segment(data = named, ggplot2::aes(xend = 1.07, yend = .data$at), colour = "grey65", linewidth = .25) +
+    ggplot2::geom_text(data = named, ggplot2::aes(x = 1.09, y = .data$at, label = .data$name), hjust = 0, size = 3) +
+    ggplot2::geom_text(data = other, ggplot2::aes(label = .data$name), hjust = -.08, size = 3) +
+    ggplot2::scale_x_continuous(labels = scales::label_percent(), breaks = seq(0, 1, .25), limits = c(0, 1.12 + .036 * max(0, nchar(named$name))), expand = c(.02, 0)) +
+    ggplot2::scale_y_log10(labels = scales::label_percent(drop0trailing = TRUE)) +
+    ggplot2::scale_size_area(max_size = 9, limits = c(0, 1), breaks = c(.01, .1, .3), labels = scales::label_percent()) +
+    ggplot2::labs(x = "Sites occupied", y = "Relative abundance where present", size = "Share of shared composition") +
+    .multisite_theme()
 }
 
 #' @rdname multisite-plots
@@ -368,12 +414,9 @@ plot.zeta_partition <- function(x, ..., type = c("composition", "dissimilarity")
   }
   p + ggplot2::facet_wrap(~order_label) +
     .local_spatial_scale("fill", limit = 1) + ggplot2::coord_fixed(ratio = ratio) +
-    ggplot2::labs(caption = paste0("Smoothed LCZD. Dots are sites.",
-                                   if (length(orders) > 1L) " Colours are relative to the sites of each order.")) +
     ggplot2::theme_void(base_size = 12) +
     ggplot2::theme(legend.position = "bottom", strip.text = ggplot2::element_text(face = "bold", colour = "#252525"),
-                   panel.spacing = ggplot2::unit(3, "mm"), plot.margin = ggplot2::margin(5, 5, 5, 5),
-                   plot.caption = ggplot2::element_text(hjust = 0, size = 9, colour = "grey35"))
+                   panel.spacing = ggplot2::unit(3, "mm"), plot.margin = ggplot2::margin(5, 5, 5, 5))
 }
 
 #' @rdname multisite-plots
@@ -549,12 +592,11 @@ plot.local_marginal <- function(x, type = NULL, sites = NULL, ...) {
       ggplot2::theme(plot.title = ggplot2::element_text(size = 11, face = "bold"),
                      plot.subtitle = ggplot2::element_text(size = 10))
   })
-  caption <- if (!is.null(scores)) "Annotations show median fold D\u00b2 and Pearson r."
   if (length(panels) == 1L) {
-    return(panels[[1L]] + ggplot2::labs(title = title, caption = caption))
+    return(panels[[1L]] + ggplot2::labs(title = title))
   }
   patchwork::wrap_plots(panels, ncol = length(unique(keys$component)),
-    guides = "collect") + patchwork::plot_annotation(title = title, caption = caption) &
+    guides = "collect") + patchwork::plot_annotation(title = title) &
     ggplot2::theme(legend.position = "bottom")
 }
 
@@ -564,7 +606,7 @@ plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...,
                         scales = c("free", "fixed"), density = TRUE,
                         compare = NULL, position_intervals = NULL, gradient_units = NULL,
                         uncertainty = NULL, predictor_labels = NULL,
-                        overlay = NULL) {
+                        overlay = NULL, standardise = FALSE) {
   component <- !is.null(x$settings$architecture)
   if (is.null(type)) type <- if (identical(x$settings$model, "spread_only")) "observed" else "gdum"
   type <- match.arg(type, c("gdum", "effects", "observed"))
@@ -576,7 +618,7 @@ plot.msgdum <- function(x, type = NULL, bins = 14L, min_sets = 5L, ...,
       stop("Supply either uncertainty or position_intervals.", call. = FALSE)
     }
     return(.plot_msgdum_gdum(c(list(x), compare), position_intervals, gradient_units,
-                             uncertainty, predictor_labels, overlay))
+                             uncertainty, predictor_labels, overlay, standardise))
   }
   if (type == "observed") {
     return(.msgdum_observed_plot(.msgdum_observed(x), "Predictions for the fitted groups",

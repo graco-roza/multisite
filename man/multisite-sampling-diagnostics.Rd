@@ -41,7 +41,12 @@ Defaults to the first variable predictor.}
 the space plot. The display limit does not affect coverage calculations.}
 }
 \value{
-A summary data frame or editable ggplot object.
+A summary data frame or editable ggplot object. In coverage plots,
+lines are the growing samples, ribbons describe variation among sampling
+runs, the dashed line is the target and diamonds are independent coverage
+audits. In budget plots, filled points are the selected numbers of
+combinations, bars their intervals and open points all possible
+combinations. Condition numbers that are not finite are written as text.
 }
 \description{
 The default figure shows environmental coverage accumulation, selected

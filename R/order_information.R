@@ -359,7 +359,9 @@
 #'   single panels, and `"feasibility"` compares budgets with computational
 #'   limits. `"information"` is the overview of compositional and environmental
 #'   variance (default without a plan), and `"diagnostics"` shows detailed panels.
-#' @return An editable ggplot object.
+#' @return An editable ggplot object. In the panel of condition numbers, crosses
+#'   mark orders whose design is rank deficient and open circles mark orders
+#'   without a condition number.
 #' @export
 #'
 #' @section Assumptions and limitations:
@@ -511,17 +513,14 @@ plot.zeta_order_information <- function(x, ..., type = NULL) {
     ggplot2::geom_point(colour = "#525252", size = 1.4, na.rm = TRUE) +
     ggplot2::scale_y_log10() +
     ggplot2::labs(x = "Zeta order", y = "Condition number", title = "Model design")
-  notes <- c("Information is assessed before model fitting.", "Relative variance is not predictive performance.")
   if (nrow(deficient)) {
     deficient$condition <- 1.25 * max(1, base$condition, na.rm = TRUE)
     p4 <- p4 + ggplot2::geom_point(data = deficient, shape = 4, size = 2.4)
-    notes <- c(notes, "Crosses mark rank-deficient orders with infinite condition numbers.")
   }
   if (nrow(missing)) {
     missing$condition <- 1.25 * max(1, base$condition, na.rm = TRUE)
     p4 <- p4 + ggplot2::geom_point(data = missing, shape = 1, size = 2.4)
-    notes <- c(notes, "Open circles mark unavailable condition numbers.")
   }
   patchwork::wrap_plots(p1, p2, p3, p4, ncol = 2) +
-    patchwork::plot_annotation(tag_levels = "A", caption = paste(notes, collapse = " "))
+    patchwork::plot_annotation(tag_levels = "A")
 }

@@ -24,7 +24,9 @@ zeta_order_information(
   tolerance = 0.1,
   distribution_tolerance = 0.05,
   level = 0.95,
-  model_factor = 4,
+  min_r2 = 0.05,
+  agreement = 0.95,
+  position = c("linear", "nonlinear"),
   min_information = 1e-04,
   min_sharing = 0.15,
   min_groups = 15,
@@ -92,8 +94,15 @@ probability.}
 
 \item{level}{Joint confidence of all criteria over all checks.}
 
-\item{model_factor}{Multiple of the smallest representative sample
-recommended for fitting models. Use 1 to only describe composition.}
+\item{min_r2}{Smallest explained variation that a model should represent
+reliably, used with the number of predictors to find the combinations for
+models. Use \code{NULL} for the smallest representative sample.}
+
+\item{agreement}{Correlation between the predictions of a model fitted to the
+recommended combinations and those of a model fitted to all combinations.}
+
+\item{position}{Environmental position of the planned model, \code{"linear"} or
+\code{"nonlinear"}.}
 
 \item{min_information}{Smallest response variance, relative to pairs,
 that counts as informative. Zero accepts any variation.}
@@ -193,14 +202,13 @@ contributions, squared species minima, and the mean and variance of position
 and spread. The remaining quantities use Monte Carlo error.
 
 \strong{Combinations for models.} The smallest representative sample describes the
-population, but regression terms need more. The recommended number is
-\code{model_factor} times that sample, or every combination when fewer exist. In
-simulated communities with 2 to 10 predictors, unpenalised MS-GDUM fits to
-four times the representative sample had predictions correlated at 0.95 or
-more with a fit to 100,000 combinations in 98\% of cases, compared with about
-two thirds at the representative sample. With linear position, the default,
-these shares were above 99\% and 89\%. The factor is empirical. Individual
-curves and the ranking of similarly important predictors remain less certain.
+population, but a model with many coefficients or a weak signal needs more.
+\code{\link[=msgdum_combinations]{msgdum_combinations()}} gives the number at which the predictions of a model
+that explains \code{min_r2} of the variation agree with those of the model fitted
+to all combinations. The recommendation is the larger of the two numbers, or
+every combination when fewer exist. Individual curves, the ranking of
+similarly important predictors and narrow intervals can need more. Check a
+fitted model with \code{\link[=msgdum_precision]{msgdum_precision()}}.
 
 \strong{Stopping.} Draws accumulate until every criterion is met. The error
 probability at check \code{j} is \code{(1 - level) / (j (j + 1))}, shared across

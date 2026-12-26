@@ -122,16 +122,27 @@ zeta_diversity <- function(community, max_order = min(10L, nrow(community)),
 #' @returns One row per taxon. `expected_minimum` is its contribution to
 #'   zeta. `dissimilarity` is the difference between the marginal mean
 #'   and expected minimum. For incidence, these quantities are in richness
-#'   units. Use [plot()] to display the largest contributions.
+#'   units. `occupancy` is the proportion of sites with the taxon and
+#'   `local_abundance` its mean relative abundance where it is present.
+#'   Use [plot()] to display the largest contributions, or
+#'   `plot(x, type = "occupancy")` to see how the relationship between abundance
+#'   and occupancy shapes shared composition.
 #' @seealso [zeta_diversity()], [zeta_species_sets()]
 #' @examples
 #' data(epa_lakes)
-#' plot(zeta_species(epa_lakes$community, order = 3))
+#' species <- zeta_species(epa_lakes$community, order = 3)
+#' plot(species)
+#' plot(species, type = "occupancy", top = 6)
 #' @export
 zeta_species <- function(community, order = 2L, type = c("abundance", "incidence")) {
   type <- match.arg(type)
   out <- .zeta_species_expected(community, order,
                                          type = if (type == "incidence") "presence" else "relative")
+  x <- .as_abundance(community)
+  sites <- colSums(x > 0)
+  out$occupancy <- sites / nrow(x)
+  out$local_abundance <- if (type == "incidence") NA_real_ else ifelse(sites > 0, out$marginal_mean / out$occupancy, NA_real_)
+  rownames(out) <- NULL
   structure(out, class = c("zeta_species", class(out)), representation = type, order = order)
 }
 

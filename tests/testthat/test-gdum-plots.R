@@ -35,7 +35,7 @@ test_that("GDUM transformations reproduce the fitted environmental design", {
       pos <- effects$position[effects$position$predictor == p, ]
       if (effects$linear) {
         expect_equal(pos$estimate, unname(beta[a$pos[j]]))
-        expect_true(all(is.na(c(pos$lower, pos$upper))))
+        expect_true(pos$lower < pos$estimate && pos$estimate < pos$upper)
       } else {
         site_values <- pos$contribution[rank(env[[p]])]
         group_mean <- rowMeans(matrix(site_values[d$idx], nrow(d$idx)))
@@ -105,4 +105,42 @@ test_that("GDUM comparisons share scales and use only supplied intervals", {
   expect_length(spread$layout$panel_scales_x, 1L)
   expect_length(spread$layout$panel_scales_y, 1L)
   expect_error(plot(models[[1L]], type = "gdum", compare = models[1L]), "distinct orders")
+})
+
+test_that("standardised effects can be compared between orders", {
+  sim <- simulate_metacommunity(35, 40, seed = 12)
+  env <- sim$environment[1:2]
+  effect_columns <- c("estimate", "contribution", "transformation", "lower", "upper")
+  for (fit in list(msgdum, msgdum_components)) for (position in c("linear", "nonlinear")) {
+    models <- fit(sim$community, env, order = 2:3, n_sets = 250, position = position, seed = 12)
+    raw <- msgdum_effects(models)
+    standard <- msgdum_effects(models, standardise = TRUE)
+    expect_identical(standard$rug, raw$rug)
+    for (k in 2:3) {
+      training <- models[[as.character(k)]]$training
+      y <- as.matrix(training$response)[, 1L]
+      dissimilarity <- sum(y * training$weights) / sum(training$weights)
+      for (frame in c("position", "spread", "magnitude")) {
+        sites <- if (frame == "position") k else k - 1
+        rows <- raw[[frame]]$order == k
+        for (column in intersect(effect_columns, names(raw[[frame]]))) {
+          expect_equal(standard[[frame]][[column]][rows], raw[[frame]][[column]][rows] * dissimilarity / sites)
+        }
+      }
+    }
+  }
+  models <- msgdum(sim$community, env, order = 2:3, n_sets = 250, seed = 12)
+  figure <- plot(models, standardise = TRUE)
+  ranges <- lapply(c(1L, 3L), function(j) ggplot2::ggplot_build(figure[[j]])$layout$panel_params[[1L]]$y.range)
+  expect_equal(ranges[[1L]], ranges[[2L]])
+  ranges <- lapply(c(2L, 4L), function(j) ggplot2::ggplot_build(figure[[j]])$layout$panel_params[[1L]]$x.range)
+  expect_equal(ranges[[1L]], ranges[[2L]])
+  expect_no_error(ggplot2::ggplot_build(plot(models, standardise = TRUE, overlay = FALSE)[[1L]]))
+  for (p in list(figure, plot(models, overlay = FALSE))) {
+    expect_null(p$patches$annotation$caption)
+  }
+  expect_identical(figure$patches$annotation$tag_levels, "A")
+  expect_identical(vapply(1:4, function(j) c(figure[[j]]$labels$title, "")[1L], ""), c("Order 2", "", "Order 3", ""))
+  intervals <- data.frame(predictor = names(env), order = 2L, lower = -1, upper = 1)
+  expect_error(plot(models, position_intervals = intervals, standardise = TRUE), "uncertainty")
 })
